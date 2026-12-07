@@ -1,0 +1,928 @@
+{
+ "build_date": "2026-12-07T23:59:26+08:00",
+ "index_types": [
+  "sqlite-fts5-bm25",
+  "dense-embeddings-numpy+rrf-hybrid"
+ ],
+ "dense": {
+  "model": "BAAI/bge-small-en-v1.5",
+  "dim": 384
+ },
+ "chunking": {
+  "target_words": 450,
+  "max_words": 600,
+  "overlap_words": 50
+ },
+ "n_documents": 111,
+ "n_chunks": 395,
+ "index_sizes_bytes": {
+  "ihp_docs.sqlite": 2158592,
+  "embeddings.npy": 606848
+ },
+ "sources": [
+  {
+   "name": "IHP-Open-PDK-docs (Sphinx source of ihp-open-pdk-docs.readthedocs.io/en/latest)",
+   "repo": "https://github.com/IHP-GmbH/IHP-Open-PDK-docs",
+   "local": "/root/ihp-open-pdk-docs",
+   "commit": "f79c1aa616361a5980994feffda1e2766a4b500b",
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "IHP-Open-PDK (libs.doc PDFs, READMEs, CHANGELOG)",
+   "repo": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+   "local": "/root/IHP-Open-PDK",
+   "commit": "e73adb4045731ddec21634146d536380057f6a26",
+   "license": "Apache-2.0"
+  }
+ ],
+ "documents": [
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/flow.rst",
+   "title": "Analog/Mixed/RF flow",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/flow.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/gdsfactory.rst",
+   "title": "Layout with GDSFactory",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/gdsfactory.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/gnucap.rst",
+   "title": "Simulation using Gnucap",
+   "chunks": 5,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/gnucap.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/klayout.rst",
+   "title": "Analog design using KLayout tool",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/klayout.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/ngspice.rst",
+   "title": "Simulation using NGSPICE",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/ngspice.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/pygmid.rst",
+   "title": "Designing using pygmid tool",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/pygmid.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/qucs.rst",
+   "title": "Design using Qucs-S",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/qucs.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/xschem.rst",
+   "title": "Schematic capture using XSCHEM",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/xschem.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog/xyce.rst",
+   "title": "Simulation using Xyce",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/xyce.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/analog.rst",
+   "title": "Analog Design",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/01_libraries.rst",
+   "title": "Reference Libraries",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/01_libraries.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/file_types.rst",
+   "title": "File Types",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/file_types.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/index.rst",
+   "title": "Libraries",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/index.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/io_library/01_available_cells.rst",
+   "title": "Available Cells",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/io_library/01_available_cells.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/io_library/02_drive_strength.rst",
+   "title": "Output Drive Strength",
+   "chunks": 5,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/io_library/02_drive_strength.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/io_library/03_choosing_drive_strength.rst",
+   "title": "Choosing the Right Drive Strength",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/io_library/03_choosing_drive_strength.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/io_library/04_pin_interface.rst",
+   "title": "Pin Interface",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/io_library/04_pin_interface.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents/io_library/io_library.rst",
+   "title": "IO and Periphery Library (sg13g2_io)",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/io_library/io_library.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contents.rst",
+   "title": "PDK Contents",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contrib/contributing.rst",
+   "title": "How to Contribute",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contrib/contributing.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contrib/workflow.rst",
+   "title": "Workflow",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contrib/workflow.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/contrib.rst",
+   "title": "Contribution",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contrib.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/digital/librelane.md",
+   "title": "LibreLane",
+   "chunks": 7,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/digital/librelane.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/digital/librelane_full_chip.md",
+   "title": "Full Chip Design With Librelane",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/digital/librelane_full_chip.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/digital/librelane_setup.md",
+   "title": "LibreLane Setup Guide",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/digital/librelane_setup.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/digital/openroad.rst",
+   "title": "TODO: digital/openroad",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/digital/openroad.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/digital.rst",
+   "title": "Digital Design",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/digital.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/finishing/filler.rst",
+   "title": "Filler Generation",
+   "chunks": 6,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/finishing/filler.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/finishing/index.rst",
+   "title": "Chip Finishing",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/finishing/index.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/index.rst",
+   "title": "Welcome to IHP 130nm BiCMOS Open Source PDK documentation!",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/index.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/install/dependencies.rst",
+   "title": "Dependencies",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/install/dependencies.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/install/installation.rst",
+   "title": "Installation",
+   "chunks": 4,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/install/installation.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/install/pdk_modules.md",
+   "title": "PDK Module Interface Infographic",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/install/pdk_modules.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/install.rst",
+   "title": "Installation",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/install.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/layout_rules/01_general.rst",
+   "title": "General",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/layout_rules/01_general.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/layout_rules/02_layer_table.rst",
+   "title": "Layer Table",
+   "chunks": 12,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/layout_rules/02_layer_table.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/layout_rules/rules_man.rst",
+   "title": "Layout Rules",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/layout_rules/rules_man.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/01_01_main_process_cross_sec.rst",
+   "title": "Main Processing Sequence and Cross-Section Schematic",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/01_01_main_process_cross_sec.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/01_02_process_control.rst",
+   "title": "Process Control",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/01_02_process_control.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/01_03_wafer_reject.rst",
+   "title": "Wafer Reject Criteria",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/01_03_wafer_reject.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/01_general.rst",
+   "title": "General Information",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/01_general.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/02_process_control_params.rst",
+   "title": "Process Control Parameters",
+   "chunks": 16,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/02_process_control_params.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/03_bjt_params.rst",
+   "title": "Bipolar Parameters",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/03_bjt_params.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/04_meas_cond.rst",
+   "title": "Attachment A: Measurement Conditions",
+   "chunks": 5,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/04_meas_cond.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/05_change_history.rst",
+   "title": "Change History",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/05_change_history.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/06_known_issues.rst",
+   "title": "Known Issues",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/06_known_issues.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/process_specs/process_specs.rst",
+   "title": "Process Specifications",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/process_specs/process_specs.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/references.rst",
+   "title": "References",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/references.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/01_precheck_drc.rst",
+   "title": "Precheck (Minimal) DRC rules",
+   "chunks": 9,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/01_precheck_drc.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/02_main_rules.rst",
+   "title": "Main DRC rules",
+   "chunks": 7,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/02_main_rules.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/03_extra_drc.rst",
+   "title": "Extra DRC rules",
+   "chunks": 9,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/03_extra_drc.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/04_01_folder_struct.rst",
+   "title": "Folder Structure",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_01_folder_struct.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/04_02_prerequisites.rst",
+   "title": "Prerequisites",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_02_prerequisites.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/04_03_installation.rst",
+   "title": "Installation",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_03_installation.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/04_04_usage.rst",
+   "title": "Usage",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_04_usage.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/04_05_testing.rst",
+   "title": "DRC Testing",
+   "chunks": 5,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_05_testing.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/04_klayout_drc.rst",
+   "title": "Klayout-DRC",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_klayout_drc.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/05_magic_drc.rst",
+   "title": "TODO: verification/drc/magic",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/05_magic_drc.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/drc_man.rst",
+   "title": "DRC Rules",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/drc_man.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc/tables/_precheck_drc_rule_count.rst",
+   "title": "_precheck_drc_rule_count",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/tables/_precheck_drc_rule_count.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/drc.rst",
+   "title": "Design Rule Verification",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/01_general_lvs.rst",
+   "title": "General",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/01_general_lvs.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/02_layers.rst",
+   "title": "Layers",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/02_layers.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/03_truth_table.rst",
+   "title": "Truth Table for SG13G2 SiGe BiCMOS Process",
+   "chunks": 7,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/03_truth_table.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_01_fets.rst",
+   "title": "MOSFET Devices",
+   "chunks": 4,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_01_fets.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_02_rffets.rst",
+   "title": "RFMOSFET Devices",
+   "chunks": 4,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_02_rffets.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_03_bjt.rst",
+   "title": "BJT Devices",
+   "chunks": 4,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_03_bjt.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_04_diode.rst",
+   "title": "Diode Devices",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_04_diode.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_05_res.rst",
+   "title": "Resistor Devices",
+   "chunks": 4,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_05_res.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_06_cap.rst",
+   "title": "Capacitor Devices",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_06_cap.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_07_esd.rst",
+   "title": "ESD Devices",
+   "chunks": 11,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_07_esd.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_08_inductors.rst",
+   "title": "Inductor Devices",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_08_inductors.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_09_taps.rst",
+   "title": "Tap Devices",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_09_taps.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/04_lvs_devices.rst",
+   "title": "Devices",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/04_lvs_devices.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/05_01_folder_struct.rst",
+   "title": "Folder Structure",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/05_01_folder_struct.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/05_02_prerequisites.rst",
+   "title": "Prerequisites",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/05_02_prerequisites.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/05_03_installation.rst",
+   "title": "Installation",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/05_03_installation.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/05_04_usage.rst",
+   "title": "Usage",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/05_04_usage.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/05_05_testing.rst",
+   "title": "LVS Testing",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/05_05_testing.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/05_klayout_lvs.rst",
+   "title": "Klayout-LVS",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/05_klayout_lvs.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/06_magic_lvs.rst",
+   "title": "Magic-LVS",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/06_magic_lvs.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/lvs/lvs_man.rst",
+   "title": "LVS Devices",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/lvs/lvs_man.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/pex/magic.rst",
+   "title": "TODO: verification/pex/magic",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/pex/magic.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification/pex.rst",
+   "title": "Parasitics Extraction (PEX)",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/pex.html"
+  },
+  {
+   "source": "ihp-open-pdk-docs",
+   "path": "docs/verification.rst",
+   "title": "Physical & Design Verification",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification.html"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "README.md",
+   "title": "IHP Open Source PDK",
+   "chunks": 9,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "CHANGELOG.md",
+   "title": "Changelog",
+   "chunks": 13,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/CHANGELOG.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/doc/EM_Simulation_Overview.pdf",
+   "title": "EM Simulation Overview for",
+   "chunks": 13,
+   "pages": 33,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/doc/EM_Simulation_Overview.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/doc/SG13G2_os_layout_rules.pdf",
+   "title": "IHP SG13G2",
+   "chunks": 59,
+   "pages": 76,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/doc/SG13G2_os_layout_rules.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/doc/SG13G2_os_process_spec.pdf",
+   "title": "SG13G2 Process Specification Rev. 1.2 IHP",
+   "chunks": 22,
+   "pages": 26,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/doc/SG13G2_os_process_spec.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2_VBIC/High_Frequency_Noise_SG13G2_pdk.pdf",
+   "title": "PowerPoint-Präsentation",
+   "chunks": 1,
+   "pages": 10,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2_VBIC/High_Frequency_Noise_SG13G2_pdk.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2_VBIC/Low_Frequency_Noise_SG13G2_pdk.pdf",
+   "title": "PowerPoint-Präsentation",
+   "chunks": 1,
+   "pages": 5,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2_VBIC/Low_Frequency_Noise_SG13G2_pdk.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2l_VBIC/High_Frequency_Noise_SG13G2_pdk.pdf",
+   "title": "PowerPoint-Präsentation",
+   "chunks": 1,
+   "pages": 10,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2l_VBIC/High_Frequency_Noise_SG13G2_pdk.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2l_VBIC/Low_Frequency_Noise_SG13G2L_pdk.pdf",
+   "title": "PowerPoint-Präsentation",
+   "chunks": 1,
+   "pages": 2,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2l_VBIC/Low_Frequency_Noise_SG13G2L_pdk.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2v_VBIC/High_Frequency_Noise_SG13G2_pdk.pdf",
+   "title": "PowerPoint-Präsentation",
+   "chunks": 1,
+   "pages": 10,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2v_VBIC/High_Frequency_Noise_SG13G2_pdk.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2v_VBIC/Low_Frequency_Noise_SG13G2V_pdk.pdf",
+   "title": "PowerPoint-Präsentation",
+   "chunks": 1,
+   "pages": 2,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/HBT/doc/html_npn13g2v_VBIC/Low_Frequency_Noise_SG13G2V_pdk.pdf"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.doc/meas/MOS/README.md",
+   "title": "CMOS Device under Test (DUT) Naming Convention",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.doc/meas/MOS/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/verilog-a/README.md",
+   "title": "Compilation and installation of verilog-a models for ngspice and Xyce",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/verilog-a/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/verilog-a/psp103/README.md",
+   "title": "Compilation and installation of the psp_103 model for XYCE",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/verilog-a/psp103/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/xschem/README.md",
+   "title": "XSCHEM configuration",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/xschem/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/klayout/README.md",
+   "title": "README",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/klayout/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/klayout/tech/drc/README.md",
+   "title": "Table of contents",
+   "chunks": 5,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/klayout/tech/drc/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/klayout/tech/drc/docs/extra_rules.md",
+   "title": "extra_rules",
+   "chunks": 8,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/klayout/tech/drc/docs/extra_rules.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/klayout/tech/drc/docs/main_rules.md",
+   "title": "main_rules",
+   "chunks": 7,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/klayout/tech/drc/docs/main_rules.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/klayout/tech/drc/docs/precheck_rules.md",
+   "title": "PreCheck Rule Set",
+   "chunks": 3,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/klayout/tech/drc/docs/precheck_rules.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/klayout/tech/lvs/README.md",
+   "title": "Table of contents",
+   "chunks": 5,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/klayout/tech/lvs/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/magic/README.md",
+   "title": "IHP SG13G2 Open PDK technology files",
+   "chunks": 7,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/magic/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/gnucap/README.md",
+   "title": "SG13G2 Verilog-A Device Models",
+   "chunks": 6,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/gnucap/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/qucs-s/README.md",
+   "title": "Using Qucs-S with IHP-Open-PDK",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/qucs-s/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.tech/gdsfactory/README.md",
+   "title": "GDSFactory: Programmatic Layout",
+   "chunks": 2,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.tech/gdsfactory/README.md"
+  },
+  {
+   "source": "IHP-Open-PDK",
+   "path": "ihp-sg13g2/libs.ref/sg13g2_io/doc/README.md",
+   "title": "README",
+   "chunks": 1,
+   "pages": null,
+   "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13g2/libs.ref/sg13g2_io/doc/README.md"
+  }
+ ]
+}

@@ -27,7 +27,15 @@
 | 3.7 | ch1 英文翻譯 + html/pdf + 網站資料 | Sonnet | ✅ | 中文 PDF 2.0 MB、英文 1.7 MB |
 | 3.8 | 數字與圖抽查 | Opus | ✅ | 數字對 json；修正 3 處元件名稱 |
 | 4.1 | 網站本機驗證（中英切換、ch1 分頁） | Opus | ✅ | 首頁、ch1 分頁、中英切換、PDF/Markdown 按鈕正常 |
-| 4.2 | 建 GitHub repo、push、開 Pages | 你 | ⏸ | 等你確認 repo 名稱 |
+| 4.2 | 建 GitHub repo、push、開 Pages | Opus | ✅ | https://b95901149.github.io/IHP-SG13G2-Practice/（GitHub Actions 部署） |
+
+## 其他 / Extras
+
+| # | 工作 | 負責 | 狀態 | 備註 |
+|---|---|---|---|---|
+| 5.1 | 網站改用橘紅色 RF 主題 | Opus | ✅ | 史密斯圖、載波線條、新圖示；教材 PDF 同步換色 |
+| 5.2 | 章節依 ch1、ch2、ch3… 排列 | Opus | ✅ | 原 ch0 併入 ch3 |
+| 5.3 | IHP 文件 RAG（`rag/`） | Sonnet | ✅ | 111 份文件、395 段；BM25 + 向量混合檢索；索引不進 git |
 
 ## 暫緩 / Deferred
 
@@ -44,3 +52,4 @@
 - 2026-12-07　網站骨架完成（index.html、site-data.js、feed.xml、README、INSTALL、THIRD_PARTY）；本機 http.server 回應 200，JS 語法檢查通過；瀏覽器實測待 ch1 完成後一起做。
 - 2026-12-07　ch1 模擬端完成（OSDI、目錄、mos_quick、transplant、Xschem 截圖、驗收全過）；中文教材完成；英文翻譯與 PDF 交給 Sonnet。
 - 2026-12-07　英文版與中英 PDF 完成；網站本機驗證通過。本輪完成，等你看過 ch1 再決定下一章。
+- 2026-12-08　推上 GitHub（b95901149/IHP-SG13G2-Practice）並開啟 GitHub Pages；RAG 完成（readthedocs 原始檔 + PDK 內 PDF），用它查證 npn13G2 fT/fmax 目標值 350/450 GHz 正確。
