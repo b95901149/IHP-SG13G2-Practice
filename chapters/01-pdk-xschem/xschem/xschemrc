@@ -1,0 +1,18 @@
+# xschemrc for the IHP SG13G2 PDK / Xschem chapter (WSL Ubuntu)
+# 1) load the PDK's own xschemrc: symbol library path (sg13g2_pr), $SG13G2_MODELS, menus ...
+#    PDK_ROOT = folder that CONTAINS ihp-sg13g2/   (git clone: /root/IHP-Open-PDK, ciel: /root/.ciel)
+if {![info exists env(PDK_ROOT)] || $env(PDK_ROOT) eq {}} {
+  if {[file isdir /root/IHP-Open-PDK/ihp-sg13g2]} { set env(PDK_ROOT) /root/IHP-Open-PDK } else { set env(PDK_ROOT) /root/.ciel }
+}
+if {![info exists env(PDK)] || $env(PDK) eq {}} { set env(PDK) ihp-sg13g2 }
+source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+
+# 2) this chapter's folder, so our own schematics resolve
+append XSCHEM_LIBRARY_PATH :[pwd]
+
+# 3) open our testbench at start; netlists + simulation results go to ./simulations
+#    ngspice is started inside that folder, so ./simulations/.spiceinit (a copy of the PDK's
+#    libs.tech/ngspice/.spiceinit, which loads the six OSDI modules) is picked up automatically.
+set XSCHEM_START_WINDOW {tb_nmos_char.sch}
+set netlist_dir [file normalize [pwd]/simulations]
+set local_netlist_dir 0

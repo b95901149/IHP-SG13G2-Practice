@@ -1,0 +1,24 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: ** sch_path: /mnt/d/clin/ihp-sg13g2 pdk-practice/chapters/01-pdk-xschem/xschem/tb_nmos_char.sch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+===== M1 @ VGS=0.6 V VDS=0.6 V =====
+@n.xm1.nsg13_lv_nmos[ids] = 2.573280e-04
+@n.xm1.nsg13_lv_nmos[vth] = 4.344268e-01
+@n.xm1.nsg13_lv_nmos[vdss] = 1.939112e-01
+@n.xm1.nsg13_lv_nmos[gm] = 2.485762e-03
+@n.xm1.nsg13_lv_nmos[gds] = 1.332621e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 847
+binary raw file "tb_nmos_char.raw"
+Note: Simulation executed from .control section 

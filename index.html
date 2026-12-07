@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IHP SG13G2 PDK Practice: an RF chip flow with open-source tools</title>
+<meta name="description" content="IHP SG13G2 open-PDK practice course (130 nm SiGe BiCMOS): Xschem, ngspice, KLayout. Illustrated guides (English and Chinese) made with Claude Code.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf8f5">
+<script>/* light by default; dark only if chosen with the theme button */
+try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";}}catch(e){}
+/* language: ?lang=en|zh wins, then the saved choice; default English */
+try{var q=new URLSearchParams(location.search).get("lang");if(q)localStorage.setItem("lang",q);if((q||localStorage.getItem("lang"))==="zh"){document.documentElement.lang="zh-Hant";}}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23e8461d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 16h18' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="IHP SG13G2 PDK Practice — updates" href="feed.xml">
+</head>
+<body>
+<a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to main content</span></a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="IHP SG13G2 PDK Practice home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#c81e1e"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="7" fill="url(#bg1)"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="19" cy="16" r="6" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/><path d="M7 16h18" stroke="#fff" stroke-width="1.2" opacity=".8"/></svg>
+      <span>IHP SG13G2 PDK <span class="full"><span class="zh">實作練習</span><span class="en">Practice</span></span></span>
+    </a>
+    <div class="upd">
+      <button class="upd-btn" id="updBtn" type="button" aria-expanded="false" aria-controls="updPop"></button>
+      <div class="upd-pop" id="updPop" role="dialog" aria-labelledby="updPopH" hidden></div>
+    </div>
+    <div class="subw" id="subW">
+      <button class="sub-btn" id="subBtn" type="button" aria-expanded="false" aria-controls="subPop"></button>
+      <div class="sub-pop sub-box" id="subPop" role="dialog" aria-labelledby="subPopH" hidden></div>
+    </div>
+    <div class="tabs-box" id="tabsBox">
+      <button class="tabs-arr l" id="tabsL" type="button" tabindex="-1" aria-hidden="true">‹</button>
+      <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+      <button class="tabs-arr r" id="tabsR" type="button" tabindex="-1" aria-hidden="true">›</button>
+    </div>
+    <button class="theme-btn lang-btn" id="langBtn" type="button"></button>
+    <button class="theme-btn" id="themeBtn" type="button"></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<div id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Open-source PDK · IHP SG13G2 · 130 nm SiGe BiCMOS</p>
+        <h1>IHP SG13G2 PDK <span><span class="zh">實作練習</span><span class="en">Practice</span></span></h1>
+        <p class="last-upd" id="lastUpd"></p>
+        <p class="lead zh">用 Xschem、ngspice、KLayout 與 IHP SG13G2（130 nm SiGe BiCMOS）開源 PDK，從電路圖、模擬一路走到 DRC／LVS 通過的 GDS——每一步都有圖文教材與可重跑的腳本。本課程把 <a href="https://b95901149.github.io/GF180PDK-Practice/" target="_blank" rel="noopener">GF180PDK 實作練習</a>（姊妹專案）的電晶體架構原封不動搬到 IHP，並針對 IHP 重新調參數。</p>
+        <p class="lead en">Take an RF chip from schematic and simulation, eventually all the way to a DRC/LVS-clean GDS, with Xschem, ngspice, KLayout and the IHP SG13G2 (130 nm SiGe BiCMOS) open PDK. Every step comes with an illustrated guide and scripts you can rerun. This course re-runs the exact transistor architecture of its sister project, <a href="https://b95901149.github.io/GF180PDK-Practice/" target="_blank" rel="noopener">GF180PDK Practice</a>, and re-tunes it for IHP.</p>
+        <ul class="chips" aria-label="Tools">
+          <li>Xschem</li><li>ngspice</li><li>KLayout</li><li>IHP SG13G2 PDK</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" id="cta-start" href="#ch01"><span class="zh">從第一章開始</span><span class="en">Start with chapter 1</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="#courses"><span class="zh">瀏覽全部課程</span><span class="en">All chapters</span></a>
+          <a class="btn" id="cta-gh" href="#" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="zh">GitHub 原始碼</span><span class="en">Source on GitHub</span></a>
+        </div>
+      </div>
+      <!-- Decorative stylised transistor layout (not real design data) -->
+      <svg class="hero-art" viewBox="0 0 400 320" role="img" aria-label="Smith chart with an S11 trace (decorative)">
+        <defs>
+          <clipPath id="sc"><circle cx="200" cy="160" r="120"/></clipPath>
+          <linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#f97316"/><stop offset=".55" stop-color="#e8461d"/><stop offset="1" stop-color="#c81e1e"/></linearGradient>
+        </defs>
+        <rect x="8" y="8" width="384" height="304" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+        <g fill="none" stroke="var(--mut)" stroke-width="1" opacity=".45">
+          <circle cx="200" cy="160" r="120" stroke-width="1.6"/>
+          <circle cx="220" cy="160" r="100"/><circle cx="240" cy="160" r="80"/><circle cx="260" cy="160" r="60"/><circle cx="280" cy="160" r="40"/>
+          <g clip-path="url(#sc)">
+            <circle cx="320" cy="-80" r="240"/><circle cx="320" cy="400" r="240"/>
+            <circle cx="320" cy="40" r="120"/><circle cx="320" cy="280" r="120"/>
+            <circle cx="320" cy="100" r="60"/><circle cx="320" cy="220" r="60"/>
+          </g>
+          <path d="M80 160h240"/>
+        </g>
+        <path d="M108 214 C140 262 236 256 226 188 S176 118 236 106 C282 98 306 132 302 162" fill="none" stroke="url(#tr)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="206" cy="163" r="6" fill="var(--rf)"/><circle cx="206" cy="163" r="12" fill="none" stroke="var(--rf)" stroke-width="1.5" opacity=".5"/>
+        <g font-family="ui-monospace,Consolas,monospace" font-size="11" fill="var(--mut)">
+          <text x="24" y="34" fill="var(--ac)" font-weight="700">S11</text>
+          <text x="216" y="182" fill="var(--rf)">3.5 GHz</text>
+          <text x="24" y="296">Z0 = 50 Ω</text><text x="300" y="296">|Γ| &lt; 0.2</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="notice" role="note" aria-labelledby="notice-t">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p class="zh"><strong id="notice-t">請先讀這段：</strong>整份內容是用 <strong>Claude Code</strong> 協助架設環境並自動開發：<strong>Claude Opus 5.5</strong> 規劃與撰寫、<strong>Fable 5.2</strong> 審核、<strong>Sonnet 5.5</strong> 執行模擬。作者<strong>沒有太多佈局與電路設計經驗</strong>，角色是審核 AI 的產出。目的是<strong>熟悉整套開源工具鏈</strong>、示範開源 PDK 對教學有多好用，<strong>不是做出高性能晶片</strong>——教材中的規格與數據是學習範例，不代表可量產的設計；GF180 與 IHP 的對照只是為了讓同一個電路架構在新製程跑起來，不是比較哪家製程比較好。</p>
+      <p class="en"><strong>Please read this first:</strong> everything here was set up and developed with the help of <strong>Claude Code</strong>: <strong>Claude Opus 5.5</strong> plans and writes, <strong>Fable 5.2</strong> reviews, and <strong>Sonnet 5.5</strong> runs the simulations. The author <strong>has little layout and circuit design experience</strong> and acts as the reviewer of the AI's output. The goal is to <strong>learn the whole open-source tool chain</strong> and show how useful an open PDK is for teaching, <strong>not to build a high-performance chip</strong>. Specs and data in the guides are learning examples, not a production-ready design. The English guides are translations of the Chinese originals, made with Claude; the Chinese version is authoritative.</p>
+    </div>
+
+    <div class="stats" id="stats" aria-label="Overview"></div>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="sec-head"><span class="idx">01</span><h2 id="about-h"><span class="zh">這個專案是什麼？</span><span class="en">What is this project?</span></h2></div>
+      <p class="zh">這是一套給<strong>修過基礎微波系統導論</strong>、但沒有太多 EDA 與佈局經驗的學生的入門教材，也是 GF180PDK 實作練習的姊妹專案：同樣的網站、章節編排與工具鏈，電路則沿用 GF180 版 RX-5G LNA 的電晶體架構，在 IHP SG13G2（含 SiGe HBT）上重新調參數。規劃的路線是認識 PDK 元件、畫電路圖、跑模擬、畫佈局、過 DRC／LVS，再到 LNA 與接收前端。目前先上線第 1 章，其餘章節陸續加入；影片製作中（中英雙配音）。</p>
+      <p class="en">An introductory course for students who <strong>have taken an introductory microwave systems class</strong> but have little EDA or layout experience, and a sister project of GF180PDK Practice: the same site, chapter layout and tool chain, with the transistor architecture of the GF180 RX-5G LNA re-tuned on IHP SG13G2 (including the SiGe HBT). The planned route tours the PDK devices, draws schematics, runs simulations, draws layout and passes DRC/LVS, then moves on to the LNA and a receiver front end. Chapter 1 is online first and the rest follow; videos are in preparation (Chinese and English narration).</p>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-h">
+      <div class="sec-head"><span class="idx">02</span><h2 id="courses-h"><span class="zh">課程</span><span class="en">Chapters</span></h2>
+        <p class="zh">點「閱讀本章」可在本站直接閱讀文章並觀看影片；也可下載原始 PDF。</p>
+        <p class="en">Click "Read chapter" to read the guide (and watch the video once it exists) on this site, or download the PDF.</p></div>
+      <div class="courses" id="cards"></div>
+    </section>
+
+    <section id="gallery" aria-labelledby="gallery-h">
+      <div class="sec-head"><span class="idx">03</span><h2 id="gallery-h"><span class="zh">成果一覽</span><span class="en">Gallery</span></h2>
+        <p class="zh">各章產出的模擬結果與佈局截圖，點圖可開啟原尺寸。</p>
+        <p class="en">Simulation results and layout screenshots from each chapter. Click an image to open it full size.</p></div>
+      <div class="gallery" id="gal"></div>
+    </section>
+
+    <section id="usage" aria-labelledby="usage-h" hidden>
+      <div class="sec-head"><span class="idx">04</span><h2 id="usage-h"><span class="zh">Claude 資源耗用</span><span class="en">Claude usage</span></h2>
+        <p class="en">Chapters 1–5 were produced in one continuous Claude Opus 5.5 conversation. From chapter 6 on, the work is split across models: Opus 5.5 writes, Fable 5.2 reviews the plan and layout, and Sonnet/Haiku run the simulation automation. The table counts tokens from the conversation logs, converts them to an "API-equivalent" cost at Claude API list prices, and estimates the real cost from the author's measured subscription value (about 35–40× the fee), against a $100/month plan. Chapter 0 and the earlier RX-5G design were done on another computer and have no logs; the RX-5G row is the author's estimate (about one chapter-4 session).</p>
+        <p class="zh">ch1–ch5 教材由連續的 Claude Opus 5.5 對話產出；ch6 起改成多模型分工：Opus 5.5 主筆，Fable 5.2 審核計畫與佈局，Sonnet／Haiku 跑模擬自動化。下表是從對話紀錄統計的 token 數，並依 Claude API 牌價換算成「等值金額」，再依作者實測的訂閱價值倍率（約 35–40 倍）反推實際花費，對照每月 $100 的訂閱方案。ch0 與更早的 RX-5G 設計在另一台電腦完成，沒有紀錄；RX-5G 一列是依作者體感（約等於一次 ch4）的估算。</p></div>
+      <div class="table-wrap"><table id="ut"></table></div>
+      <p id="winnote"></p>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="sec-head"><span class="idx">05</span><h2 id="how-h"><span class="zh">自己做一遍</span><span class="en">Do it yourself</span></h2></div>
+      <ol class="steps">
+        <li><h3><span class="zh">準備環境</span><span class="en">Set up</span></h3><p class="zh">安裝 WSL Ubuntu，照 <a href="docs/INSTALL.md">INSTALL.md</a> 裝好 IHP SG13G2 PDK、Xschem、ngspice（≥ 42）、KLayout。</p><p class="en">Install WSL Ubuntu, then follow <a href="docs/INSTALL.en.md">INSTALL.en.md</a> to install the IHP SG13G2 PDK, Xschem, ngspice (≥ 42), KLayout.</p></li>
+        <li><h3><span class="zh">依序閱讀</span><span class="en">Read in order</span></h3><p class="zh">從 ch1 開始，之後的章節陸續加入；每章資料夾的 <code>tools/</code> 都有產生圖表與資料的腳本，可直接重跑。</p><p class="en">Start with ch1; more chapters will follow. Each chapter's <code>tools/</code> folder has the scripts that produce its figures and data, ready to rerun.</p></li>
+        <li><h3><span class="zh">查元件</span><span class="en">Look up devices</span></h3><p class="zh">把 PDK 元件目錄當索引：<a href="chapters/01-pdk-xschem/pdk_catalog.md">pdk_catalog.md</a>。</p><p class="en">Use the PDK device catalog as an index: <a href="chapters/01-pdk-xschem/pdk_catalog.md">pdk_catalog.md</a>.</p></li>
+        <li><h3><span class="zh">比對與回報</span><span class="en">Compare and report</span></h3><p class="zh">結果和教材不同？到 <a class="gh-issues" href="#" target="_blank" rel="noopener">GitHub</a> 看原始檔或提出 issue。</p><p class="en">Getting different results? Check the sources or open an issue on <a class="gh-issues" href="#" target="_blank" rel="noopener">GitHub</a>.</p></li>
+      </ol>
+    </section>
+
+    <section id="updates" aria-labelledby="updates-h">
+      <div class="sec-head"><span class="idx">06</span><h2 id="updates-h"><span class="zh">更新紀錄</span><span class="en">Update log</span></h2>
+        <p class="zh">網站與教材的每一次更新（時間為台灣時間 UTC+8，最新在上）。</p>
+        <p class="en">Every update to the site and guides (Taiwan time, UTC+8, newest first).</p></div>
+      <div class="sub-box" id="subscribe"></div>
+      <div class="table-wrap"><table id="updTable" class="upd-table"></table></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= CHAPTER ================= -->
+<div id="chap" class="wrap" hidden></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2><span class="zh">免責聲明</span><span class="en">Disclaimer</span></h2>
+      <p class="zh">本系列由作者在 Claude Code 協助下完成（Opus 5.5 規劃與撰寫、Fable 5.2 審核、Sonnet 5.5 執行模擬），作者的角色是審核 AI 產出；內容用於熟悉開源工具鏈，數據請當作學習範例，不代表可量產或高性能的設計。影片旁白（製作中）為 AI 合成語音。</p>
+      <p class="en">This series was made with the help of Claude Code (Opus 5.5 plans and writes, Fable 5.2 reviews, Sonnet 5.5 runs the simulations); the author reviews the AI's output. It is meant for learning the open-source tool chain: treat the data as learning examples, not a production-ready or high-performance design. Video narration (in preparation) is AI-synthesized speech. English text is translated from the Chinese originals with Claude.</p>
+      <p class="zh">IHP Open PDK 與各開源工具屬其原作者，依各自授權條款使用，詳見 <a href="docs/THIRD_PARTY.md">THIRD_PARTY.md</a>。</p>
+      <p class="en">The IHP Open PDK and the open-source tools belong to their authors and are used under their own licenses; see <a href="docs/THIRD_PARTY.en.md">THIRD_PARTY.en.md</a>.</p>
+    </div>
+    <div>
+      <h2><span class="zh">連結</span><span class="en">Links</span></h2>
+      <ul>
+        <li><a id="ft-gh" href="#" target="_blank" rel="noopener"><span class="zh">GitHub 儲存庫</span><span class="en">GitHub repository</span></a></li>
+        <li><a class="zh" href="docs/INSTALL.md">安裝說明</a><a class="en" href="docs/INSTALL.en.md">Installation</a></li>
+        <li><a href="#updates"><span class="zh">更新紀錄</span><span class="en">Update log</span></a> · <a href="#subscribe"><span class="zh">訂閱更新</span><span class="en">Subscribe</span></a> · <a href="feed.xml">RSS</a></li>
+        <li><a href="https://b95901149.github.io/GF180PDK-Practice/" target="_blank" rel="noopener"><span class="zh">姊妹專案：GF180PDK 實作練習</span><span class="en">Sister project: GF180PDK Practice</span></a></li>
+        <li><a class="zh" href="docs/THIRD_PARTY.md">第三方授權</a><a class="en" href="docs/THIRD_PARTY.en.md">Third-party licenses</a> · <a href="LICENSE">LICENSE</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="site-data.js"></script>
+<script>
+(function(){
+'use strict';
+const S = window.SITE || {chapters:[],planned:[],usage:{}};
+const CH = S.chapters || [], PL = S.planned || [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n || 0).toLocaleString('en-US');
+const short = n => n >= 1e6 ? (n/1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n/1e3) + 'k' : String(n);
+const plainTitle = t => String(t).replace(/^ch\d+[：:]\s*/, '');
+
+const chTag = c => c.appendix ? T('附錄 ' + c.n, 'Appx ' + c.n) : 'ch' + (+c.n);
+const ext = 'target="_blank" rel="noopener"';
+/* language: T('中文','English'); F(c,'title') picks c.title_en in English when it exists */
+let EN = document.documentElement.lang === 'en';
+const T = (zh, en) => EN ? en : zh;
+/* video: in English prefer c.yt_en, else c.yt (embedded with English captions on); Chinese uses c.yt */
+const ytId = c => (EN && c.yt_en) || c.yt || '';
+const ytLink = c => ytId(c) ? 'https://youtu.be/' + ytId(c) : '';
+const ytEmbed = c => 'https://www.youtube-nocookie.com/embed/' + ytId(c) + (EN && !c.yt_en && c.yt ? '?cc_lang_pref=en&cc_load_policy=1' : '');
+const NOVID = () => T('影片製作中（中英雙配音）', 'Video in preparation (Chinese and English narration)');
+const F = (c, k) => (EN && c[k + '_en']) || c[k];
+const ICON = {
+  play:'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>',
+  dl:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  yt:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6v4l3.5-2z" fill="currentColor"/></svg>',
+  code:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  open:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 01-1 1H3a1 1 0 01-1-1V5a1 1 0 011-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  md:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+};
+
+/* ---------- static links from data ---------- */
+['cta-gh','ft-gh'].forEach(id => { if (S.repo) $(id).href = S.repo; });
+document.querySelectorAll('.gh-issues').forEach(a => { if (S.repo) a.href = S.repo + '/issues'; });
+if (CH[0]) $('cta-start').href = '#ch' + CH[0].n;
+
+/* ---------- update log: badge + floating panel + full table ---------- */
+const UP = S.updates || [];
+function renderUpdates(){
+  if (!UP.length) return;
+  const last = UP[0], day = s => s.slice(0, 10);
+  const row = u => `<li><time datetime="${esc(u.date)}">${esc(u.date)}</time><span>${esc(T(u.zh, u.en))}</span></li>`;
+  $('updBtn').innerHTML = `<span class="dot" aria-hidden="true"></span>${T('更新於 ', 'Updated ')}<b>${esc(day(last.date))}</b>`;
+  $('updBtn').title = T('最近更新內容', 'What changed recently');
+  $('updPop').innerHTML = `<h2 id="updPopH">${T('最近更新', 'Recent updates')}</h2><ul>${UP.slice(0, 5).map(row).join('')}</ul>` +
+    `<a class="all" href="#updates">${T('看完整更新紀錄 →', 'Full update log →')}</a> <a class="all sub" href="#subscribe">${T('✉ 訂閱更新', '✉ Subscribe')}</a>`;
+  const feed = S.feed || 'feed.xml';
+  const subHTML = `<h3 id="subPopH">${T('訂閱更新', 'Get updates')}</h3>` +
+    (S.follow_it
+      ? `<p>${T('留下 email，網站一有新章節或更新就會收到通知信，可隨時取消。', 'Leave your email and you get a message whenever a chapter or the site is updated. Unsubscribe any time.')}</p>
+         <p class="sub-acts"><a class="go" href="${esc(S.follow_it)}" ${ext}>${T('✉ 用 Email 訂閱', '✉ Subscribe by email')}</a></p>`
+      : `<p>${T('用 Email 收通知：到 Blogtrottr 貼上下面的 RSS 網址、填入 email，網站一有更新就會寄信給你（免費，信中有廣告，可隨時取消）。',
+                'Email alerts: paste the RSS address below into Blogtrottr with your email, and it mails you whenever the site is updated (free, with ads, unsubscribe any time).')}</p>
+         <p class="sub-acts"><button class="go" type="button" data-copy="${esc(feed)}">${T('① 複製 RSS 網址', '① Copy the RSS address')}</button>
+         <a href="https://blogtrottr.com/" ${ext}>${T('② 開啟 Blogtrottr', '② Open Blogtrottr')}</a></p>`) +
+    `<p class="sub-feed">${T('RSS 閱讀器（Feedly、Inoreader…）可直接訂閱：', 'Or follow it in an RSS reader (Feedly, Inoreader…): ')}<a href="${esc(feed)}"><code>${esc(feed)}</code></a>
+     ${S.follow_it ? `<button type="button" data-copy="${esc(feed)}">${T('複製', 'Copy')}</button>` : ''}</p>`;
+  $('subscribe').innerHTML = subHTML.replace(' id="subPopH"', '');
+  $('subPop').innerHTML = subHTML;
+  $('subBtn').innerHTML = `<span aria-hidden="true">✉</span><span class="t">${T('訂閱', 'Subscribe')}</span>`;
+  $('subBtn').title = T('用 Email 或 RSS 訂閱更新', 'Get updates by email or RSS');
+  $('lastUpd').innerHTML = `${T('最後更新：', 'Last updated: ')}<a href="#updates">${esc(last.date)}${T('（UTC+8）', ' (UTC+8)')}</a> · ${esc(T(last.zh, last.en))}`;
+  $('updTable').innerHTML = `<thead><tr><th scope="col">${T('時間（UTC+8）', 'Time (UTC+8)')}</th><th scope="col">${T('更新內容', 'What changed')}</th></tr></thead><tbody>` +
+    UP.map(u => `<tr><td><time datetime="${esc(u.date)}">${esc(u.date)}</time></td><td>${esc(T(u.zh, u.en))}</td></tr>`).join('') + '</tbody>';
+}
+/* copy buttons (RSS address). Capture phase, so pop-ups that stop click propagation can't swallow it.
+   Clipboard API first, then a hidden-textarea execCommand fallback; a toast says what happened. */
+const toast = (msg, sub) => {
+  let el = $('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+  el.innerHTML = `<b>${esc(msg)}</b>${sub ? `<code>${esc(sub)}</code>` : ''}`;
+  el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600);
+};
+function copyText(s){
+  const legacy = () => { const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch(e) {} ta.remove(); return ok; };
+  return (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(s).then(() => true, legacy) : Promise.resolve(legacy()));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const url = new URL(b.dataset.copy, location.href).href;
+  copyText(url).then(ok => ok ? toast(T('✓ 已複製 RSS 網址', '✓ RSS address copied'), url)
+                              : prompt(T('無法自動複製，請手動複製這個網址：', 'Could not copy automatically; copy this address:'), url));
+}, true);
+(function(){
+  const b = $('updBtn'), p = $('updPop');
+  const show = on => { p.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  b.addEventListener('click', e => { e.stopPropagation(); show(p.hidden); });
+  p.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('a')) show(false); });
+  document.addEventListener('click', () => show(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { show(false); b.focus(); } });
+})();
+/* subscribe pop-up: opens on hover (mouse) or click (touch/keyboard); stays open while the pointer is over it.
+   It lives in <body>, not in the blurred/masked top bar, and is placed just below the bar, kept on screen. */
+(function(){
+  const b = $('subBtn'), p = $('subPop'), bar = document.querySelector('.topbar');
+  document.body.appendChild(p);
+  let t = 0;
+  const place = () => {
+    const r = b.getBoundingClientRect(), top = bar.getBoundingClientRect().bottom + 8;
+    p.style.top = top + 'px'; p.style.maxHeight = (innerHeight - top - 16) + 'px';
+    p.style.left = Math.max(16, Math.min(r.left, innerWidth - p.offsetWidth - 16)) + 'px';
+  };
+  const show = on => { clearTimeout(t); p.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) place(); };
+  const hov = () => matchMedia('(hover:hover)').matches;
+  const leave = () => { if (hov()) { clearTimeout(t); t = setTimeout(() => show(false), 350); } };
+  [b, p].forEach(el => { el.addEventListener('mouseenter', () => { if (hov()) show(true); }); el.addEventListener('mouseleave', leave); });
+  addEventListener('resize', () => { if (!p.hidden) place(); });
+  b.addEventListener('click', e => { e.stopPropagation(); show(matchMedia('(hover:hover)').matches ? true : p.hidden); });
+  p.addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', () => show(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { show(false); b.focus(); } });
+})();
+
+function renderHome(){
+renderUpdates();
+/* ---------- nav tabs ---------- */
+$('tabs').innerHTML =
+  CH.map(c => `<a href="#ch${c.n}" data-k="ch${c.n}" title="${esc(plainTitle(F(c,'title')))}"><b class="tn">${chTag(c)}</b><span class="tl">${esc(F(c,'label') || '')}</span></a>`).join('') +
+  PL.map(c => `<a class="pl" href="#ch${c.n}" data-k="ch${c.n}" title="${T('規劃中','Planned')}"><b class="tn">ch${+c.n}</b><span class="tl">${T('規劃中','Planned')}</span></a>`).join('') +
+  (S.repo ? `<a class="gh" href="${esc(S.repo)}" ${ext}>GitHub</a>` : '');
+
+/* ---------- stats ---------- */
+const nVid = CH.filter(c => c.yt || c.yt_en).length, tot = (S.usage && S.usage.total_opus) || null;
+$('stats').innerHTML = [
+  [CH.length, T('份圖文教材','illustrated guides')], nVid ? [nVid, T('支配音影片','narrated videos')] : null, [PL.length, T('章規劃中','chapters planned')],
+  tot ? [fmt(tot.calls), T('次 Claude 呼叫（ch1–ch7）','Claude calls (ch1–ch7)')] : null
+].filter(Boolean).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+/* ---------- course cards ---------- */
+const thumb = c => ytId(c)
+  ? `<a class="thumb" href="#ch${c.n}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(ytId(c))}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="play">${ICON.play}${T('影片','Video')}</span></a>`
+  : `<div class="thumb"><span class="no">${T('影片製作中','Video in preparation')}</span></div>`;
+$('cards').innerHTML = CH.map(c => `
+  <article class="course">
+    ${thumb(c)}
+    <div class="body">
+      <p class="chno">CHAPTER ${esc(c.n)}</p>
+      <h3><a href="#ch${c.n}">${esc(plainTitle(F(c,'title')))}</a></h3>
+      <p>${esc(F(c,'short'))}</p>
+      ${c.tags && c.tags.length ? `<ul class="tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <div class="actions">
+        <a class="go" href="#ch${c.n}">${T('閱讀本章','Read chapter')}</a>
+        ${F(c,'pdf') ? `<a href="${esc(F(c,'pdf'))}" download>${T('下載 PDF','Download PDF')}</a>` : ''}
+        ${ytId(c) ? `<a href="${ytLink(c)}" ${ext}>${T('在 YouTube 開啟','Open on YouTube')}</a>` : ''}
+      </div>
+    </div>
+  </article>`).join('') + PL.map(c => `
+  <article class="course planned">
+    <div class="thumb"><span class="no">${T('規劃中','Planned')}</span></div>
+    <div class="body">
+      <p class="chno">CHAPTER ${esc(c.n)}</p>
+      <h3><a href="#ch${c.n}">${esc(plainTitle(F(c,'title')))}</a></h3>
+      <p>${T('這一章預留給後續內容，尚未上線。','Reserved for upcoming content; not published yet.')}</p>
+    </div>
+  </article>`).join('');
+
+/* ---------- gallery ---------- */
+const G = [
+  ['c1_sweep','01','查電晶體參數：一行指令掃出 Id–Vgs','Transistor parameters: an Id–Vgs sweep in one command'],
+  ['c1_transplant','01','電晶體移植：GF180 nfet_03v3 對照 IHP sg13_lv_nmos／sg13_hv_nmos','Transistor transplant: GF180 nfet_03v3 vs. IHP sg13_lv_nmos / sg13_hv_nmos']
+];
+$('gal').innerHTML = G.map(([f, n, zh, en]) => { const cap = T(zh, en); return `
+  <figure>
+    <a class="img" href="assets/img/${f}.png" ${ext}><img loading="lazy" src="assets/img/${f}.png" alt="ch${+n}: ${esc(cap)}"></a>
+    <figcaption><a href="#ch${n}">ch${+n}</a>${esc(cap)}</figcaption>
+  </figure>`; }).join('');
+/* skip any image that fails to load (the figures are added by the chapters); hide the section when none is left */
+const galCheck = () => { $('gallery').hidden = !$('gal').querySelector('figure'); };
+$('gal').querySelectorAll('img').forEach(im => {
+  const drop = () => { const f = im.closest('figure'); if (f) f.remove(); galCheck(); };
+  im.addEventListener('error', drop);
+  if (im.complete && im.naturalWidth === 0) drop();
+});
+galCheck();
+
+/* ---------- usage table ---------- */
+(function(){
+  const rows = CH.filter(c => c.usage), K = (S.usage && S.usage.cost) || null;
+  $('usage').hidden = !rows.length;          /* Claude-usage table: only when S.usage / c.usage data exist */
+  if (!rows.length) { $('ut').innerHTML = ''; $('winnote').innerHTML = ''; return; }
+  const max = Math.max(1, ...rows.map(c => c.usage.cache_read || 0));
+  const usd = v => '$' + v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const nt = x => Math.round(x * K.fx).toLocaleString('en-US');
+  const real = v => K ? '$' + (v/K.hi).toFixed(2) + '–$' + (v/K.lo).toFixed(2) + T('（NT$', ' (NT$') + nt(v/K.hi) + '–' + nt(v/K.lo) + T('）', ')') : '';
+  const pct = v => { if (!K) return ''; const a = (v/K.hi/K.plan*100).toFixed(1), b = (v/K.lo/K.plan*100).toFixed(1); return (a === b ? a : a + '–' + b) + '%'; };
+  const cell = u => `<td>${fmt(u.calls)}</td><td>${fmt(u.out)}</td><td>${fmt(u.cache_write)}</td><td>${fmt(u.cache_read)}</td>`;
+  $('ut').innerHTML =
+    T('<thead><tr><th scope="col">章</th><th scope="col">呼叫次數</th><th scope="col">輸出 tokens</th><th scope="col">寫入快取</th><th scope="col">讀取快取</th><th scope="col">API 等值</th><th scope="col">推估實際花費（USD／NT$）</th><th scope="col">占月費 $100</th></tr></thead>',
+      '<thead><tr><th scope="col">Chapter</th><th scope="col">Calls</th><th scope="col">Output tokens</th><th scope="col">Cache write</th><th scope="col">Cache read</th><th scope="col">API equivalent</th><th scope="col">Estimated real cost (USD/NT$)</th><th scope="col">Share of $100 plan</th></tr></thead>') +
+    '<tbody>' + rows.map(c => `<tr><td><a href="#ch${c.n}">ch${+c.n} ${esc(F(c,'label')||'')}</a></td>${cell(c.usage)}<td>${usd(c.usage.cost)}</td><td>${real(c.usage.cost)}</td><td>${pct(c.usage.cost)}</td></tr>`).join('') +
+    (K ? `<tr><td>${T('RX-5G 前置設計（估算）','Earlier RX-5G design (estimate)')}</td><td colspan="4">${T('依作者體感約等於一次 ch4，無紀錄','About one ch4 session by the author\'s estimate; no logs')}</td><td>${usd(K.rx5g_est)}</td><td>${real(K.rx5g_est)}</td><td>${pct(K.rx5g_est)}</td></tr>` : '') + '</tbody>' +
+    (tot && K ? `<tfoot><tr><td>${T('ch1–ch7 合計','ch1–ch7 total')}</td>${cell(tot)}<td>${usd(K.total)}</td><td>${real(K.total)}</td><td>${pct(K.total)}</td></tr><tr><td>${T('含 RX-5G 估算總計','Total incl. RX-5G estimate')}</td><td colspan="4"></td><td>${usd(K.grand)}</td><td>${real(K.grand)}</td><td>${pct(K.grand)}</td></tr></tfoot>` : '') +
+    T('<caption>單位：tokens；API 等值依 Opus 5.5 牌價（輸入 $4／輸出 $20／快取寫入 $8（1 小時）／快取讀取 $0.20，每百萬 tokens）。「推估實際花費」＝API 等值 ÷ 35–40（作者實測訂閱價值約為月費的 35–40 倍），新台幣以 1 USD ≈ NT$32 換算（假設匯率）。作者使用 $100／月訂閱方案（約 NT$3,200）。ch6 起改為多模型分工（Opus 主筆、Fable 審核、Sonnet／Haiku 跑模擬），各依其牌價計算。</caption>',
+      '<caption>Units: tokens. API equivalent at Opus 5.5 list prices (input $4 / output $20 / cache write $8 (1 h) / cache read $0.20 per million tokens). "Estimated real cost" = API equivalent ÷ 35–40 (the author measured the subscription delivering about 35–40× its fee); NT$ at 1 USD ≈ NT$32 (assumed rate). The author uses the $100/month plan (about NT$3,200). From ch6 on the work is split across models (Opus writes, Fable reviews, Sonnet/Haiku run simulations), each at its own list price.</caption>');
+})();
+
+(function(){const K=S.usage&&S.usage.cost;if(!K||!K.windows)return;const w=K.windows,mx=Math.max(...w.map(x=>x.usd));
+ const wk=[Math.round(K.plan*K.lo/4.33),Math.round(K.plan*K.hi/4.33)],pc=[(mx/(K.plan*K.hi/4.33)*100).toFixed(0),(mx/(K.plan*K.lo/4.33)*100).toFixed(0)];
+ $('winnote').innerHTML=T('<b>5 小時視窗檢查：</b>ch1–ch5 共落在 '+w.length+' 個 5 小時視窗（第 3 個只是收尾），最重的一個約 $'+mx.toFixed(0)+' API 等值，約占訂閱每週價值（$'+wk[0]+'–$'+wk[1]+'）的 '+pc[0]+'–'+pc[1]+'%，用量合理。紀錄中沒有限流事件，是否曾撞牆以作者體感為準。',
+  '<b>5-hour window check:</b> ch1–ch5 fall into '+w.length+' five-hour windows (the 3rd is only the wrap-up). The heaviest is about $'+mx.toFixed(0)+' API equivalent, about '+pc[0]+'–'+pc[1]+'% of the subscription\'s weekly value ($'+wk[0]+'–$'+wk[1]+'), a reasonable load. The logs show no rate-limit events; whether a limit was ever hit is the author\'s recollection.')})();
+/* number the visible home sections 01, 02, ... (the usage section may be hidden) */
+let sn = 0; document.querySelectorAll('#home section').forEach(sec => { const ix = sec.querySelector('.idx'); if (ix && !sec.hidden) ix.textContent = String(++sn).padStart(2, '0'); });
+}
+
+/* ---------- article iframe: same-origin auto height ---------- */
+function fitFrame(fr){
+  let d;
+  try { d = fr.contentDocument; if (!d || !d.body) return; } catch(e) { return; } // file:// cross-origin: keep fixed height
+  const st = d.createElement('style');
+  st.textContent = 'html{overflow:hidden}body{max-width:900px;margin:0 auto!important;padding:28px 32px 56px!important}@media(max-width:640px){body{padding:16px 14px 40px!important}}body{overflow-wrap:anywhere}img,svg{max-width:100%;height:auto}pre{overflow-x:auto}table{display:block;overflow-x:auto;max-width:100%}';
+  d.head.appendChild(st);
+  const set = () => { fr.style.height = (d.documentElement.scrollHeight + 4) + 'px'; };
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(d.body);
+  d.querySelectorAll('img').forEach(i => i.addEventListener('load', set));
+  d.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.startsWith('#')) {
+      const t = d.getElementById(decodeURIComponent(h.slice(1))); if (!t) return;
+      e.preventDefault();
+      window.scrollTo({top: fr.getBoundingClientRect().top + window.scrollY + t.getBoundingClientRect().top - 72});
+    } else if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+}
+
+/* ---------- chapter view ---------- */
+function chapterView(c){
+  const i = CH.indexOf(c), prev = CH[i-1], next = CH[i+1] || PL[0];
+  const u = c.usage, title = F(c,'title'), html = F(c,'html'), pdf = F(c,'pdf'), md = F(c,'md');
+  const crumb = `<nav class="crumb" aria-label="Breadcrumb"><a href="#home">${T('首頁','Home')}</a> / <a href="#courses">${T('課程','Chapters')}</a> / ${chTag(c)}</nav>`;
+  return `
+  ${crumb}
+  <div class="ch-head">
+    <p class="chno">${c.appendix ? 'APPENDIX' : 'CHAPTER'} ${esc(c.n)}</p>
+    <h1>${esc(plainTitle(title))}</h1>
+    <p class="lead">${esc(F(c,'short'))}</p>
+    ${c.tags && c.tags.length ? `<ul class="tags">${c.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+  </div>
+  <div class="ch-top">
+    <div class="player">${ytId(c)
+      ? `<iframe src="${esc(ytEmbed(c))}" title="${T('影片：','Video: ')}${esc(title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`
+      : `<div class="no">${c.appendix && !c.video ? T('附錄沒有影片，請看本頁的教材連結','No video for appendices — use the guide links on this page') : NOVID()}</div>`}</div>
+    <aside class="side" aria-label="${T('本章資源','Chapter resources')}">
+      <h2>${T('本章資源','Chapter resources')}</h2>
+      ${EN && c.yt_en ? '<p class="muted">English-narrated version of the video.</p>' : EN && c.yt ? '<p class="muted">Narrated in Chinese; English captions are switched on (change them in the player\'s settings).</p>' : ''}
+      ${pdf ? `<a class="btn primary" href="${esc(pdf)}" download>${ICON.dl}${T('下載原始 PDF','Download PDF')}</a>` : ''}
+      ${EN && c.pdf ? `<a class="btn" href="${esc(c.pdf)}" download>${ICON.dl}Chinese original PDF</a>` : ''}
+      ${ytId(c) ? `<a class="btn" href="${ytLink(c)}" ${ext}>${ICON.yt}${T('在 YouTube 開啟','Open on YouTube')}</a>` : ''}
+      ${c.folder ? `<a class="btn" href="${esc(c.folder)}" ${ext}>${ICON.code}${T('GitHub 原始檔','Source on GitHub')}</a>` : ''}
+      ${md ? `<a class="btn" href="${esc(md)}">${ICON.md}${T('Markdown 原稿','Markdown source')}</a>` : ''}
+      ${html ? `<a class="btn" href="${esc(html)}" ${ext}>${ICON.open}${T('單獨開啟文章','Open the guide on its own')}</a>` : ''}
+      ${u ? `<div class="meta"><div><span>${T('Claude 呼叫','Claude calls')}</span><b>${fmt(u.calls)}</b></div><div><span>${T('輸出 tokens','Output tokens')}</span><b>${short(u.out)}</b></div><div><span>${T('讀取快取','Cache read')}</span><b>${short(u.cache_read)}</b></div></div>` : ''}
+    </aside>
+  </div>
+  ${html ? `<div class="article">
+    <div class="article-bar"><span>${T('圖文教材','Illustrated guide')}</span><a href="${esc(html)}" ${ext}>${T('新分頁開啟 ↗','Open in new tab ↗')}</a></div>
+    <iframe class="art" id="art" src="${esc(html)}" title="${T('文章：','Guide: ')}${esc(title)}"></iframe>
+  </div>` : ''}
+  <nav class="pager" aria-label="${T('上一章／下一章','Previous / next chapter')}">
+    ${prev ? `<a class="prev" href="#ch${prev.n}"><small>${T('← 上一章','← Previous')}</small>${esc(plainTitle(F(prev,'title')))}</a>` : ''}
+    ${next ? `<a class="next" href="#ch${next.n}"><small>${T('下一章 →','Next →')}</small>${esc(plainTitle(F(next,'title')))}</a>` : ''}
+  </nav>`;
+}
+function plannedView(p){
+  return `
+  <nav class="crumb" aria-label="Breadcrumb"><a href="#home">${T('首頁','Home')}</a> / <a href="#courses">${T('課程','Chapters')}</a> / ch${+p.n}</nav>
+  <div class="ch-head"><p class="chno">CHAPTER ${esc(p.n)} · ${T('規劃中','Planned')}</p><h1>${esc(plainTitle(F(p,'title')))}</h1></div>
+  <div class="planned-box">
+    <p><strong>${T('這一章預留給後續內容，尚未上線。','Reserved for upcoming content; not published yet.')}</strong></p>
+    <p class="muted">${T('新增章節的方法：把資料夾放進 <code>chapters/</code>，在 <code>tools/build_site_data.py</code> 的 <code>CH</code> 加一筆，重新執行即可，首頁與導覽會自動更新。',
+      'To add a chapter: put its folder in <code>chapters/</code>, add an entry to <code>CH</code> in <code>tools/build_site_data.py</code> and rerun it; the home page and navigation update automatically.')}</p>
+    <p><a href="#courses">${T('← 回到課程列表','← Back to chapters')}</a></p>
+  </div>`;
+}
+
+/* ---------- router ---------- */
+let current = null;
+function route(){
+  const k = decodeURIComponent((location.hash || '#home').slice(1)) || 'home';
+  const c = CH.find(x => 'ch' + x.n === k), p = PL.find(x => 'ch' + x.n === k);
+  const isChap = !!(c || p);
+  $('tabs').querySelectorAll('a[data-k]').forEach(a => {
+    if (a.dataset.k === (isChap ? k : 'home')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  $('home').hidden = isChap; $('chap').hidden = !isChap;
+  if (isChap) {
+    if (current !== k) {
+      $('chap').innerHTML = c ? chapterView(c) : plannedView(p);
+      const fr = $('art'); if (fr) fr.addEventListener('load', () => fitFrame(fr));
+      document.title = plainTitle(F(c || p, 'title')) + T('｜IHP SG13G2 PDK 實作練習', ' | IHP SG13G2 PDK Practice');
+    }
+    window.scrollTo(0, 0);
+    centerTab();
+  } else {
+    if (current && current.startsWith('ch')) $('chap').innerHTML = '';
+    $('tabs').scrollLeft = 0; tabsEdge();
+    document.title = T('IHP SG13G2 PDK 實作練習：用開源工具鏈走完 RF 晶片流程', 'IHP SG13G2 PDK Practice: an RF chip flow with open-source tools');
+    const t = k !== 'home' && document.getElementById(k);
+    if (t && $('home').contains(t)) t.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  current = isChap ? k : 'home';
+}
+addEventListener('hashchange', route);
+
+/* ---------- chapter tabs: arrows, hover-to-scroll, wheel, edge fade ---------- */
+const tb = $('tabs'), box = $('tabsBox');
+function tabsEdge(){
+  const max = tb.scrollWidth - tb.clientWidth;
+  box.classList.toggle('more-l', tb.scrollLeft > 2);
+  box.classList.toggle('more-r', tb.scrollLeft < max - 2);
+}
+function centerTab(){
+  const a = tb.querySelector('[aria-current]'); if (!a) return tabsEdge();
+  tb.scrollTo({left: a.offsetLeft - tb.offsetLeft - (tb.clientWidth - a.offsetWidth) / 2, behavior: 'smooth'});
+  setTimeout(tabsEdge, 400);
+}
+let drift = 0, raf = 0;
+function glide(){ if (!drift) { raf = 0; return; } tb.scrollLeft += drift; tabsEdge(); raf = requestAnimationFrame(glide); }
+[['tabsL', -1], ['tabsR', 1]].forEach(([id, dir]) => {
+  const b = $(id);
+  b.addEventListener('mouseenter', () => { drift = 6 * dir; if (!raf) raf = requestAnimationFrame(glide); });
+  b.addEventListener('mouseleave', () => { drift = 0; });
+  b.addEventListener('click', () => { drift = 0; tb.scrollBy({left: dir * tb.clientWidth * 0.7, behavior: 'smooth'}); });
+});
+tb.addEventListener('scroll', tabsEdge, {passive: true});
+tb.addEventListener('wheel', e => {
+  if (tb.scrollWidth <= tb.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault(); tb.scrollLeft += e.deltaY;
+}, {passive: false});
+addEventListener('resize', tabsEdge);
+
+/* ---------- language button ---------- */
+const lb = $('langBtn');
+function paintLang(){
+  lb.textContent = EN ? '中文' : 'EN';
+  lb.title = EN ? '切換成中文' : 'Switch to English';
+  lb.setAttribute('aria-label', lb.title);
+}
+lb.addEventListener('click', () => {
+  EN = !EN;
+  document.documentElement.lang = EN ? 'en' : 'zh-Hant';
+  try { localStorage.setItem('lang', EN ? 'en' : 'zh'); } catch(e) {}
+  if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  paintLang(); renderHome(); current = null; route();
+});
+paintLang();
+renderHome();
+route();
+})();
+</script>
+<script>
+(function(){
+  var b = document.getElementById("themeBtn"), root = document.documentElement;
+  function paint(){
+    var dark = root.dataset.theme === "dark";
+    b.textContent = dark ? "☀" : "☾";
+    var en = root.lang === "en";
+    b.title = dark ? (en ? "Light theme" : "切換成淺色") : (en ? "Dark theme" : "切換成深色");
+    b.setAttribute("aria-label", b.title);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#120e0c" : "#fbf8f5";
+  }
+  b.addEventListener("click", function(){
+    if (root.dataset.theme === "dark") delete root.dataset.theme; else root.dataset.theme = "dark";
+    try { localStorage.setItem("theme", root.dataset.theme === "dark" ? "dark" : "light"); } catch(e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

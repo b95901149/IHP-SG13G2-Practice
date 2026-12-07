@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>IHP SG13G2 PDK 元件導覽、電晶體移植與 Xschem 繪圖（WSL 版）</title><style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222; }
+h1 { font-size: 19pt; border-bottom: 3px solid #e8461d; padding-bottom: 4px; color: #c2410c; }
+h2 { font-size: 15pt; color: #c2410c; border-bottom: 1px solid #ccd; padding-bottom: 2px; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #333; margin-top: 14px; page-break-after: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f2f4f7; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f5f7fa; border: 1px solid #dde3ea; border-left: 4px solid #c2410c; padding: 8px 10px; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d0da; padding: 3px 8px; vertical-align: top; }
+th { background: #e8eef5; }
+img { max-width: 100%; max-height: 105mm; display: block; margin: 8px auto 2px auto; border: 1px solid #ccc; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-bottom: 10px; }
+.fig { page-break-inside: avoid; }
+blockquote { border-left: 4px solid #e0a800; background: #fff8e1; margin: 8px 0; padding: 6px 10px; }
+hr { border: none; border-top: 1px solid #ccd; margin: 18px 0; }
+</style></head><body><h1>IHP SG13G2 PDK 元件導覽、電晶體移植與 Xschem 繪圖（WSL 版）</h1>
+<blockquote><p>本章是 [GF180PDK 實作練習](https://b95901149.github.io/GF180PDK-Practice/) 第一章的 IHP 版。架構相同：先認識 PDK，再一行指令查電晶體參數，最後用 Xschem 畫電路圖、跑 ngspice。 多了一節「電晶體移植」：把 GF180 版 RX-5G LNA 的輸入電晶體搬到 IHP 製程，重新調尺寸與偏壓。</p>
+<p>對象：修過「微波系統導論」、量測與 EDA 經驗不多的同學。 本章所有數字都出自 <code>data/ch1_results.json</code>，用 <code>bash tools/run_all.sh</code> 可以一行重產。 環境：IHP-Open-PDK commit <code>e73adb40</code>（v0.3.0-1152）、ngspice 45.2、OpenVAF 23.5.0、Xschem 3.4.4，模擬溫度 27 °C、製程角 typical（<code>mos_tt</code>）。</p></blockquote>
+<table><tr><th>你會學到</th><th>對應小節</th></tr><tr><td>裝好 IHP PDK，讓 ngspice 認得 PSP103 電晶體模型（OSDI）</td><td>1</td></tr><tr><td>PDK 裡有哪些元件、名字怎麼讀</td><td>2、3</td></tr><tr><td>一行指令查 Id、gm、Cgg、fT，並畫出掃描圖</td><td>4</td></tr><tr><td>同一顆 LNA 電晶體，在 GF180 和 IHP 上差在哪裡</td><td>5</td></tr><tr><td>用 Xschem 畫測試電路並交叉驗證</td><td>6</td></tr></table>
+<hr>
+<h2>1. 準備環境</h2>
+<h3>1.1 需要的軟體</h3>
+<table><tr><th>軟體</th><th>版本</th><th>用途</th></tr><tr><td>WSL Ubuntu</td><td>24.04 以上</td><td>所有開源工具都跑在 Linux</td></tr><tr><td>ngspice</td><td>≥ 42（本章用 45.2）</td><td>電路模擬；要支援 <b>OSDI</b>（載入編譯好的 Verilog-A 模型）</td></tr><tr><td>OpenVAF</td><td>23.5.0</td><td>把 PDK 的 Verilog-A 模型編譯成 <code>.osdi</code></td></tr><tr><td>Xschem</td><td>3.4.4 以上</td><td>畫電路圖</td></tr><tr><td>Python 3</td><td>含 numpy、matplotlib</td><td>本章的小工具</td></tr><tr><td>IHP-Open-PDK</td><td>commit <code>e73adb40</code></td><td>製程資料：模型、符號、規則</td></tr></table>
+<p>安裝細節見 [docs/INSTALL.md](../../docs/INSTALL.md)。</p>
+<h3>1.2 為什麼 IHP 多一步「編譯模型」</h3>
+<p>GF180 的電晶體用 BSIM4 模型，ngspice 內建，裝好 PDK 就能跑。IHP SG13G2 的 MOSFET 用的是 <b>PSP 103</b> 模型。它以 Verilog-A 原始碼發佈，要先用 OpenVAF 編譯成 <code>.osdi</code> 檔，ngspice 啟動時再載入。git 版的 PDK <b>不附編譯好的檔案</b>，所以要自己做一次：</p>
+<pre><code>git clone https://github.com/IHP-GmbH/IHP-Open-PDK /root/IHP-Open-PDK     # 或用 ciel 安裝
+# 下載 OpenVAF 23.5.0，把 openvaf 放到 /usr/local/bin
+cd /root/IHP-Open-PDK/ihp-sg13g2/libs.tech/verilog-a
+bash openvaf-compile-va.sh                  # 產生 ../ngspice/osdi/ 底下 6 個 .osdi
+export PDK_ROOT=/root/IHP-Open-PDK PDK=ihp-sg13g2
+cp $PDK_ROOT/$PDK/libs.tech/ngspice/.spiceinit ~/.spiceinit</code></pre>
+<p><code>.spiceinit</code> 是 ngspice 每次啟動都會讀的設定檔，PDK 附的這份會載入 6 個模組：</p>
+<table><tr><th>模組</th><th>用在哪裡</th></tr><tr><td><code>psp103</code>、<code>psp103_nqs</code></td><td>MOSFET（lv／hv，nmos／pmos）</td></tr><tr><td><code>r3_cmc</code></td><td>三端電阻</td></tr><tr><td><code>mosvar</code></td><td>MOS 可變電容</td></tr><tr><td><code>cap_cmomi</code>、<code>cap_cmomf</code></td><td>金屬指叉式電容</td></tr></table>
+<div class="fig"><img src="img/t01_env_check.png"><div class="cap">環境檢查</div></div>
+<h3>1.3 確認模型載入成功</h3>
+<p><code>tools/crosscheck.py</code> 會開 ngspice、列出載入的裝置，並抓 <code>unknown device</code> 之類的錯誤訊息。本章的結果：6 個模組全部載入，錯誤訊息 0 行。</p>
+<div class="fig"><img src="img/t05_osdi_check.png"><div class="cap">OSDI 檢查</div></div>
+<blockquote><p>如果看到 <code>unknown device</code>，九成是 ngspice 沒讀到 <code>.spiceinit</code>：它只會讀<b>目前資料夾</b>和<b>家目錄</b>裡的那份。</p></blockquote>
+<hr>
+<h2>2. PDK 裡有什麼</h2>
+<h3>2.1 SG13G2 是什麼製程</h3>
+<p>IHP SG13G2 是 130 nm 的 <b>SiGe BiCMOS</b> 製程：除了一般 CMOS，還有高速的 SiGe 異質接面電晶體（HBT），主要用在毫米波與高速通訊。它和 GF180 的差別：</p>
+<table><tr><th>項目</th><th>GF180MCU D</th><th>IHP SG13G2</th></tr><tr><td>節點</td><td>180 nm CMOS</td><td>130 nm SiGe BiCMOS</td></tr><tr><td>核心 NMOS</td><td><code>nfet_03v3</code>（3.3 V，Lmin 0.28 µm）</td><td><code>sg13_lv_nmos</code>（1.2 V，最大 1.5 V，Lmin 0.13 µm）</td></tr><tr><td>高壓 NMOS</td><td><code>nfet_06v0</code> 等</td><td><code>sg13_hv_nmos</code>（3.3 V，Lmin 0.45 µm）</td></tr><tr><td>MOS 模型</td><td>BSIM4（ngspice 內建）</td><td>PSP 103（OSDI，需編譯）</td></tr><tr><td>特色元件</td><td>MIM 電容、poly 電阻</td><td>SiGe HBT <code>npn13G2</code>、MIM <code>cap_cmim</code>、<code>rsil</code>／<code>rppd</code>／<code>rhigh</code> 電阻</td></tr><tr><td>製程角寫法</td><td><code>.lib sm141064.ngspice typical</code></td><td><code>.lib cornerMOSlv.lib mos_tt</code></td></tr></table>
+<h3>2.2 元件名稱怎麼讀</h3>
+<p><code>sg13_lv_nmos</code>：<b>sg13</b>（製程）＋ <b>lv</b>（low voltage，1.2 V 核心元件；hv 是 3.3 V I/O 元件）＋ <b>nmos</b>。</p>
+<p><b>尺寸參數最容易搞錯</b>：</p>
+<table><tr><th>參數</th><th>GF180 <code>nfet_03v3</code></th><th>IHP <code>sg13_lv_nmos</code></th></tr><tr><td>寬度</td><td><code>w</code>（總寬）</td><td><code>w</code>（<b>總寬</b>）</td></tr><tr><td>finger 數</td><td><code>nf</code></td><td><b><code>ng</code></b>（寫成 <code>nf</code> 會被忽略）</td></tr><tr><td>並聯倍數</td><td><code>m</code></td><td><code>m</code></td></tr></table>
+<p>所以 GF180 的 <code>w=100u l=0.28u nf=10 m=2</code>，在 IHP 要寫成 <code>w=100u l=… ng=10 m=2</code>。</p>
+<h3>2.3 47 個符號分成幾類</h3>
+<p><code>python3 tools/pdk_catalog.py</code> 會掃描 PDK 的 Xschem 符號庫 <code>sg13g2_pr</code>，產生 [pdk_catalog.md](pdk_catalog.md)：</p>
+<table><tr><th>大類</th><th>數量</th><th>例子</th></tr><tr><td>MOS</td><td>8</td><td><code>sg13_lv_nmos</code>、<code>sg13_hv_pmos</code>、RF 版 <code>sg13_lv_rf_nmos</code></td></tr><tr><td>HBT</td><td>6</td><td><code>npn13G2</code>、<code>npn13G2l</code>、<code>npn13G2v</code></td></tr><tr><td>被動</td><td>14</td><td><code>cap_cmim</code>、<code>rsil</code>、<code>rhigh</code>、<code>inductor</code></td></tr><tr><td>ESD</td><td>6</td><td><code>diodevdd_2kv</code>、<code>diodevss_4kv</code></td></tr><tr><td>二極體</td><td>4</td><td><code>dantenna</code>、<code>isolbox</code></td></tr><tr><td>MOS 電容</td><td>3</td><td><code>moscap_n</code>、<code>sg13_svaricap</code></td></tr><tr><td>BJT</td><td>1</td><td><code>pnpMPA</code></td></tr><tr><td>Pad</td><td>1</td><td><code>bondpad</code></td></tr><tr><td>輔助</td><td>4</td><td>給 Xschem 標註用，不是元件</td></tr></table>
+<p>注意 <code>inductor</code> 只有電磁模擬（EM）模型，沒有 ngspice 模型。之後的 LNA 章節要自己建電感的等效電路，這點和 GF180 版一樣。</p>
+<hr>
+<h2>3. 快速找到你要的元件</h2>
+<h3>3.1 用 <code>pdk_catalog.py</code> 搜尋</h3>
+<pre><code>python3 tools/pdk_catalog.py find nmos 1.2v     # 關鍵字搜尋
+python3 tools/pdk_catalog.py show sg13_lv_nmos  # 看接腳、參數、模型</code></pre>
+<div class="fig"><img src="img/t02_catalog_find.png"><div class="cap">找元件</div></div>
+<h3>3.2 PDK 內建的測試電路</h3>
+<p>PDK 在 <code>libs.tech/xschem/sg13g2_tests/</code> 附了一整組測試電路，每種元件都有。學一個元件最快的方法，是先打開它的測試電路看別人怎麼接。</p>
+<div class="fig"><img src="img/x01_pdk_tests_index.png"><div class="cap">PDK 測試電路總表</div></div>
+<div class="fig"><img src="img/x02_pdk_test_lv_nmos.png"><div class="cap">lv nmos 的 DC 測試電路</div></div>
+<p>本章把 <code>dc_lv_nmos.sch</code> 和 <code>dc_hv_nmos.sch</code> <b>原封不動</b>拿來跑，當作後面工具的對照組（第 6.3 節）。</p>
+<hr>
+<h2>4. 快速查電晶體參數</h2>
+<h3>4.1 單一工作點</h3>
+<pre><code>python3 tools/mos_quick.py sg13_lv_nmos --w 10u --l 0.13u --ng 2 --vgs 0.6 --vds 0.6</code></pre>
+<div class="fig"><img src="img/t03_mos_quick_op.png"><div class="cap">mos_quick 工作點</div></div>
+<table><tr><th>參數</th><th>值</th><th>怎麼求</th></tr><tr><td>Id</td><td>257.3 µA</td><td>op</td></tr><tr><td>Vth（定電流法）</td><td>374 mV</td><td>Id 達到 100 nA × W/L 時的 VGS</td></tr><tr><td>Vth（PSP 模型輸出）</td><td>434 mV</td><td>op 變數 <code>vth</code></td></tr><tr><td>Vdsat</td><td>194 mV</td><td>op 變數 <code>vdss</code></td></tr><tr><td>gm</td><td>2.486 mS</td><td>AC 小訊號，與 op 值相同（誤差 0.000%）</td></tr><tr><td>gm/Id</td><td>9.66 V⁻¹</td><td></td></tr><tr><td>Cgg</td><td>14.16 fF</td><td>AC</td></tr><tr><td>fT</td><td>31.3 GHz</td><td>AC，</td><td>h21</td><td>= 1 的頻率</td></tr></table>
+<p><b>兩種 Vth 為什麼不一樣？</b> Vth 本來就沒有唯一定義。模型輸出的是模型內部的參數；定電流法是量測常用的定義（看 Id 達到某個電流時的 VGS）。兩種都列出來，是要提醒你：<b>比較 Vth 時一定要說是用哪一種定義</b>。</p>
+<p><b>PSP 的 op 變數名稱和 BSIM4 不同。</b> OSDI 元件在 ngspice 裡的名字長這樣：<code>@n.xm1.nsg13_lv_nmos[gm]</code>。開頭是 <code>n.</code>，不是 GF180 的 <code>@m.xm1.m0[gm]</code>；就連 PMOS 也是 <code>n.</code> 開頭。Cgg 要用 <code>cgg + cgsol + cgdol</code>，因為 PSP 把閘極重疊電容分開列，只看 <code>cgg</code> 會少算。<code>mos_quick.py</code> 已經處理好這些。</p>
+<h3>4.2 掃描偏壓：Id、gm/Id、fT 一次看</h3>
+<pre><code>python3 tools/mos_quick.py sg13_lv_nmos --w 10u --l 0.13u --ng 2 --vds 0.6 --sweep --png img/mos_sweep_sg13_lv_nmos.png</code></pre>
+<div class="fig"><img src="img/t04_mos_quick_sweep.png"><div class="cap">掃描指令</div></div>
+<div class="fig"><img src="img/mos_sweep_sg13_lv_nmos.png"><div class="cap">sg13_lv_nmos 掃描</div></div>
+<p>這顆 10 µm／0.13 µm 的電晶體在 VDS = 0.6 V 時：</p>
+<ul><li>gm/Id 最高約 27.9 V⁻¹（弱反轉區）。</li><li>fT 最高約 <b>77 GHz</b>，出現在 VGS = 1.13 V、Id = 3.48 mA。第 5 節的曲線裡，GF180 <code>nfet_03v3</code> 的 fT 最高約 21 GHz。</li></ul>
+<h3>4.3 試試看</h3>
+<ol><li>把 <code>--w</code> 加倍成 20u（<code>--ng 4</code>），Id、gm、Cgg 是不是剛好加倍？gm/Id 和 fT 呢？</li><li>把 <code>--l</code> 改成 0.26u，fT 降多少？</li><li>換成 <code>sg13_hv_nmos</code>（預設 L = 0.45 µm），在 VGS = 1.0 V 下比較 fT。</li></ol>
+<hr>
+<h2>5. 電晶體移植：把 GF180 的 LNA 電晶體搬到 IHP</h2>
+<p>GF180 版 RX-5G LNA 的輸入電晶體 M1 是 <code>nfet_03v3 w=100u l=0.28u nf=10 m=2</code>，偏壓 VGS = 0.90 V，疊接（cascode）結構，VDD = 1.8 V。我們想知道：<b>同一個電路架構，搬到 IHP 時電晶體該怎麼選、怎麼調？</b></p>
+<blockquote><p>這不是在比哪家製程比較好：兩者節點不同（180 vs 130 nm），本來就不該直接比。目的是讓同一個電路架構在新製程上跑起來，並看清楚哪些參數會變。</p></blockquote>
+<h3>5.1 四個比較案例</h3>
+<table><tr><th>案例</th><th>元件</th><th>做法</th><th>VDS／VDD</th></tr><tr><td>0</td><td>GF180 <code>nfet_03v3</code></td><td>基準。用同一支腳本、同一種萃取方法<b>現場重算</b>，不抄舊數字</td><td>0.85 V／1.8 V（M1 在疊接下的實際 VDS）</td></tr><tr><td>1</td><td>IHP <code>sg13_hv_nmos</code></td><td>同 W（100 µm × ng 10 × m 2），L 取 hv 最小值 0.45 µm；調 VGS 讓 Id 與案例 0 相同</td><td>0.85 V／1.8 V</td></tr><tr><td>2a</td><td>IHP <code>sg13_lv_nmos</code></td><td>L = 0.13 µm；求 W 與 VGS，讓 gm <b>和</b> Id 都與案例 0 相同</td><td>0.55 V／1.2 V</td></tr><tr><td>2b</td><td>IHP <code>sg13_lv_nmos</code></td><td>同 gm，但把 gm/Id 提高到 13 V⁻¹（較省電的偏壓），求 W、VGS</td><td>0.55 V／1.2 V</td></tr></table>
+<p>lv 元件每根 finger 寬控制在 5 µm 以內（RF 常用，閘極電阻較小），所以 <code>ng</code> 由總寬推算，不硬套 10。</p>
+<pre><code>python3 tools/transplant.py</code></pre>
+<div class="fig"><img src="img/t06_transplant.png"><div class="cap">transplant 輸出</div></div>
+<h3>5.2 對照表</h3>
+<p>（Id、gm 等都已含 m = 2；資料：[data/transplant_table.md](data/transplant_table.md)）</p>
+<table><tr><th>項目</th><th>0 GF180</th><th>1 IHP hv</th><th>2a IHP lv（同 gm、同 Id）</th><th>2b IHP lv（gm/Id≈13）</th></tr><tr><td>W 每顆 × ng × m</td><td>100 × 10 × 2</td><td>100 × 10 × 2</td><td>21.7 × 5 × 2</td><td>87.8 × 18 × 2</td></tr><tr><td>L (µm)</td><td>0.28</td><td>0.45</td><td>0.13</td><td>0.13</td></tr><tr><td>VGS (V)</td><td>0.900</td><td>0.993</td><td>0.775</td><td>0.518</td></tr><tr><td>Id (mA)</td><td>3.961</td><td>3.961</td><td>3.961</td><td><b>1.743</b></td></tr><tr><td>Vth 定電流法／模型 (V)</td><td>0.564／0.640</td><td>0.599／0.623</td><td>0.379／0.438</td><td>0.377／0.435</td></tr><tr><td>Vdsat (V)</td><td>0.244</td><td>0.300</td><td>0.289</td><td>0.156</td></tr><tr><td>gm (mS)</td><td>22.67</td><td>20.96</td><td>22.67</td><td>22.66</td></tr><tr><td>gm/Id (V⁻¹)</td><td>5.72</td><td>5.29</td><td>5.72</td><td>13.0</td></tr><tr><td>gm/gds（本質增益）</td><td>24.9</td><td>34.6</td><td>15.8</td><td>16.4</td></tr><tr><td>Cgg (fF)</td><td>262</td><td>354</td><td><b>61</b></td><td>204</td></tr><tr><td>fT (GHz)</td><td>15.1</td><td>10.9</td><td><b>66.1</b></td><td>19.7</td></tr><tr><td>Id/W (µA/µm)</td><td>19.8</td><td>19.8</td><td>91.1</td><td>9.9</td></tr><tr><td>VDD − 2·Vdsat (V)</td><td>1.313</td><td>1.201</td><td>0.621</td><td>0.887</td></tr></table>
+<p>註：案例 0 的 Id 是 3.96 mA，不是 GF180 LNA 檔裡的 3.56 mA，因為這裡把 VDS 固定在 0.85 V 重算。最後一列的 headroom 假設疊接的 M2 和 M1 同尺寸（Vdsat2 ≈ Vdsat1），剩下的電壓才是輸出擺幅可用的空間。</p>
+<div class="fig"><img src="img/transplant_gmid.png"><div class="cap">gm/Id 對 Id/W</div></div>
+<div class="fig"><img src="img/transplant_ft.png"><div class="cap">fT 對 Id/W</div></div>
+<blockquote><p>圖中曲線用 gm/(2π·Cgg)，標記點用 AC 模擬的 |h21| = 1。Cgg 含閘極對基板的電容，而 |h21| 主要只看 Cgs + Cgd，所以標記點通常落在曲線上方一點。兩種 fT 定義不同，比較時要用同一種。</p></blockquote>
+<h3>5.3 怎麼讀這張表</h3>
+<ol><li><b>hv 元件（案例 1）不是 RF 的選擇。</b> 寬度相同但 L 從 0.28 變成 0.45 µm，Cgg 變大（354 fF），fT 只有 10.9 GHz，比 GF180 還低。它是給 3.3 V I/O 用的。</li><li><b>lv 元件可以用小很多的電晶體做出一樣的 gm（案例 2a）。</b> 總寬從 200 µm 降到 43.5 µm，Cgg 只有 61 fF，fT 到 66 GHz。代價是本質增益只剩 15.8（短通道，gds 較大），而且 headroom 只剩 0.62 V。</li><li><b>gm/Id 是調電流和面積的旋鈕（案例 2b）。</b> 同樣 22.7 mS，偏在 gm/Id = 13 V⁻¹ 只要 1.74 mA，<b>省 56% 電流</b>。代價是電晶體變大（Cgg 204 fF），fT 降到 19.7 GHz，但仍高於 GF180 基準。對 3.5 GHz 左右的 LNA，這通常是較好的起點。</li><li><b>輸入匹配要重算。</b> LNA 的輸入阻抗主要由 Cgs 決定。GF180 的 Cgg 約 262 fF，IHP 的 2a／2b 分別是 61 fF 與 204 fF，所以閘極電感和源極退化電感都要重新設計，這留到之後的 LNA 章節。</li><li><b>電壓上限。</b> lv 元件標稱 1.2 V、最大 1.5 V。電感負載的汲極會擺到 VDD 以上，疊接上面那顆電晶體的 VDS 要小心，這是之後 LNA 章節的主要風險。另外 PDK 有 RF 版元件 <code>sg13_lv_rf_nmos</code>（以及子電路的 <code>rfmode=1</code> 選項），會把閘極電阻等寄生算進模型，做 RF 電路時再換用。</li></ol>
+<hr>
+<h2>6. 用 Xschem 畫電路圖</h2>
+<h3>6.1 啟動</h3>
+<pre><code>cd &quot;/mnt/d/clin/IHP-SG13G2 PDK-practice/chapters/01-pdk-xschem/xschem&quot;
+export PDK_ROOT=/root/IHP-Open-PDK PDK=ihp-sg13g2
+xschem tb_nmos_char.sch</code></pre>
+<p>本資料夾的 <code>xschemrc</code> 會先載入 PDK 的 xschemrc，讓 <code>sg13g2_pr</code> 符號庫出現在插入元件（Insert）的對話框裡。Xschem 3.4.4 會警告少一個 cheatsheet 符號（PDK 是照 3.4.8 版寫的），可以忽略。</p>
+<h3>6.2 測試電路</h3>
+<div class="fig"><img src="img/x03_tb_complete.png"><div class="cap">完成的測試電路</div></div>
+<p>接法和 GF180 版第一章的 nfet 測試電路相同：</p>
+<table><tr><th>元件</th><th>設定</th></tr><tr><td>M1</td><td><code>sg13_lv_nmos</code>，<code>w=10u l=0.13u ng=2 m=1</code></td></tr><tr><td>VG</td><td>閘極電壓，0.6 V</td></tr><tr><td>VD</td><td>汲極電壓，0.6 V</td></tr><tr><td>MODELS 方塊</td><td><code>.lib $::SG13G2_MODELS/cornerMOSlv.lib mos_tt</code></td></tr><tr><td>NGSPICE 方塊</td><td><code>op</code> 印出 Id、Vth、Vdsat、gm、gds；再用 <code>dc VD 0 1.2 0.01 VG 0.3 0.9 0.1</code> 掃 Id–VDS 曲線族</td></tr></table>
+<p>畫圖的快捷鍵和步驟與 GF180 版相同，可以參考 [GF180 版第一章 5.2–5.3 節](https://b95901149.github.io/GF180PDK-Practice/#ch01)。</p>
+<h3>6.3 網表、模擬與交叉驗證</h3>
+<p>按 <b>Netlist</b> 產生網表，再按 <b>Simulate</b> 執行。網表裡的 M1 長這樣：</p>
+<div class="fig"><img src="img/t07_netlist.png"><div class="cap">網表</div></div>
+<div class="fig"><img src="img/x04_waves.png"><div class="cap">Id–VDS 曲線</div></div>
+<blockquote><p>注意：波形視窗裡的節點名稱要打 <code>i(id)</code>，不是 <code>id</code>。ngspice 存進 raw 檔時會把這個向量改名。</p></blockquote>
+<p><b>用不同的方法算同一個數字</b>，是模擬和量測最好的習慣：</p>
+<table><tr><th>比對</th><th>A</th><th>B</th><th>差異</th></tr><tr><td>本章測試電路 vs <code>mos_quick.py</code></td><td>257.328 µA</td><td>257.328 µA</td><td>0.0000%</td></tr><tr><td>PDK <code>dc_lv_nmos.sch</code>（原封不動） vs <code>mos_quick.py</code></td><td>259.054 µA</td><td>259.054 µA</td><td>0.0001%</td></tr><tr><td>PDK <code>dc_hv_nmos.sch</code>（原封不動） vs <code>mos_quick.py</code></td><td>—</td><td>—</td><td>0.0002%</td></tr><tr><td>AC 求得的 gm vs 模型 op 的 gm</td><td>四個移植案例</td><td></td><td>0.000%</td></tr><tr><td>AC 求得的 Cgg vs 模型 op 的 Cgg</td><td>案例 0、2a、2b</td><td>案例 1</td><td>0.000%／0.75%</td></tr></table>
+<hr>
+<h2>7. 給初學者的提醒</h2>
+<ol><li><b>先跑 PDK 自己的測試電路。</b> 它跑得動，代表環境沒問題；再跑自己的電路時出錯，問題才會在自己身上。</li><li><b>每個數字都要寫清楚條件</b>：VGS、VDS、W/L/ng/m、製程角、溫度。上面的對照表若少了 VDS 這一欄，就沒辦法比。</li><li><b>同一個量可能有好幾種定義</b>（Vth、fT），比較時要用同一種。</li><li><b>模擬不等於量測。</b> 這裡全部是 typical 製程角、27 °C、沒有佈局寄生。</li></ol>
+<h2>8. 常用指令速查</h2>
+<table><tr><th>想做什麼</th><th>指令</th></tr><tr><td>搜元件</td><td><code>python3 tools/pdk_catalog.py find &lt;關鍵字&gt;</code></td></tr><tr><td>看元件</td><td><code>python3 tools/pdk_catalog.py show sg13_lv_nmos</code></td></tr><tr><td>查工作點</td><td><code>python3 tools/mos_quick.py sg13_lv_nmos --w 10u --l 0.13u --ng 2 --vgs 0.6 --vds 0.6</code></td></tr><tr><td>畫掃描圖</td><td>上一行加 <code>--sweep --png out.png</code></td></tr><tr><td>查 GF180 對照</td><td><code>python3 tools/mos_quick.py nfet_03v3 --pdk gf180mcuD --w 100u --l 0.28u --nf 10 --m 2 --vgs 0.9 --vds 0.85</code></td></tr><tr><td>電晶體移植表</td><td><code>python3 tools/transplant.py</code></td></tr><tr><td>重產本章全部</td><td><code>bash tools/run_all.sh</code>（或 <code>make ch1</code>；<code>SKIP_SHOTS=1</code> 不拍截圖，約 40 秒）</td></tr></table>
+<h2>9. 常見錯誤</h2>
+<table><tr><th>症狀</th><th>原因</th><th>解法</th></tr><tr><td><code>unknown device</code> 或找不到 <code>sg13_lv_nmos</code> 模型</td><td>ngspice 沒讀到 <code>.spiceinit</code>，或 <code>.osdi</code> 還沒編譯</td><td>跑 <code>openvaf-compile-va.sh</code>；把 <code>.spiceinit</code> 放到家目錄或模擬資料夾</td></tr><tr><td>改了 <code>nf</code> 但結果沒變</td><td>IHP 的 finger 參數叫 <code>ng</code></td><td>改用 <code>ng</code></td></tr><tr><td><code>@m.xm1.m0[gm]</code> 印不出來</td><td>OSDI 元件的名稱不同</td><td>改用 <code>@n.xm1.nsg13_lv_nmos[gm]</code>（可用 ngspice 的 <code>show</code> 查）</td></tr><tr><td>Cgg 比預期小</td><td>只取了 <code>cgg</code></td><td>加上 <code>cgsol + cgdol</code></td></tr><tr><td>波形視窗找不到 <code>id</code></td><td>raw 檔裡的名字是 <code>i(id)</code></td><td>改打 <code>i(id)</code></td></tr><tr><td>VDD 設成 1.8 V 後 lv 元件結果怪怪的</td><td>超過 lv 的最大電壓 1.5 V</td><td>lv 用 1.2 V；需要 1.8 V 以上請改用 hv</td></tr></table>
+<hr>
+<p>*本教材在 Claude Code 協助下完成：Opus 5.5 撰寫計畫與本文，Fable 5.2 審核計畫，Sonnet 5.5 撰寫並執行模擬腳本。數字皆可用 <code>tools/run_all.sh</code> 重現。*</p></body></html>

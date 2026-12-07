@@ -1,0 +1,15 @@
+*.mp4
+__pycache__/
+*.pyc
+.venv/
+
+# never commit third-party / licensed material
+pdk/
+Chapters_private/
+*.lib
+*.lic
+**/*_wrk/
+
+# rag
+rag/sources/
+rag/index/

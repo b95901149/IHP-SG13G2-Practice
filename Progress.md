@@ -1,0 +1,46 @@
+# Progress · IHP SG13G2 PDK 實作練習
+
+最後更新 / Last update：2026-12-07（台灣時間）
+計畫書 / Plan：[docs/PLAN.md](docs/PLAN.md)　參考專案 / Reference：`D:\clin\openPDK\openPDK`（GF180PDK-Practice）
+
+圖例：✅ 完成　🔄 進行中　⏳ 待辦　⏸ 暫緩　❌ 卡住
+
+## 本輪範圍：網站骨架 + 第一章
+
+| # | 工作 | 負責 | 狀態 | 備註 |
+|---|---|---|---|---|
+| 0.1 | 拆解 GF180 參考專案（網站、產生器、ch1 結構） | Opus | ✅ | |
+| 0.2 | 檢查 WSL 工具（ngspice 45.2、xschem、klayout、ciel 3.3.0） | Opus | ✅ | IHP PDK 尚未安裝 |
+| 0.3 | 計畫書 v1 | Opus | ✅ | docs/PLAN.md |
+| 0.4 | Fable 審核計畫書 | Fable 5.2 | ✅ | approve with changes：4 must-fix、6 should、1 nit |
+| 0.5 | 依審核意見修訂計畫書 v2 | Opus | ✅ | 見 PLAN.md 第 8 節 |
+| 1.1 | 安裝 IHP SG13G2 PDK | Opus／Sonnet | ✅ | ciel（/root/.ciel/ihp-sg13g2）與 git clone（/root/IHP-Open-PDK）皆為 commit e73adb40；腳本用 git 版 |
+| 1.2 | OpenVAF 編譯 .osdi、ngspice 載入 PSP103 | Sonnet | ✅ | OpenVAF 23.5.0；6 模組載入、0 錯誤 |
+| 2.1 | 網站骨架：index.html、site.css、build_site_data.py、pages.yml | Sonnet | ✅ | 從 GF180 版改寫；build_site_data.py 只連結存在的檔案；支援 yt_en |
+| 2.2 | README（中英並列）、INSTALL、THIRD_PARTY | Sonnet | ✅ | 另加 LICENSE |
+| 3.1 | ch1 `pdk_catalog.py` + 元件目錄 | Sonnet | ✅ | 47 個符號 |
+| 3.2 | ch1 `mos_quick.py`（PSP103 版）+ 掃描圖 | Sonnet | ✅ | 支援 IHP 與 GF180；AC gm 與 op gm 誤差 0.000% |
+| 3.3 | ch1 `transplant.py`：GF180 nfet_03v3 → IHP lv/hv nmos 對照 | Sonnet | ✅ | 2b 同 gm 省 56% 電流；2a fT 66 GHz |
+| 3.4 | ch1 Xschem 測試電路 + 自動截圖 | Sonnet | ✅ | 4 張 Xschem、7 張終端機截圖；Id 與 PDK 測試電路誤差 < 0.001% |
+| 3.5 | ch1 `data/ch1_results.json`（教材數字唯一來源） | Sonnet | ✅ | `make ch1` 約 40 秒重產 |
+| 3.6 | ch1 中文教材 GUIDE_PDK_Xschem_IHP.md | Opus | ✅ | |
+| 3.7 | ch1 英文翻譯 + html/pdf + 網站資料 | Sonnet | ✅ | 中文 PDF 2.0 MB、英文 1.7 MB |
+| 3.8 | 數字與圖抽查 | Opus | ✅ | 數字對 json；修正 3 處元件名稱 |
+| 4.1 | 網站本機驗證（中英切換、ch1 分頁） | Opus | ✅ | 首頁、ch1 分頁、中英切換、PDF/Markdown 按鈕正常 |
+| 4.2 | 建 GitHub repo、push、開 Pages | 你 | ⏸ | 等你確認 repo 名稱 |
+
+## 暫緩 / Deferred
+
+| 項目 | 狀態 | 備註 |
+|---|---|---|
+| ch1 影片（中英雙配音） | ⏸ | 規格見 PLAN.md 第 6 節 |
+| ngspice LNA 網表起點（原 ch0） | ⏸ | 併入 ch3 開頭；章節改為 ch1、ch2、ch3… 順序 |
+| ch2–ch5 | ⏸ | 看完 ch1 效果再決定順序 |
+
+## 紀錄 / Log
+
+- 2026-12-07　計畫書 v1 完成；送 Fable 審核；開始安裝 IHP PDK；網站骨架交給 Sonnet 子代理。
+- 2026-12-07　Fable 審核完成（approve with changes），計畫書改為 v2：`ng`／總寬 `w`、OpenVAF 編譯 OSDI、固定 VDS 與 headroom、case 2 拆 2a/2b、GF180 基準現場重算、影片改以「中英兩支影片」為主。ch1 模擬子代理開始工作。
+- 2026-12-07　網站骨架完成（index.html、site-data.js、feed.xml、README、INSTALL、THIRD_PARTY）；本機 http.server 回應 200，JS 語法檢查通過；瀏覽器實測待 ch1 完成後一起做。
+- 2026-12-07　ch1 模擬端完成（OSDI、目錄、mos_quick、transplant、Xschem 截圖、驗收全過）；中文教材完成；英文翻譯與 PDF 交給 Sonnet。
+- 2026-12-07　英文版與中英 PDF 完成；網站本機驗證通過。本輪完成，等你看過 ch1 再決定下一章。

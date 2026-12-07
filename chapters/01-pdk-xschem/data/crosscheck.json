@@ -1,0 +1,95 @@
+{
+ "osdi": {
+  "osdi_devices_seen": [
+   "PSP103VA",
+   "PSPNQS103VA",
+   "cap_cmomf",
+   "cap_cmomi",
+   "mosvar",
+   "r3_cmc"
+  ],
+  "expected": [
+   "PSP103VA",
+   "PSPNQS103VA",
+   "cap_cmomf",
+   "cap_cmomi",
+   "mosvar",
+   "r3_cmc"
+  ],
+  "all_six_loaded": true,
+  "bad_lines": [],
+  "pass": true
+ },
+ "pdk_test_dc_lv_nmos": {
+  "testbench": "sg13g2_tests/dc_lv_nmos.sch (unmodified)",
+  "device": "sg13_lv_nmos",
+  "w_um": 1.0,
+  "l_um": 0.44999999999999996,
+  "ng": 1,
+  "m": 1,
+  "vgs": 1.2,
+  "vds": 1.5,
+  "id_testbench_A": 0.0002590542,
+  "id_mos_quick_A": 0.0002590539,
+  "err_pct": 0.0001158058815509122,
+  "ngspice_warn_lines": [],
+  "pass": true
+ },
+ "pdk_test_dc_hv_nmos": {
+  "testbench": "sg13g2_tests/dc_hv_nmos.sch (unmodified)",
+  "device": "sg13_hv_nmos",
+  "w_um": 1.0,
+  "l_um": 0.44999999999999996,
+  "ng": 1,
+  "m": 1,
+  "vgs": 0.75,
+  "vds": 1.5,
+  "id_testbench_A": 4.836321e-06,
+  "id_mos_quick_A": 4.836312e-06,
+  "err_pct": 0.000186091866105631,
+  "ngspice_warn_lines": [],
+  "pass": true
+ },
+ "my_testbench": {
+  "testbench": "xschem/tb_nmos_char.sch",
+  "id_testbench_A": 0.000257328,
+  "id_mos_quick_A": 0.000257328,
+  "err_pct": 0.0,
+  "raw_written": true,
+  "pass": true
+ },
+ "ac_vs_op": [
+  {
+   "case": "0",
+   "gm_op_mS": 22.6656,
+   "gm_ac_mS": 22.6656,
+   "gm_err_pct": 0.0,
+   "cgg_err_pct": 0.00020262396505099645,
+   "pass": true
+  },
+  {
+   "case": "1",
+   "gm_op_mS": 20.9627,
+   "gm_ac_mS": 20.9627,
+   "gm_err_pct": 0.0,
+   "cgg_err_pct": 0.753387621349777,
+   "pass": true
+  },
+  {
+   "case": "2a",
+   "gm_op_mS": 22.665580000000002,
+   "gm_ac_mS": 22.665580000000002,
+   "gm_err_pct": 0.0,
+   "cgg_err_pct": 2.220446049250313e-14,
+   "pass": true
+  },
+  {
+   "case": "2b",
+   "gm_op_mS": 22.664859999999997,
+   "gm_ac_mS": 22.664859999999997,
+   "gm_err_pct": 0.0,
+   "cgg_err_pct": 1.4725381203284371e-05,
+   "pass": true
+  }
+ ]
+}

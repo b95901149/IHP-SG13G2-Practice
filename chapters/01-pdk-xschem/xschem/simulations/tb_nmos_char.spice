@@ -1,0 +1,28 @@
+** sch_path: /mnt/d/clin/IHP-SG13G2 PDK-practice/chapters/01-pdk-xschem/xschem/tb_nmos_char.sch
+**.subckt tb_nmos_char
+XM1 D G GND GND sg13_lv_nmos w=10u l=0.13u ng=2 m=1 mm_ok=1
+VG G GND 0.6
+VD D GND 0.6
+**** begin user architecture code
+
+.lib /root/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+
+
+
+.control
+save all
+op
+echo ===== M1 @ VGS=0.6 V, VDS=0.6 V =====
+print @n.xm1.nsg13_lv_nmos[ids] @n.xm1.nsg13_lv_nmos[vth]
+print @n.xm1.nsg13_lv_nmos[vdss] @n.xm1.nsg13_lv_nmos[gm]
+print @n.xm1.nsg13_lv_nmos[gds]
+dc VD 0 1.2 0.01 VG 0.3 0.9 0.1
+let id = -i(VD)
+write tb_nmos_char.raw id
+.endc
+
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end
