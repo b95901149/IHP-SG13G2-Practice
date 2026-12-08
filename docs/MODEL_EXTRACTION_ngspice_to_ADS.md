@@ -3,6 +3,7 @@
 版本 / Version：2026-12-08　範例 / Worked example：IHP SG13G2 PSP103（`sg13_lv_nmos`、`sg13_hv_nmos`，corner `mos_tt`）
 ADS 2025 Update 1（`hpeesofsim` 615.shp，SiMKit 5.7）、ngspice-45.2（OSDI）、PDK commit `e73adb40`。
 腳本與資料 / scripts and data：`chapters/01-pdk-xschem/ads/`（`ng2ads_psp.py`、`ng_ref.py`、`compare.py`、`run_ads_compare.ps1`、`data/ads_compare.json`、`img/ads_vs_ngspice_*.png`）。
+第 15 節另有 BSIM4 分段模型卡（GF180 `nfet_03v3`）的做法。 / Section 15 covers binned BSIM4 cards (GF180 `nfet_03v3`).
 
 > 結論先講 / Bottom line：同一份 PSP103 模型，ADS（路線 A：編譯 PDK 的 Verilog-A；路線 B：ADS 內建 `psp103`）與 ngspice 在 T1、T2、T3、T4 全部測項上只差 1e-15 ~ 1e-7（相對誤差，浮點精度等級），遠小於允收門檻（Id/gm 0.01 %、S 0.05 dB／0.5°、fT 0.5 %）。差異幾乎都出在「怎麼接線、怎麼量」而不是模型本身 —— 下面的陷阱表是這份文件最值錢的部分。
 > The same PSP103 model gives 1e-15 to 1e-7 relative differences between ADS (route A: compiled PDK Verilog-A; route B: ADS built-in `psp103`) and ngspice on every test, far inside the acceptance limits. Almost every real discrepancy we met came from wiring and measurement definitions, not from the model — see the pitfalls table.
@@ -184,6 +185,38 @@ ADS 端的呼叫方式（`adsrun.py`）：`keysight.edatoolbox.ads.CircuitSimula
 | Windows cp950 | 讀 json 出現 UnicodeDecodeError | `encoding="utf-8"`、`PYTHONUTF8=1` |
 | ngspice 端 openvaf 編譯探針模組當掉 | 無法直接探 ngspice 的 `$simparam("gmin")` | 以預設 1e-12 記錄；可改用較新的 openvaf 再試 |
 
+## 15. 另一種情況：BSIM4 分段模型卡（GF180 實例）
+
+GF180MCU 的 MOS（例如 `nfet_03v3`）不是 PSP，而是 **BSIM4**（`level=54`、`version=4.5`），ngspice 內建，不用編譯。PDK 沒有附 BSIM4 的 Verilog-A，所以**只有一條路：ADS 內建 BSIM4**（相當於本文的路線 B）。這個做法已在 GF180 課程第 0 章完成並驗證（姊妹專案 `chapters/00-ngspice-ads-report/ads_consistency/report.pdf` 第 7、8 節）。
+
+**卡片長什麼樣**（`sm141064.ngspice` 的 `.lib nfet_03v3_t`）
+
+- 不是一張卡，而是 **16 張分段卡**（`nfet_03v3.0` … `nfet_03v3.15`），各有自己的 `lmin/lmax/wmin/wmax`：L 分成 0.28–0.5–1.2–10–50 µm 四段，W 分成 0.22–0.5–1.2–10–100 µm 四段。ngspice 依實際的 L、W 自動挑卡。
+- 每個參數除了本體值，還有長、寬、面積修正項（例如 `vth0`、`lvth0`、`wvth0`、`pvth0`），修正項的長度單位由 `binunit` 決定（這份卡是 2）。
+- 外面有子電路包裝：真正的電晶體叫 `m0`，子電路帶入 `as/ad/ps/pd/nf/sa/sb/sd` 和統計參數（`par_vth`、`par_k`…）。
+- 雜訊參數 `noia/noib/noic` 是運算式（引用 `fnoicor` 等參數），不是數字。
+
+**搬進 ADS 的步驟**
+
+1. 每張分段卡轉成一個 `model nfetN BSIM4`，參數名照 ADS 的 BSIM4 參數表（`itemdef.ael`）逐一對照。名稱不完全相同，例如 vth0 的修正項在 ADS 拼成 `Lvtho/Wvtho/Pvtho`（字母 o）。**對不到的參數一律中止轉換**，不能默默略過（GF180 這次 0 個）。`binunit` 原樣帶過去。
+2. 用 `BinModel nfet_03v3` 依 Length／Width 選卡，範圍和 ngspice 的 `lmin..wmax` 完全相同。
+3. 運算式先求值：`noia/noib/noic` 代入 `fnoicor=0` 時的數值；統計變異關掉（`sw_stat_mismatch=0`），只比 typical。
+4. 子電路包裝照 §5 的檢查表重現：AD/AS/PD/PS 要帶進去；`nf` 是 BSIM4 原生的實例參數（GF180 用 `nf`，不像 IHP 用 `ng`）。
+5. 驗證照 §10：先單顆（Id、gm、S 參數），再整個電路。
+
+**GF180 的結果**（單顆在 LNA 偏壓、理想 bias tee）：Id 差 0.00009–0.00012 %、gm 差 0.00005–0.00006 %、3-port S 最大 0.015 dB（這部分來自 ngspice 匯出 S3P 的頻率格點，不是模型）。整顆 LNA 的 S 參數最多差 0.00014 dB；雜訊指數與 ngspice `.noise` 差 ≤ 0.063 dB。
+
+**和 PSP 的差別，以及要多做的檢查**
+
+| | PSP（IHP） | BSIM4 分段卡（GF180） |
+|---|---|---|
+| 尺寸效應 | PSP 方程式自己算，一張卡涵蓋所有尺寸 | 依 L、W 換卡，卡內再用長寬修正項 |
+| 主要風險 | 子電路裡的運算式、`version` 閘、SOA 參數 | 參數名稱對照、分段邊界、`binunit` |
+| 一致程度 | 約 1e-15（路線 A 是同一份原始碼） | 約 1e-6（兩邊各自的 BSIM4 實作） |
+| 要多測的尺寸 | — | **每個分段至少一個尺寸**，加上**剛好落在邊界上的尺寸**（例如 L = 0.5 µm、W = 1.2 µm），確認兩邊挑到同一張卡（建議項目；GF180 第 0 章只測了 LNA 用到的尺寸） |
+
+> BSIM4 兩邊的差距（約 1e-6）比 PSP 大，但仍遠小於允收門檻。可能來自兩個模擬器各自的 BSIM4 實作或版本細節；GF180 第 0 章判定通過，沒有再追原因。
+
 ---
 
 # English
@@ -360,3 +393,35 @@ Absolute and relative errors are both stored (`data/ads_compare.json`). Summary 
 | treating `.model` as a static card | geometry-dependent parameters (dlq, lov, iginvlw, cfrw…) wrong | keep expressions inside the ADS subcircuit |
 | Windows cp950 | UnicodeDecodeError reading json | `encoding="utf-8"`, `PYTHONUTF8=1` |
 | openvaf crash compiling the probe module (ngspice side) | cannot probe ngspice `$simparam("gmin")` | assume default 1e-12 and say so; retry with a newer openvaf |
+
+## 15. The other case: binned BSIM4 cards (GF180 example)
+
+The GF180MCU MOS devices (for example `nfet_03v3`) are not PSP but **BSIM4** (`level=54`, `version=4.5`), built into ngspice, so nothing needs compiling. The PDK ships no BSIM4 Verilog-A, so **there is only one route: ADS's built-in BSIM4** (route B in this guide's terms). This was done and validated in chapter 0 of the GF180 course (sister project, `chapters/00-ngspice-ads-report/ads_consistency/report.pdf`, sections 7 and 8).
+
+**What the card looks like** (`.lib nfet_03v3_t` in `sm141064.ngspice`)
+
+- Not one card but **16 binned cards** (`nfet_03v3.0` … `nfet_03v3.15`), each with its own `lmin/lmax/wmin/wmax`: four L bins at 0.28–0.5–1.2–10–50 µm and four W bins at 0.22–0.5–1.2–10–100 µm. ngspice picks the card from the actual L and W.
+- Each parameter has a base value plus length, width and area terms (for example `vth0`, `lvth0`, `wvth0`, `pvth0`); `binunit` (2 in this card) sets the length unit of those terms.
+- A subcircuit wraps it: the real transistor is `m0`, and the subcircuit passes `as/ad/ps/pd/nf/sa/sb/sd` and the statistical parameters (`par_vth`, `par_k`, …).
+- The noise parameters `noia/noib/noic` are expressions (referring to `fnoicor` and others), not numbers.
+
+**Steps into ADS**
+
+1. Turn each binned card into one `model nfetN BSIM4`, mapping every parameter name against ADS's BSIM4 parameter table (`itemdef.ael`). The names are not all identical: the vth0 terms are spelled `Lvtho/Wvtho/Pvtho` in ADS (letter o). **Stop the conversion on any parameter that does not map**; never drop one silently (GF180: zero). Carry `binunit` over unchanged.
+2. Use `BinModel nfet_03v3` to pick the card by Length/Width, with exactly ngspice's `lmin..wmax` ranges.
+3. Evaluate expressions first: `noia/noib/noic` take their values at `fnoicor=0`; switch statistical variation off (`sw_stat_mismatch=0`) and compare typical only.
+4. Reproduce the wrapper with the §5 checklist: pass AD/AS/PD/PS; `nf` is a native BSIM4 instance parameter (GF180 uses `nf`, unlike IHP's `ng`).
+5. Verify with §10: one device first (Id, gm, S-parameters), then the whole circuit.
+
+**GF180 results** (one device at the LNA bias, ideal bias tee): Id within 0.00009–0.00012 %, gm within 0.00005–0.00006 %, 3-port S within 0.015 dB at most (that part comes from the frequency grid of ngspice's exported S3P, not from the model). The whole LNA's S-parameters differ by at most 0.00014 dB; noise figure is within 0.063 dB of ngspice `.noise`.
+
+**How it differs from PSP, and the extra checks**
+
+| | PSP (IHP) | Binned BSIM4 (GF180) |
+|---|---|---|
+| Size effects | PSP's equations handle them; one card covers every size | Switch card by L and W, then length/width terms inside the card |
+| Main risks | Expressions inside the subcircuit, the `version` gate, SOA parameters | Parameter-name mapping, bin boundaries, `binunit` |
+| Agreement | About 1e-15 (route A runs the same source) | About 1e-6 (each simulator's own BSIM4 implementation) |
+| Extra sizes to test | — | **At least one size per bin**, plus **sizes exactly on a boundary** (for example L = 0.5 µm, W = 1.2 µm), to confirm both pick the same card (a recommendation; GF180 chapter 0 tested only the LNA's sizes) |
+
+> The BSIM4 gap (about 1e-6) is larger than PSP's but still far inside the acceptance limits. It may come from details of each simulator's BSIM4 implementation or version; GF180 chapter 0 passed it without chasing the cause further.

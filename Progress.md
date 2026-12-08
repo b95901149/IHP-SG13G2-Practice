@@ -60,3 +60,4 @@
 - 2026-12-08　ch1 第 7 節補充：路線 A／B 為何一致（IHP = 標準 PSP 103 + 參數卡 + 小修改）；新增 7.4 SOA 參數（IHP 擴充，ADS 內建 psp103 沒有）。實測 VDS=1.8 V：ngspice 與路線 A 在 swsoa=1 時警告、路線 B 不會，三邊端點電流皆 380.6264 µA。新增 ads/soa_check.py、data/soa_check.json；抽取指南 §7 補 SOA 通則。
 - 2026-12-08　影片方案改為中、英文各一支（PLAN §6）。ch1 兩版完成：中文 11:47、英文 11:26，各約 26 MB、22 個場景、64 句字幕；音量平均 −22／−24 dB、無超過 2.5 s 的空白。上傳資料在 youtube/upload/ch01/{zh,en}/，上傳輔助頁 youtube/uploader.html（測過 ID 擷取與雙語互連）。
 - 2026-12-08　ch1 影片上線：中文 https://youtu.be/hjQPt_4SmOo 、英文 https://youtu.be/50gOQQKjeV0 ；網站已填 YT_IDS／YT_IDS_EN。
+- 2026-12-08　抽取指南新增第 15 節：BSIM4 分段模型卡（GF180 `nfet_03v3`，16 張卡、ADS BinModel），資料取自 GF180 第 0 章報告與本機 PDK 卡片。
