@@ -27,7 +27,7 @@ window.SITE = {
  ],
  "updates": [
   {
-   "date": "2026-12-08 10:30",
+   "date": "2026-12-08 11:05",
    "zh": "第 1 章新增第 7 節：同一個 IHP PSP103 模型搬進 Keysight ADS 交叉驗證（Verilog-A 與內建模型兩條路線），與 ngspice 差在 1e-15；抽取流程寫成 docs/MODEL_EXTRACTION_ngspice_to_ADS.md（中英文、PDF 更新）",
    "en": "Chapter 1 gains section 7: the same IHP PSP103 model moved into Keysight ADS for a cross-check (Verilog-A and built-in routes), agreeing with ngspice to 1e-15; the extraction method is written up in docs/MODEL_EXTRACTION_ngspice_to_ADS.md (Chinese and English, PDFs updated)"
   },
@@ -47,7 +47,7 @@ window.SITE = {
    "en": "Site skeleton online; chapter 1 in progress"
   }
  ],
- "last_update": "2026-12-08 10:30",
+ "last_update": "2026-12-08 11:05",
  "chapters": [
   {
    "n": "01",
