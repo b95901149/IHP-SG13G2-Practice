@@ -6,7 +6,14 @@
   <atom:link href="https://b95901149.github.io/IHP-SG13G2-Practice/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New chapters and site changes of IHP SG13G2 PDK Practice, an RF chip flow with open-source tools. IHP SG13G2 PDK 實作練習的新章節與網站更新。</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 12:30:00 +0800</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 13:30:00 +0800</lastBuildDate>
+  <item>
+   <title>Videos are now two separate versions per chapter, Chinese and English, each with its own narration and burned-in subtitles, rendered from one bilingual script; both chapter 1 videos (about 11-12 minutes) are rendered and await upload. New YouTube upload helper: youtube/uploader.html</title>
+   <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>
+   <guid isPermaLink="false">ihp-sg13g2-practice-2026-12-08T13:30</guid>
+   <pubDate>Tue, 08 Dec 2026 13:30:00 +0800</pubDate>
+   <description>Videos are now two separate versions per chapter, Chinese and English, each with its own narration and burned-in subtitles, rendered from one bilingual script; both chapter 1 videos (about 11-12 minutes) are rendered and await upload. New YouTube upload helper: youtube/uploader.html / 影片改成中、英文各一支（各自內嵌字幕與配音），由每章的雙語腳本自動產生；第 1 章兩個版本已做好（約 11–12 分鐘），等上傳。新增 YouTube 上傳輔助頁 youtube/uploader.html</description>
+  </item>
   <item>
    <title>Chapter 1, section 7 expanded: the IHP model is standard PSP 103 plus IHP's own card and small code changes, which is why both routes agree; new 7.4 on the safe-operating-area (SOA) parameters, the one thing ADS's built-in model lacks; measured to affect only over-voltage warnings, never the current</title>
    <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>

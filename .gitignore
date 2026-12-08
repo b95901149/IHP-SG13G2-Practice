@@ -19,3 +19,6 @@ chapters/01-pdk-xschem/ads/work/
 chapters/01-pdk-xschem/ads/.venv/
 chapters/01-pdk-xschem/ads/**/*.ds
 chapters/01-pdk-xschem/ads/**/*.raw
+
+# rendered videos (large) and their work files
+youtube/videos/

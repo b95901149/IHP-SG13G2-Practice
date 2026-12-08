@@ -1,0 +1,1 @@
+IHP, SG13G2, SiGe BiCMOS, open source PDK, PSP103, OpenVAF, ngspice, Xschem, Keysight ADS, RFIC, LNA, analog IC, tutorial

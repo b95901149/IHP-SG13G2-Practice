@@ -40,6 +40,9 @@ PLANNED = [
 
 # ---- update log (newest first; Taiwan time UTC+8). Add one line per site update: (time, 中文, English).
 UPDATES = [
+ ("2026-12-08 13:30",
+  "影片改成中、英文各一支（各自內嵌字幕與配音），由每章的雙語腳本自動產生；第 1 章兩個版本已做好（約 11–12 分鐘），等上傳。新增 YouTube 上傳輔助頁 youtube/uploader.html",
+  "Videos are now two separate versions per chapter, Chinese and English, each with its own narration and burned-in subtitles, rendered from one bilingual script; both chapter 1 videos (about 11-12 minutes) are rendered and await upload. New YouTube upload helper: youtube/uploader.html"),
  ("2026-12-08 12:30",
   "第 1 章第 7 節補充：說明 IHP 模型就是標準 PSP 103 加上自家參數卡與小修改，所以兩條路線本來就該一樣；新增 7.4 安全工作區（SOA）參數——這是 ADS 內建模型唯一少掉的東西，實測只影響過壓警告、不影響電流",
   "Chapter 1, section 7 expanded: the IHP model is standard PSP 103 plus IHP's own card and small code changes, which is why both routes agree; new 7.4 on the safe-operating-area (SOA) parameters, the one thing ADS's built-in model lacks; measured to affect only over-voltage warnings, never the current"),
@@ -68,6 +71,17 @@ def chapter(c, appendix=False):
     d["folder"] = f"{REPO_URL}/tree/main/chapters/{c['dir']}"
     d["yt"] = YT_IDS.get(c["n"]) or None
     if YT_IDS_EN.get(c["n"]): d["yt_en"] = YT_IDS_EN[c["n"]]
+    # upload metadata written by tools/make_video.py (youtube/upload/chNN/{zh,en}/); read by youtube/uploader.html
+    up = {}
+    for lang in ("zh", "en"):
+        u = R / "youtube" / "upload" / f"ch{c['n']}" / lang
+        if (u / "title.txt").exists():
+            rd = lambda f: (u / f).read_text(encoding="utf-8").strip() if (u / f).exists() else ""
+            up[lang] = dict(title=rd("title.txt"), desc=rd("description.txt"), tags=rd("tags.txt"),
+                            video=rd("video_file.txt"), seconds=rd("duration.txt"),
+                            srt=f"youtube/upload/ch{c['n']}/{lang}/subtitles.srt",
+                            thumb=f"youtube/upload/ch{c['n']}/{lang}/thumbnail.png")
+    if up: d["yt_up"] = up
     if appendix: d["appendix"] = True
     return d
 

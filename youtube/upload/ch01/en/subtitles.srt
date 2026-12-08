@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:05,624
+Welcome to chapter 1 of the IHP SG13G2 PDK practice course.
+
+2
+00:00:05,824 --> 00:00:16,416
+This is the IHP version of chapter 1 of the GF180 course: a tour of the PDK devices, quick transistor look-ups and a schematic in Xschem, plus two extras.
+
+3
+00:00:16,616 --> 00:00:23,776
+First, we move the input transistor of the GF180 LNA to IHP, and re-size and re-bias it.
+
+4
+00:00:23,976 --> 00:00:30,288
+Second, we move the same model into ADS and see how far apart two simulators are.
+
+5
+00:00:30,488 --> 00:00:42,136
+All open-source tools run in WSL Ubuntu on Windows: ngspice 45.2, OpenVAF 23.5 and Xschem 3.4.4.
+
+6
+00:00:42,336 --> 00:00:55,112
+IHP needs one step more than GF180. GF180 transistors use BSIM4, which is built into ngspice; IHP uses PSP 103, released as Verilog-A source code.
+
+7
+00:00:55,312 --> 00:01:02,424
+So you first compile it into OSDI files with OpenVAF, and ngspice loads them when it starts.
+
+8
+00:01:02,624 --> 00:01:10,256
+The git version of the PDK has no compiled files, so run openvaf-compile-va.sh once yourself.
+
+9
+00:01:10,456 --> 00:01:22,224
+The .spiceinit file shipped with the PDK loads six modules: psp103 for the transistors, a three-terminal resistor, the MOS varactor and two metal capacitors.
+
+10
+00:01:22,424 --> 00:01:32,608
+crosscheck.py starts ngspice, lists the loaded devices and searches for error messages. Result: all six modules loaded, zero error lines.
+
+11
+00:01:32,808 --> 00:01:42,336
+If you see unknown device, nine times out of ten ngspice did not read .spiceinit. It only reads the one in the current folder and the one in your home folder.
+
+12
+00:01:42,536 --> 00:01:56,152
+IHP SG13G2 is a 130 nanometer silicon-germanium BiCMOS process. Besides ordinary CMOS it has fast SiGe HBTs, used mainly for millimeter-wave and high-speed links.
+
+13
+00:01:56,352 --> 00:02:12,536
+Its core transistor, sg13_lv_nmos, is rated 1.2 volts, 1.5 volts maximum, with a minimum length of 0.13 micrometers. The 3.3 volt device is sg13_hv_nmos.
+
+14
+00:02:12,736 --> 00:02:24,352
+The easiest mistake is the finger count: IHP calls it ng, and nf is silently ignored. So GF180's nf equals 10 becomes ng equals 10 on IHP.
+
+15
+00:02:24,552 --> 00:02:40,568
+pdk_catalog.py scans the PDK's Xschem symbol library and finds 47 symbols: 8 MOS, 6 HBT, 14 passives, 6 ESD, and the rest diodes, MOS capacitors, a pad and helpers.
+
+16
+00:02:40,768 --> 00:02:49,056
+Use find with keywords to filter, for example nmos 1.2v, and show to see one device's pins, parameters and model.
+
+17
+00:02:49,256 --> 00:03:00,464
+Note that the inductor has only an electromagnetic model and no ngspice model. In the LNA chapter we will build its equivalent circuit ourselves, as in the GF180 course.
+
+18
+00:03:00,664 --> 00:03:08,184
+The PDK ships a full set of test circuits in the sg13g2_tests folder, one for each kind of device.
+
+19
+00:03:08,384 --> 00:03:14,504
+The fastest way to learn a new device is to open its test circuit first and see how it is wired.
+
+20
+00:03:14,704 --> 00:03:25,864
+This is the DC test circuit of the lv nmos. In this chapter we run dc_lv_nmos and dc_hv_nmos unchanged, as a reference for our own tools.
+
+21
+00:03:26,064 --> 00:03:38,216
+mos_quick.py looks up an operating point in one line. Here: 10 micrometers wide, 0.13 long, two fingers, and 0.6 volts on both gate and drain.
+
+22
+00:03:38,416 --> 00:03:47,616
+Drain current 257 microamps, gm 2.49 millisiemens, and gm over Id 9.66.
+
+23
+00:03:47,816 --> 00:03:54,968
+Total gate capacitance 14.2 femtofarads, and fT 31.3 gigahertz.
+
+24
+00:03:55,168 --> 00:04:08,016
+There are two Vth values: 374 millivolts by the constant-current method, and 434 from the model. Vth has no single definition, so always say which one you use.
+
+25
+00:04:08,216 --> 00:04:16,456
+PSP variable names also differ from BSIM4: write @n.xm1.nsg13_lv_nmos.
+
+26
+00:04:16,656 --> 00:04:26,040
+Total gate capacitance is cgg plus the two overlap terms; cgg alone is too small. mos_quick handles all of this.
+
+27
+00:04:26,240 --> 00:04:33,088
+Add the sweep option and it sweeps the gate voltage, plotting current, gm over Id and fT.
+
+28
+00:04:33,288 --> 00:04:42,104
+For this 10 by 0.13 micrometer transistor, gm over Id peaks at about 27.9, in weak inversion.
+
+29
+00:04:42,304 --> 00:04:56,512
+fT peaks at about 77 gigahertz, at 1.13 volts on the gate and 3.48 milliamps. GF180's nfet_03v3 reaches only about 21 gigahertz.
+
+30
+00:04:56,712 --> 00:05:12,512
+The input transistor of the GF180 RX-5G LNA is an nfet_03v3: 100 micrometers wide, 0.28 long, 10 fingers, two in parallel, biased at 0.9 volts.
+
+31
+00:05:12,712 --> 00:05:22,392
+Moving the same circuit to IHP, how should we pick and tune the transistor? This is not about which process is better, but about seeing which parameters change.
+
+32
+00:05:22,592 --> 00:05:29,632
+We compare four cases: 0 is the GF180 baseline, and 1 is the IHP hv device.
+
+33
+00:05:29,832 --> 00:05:39,744
+2a uses the lv device with the same gm and current; 2b is lv too, but at gm over Id of 13, a low-power bias.
+
+34
+00:05:39,944 --> 00:05:52,432
+The hv device is not an RF choice: with L at 0.45 micrometers the gate capacitance grows, and fT is only 10.9 gigahertz, lower than GF180.
+
+35
+00:05:52,632 --> 00:06:07,784
+The lv device reaches the same gm with a much smaller transistor: total width drops from 200 to 43.5 micrometers, gate capacitance is only 61 femtofarads, and fT reaches 66 gigahertz.
+
+36
+00:06:07,984 --> 00:06:14,568
+The price: intrinsic gain falls to 15.8, and headroom to 0.62 volts.
+
+37
+00:06:14,768 --> 00:06:23,488
+Case 2b reaches the same 22.7 millisiemens with only 1.74 milliamps, saving 56 percent of the current.
+
+38
+00:06:23,688 --> 00:06:35,736
+The transistor grows and fT falls to 19.7 gigahertz, still above GF180. For a 3.5 gigahertz LNA this is usually the better starting point.
+
+39
+00:06:35,936 --> 00:06:49,240
+This is fT against current density. The curves use gm over 2 pi Cgg; the markers use the AC current gain equal to one. The definitions differ, so markers usually sit a bit above the curves.
+
+40
+00:06:49,440 --> 00:07:01,664
+An LNA's input impedance is set mainly by Cgs. Gate capacitance goes from 262 to 61 or 204 femtofarads, so the input match must be redone.
+
+41
+00:07:01,864 --> 00:07:14,560
+And the lv device tops out at 1.5 volts. With an inductor load the drain swings above VDD, so watch the cascode device's voltage. That is the main risk of the later LNA chapter.
+
+42
+00:07:14,760 --> 00:07:28,064
+Next, draw the testbench in Xschem. cd into the xschem folder first; its xschemrc loads the PDK's settings, so the sg13g2_pr symbol library appears in the Insert dialog.
+
+43
+00:07:28,264 --> 00:07:42,192
+The circuit is the same as in the GF180 course: one sg13_lv_nmos, 10 micrometers wide, 0.13 long, two fingers, with a 0.6 volt source on the gate and on the drain.
+
+44
+00:07:42,392 --> 00:07:53,024
+The MODELS block loads mos_tt from cornerMOSlv.lib. The NGSPICE block runs an operating point, then sweeps the drain voltage for a family of curves.
+
+45
+00:07:53,224 --> 00:08:03,472
+Click Netlist to generate the netlist. M1 becomes a subcircuit call starting with XM1, and the finger parameter is ng equals 2, not nf.
+
+46
+00:08:03,672 --> 00:08:08,792
+Click Simulate, then load the waves to see drain current against drain voltage.
+
+47
+00:08:08,992 --> 00:08:20,712
+Computing the same number in different ways is the best habit in simulation and measurement: the testbench gives 257.328 microamps, exactly the same as mos_quick.
+
+48
+00:08:20,912 --> 00:08:27,392
+And the PDK's untouched dc_lv_nmos agrees with our tool to about one part in a million.
+
+49
+00:08:27,592 --> 00:08:38,928
+All numbers so far come from ngspice. Can we trust them? The most direct test is to move the same model into the commercial simulator Keysight ADS and compute again at the same bias.
+
+50
+00:08:39,128 --> 00:08:51,856
+IHP did not invent its own model. It uses the industry-standard PSP 103, plus its own extracted parameter card and a few small changes. So both simulators solve the same equations.
+
+51
+00:08:52,056 --> 00:09:04,112
+Route A has ADS compile the PDK's Verilog-A, the same source as ngspice. Route B uses ADS's built-in psp103 with the model-card parameters copied over.
+
+52
+00:09:04,312 --> 00:09:16,408
+Watch out when porting: some parameters are expressions of w, l and ng and must be translated into ADS syntax, not pre-computed. Temperature and gmin must match too.
+
+53
+00:09:16,608 --> 00:09:28,008
+The agreement is excellent. For the same transistor, both routes match current and gm to a relative error around ten to the minus fifteen, and fT to ten to the minus nine.
+
+54
+00:09:28,208 --> 00:09:38,536
+The largest error over the I-V sweeps is ten to the minus ten, and S-parameters from 0.1 to 100 gigahertz differ by at most ten to the minus eight dB.
+
+55
+00:09:38,736 --> 00:09:48,936
+Differing only in the fifteenth digit means both simulators solve the same equations; what is left is floating-point rounding. Provided the model and environment really are the same.
+
+56
+00:09:49,136 --> 00:10:03,352
+We also hit some pitfalls. The worst: writing version equals 103.11 on ADS's built-in model switches to older code, and the current moves by 12.9 percent. The fix is to leave version out.
+
+57
+00:10:03,552 --> 00:10:15,552
+Another is pmos: ADS ignores type equals minus one and silently treats the device as an nmos. Use Gender equals minus one. All of this is in the reusable extraction guide.
+
+58
+00:10:15,752 --> 00:10:26,944
+The only thing route B lacks is seven safe-operating-area parameters. They are an IHP extension to PSP: they print a warning when a voltage passes its limit, and change no current.
+
+59
+00:10:27,144 --> 00:10:38,984
+We tested with 1.8 volts on the drain. With swsoa on, ngspice and route A both warn and route B does not. All three give 380.6 microamps.
+
+60
+00:10:39,184 --> 00:10:50,728
+So route B is fine for small-signal checks. For large-signal design, use route A or turn on SWSOA in ngspice, so the simulator catches over-voltage for you.
+
+61
+00:10:50,928 --> 00:11:03,344
+To sum up: IHP transistors need the PSP model compiled first; the finger parameter is ng; and the lv device is rated 1.2 volts, 1.5 volts maximum.
+
+62
+00:11:03,544 --> 00:11:13,008
+For the same gm, the IHP lv device is much smaller and faster, but headroom and intrinsic gain shrink, and the input match must be redone.
+
+63
+00:11:13,208 --> 00:11:21,088
+The same model gives the same answer in ngspice and ADS to the fifteenth digit, so the open-source results can be trusted.
+
+64
+00:11:21,288 --> 00:11:25,800
+See the guide for details and exercises. Thanks for watching.

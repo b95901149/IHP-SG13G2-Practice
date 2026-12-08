@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 上傳輔助 · IHP SG13G2 PDK 實作練習</title>
+<style>
+:root{--ac:#c2410c;--rf:#c81e1e;--bg:#fbf8f5;--card:#fff;--ink:#231a15;--mut:#7a6a60;--line:#eadfd6;--soft:#fff3ec;--ok:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#120e0c;--card:#1c1613;--ink:#f3ebe5;--mut:#b3a197;--line:#3a2e27;--soft:#2a1d16}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft JhengHei","Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(90deg,var(--ac),var(--rf));color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;opacity:.9;font-size:.92rem}
+main{max-width:1240px;margin:0 auto;padding:16px 20px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:10px;padding:12px 18px;margin:14px 0}
+.box h2{margin:2px 0 6px;font-size:1.05rem}.box li{margin:3px 0}
+code,.mono{font-family:Consolas,"Cascadia Mono",monospace;font-size:.86rem;background:var(--soft);padding:1px 5px;border-radius:4px}
+.prog{display:flex;align-items:center;gap:12px;margin:10px 0}.bar{flex:1;background:var(--line);border-radius:6px;height:10px}
+.bar i{display:block;height:10px;border-radius:6px;width:0;background:linear-gradient(90deg,var(--ac),var(--rf))}
+.ch{margin:22px 0}.ch>h2{font-size:1.15rem;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:980px){.pair{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--ac),var(--rf))}
+.card h3{margin:4px 0 8px;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:.75rem;padding:1px 9px;border-radius:99px;background:var(--soft);color:var(--ac);border:1px solid var(--line)}
+.f{margin:7px 0}.fl{display:flex;justify-content:space-between;align-items:center;gap:8px}.fl b{font-size:.88rem}
+input[type=text],textarea{width:100%;font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
+textarea{height:170px;resize:vertical}
+button{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:7px;padding:2px 10px}
+button:hover{background:var(--soft)}button.main{background:linear-gradient(90deg,var(--ac),var(--rf));color:#fff;border:0;padding:5px 14px}
+.steps label{display:block;font-size:.9rem;margin:2px 0}.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut);font-size:.85rem}
+.thumb{width:100%;max-width:320px;border-radius:8px;border:1px solid var(--line);display:block;margin:4px 0}
+.out textarea{height:64px;font-family:Consolas,monospace}
+.empty{padding:20px;text-align:center;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>YouTube 上傳輔助頁</h1><p>IHP SG13G2 PDK 實作練習 · 每章兩支影片：中文版、英文版（各自內嵌字幕與配音）</p></header>
+<main>
+<div class="box"><h2>流程</h2>
+<ol>
+<li>在 WSL 產生影片：<code>/root/.venvs/tts/bin/python tools/make_video.py --chapter 01 --lang zh</code>（英文版把 <code>zh</code> 換成 <code>en</code>），再跑 <code>py -3 tools/build_site_data.py</code> 讓本頁讀到最新的標題與說明。</li>
+<li>影片在 <code>youtube\videos\</code>；字幕、縮圖、標題、說明、標籤在 <code>youtube\upload\chNN\zh\</code> 與 <code>…\en\</code>。</li>
+<li>YouTube Studio → 建立 → 上傳影片。每張卡片的欄位按「複製」後貼上，照右邊的清單逐項勾選（勾選狀態存在這台電腦的瀏覽器裡）。</li>
+<li>先設「不公開」，確認網站內嵌能播放再改「公開」。<b>不要關閉「允許嵌入」</b>，否則網站內嵌會失敗。</li>
+<li>把影片網址貼回卡片最下面：本頁會產生 <code>YT_IDS</code>、<code>YT_IDS_EN</code> 兩行（貼回 <code>tools/build_site_data.py</code>，或直接貼給 Claude）。兩個版本都有 ID 後，說明欄會自動加上「另一個語言版本」的連結，記得回 Studio 更新說明。</li>
+</ol>
+<p class="mut">影片語言：中文版選「中文（台灣）」、英文版選「英文」。旁白是 AI 合成語音，「變更或合成的內容」請依 YouTube 問卷的說明如實回答。建議播放清單：中文版「IHP SG13G2 PDK 實作練習」、英文版「IHP SG13G2 PDK Practice」。</p>
+</div>
+<div class="prog"><div class="bar"><i id="pb"></i></div><span id="pt" class="mut"></span></div>
+<div id="list"></div>
+<div class="box out"><h2>輸出</h2>
+<div class="f"><div class="fl"><b>貼回 tools/build_site_data.py（或貼給 Claude）</b><button data-c="ids">複製</button></div><textarea id="ids" readonly></textarea></div>
+<div class="f"><div class="fl"><b>Markdown 對照表</b><span><button data-c="md">複製</button> <button id="csv">下載 CSV</button> <button id="clr">清除本頁紀錄</button></span></div><textarea id="md" readonly></textarea></div>
+</div>
+</main>
+<script src="../site-data.js"></script>
+<script>
+const LANGS = {zh: {name: '中文版', vlang: '中文（台灣）', srt: '中文（台灣）', pl: 'IHP SG13G2 PDK 實作練習', other: '🎬 English version: '},
+               en: {name: 'English 版', vlang: '英文', srt: '英文', pl: 'IHP SG13G2 PDK Practice', other: '🎬 中文版：'}};
+const STEPS = ['影片已上傳（選上面的影片檔）', '標題、說明、標籤已貼', '縮圖已設', '影片語言已設', '字幕 .srt 已上傳', '「變更或合成的內容」已依問卷回答',
+               '「允許嵌入」開著、已加進播放清單', '已確認網站內嵌可播放、改為公開'];
+const KEY = 'ihp-sg13g2-yt-uploader';
+const store = (() => { try { localStorage.setItem(KEY + '-t', '1'); return localStorage; } catch (e) { return null; } })();  // file:// or sandboxed pages may block it
+const st = JSON.parse((store && store.getItem(KEY)) || '{}');
+const VC = (window.SITE ? SITE.chapters : []).filter(c => c.yt_up);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const idOf = u => { u = (u || '').trim(); const m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || u.match(/^([\w-]{11})$/); return m ? m[1] : ''; };
+const mmss = s => { s = Math.round(+s || 0); return s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : ''; };
+const F = (k, label, val, area) => `<div class="f"><div class="fl"><b>${label}</b><button data-copy="${k}">複製</button></div>${area ? `<textarea data-k="${k}" readonly>${esc(val)}</textarea>` : `<input type="text" data-k="${k}" readonly value="${esc(val)}">`}</div>`;
+const list = document.getElementById('list');
+if (!VC.length) list.innerHTML = '<div class="empty">還沒有產生任何影片的上傳資料。先跑 tools/make_video.py，再跑 tools/build_site_data.py。</div>';
+list.innerHTML += VC.map(c => `<section class="ch"><h2>ch${+c.n}　${esc(c.title.replace(/^ch\d+：/, ''))}</h2><div class="pair">` +
+  ['zh', 'en'].map(L => { const u = c.yt_up[L], key = c.n + L;
+    if (!u) return `<div class="card"><h3>${LANGS[L].name}</h3><p class="mut">這個語言版本還沒產生（make_video.py --lang ${L}）。</p></div>`;
+    return `<div class="card" data-key="${key}" data-n="${c.n}" data-l="${L}">
+    <h3>${LANGS[L].name}<span class="pill">${mmss(u.seconds)}</span></h3>
+    ${F('file', '① 影片檔（youtube\\videos\\ 內）', u.video)}
+    ${F('title', '② 標題', u.title)}
+    ${F('desc', '③ 說明', u.desc, 1)}
+    ${F('tags', '④ 標籤', u.tags)}
+    <div class="f"><b style="font-size:.88rem">⑤ 縮圖</b> <span class="mono">${esc(u.thumb)}</span><img class="thumb" src="../${esc(u.thumb)}" alt="" onerror="this.remove()"></div>
+    ${F('srt', `⑥ 字幕檔（語言選「${LANGS[L].srt}」）`, u.srt)}
+    ${F('pl', '⑦ 播放清單', LANGS[L].pl)}
+    <div class="f"><b style="font-size:.88rem">⑧ 清單</b><div class="steps">${STEPS.map((s, i) => `<label><input type="checkbox" data-s="${i}"> ${i === 3 ? s + `（${LANGS[L].vlang}）` : s}</label>`).join('')}</div></div>
+    <div class="f"><b style="font-size:.88rem">⑨ 上傳後貼上 YouTube 連結</b><input type="text" class="url" placeholder="https://youtu.be/…"><div class="idv mut"></div></div>
+    </div>`; }).join('') + '</div></section>').join('');
+function save() { if (store) store.setItem(KEY, JSON.stringify(st)); }
+function render() {
+  let done = 0, tot = 0; const ids = {zh: {}, en: {}};
+  list.querySelectorAll('.card[data-key]').forEach(cd => { const k = cd.dataset.key; st[k] = st[k] || {s: [], u: ''};
+    const id = idOf(st[k].u); ids[cd.dataset.l][cd.dataset.n] = id; });
+  list.querySelectorAll('.card[data-key]').forEach(cd => {
+    const k = cd.dataset.key, n = cd.dataset.n, L = cd.dataset.l, O = L === 'zh' ? 'en' : 'zh';
+    const c = VC.find(x => x.n === n);
+    cd.querySelectorAll('[data-s]').forEach(cb => { cb.checked = !!st[k].s[cb.dataset.s]; tot++; if (cb.checked) done++; });
+    const inp = cd.querySelector('input.url'); if (document.activeElement !== inp) inp.value = st[k].u;
+    const id = ids[L][n]; tot++; if (id) done++;
+    cd.querySelector('.idv').innerHTML = st[k].u ? (id ? `<span class="ok">✔ ID：${id}</span>` : '<span class="bad">抓不到 11 碼影片 ID</span>') : '';
+    // description: add the other language's link once it is known
+    const oid = ids[O][n], ta = cd.querySelector('[data-k="desc"]');
+    ta.value = c.yt_up[L].desc + (oid ? `\n${LANGS[L].other}https://youtu.be/${oid}\n` : '');
+  });
+  document.getElementById('pb').style.width = (tot ? 100 * done / tot : 0) + '%';
+  document.getElementById('pt').textContent = `完成 ${done} / ${tot}`;
+  const clean = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v));
+  document.getElementById('ids').value = `YT_IDS = ${JSON.stringify(clean(ids.zh))}\nYT_IDS_EN = ${JSON.stringify(clean(ids.en))}`;
+  document.getElementById('md').value = '| 章 | 中文版 | English |\n|---|---|---|\n' + VC.map(c =>
+    `| ch${+c.n} | ${ids.zh[c.n] ? 'https://youtu.be/' + ids.zh[c.n] : '（待補）'} | ${ids.en[c.n] ? 'https://youtu.be/' + ids.en[c.n] : '(pending)'} |`).join('\n');
+  window._ids = ids; save();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  let el = null;
+  if (b.dataset.copy) el = b.closest('.f').querySelector('input,textarea');
+  if (b.dataset.c) el = document.getElementById(b.dataset.c);
+  if (el) { navigator.clipboard.writeText(el.value); const t = b.textContent; b.textContent = '已複製 ✔'; setTimeout(() => b.textContent = t, 1200); }
+});
+list.addEventListener('change', e => { const cd = e.target.closest('.card[data-key]'); if (cd && e.target.dataset.s !== undefined) { st[cd.dataset.key].s[e.target.dataset.s] = e.target.checked; render(); } });
+list.addEventListener('input', e => { if (e.target.classList.contains('url')) { st[e.target.closest('.card').dataset.key].u = e.target.value; render(); } });
+document.getElementById('clr').onclick = () => { if (confirm('清除全部勾選與連結？')) { if (store) store.removeItem(KEY); location.reload(); } };
+document.getElementById('csv').onclick = () => {
+  const r = [['章', '語言', '影片檔', '標題', 'YouTube 連結']];
+  VC.forEach(c => ['zh', 'en'].forEach(L => c.yt_up[L] && r.push([c.n, L, c.yt_up[L].video, c.yt_up[L].title, window._ids[L][c.n] ? 'https://youtu.be/' + window._ids[L][c.n] : ''])));
+  const b = new Blob(['﻿' + r.map(x => x.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n')], {type: 'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'youtube_links.csv'; a.click();
+};
+render();
+</script>
+</body>
+</html>

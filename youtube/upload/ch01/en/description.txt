@@ -1,0 +1,24 @@
+Chapter 1 of the IHP SG13G2 (130 nm SiGe BiCMOS) open PDK course: compile the PSP103 model for ngspice, a catalog of the 47 devices, one-line transistor look-ups, moving the GF180 LNA input transistor to IHP, a testbench in Xschem, and finally the same model cross-checked in Keysight ADS (agreeing to the 15th digit).
+
+📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/01-pdk-xschem/GUIDE_PDK_Xschem_IHP.en.pdf
+📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/01-pdk-xschem/GUIDE_PDK_Xschem_IHP.pdf
+Guide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/01-pdk-xschem
+
+📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice
+🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/
+
+⏱ Chapters
+00:00 Intro
+00:30 Prepare the environment
+01:42 What SG13G2 is
+02:24 Find a device
+03:26 Transistor parameters
+04:56 Transistor transplant
+07:14 Xschem testbench
+08:27 ADS cross-check
+10:50 Summary
+
+⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.
+🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned in, and an .srt is attached. A Chinese-narrated version of this video is also available.
+
+#IHP #SG13G2 #OpenSourceEDA #ngspice #Xschem #RFIC #AIassisted

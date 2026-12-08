@@ -62,9 +62,9 @@ tools/                               build_site_data.py（網站資料、feed、
 Progress.md                          即時進度 · live progress
 ```
 
-影片檔（mp4）放在 YouTube，不放在 repo；網頁用內嵌播放。規劃中英雙配音（網頁依語言嵌入對應影片或字幕）。
+影片檔（mp4）放在 YouTube，不放在 repo；網頁用內嵌播放。每章中文、英文各一支（各自內嵌字幕與配音），網頁依語言嵌入對應的影片。影片由 `tools/make_video.py` 從每章的雙語腳本產生，上傳用 `youtube/uploader.html`。
 
-Videos (mp4) live on YouTube, not in the repo; the site embeds them. Chinese and English narration is planned (the site embeds the matching video, or turns on English captions).
+Videos (mp4) live on YouTube, not in the repo; the site embeds them. Each chapter has a Chinese and an English video (each with its own narration and burned-in subtitles), and the site embeds the one matching the page language. Videos are rendered by `tools/make_video.py` from each chapter's bilingual script; `youtube/uploader.html` helps with the upload.
 
 ## 授權與免責 · License and disclaimer
 
