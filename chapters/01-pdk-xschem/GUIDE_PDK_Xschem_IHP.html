@@ -123,6 +123,9 @@ xschem tb_nmos_char.sch</code></pre>
 <h3>7.1 為什麼要分兩條路線</h3>
 <p>IHP 的模型原始碼是 PSP <b>103.8.2</b>（Verilog-A），ADS 內建的 <code>psp103</code> 文件上寫的是 103.11。如果直接比，看到差異時分不清是「模擬器不同」還是「模型版本不同」。所以兩條路線都做：</p>
 <table><tr><th>路線</th><th>ADS 用的模型</th><th>能看出什麼</th></tr><tr><td>A</td><td>ADS 自己編譯 PDK 的 <code>psp103.va</code>（和 ngspice 的 OSDI 是<b>同一份原始碼</b>）</td><td>只剩模擬器本身的差異</td></tr><tr><td>B</td><td>ADS 內建的 <code>psp103</code>，把 PDK 的模型卡參數搬過去</td><td>商用 PDK 的常見做法；模擬器 + 模型版本的差異</td></tr></table>
+<p><b>兩條路線為什麼本來就該一樣？</b> IHP 並沒有自己發明一個電晶體模型。SG13G2 的 MOS 用的是業界標準模型 <b>PSP 103</b>（CMC 標準模型，原始碼由 NXP／CEA-Leti 維護）。IHP 做的是三件事：</p>
+<ol><li>量測自家晶圓，萃取出一張參數卡（模型卡）；</li><li>用子電路把卡片和 w、l、ng 的幾何公式包起來（這就是 <code>sg13_lv_nmos</code>）；</li><li>在原始碼上做幾個小修改（PDK 裡 <code>psp103/Changelog</code> 有列：源汲極面積 AD/AS/PD/PS 的算法、DTA／TRISE 可當實例參數、閃爍雜訊的命名，以及<b>新增的安全工作區檢查</b>）。</li></ol>
+<p>所以 ngspice 的 OSDI、ADS 編譯的 Verilog-A（路線 A）、ADS 內建的 psp103（路線 B，程式碼來自 NXP 的 SiMKit），其實都是<b>同一組 PSP 方程式</b>的不同實作。只要餵進同一張卡、同樣的環境，算出來就應該一樣——這一節的工作，就是用數字證明這件事。差別只在：路線 A 用的是 IHP 修改過的那份程式碼，卡片上的每個參數都認得；路線 B 用的是標準版本，IHP 自己加的東西它沒有。實測下來，只少了安全工作區的 7 個參數（見 7.4）。</p>
 <p>搬模型時最容易出錯的地方（完整做法見 [docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)）：</p>
 <ol><li><b>模型卡不是一串固定數字。</b> IHP 把模型卡放在子電路裡面，部分參數是 w、l、ng 的運算式（例如 <code>cfrw='2e-16/ng'</code>），源汲極面積還要看 ng 是奇數或偶數。這些都要翻成 ADS 的語法，不能先算成數字。</li><li><b>兩邊的環境要一樣</b>：溫度 27 °C、Tnom 27 °C、gmin 1e-12。</li><li><b>比較要用同一種定義</b>：PSP 的 <code>cgg</code> 不含重疊電容、<code>ids</code> 不含接面電流；fT 用和 <code>mos_quick.py</code> 一樣的頻點與內插方法。</li></ol>
 <pre><code>cd chapters\01-pdk-xschem\ads
@@ -135,7 +138,19 @@ xschem tb_nmos_char.sch</code></pre>
 <div class="fig"><img src="ads/img/ads_vs_ngspice_err.png"><div class="cap">ADS 與 ngspice 的誤差</div></div>
 <blockquote><p>小數點後第 15 位才不同，代表兩個模擬器解的是<b>同一組方程式</b>，差異只是浮點數的捨入。這說明 ngspice + OSDI 的結果和商用工具一樣可信——前提是模型和環境真的一樣。</p></blockquote>
 <h3>7.3 過程中踩到的坑（都寫進了抽取指南）</h3>
-<table><tr><th>坑</th><th>後果</th><th>正解</th></tr><tr><td>ADS 內建 psp103 寫 <code>version=103.11</code></td><td>會切到舊版程式碼，Id 差 <b>12.9 %</b></td><td>不要寫 version（或寫 103.82），結果才和 103.8.2 一致</td></tr><tr><td>pmos 用 <code>type=-1</code></td><td>ADS 默默忽略，pmos 變成 nmos</td><td>ADS 要用 <code>Gender=-1</code></td></tr><tr><td>偏壓用 1 H 電感當 bias tee</td><td>100 MHz 時 Cgg 多出 1.8e-4 的誤差（電感分流）</td><td>量測假象，不是模型差；電感加大就消失</td></tr><tr><td>ngspice DC 掃描沒有 <code>save</code> op 變數</td><td>掃描時 gm 等全是 0，看起來差 100 %</td><td>先 <code>save @n.xm1...[gm]</code> 再掃描</td></tr><tr><td>路線 B 有 7 個參數被忽略（<code>swsoa</code> 與六個 <code>v*_max</code>）</td><td>只影響安全工作區警告，不影響 I–V</td><td>記錄在參數差異表</td></tr></table>
+<table><tr><th>坑</th><th>後果</th><th>正解</th></tr><tr><td>ADS 內建 psp103 寫 <code>version=103.11</code></td><td>會切到舊版程式碼，Id 差 <b>12.9 %</b></td><td>不要寫 version（或寫 103.82），結果才和 103.8.2 一致</td></tr><tr><td>pmos 用 <code>type=-1</code></td><td>ADS 默默忽略，pmos 變成 nmos</td><td>ADS 要用 <code>Gender=-1</code></td></tr><tr><td>偏壓用 1 H 電感當 bias tee</td><td>100 MHz 時 Cgg 多出 1.8e-4 的誤差（電感分流）</td><td>量測假象，不是模型差；電感加大就消失</td></tr><tr><td>ngspice DC 掃描沒有 <code>save</code> op 變數</td><td>掃描時 gm 等全是 0，看起來差 100 %</td><td>先 <code>save @n.xm1...[gm]</code> 再掃描</td></tr><tr><td>路線 B 有 7 個參數被忽略（<code>swsoa</code> 與六個 <code>v*_max</code>）</td><td>只影響安全工作區警告，不影響 I–V</td><td>見 7.4；記錄在參數差異表</td></tr></table>
+<h3>7.4 安全工作區（SOA）參數：路線 B 唯一少掉的東西</h3>
+<p>安全工作區檢查是 IHP 加在 PSP 103 上的功能（Changelog：「Introduce SOAcheck extension」）。打開後，模擬時只要某兩端的電壓超過上限，就印出一行警告，提醒你元件可能被過壓。它<b>只會警告，不改變任何電流或電容</b>。</p>
+<table><tr><th>參數</th><th>意思</th><th>lv（1.2 V 元件）</th><th>hv（3.3 V 元件）</th></tr><tr><td><code>swsoa</code></td><td>開關（0 = 關，1 = 開）</td><td>0</td><td>0</td></tr><tr><td><code>vgs_max</code></td><td>Vgs 絕對值的上限</td><td>1.6 V</td><td>3.0 V</td></tr><tr><td><code>vgd_max</code></td><td>Vgd 絕對值的上限</td><td>1.6 V</td><td>3.0 V</td></tr><tr><td><code>vgb_max</code></td><td>Vgb 絕對值的上限</td><td>1.6 V</td><td>3.0 V</td></tr><tr><td><code>vds_max</code></td><td>Vds 絕對值的上限</td><td>1.6 V</td><td>3.0 V</td></tr><tr><td><code>vdb_max</code></td><td>Vdb 絕對值的上限</td><td>1.6 V</td><td>1.6 V</td></tr><tr><td><code>vsb_max</code></td><td>Vsb 絕對值的上限</td><td>1.6 V</td><td>1.6 V</td></tr></table>
+<p>（數值取自 PDK 模型卡，nmos 與 pmos 相同。lv 的警告門檻 1.6 V 比第 2 節表上的最大額定 1.5 V 略高——它是「已經過頭了」的警報線，設計時仍以 1.5 V 為準。）注意 <code>swsoa</code> 預設是 <b>0</b>：PDK 在 <code>sg13g2_moslv_mod.lib</code>／<code>sg13g2_moshv_mod.lib</code> 第一行寫了 <code>.param SWSOA = 0</code>，所以<b>就算在 ngspice 裡，這個檢查預設也是關的</b>。</p>
+<p>實測：lv nmos（w=10u l=0.13u ng=2），VGS = 0.6 V、VDS = 1.8 V（超過 1.6 V）。</p>
+<table><tr><th>模擬器／路線</th><th>swsoa = 0</th><th>swsoa = 1</th><th>汲極端電流</th></tr><tr><td>ngspice（OSDI）</td><td>沒有訊息</td><td><code>Vds=1.8 has exceeded Vds_max=1.6</code>、<code>Vdb=1.8 has exceeded Vdb_max=1.6</code></td><td>380.6264 µA</td></tr><tr><td>ADS 路線 A</td><td>沒有訊息</td><td>同上兩行</td><td>380.6264 µA</td></tr><tr><td>ADS 路線 B</td><td>7 行「not a valid parameter … Ignoring it」</td><td>同左，<b>不會</b>警告</td><td>380.6264 µA</td></tr></table>
+<p>三邊的電流到第 10 位都一樣，開不開檢查也一樣。（這裡比的是汲極<b>端點</b>電流 <code>i(vd)</code>；PSP 內部的 <code>ids</code> 是 380.2975 µA，少的 0.33 µA 是 1.8 V 下的 GIDL 與接面電流——正好示範了 7.1 說的「比較要用同一種定義」。）</p>
+<p>怎麼打開：</p>
+<ul><li><b>ngspice</b>：在 <code>.lib cornerMOSlv.lib mos_tt</code> 後面加一行 <code>.param SWSOA=1</code>。</li><li><b>ADS 路線 A</b>：把 <code>ng2ads_psp.py</code> 產生的模型列裡 <code>swsoa=0.0</code> 改成 <code>swsoa=1.0</code>。</li><li><b>ADS 路線 B</b>：沒有這個功能。需要的話改用路線 A，或模擬後自己拿節點電壓對照上表檢查。</li></ul>
+<pre><code>cd chapters\01-pdk-xschem\ads
+&amp; &quot;C:\Program Files\Keysight\ADS2025_Update1\tools\python\python.exe&quot; soa_check.py   # 結果寫到 data\soa_check.json</code></pre>
+<blockquote><p>結論：只做小訊號驗證（I–V、S 參數、fT），路線 B 完全夠用。但做大訊號設計（PA、振盪器、LNA 遇到強干擾）時，最好讓模擬器自動告訴你哪裡過壓——這時要用路線 A，或 ngspice 加 <code>SWSOA=1</code>。</p></blockquote>
 <p>本節只驗證了一般版本的 MOS 模型（<code>rfmode=0</code>、佈局前）；RF 版（<code>rfmode=1</code>）、雜訊、HBT 與被動元件留到之後的章節。</p>
 <h2>8. 給初學者的提醒</h2>
 <ol><li><b>先跑 PDK 自己的測試電路。</b> 它跑得動，代表環境沒問題；再跑自己的電路時出錯，問題才會在自己身上。</li><li><b>每個數字都要寫清楚條件</b>：VGS、VDS、W/L/ng/m、製程角、溫度。上面的對照表若少了 VDS 這一欄，就沒辦法比。</li><li><b>同一個量可能有好幾種定義</b>（Vth、fT），比較時要用同一種。</li><li><b>模擬不等於量測。</b> 這裡全部是 typical 製程角、27 °C、沒有佈局寄生。</li></ol>

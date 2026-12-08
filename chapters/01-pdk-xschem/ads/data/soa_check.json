@@ -1,0 +1,41 @@
+{
+ "A_swsoa0": {
+  "id_uA": 380.6263729041347,
+  "soa_lines": [],
+  "errors": []
+ },
+ "A_swsoa1": {
+  "id_uA": 380.6263729041347,
+  "soa_lines": [
+   "X1.Nsg13_lv_nmos: Vdb=1.8 has exceeded Vdb_max=1.6",
+   "X1.Nsg13_lv_nmos: Vds=1.8 has exceeded Vds_max=1.6"
+  ],
+  "errors": []
+ },
+ "B_swsoa0": {
+  "id_uA": 380.62637290413454,
+  "soa_lines": [
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+  ],
+  "errors": []
+ },
+ "B_swsoa1": {
+  "id_uA": 380.62637290413454,
+  "soa_lines": [
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+  ],
+  "errors": []
+ }
+}

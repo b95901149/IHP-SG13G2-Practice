@@ -6,7 +6,14 @@
   <atom:link href="https://b95901149.github.io/IHP-SG13G2-Practice/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New chapters and site changes of IHP SG13G2 PDK Practice, an RF chip flow with open-source tools. IHP SG13G2 PDK 實作練習的新章節與網站更新。</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 11:05:00 +0800</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 12:30:00 +0800</lastBuildDate>
+  <item>
+   <title>Chapter 1, section 7 expanded: the IHP model is standard PSP 103 plus IHP's own card and small code changes, which is why both routes agree; new 7.4 on the safe-operating-area (SOA) parameters, the one thing ADS's built-in model lacks; measured to affect only over-voltage warnings, never the current</title>
+   <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>
+   <guid isPermaLink="false">ihp-sg13g2-practice-2026-12-08T12:30</guid>
+   <pubDate>Tue, 08 Dec 2026 12:30:00 +0800</pubDate>
+   <description>Chapter 1, section 7 expanded: the IHP model is standard PSP 103 plus IHP's own card and small code changes, which is why both routes agree; new 7.4 on the safe-operating-area (SOA) parameters, the one thing ADS's built-in model lacks; measured to affect only over-voltage warnings, never the current / 第 1 章第 7 節補充：說明 IHP 模型就是標準 PSP 103 加上自家參數卡與小修改，所以兩條路線本來就該一樣；新增 7.4 安全工作區（SOA）參數——這是 ADS 內建模型唯一少掉的東西，實測只影響過壓警告、不影響電流</description>
+  </item>
   <item>
    <title>Chapter 1 gains section 7: the same IHP PSP103 model moved into Keysight ADS for a cross-check (Verilog-A and built-in routes), agreeing with ngspice to 1e-15; the extraction method is written up in docs/MODEL_EXTRACTION_ngspice_to_ADS.md (Chinese and English, PDFs updated)</title>
    <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>

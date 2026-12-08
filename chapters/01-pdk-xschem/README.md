@@ -69,6 +69,7 @@ The same IHP PSP103 model, moved into Keysight ADS 2025 and compared with ngspic
 |---|---|
 | `ads/ng2ads_psp.py` | ngspice 子電路 + 模型卡 → ADS 網表（路線 A：Verilog-A；路線 B：內建 psp103）/ converter |
 | `ads/compare.py`、`ng_ref.py`、`adsrun.py`、`make_figs.py` | 測試矩陣、ngspice 參考值、跑 hpeesofsim、出圖 / test matrix, reference, runner, figures |
+| `ads/soa_check.py` | 安全工作區（SOA）檢查示範：swsoa 開／關、路線 A／B（教材 7.4）/ SOA-check demo (guide 7.4) |
 | `ads/run_ads_compare.ps1` | 一行重跑（約 4–5 分鐘；`-ReuseNg`、`-Quick`）/ one-command rerun |
 | `ads/data/ads_compare.json` | 全部數字、版本、警告、通過與否 / all numbers, versions, warnings, pass/fail |
 | `ads/data/psp_param_diff.json` | 模型卡參數 vs ADS 接受的參數 / card vs ADS-accepted parameters |

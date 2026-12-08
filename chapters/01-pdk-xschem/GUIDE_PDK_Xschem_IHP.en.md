@@ -313,6 +313,14 @@ IHP's model source is PSP **103.8.2** (Verilog-A); the ADS documentation says it
 | A | ADS compiles the PDK's own `psp103.va` (the **same source code** as ngspice's OSDI) | Only simulator differences remain |
 | B | ADS built-in `psp103`, with the PDK model-card parameters copied over | The usual commercial-PDK approach; simulator + model-version differences |
 
+**Why should the two routes agree at all?** IHP did not invent its own transistor model. The SG13G2 MOS devices use the industry-standard **PSP 103** (a CMC standard model; the source is maintained by NXP / CEA-Leti). IHP did three things:
+
+1. measured its own wafers and extracted a parameter set (the model card);
+2. wrapped the card and the w, l, ng geometry formulas in a subcircuit (that is `sg13_lv_nmos`);
+3. made a few small source changes (listed in the PDK's `psp103/Changelog`: the AD/AS/PD/PS area calculation, DTA/TRISE as instance parameters, flicker-noise naming, and a **new safe-operating-area check**).
+
+So ngspice's OSDI, the Verilog-A that ADS compiles (route A) and the psp103 built into ADS (route B, code from NXP's SiMKit) are all implementations of **the same PSP equations**. Fed the same card in the same environment, they should give the same answer, and this section proves it with numbers. The only difference: route A runs IHP's modified code and knows every card parameter; route B runs the standard code, which lacks IHP's additions. In practice only the 7 safe-operating-area parameters are missing (see 7.4).
+
 Where porting a model usually goes wrong (full method in [docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)):
 
 1. **The model card is not a fixed list of numbers.** IHP puts the card inside the subcircuit; some parameters are expressions of w, l and ng (e.g. `cfrw='2e-16/ng'`), and the source/drain areas depend on whether ng is odd or even. All of this must be translated to ADS syntax, not pre-computed.
@@ -352,7 +360,46 @@ Also: the largest Id error over the Id–VGS and Id–VDS sweeps is 1.1e-10; S-p
 | pmos written as `type=-1` | ADS silently ignores it; the pmos becomes an nmos | Use `Gender=-1` in ADS |
 | 1 H inductor as the bias tee | Cgg at 100 MHz off by 1.8e-4 (the inductor shunts the gate) | A measurement artifact, not a model difference; disappears with a larger L |
 | ngspice DC sweep without `save` for op variables | gm etc. read as 0, looking like a 100 % error | `save @n.xm1...[gm]` before the sweep |
-| Route B ignores 7 parameters (`swsoa` and six `v*_max`) | Only safe-operating-area warnings; I–V unaffected | Listed in the parameter-diff table |
+| Route B ignores 7 parameters (`swsoa` and six `v*_max`) | Only safe-operating-area warnings; I–V unaffected | See 7.4; listed in the parameter-diff table |
+
+### 7.4 Safe-operating-area (SOA) parameters: the one thing route B lacks
+
+The SOA check is something IHP added to PSP 103 (Changelog: "Introduce SOAcheck extension"). When it is on, the simulator prints a warning whenever a terminal-pair voltage goes past its limit, telling you the device may be overstressed. It **only warns; it changes no current or capacitance**.
+
+| Parameter | Meaning | lv (1.2 V device) | hv (3.3 V device) |
+|---|---|---|---|
+| `swsoa` | switch (0 = off, 1 = on) | 0 | 0 |
+| `vgs_max` | limit on the magnitude of Vgs | 1.6 V | 3.0 V |
+| `vgd_max` | limit on the magnitude of Vgd | 1.6 V | 3.0 V |
+| `vgb_max` | limit on the magnitude of Vgb | 1.6 V | 3.0 V |
+| `vds_max` | limit on the magnitude of Vds | 1.6 V | 3.0 V |
+| `vdb_max` | limit on the magnitude of Vdb | 1.6 V | 1.6 V |
+| `vsb_max` | limit on the magnitude of Vsb | 1.6 V | 1.6 V |
+
+(Values from the PDK model card; the same for nmos and pmos. The lv warning threshold of 1.6 V is a little above the 1.5 V maximum in Section 2's table: it is an "already too far" alarm, so still design to 1.5 V.) Note that `swsoa` defaults to **0**: the first line of `sg13g2_moslv_mod.lib` / `sg13g2_moshv_mod.lib` is `.param SWSOA = 0`, so **the check is off by default even in ngspice**.
+
+Test: lv nmos (w=10u l=0.13u ng=2) at VGS = 0.6 V, VDS = 1.8 V (above 1.6 V).
+
+| Simulator / route | swsoa = 0 | swsoa = 1 | Drain terminal current |
+|---|---|---|---|
+| ngspice (OSDI) | no message | `Vds=1.8 has exceeded Vds_max=1.6`, `Vdb=1.8 has exceeded Vdb_max=1.6` | 380.6264 µA |
+| ADS route A | no message | the same two lines | 380.6264 µA |
+| ADS route B | 7 lines of "not a valid parameter … Ignoring it" | the same; **no** warning | 380.6264 µA |
+
+The current agrees to 10 digits in all three, with the check on or off. (This is the drain **terminal** current `i(vd)`. PSP's internal `ids` is 380.2975 µA; the missing 0.33 µA is GIDL and junction current at 1.8 V, a live example of 7.1's "compare like with like".)
+
+How to turn it on:
+
+- **ngspice**: add `.param SWSOA=1` after `.lib cornerMOSlv.lib mos_tt`.
+- **ADS route A**: change `swsoa=0.0` to `swsoa=1.0` in the model line `ng2ads_psp.py` writes.
+- **ADS route B**: not available. Use route A, or check node voltages against the table yourself after the run.
+
+```powershell
+cd chapters\01-pdk-xschem\ads
+& "C:\Program Files\Keysight\ADS2025_Update1\tools\python\python.exe" soa_check.py   # writes data\soa_check.json
+```
+
+> Bottom line: for small-signal checks (I–V, S-parameters, fT) route B is entirely adequate. For large-signal design (PAs, oscillators, an LNA hit by a strong blocker) you want the simulator to flag over-voltage for you; use route A, or ngspice with `SWSOA=1`.
 
 This section verifies only the standard MOS model (`rfmode=0`, pre-layout); the RF variant (`rfmode=1`), noise, HBTs and passives are left for later chapters.
 

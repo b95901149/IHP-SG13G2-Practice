@@ -311,6 +311,14 @@ IHP 的模型原始碼是 PSP **103.8.2**（Verilog-A），ADS 內建的 `psp103
 | A | ADS 自己編譯 PDK 的 `psp103.va`（和 ngspice 的 OSDI 是**同一份原始碼**） | 只剩模擬器本身的差異 |
 | B | ADS 內建的 `psp103`，把 PDK 的模型卡參數搬過去 | 商用 PDK 的常見做法；模擬器 + 模型版本的差異 |
 
+**兩條路線為什麼本來就該一樣？** IHP 並沒有自己發明一個電晶體模型。SG13G2 的 MOS 用的是業界標準模型 **PSP 103**（CMC 標準模型，原始碼由 NXP／CEA-Leti 維護）。IHP 做的是三件事：
+
+1. 量測自家晶圓，萃取出一張參數卡（模型卡）；
+2. 用子電路把卡片和 w、l、ng 的幾何公式包起來（這就是 `sg13_lv_nmos`）；
+3. 在原始碼上做幾個小修改（PDK 裡 `psp103/Changelog` 有列：源汲極面積 AD/AS/PD/PS 的算法、DTA／TRISE 可當實例參數、閃爍雜訊的命名，以及**新增的安全工作區檢查**）。
+
+所以 ngspice 的 OSDI、ADS 編譯的 Verilog-A（路線 A）、ADS 內建的 psp103（路線 B，程式碼來自 NXP 的 SiMKit），其實都是**同一組 PSP 方程式**的不同實作。只要餵進同一張卡、同樣的環境，算出來就應該一樣——這一節的工作，就是用數字證明這件事。差別只在：路線 A 用的是 IHP 修改過的那份程式碼，卡片上的每個參數都認得；路線 B 用的是標準版本，IHP 自己加的東西它沒有。實測下來，只少了安全工作區的 7 個參數（見 7.4）。
+
 搬模型時最容易出錯的地方（完整做法見 [docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)）：
 
 1. **模型卡不是一串固定數字。** IHP 把模型卡放在子電路裡面，部分參數是 w、l、ng 的運算式（例如 `cfrw='2e-16/ng'`），源汲極面積還要看 ng 是奇數或偶數。這些都要翻成 ADS 的語法，不能先算成數字。
@@ -350,7 +358,46 @@ cd chapters\01-pdk-xschem\ads
 | pmos 用 `type=-1` | ADS 默默忽略，pmos 變成 nmos | ADS 要用 `Gender=-1` |
 | 偏壓用 1 H 電感當 bias tee | 100 MHz 時 Cgg 多出 1.8e-4 的誤差（電感分流） | 量測假象，不是模型差；電感加大就消失 |
 | ngspice DC 掃描沒有 `save` op 變數 | 掃描時 gm 等全是 0，看起來差 100 % | 先 `save @n.xm1...[gm]` 再掃描 |
-| 路線 B 有 7 個參數被忽略（`swsoa` 與六個 `v*_max`） | 只影響安全工作區警告，不影響 I–V | 記錄在參數差異表 |
+| 路線 B 有 7 個參數被忽略（`swsoa` 與六個 `v*_max`） | 只影響安全工作區警告，不影響 I–V | 見 7.4；記錄在參數差異表 |
+
+### 7.4 安全工作區（SOA）參數：路線 B 唯一少掉的東西
+
+安全工作區檢查是 IHP 加在 PSP 103 上的功能（Changelog：「Introduce SOAcheck extension」）。打開後，模擬時只要某兩端的電壓超過上限，就印出一行警告，提醒你元件可能被過壓。它**只會警告，不改變任何電流或電容**。
+
+| 參數 | 意思 | lv（1.2 V 元件） | hv（3.3 V 元件） |
+|---|---|---|---|
+| `swsoa` | 開關（0 = 關，1 = 開） | 0 | 0 |
+| `vgs_max` | Vgs 絕對值的上限 | 1.6 V | 3.0 V |
+| `vgd_max` | Vgd 絕對值的上限 | 1.6 V | 3.0 V |
+| `vgb_max` | Vgb 絕對值的上限 | 1.6 V | 3.0 V |
+| `vds_max` | Vds 絕對值的上限 | 1.6 V | 3.0 V |
+| `vdb_max` | Vdb 絕對值的上限 | 1.6 V | 1.6 V |
+| `vsb_max` | Vsb 絕對值的上限 | 1.6 V | 1.6 V |
+
+（數值取自 PDK 模型卡，nmos 與 pmos 相同。lv 的警告門檻 1.6 V 比第 2 節表上的最大額定 1.5 V 略高——它是「已經過頭了」的警報線，設計時仍以 1.5 V 為準。）注意 `swsoa` 預設是 **0**：PDK 在 `sg13g2_moslv_mod.lib`／`sg13g2_moshv_mod.lib` 第一行寫了 `.param SWSOA = 0`，所以**就算在 ngspice 裡，這個檢查預設也是關的**。
+
+實測：lv nmos（w=10u l=0.13u ng=2），VGS = 0.6 V、VDS = 1.8 V（超過 1.6 V）。
+
+| 模擬器／路線 | swsoa = 0 | swsoa = 1 | 汲極端電流 |
+|---|---|---|---|
+| ngspice（OSDI） | 沒有訊息 | `Vds=1.8 has exceeded Vds_max=1.6`、`Vdb=1.8 has exceeded Vdb_max=1.6` | 380.6264 µA |
+| ADS 路線 A | 沒有訊息 | 同上兩行 | 380.6264 µA |
+| ADS 路線 B | 7 行「not a valid parameter … Ignoring it」 | 同左，**不會**警告 | 380.6264 µA |
+
+三邊的電流到第 10 位都一樣，開不開檢查也一樣。（這裡比的是汲極**端點**電流 `i(vd)`；PSP 內部的 `ids` 是 380.2975 µA，少的 0.33 µA 是 1.8 V 下的 GIDL 與接面電流——正好示範了 7.1 說的「比較要用同一種定義」。）
+
+怎麼打開：
+
+- **ngspice**：在 `.lib cornerMOSlv.lib mos_tt` 後面加一行 `.param SWSOA=1`。
+- **ADS 路線 A**：把 `ng2ads_psp.py` 產生的模型列裡 `swsoa=0.0` 改成 `swsoa=1.0`。
+- **ADS 路線 B**：沒有這個功能。需要的話改用路線 A，或模擬後自己拿節點電壓對照上表檢查。
+
+```powershell
+cd chapters\01-pdk-xschem\ads
+& "C:\Program Files\Keysight\ADS2025_Update1\tools\python\python.exe" soa_check.py   # 結果寫到 data\soa_check.json
+```
+
+> 結論：只做小訊號驗證（I–V、S 參數、fT），路線 B 完全夠用。但做大訊號設計（PA、振盪器、LNA 遇到強干擾）時，最好讓模擬器自動告訴你哪裡過壓——這時要用路線 A，或 ngspice 加 `SWSOA=1`。
 
 本節只驗證了一般版本的 MOS 模型（`rfmode=0`、佈局前）；RF 版（`rfmode=1`）、雜訊、HBT 與被動元件留到之後的章節。
 

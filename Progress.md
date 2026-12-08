@@ -56,3 +56,4 @@
 - 2026-12-08　推上 GitHub（b95901149/IHP-SG13G2-Practice）並開啟 GitHub Pages；RAG 完成（readthedocs 原始檔 + PDK 內 PDF），用它查證 npn13G2 fT/fmax 目標值 350/450 GHz 正確。
 - 2026-12-08　新增 ch1 的 ADS 交叉驗證：計畫寫在 PLAN.md 第 9 節；Fable 審核（4 個 must-fix：模型卡在子電路內含運算式、包裝範圍限 rfmode=0、ADS 內建 psp103 只跑 103.11、溫度／gmin 要釘住），修訂為 9.1；交由 Sonnet 執行（路線 A：ADS 編譯 PDK 的 Verilog-A；路線 B：ADS 內建 PSP103，只報告）。
 - 2026-12-08　ADS 交叉驗證完成：路線 A（ADS 編譯 PDK Verilog-A）與 B（內建 psp103）皆與 ngspice 一致到 ~1e-15；Opus 另以手寫網表在 VGS=0.61 V 複驗（282.98507 vs 282.9851 µA）。發現：內建 psp103 寫 version=103.11 會差 12.9 %、pmos 要用 Gender=-1。ch1 教材加第 7 節（中英、PDF）。
+- 2026-12-08　ch1 第 7 節補充：路線 A／B 為何一致（IHP = 標準 PSP 103 + 參數卡 + 小修改）；新增 7.4 SOA 參數（IHP 擴充，ADS 內建 psp103 沒有）。實測 VDS=1.8 V：ngspice 與路線 A 在 swsoa=1 時警告、路線 B 不會，三邊端點電流皆 380.6264 µA。新增 ads/soa_check.py、data/soa_check.json；抽取指南 §7 補 SOA 通則。
