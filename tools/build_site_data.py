@@ -22,9 +22,9 @@ YT_IDS_EN = {}   # e.g. {"01": "yyyyyyyyyyy"}
 CH = [
  dict(n="01", label="PDK＋Xschem", dir="01-pdk-xschem", guide="GUIDE_PDK_Xschem_IHP",
   title="ch1：IHP SG13G2 PDK 元件導覽、電晶體移植與 Xschem 繪圖",
-  short="PDK 元件目錄、一行指令查電晶體參數（PSP103，經 OSDI 載入 ngspice）、把 GF180 LNA 的電晶體（nfet_03v3 100u/0.28u nf=10 m=2）在 sg13_lv_nmos／sg13_hv_nmos 上重新調參數，並用 Xschem 畫測試平台。",
+  short="PDK 元件目錄、一行指令查電晶體參數（PSP103，經 OSDI 載入 ngspice）、把 GF180 LNA 的電晶體（nfet_03v3 100u/0.28u nf=10 m=2）在 sg13_lv_nmos／sg13_hv_nmos 上重新調參數，用 Xschem 畫測試平台，並把同一個模型搬進 ADS 交叉驗證（兩邊差在小數點後第 15 位）。",
   label_en="PDK + Xschem", title_en="ch1: IHP SG13G2 PDK device tour, transistor transplant and Xschem schematics",
-  short_en="A catalog of the PDK devices, one-line transistor lookups (PSP103 loaded into ngspice via OSDI), re-tuning the GF180 LNA transistor (nfet_03v3 100u/0.28u nf=10 m=2) on sg13_lv_nmos / sg13_hv_nmos, and an Xschem testbench.",
+  short_en="A catalog of the PDK devices, one-line transistor lookups (PSP103 loaded into ngspice via OSDI), re-tuning the GF180 LNA transistor (nfet_03v3 100u/0.28u nf=10 m=2) on sg13_lv_nmos / sg13_hv_nmos, an Xschem testbench, and an ADS cross-check of the same model (the two agree to the 15th digit).",
   tags=["Xschem","PDK","IHP SG13G2","ngspice","PSP103"]),
 ]
 APPX = []   # appendices (same fields as CH); an appendix is shown only once its folder exists in chapters/
@@ -40,6 +40,9 @@ PLANNED = [
 
 # ---- update log (newest first; Taiwan time UTC+8). Add one line per site update: (time, 中文, English).
 UPDATES = [
+ ("2026-12-08 11:05",
+  "第 1 章新增第 7 節：同一個 IHP PSP103 模型搬進 Keysight ADS 交叉驗證（Verilog-A 與內建模型兩條路線），與 ngspice 差在 1e-15；抽取流程寫成 docs/MODEL_EXTRACTION_ngspice_to_ADS.md（中英文、PDF 更新）",
+  "Chapter 1 gains section 7: the same IHP PSP103 model moved into Keysight ADS for a cross-check (Verilog-A and built-in routes), agreeing with ngspice to 1e-15; the extraction method is written up in docs/MODEL_EXTRACTION_ngspice_to_ADS.md (Chinese and English, PDFs updated)"),
  ("2026-12-07 23:58",
   "網站改用橘紅色 RF 主題（史密斯圖、載波線條、新圖示）；章節依 ch1、ch2、ch3… 順序排列，原 ch0 的 ngspice 網表起點併入 ch3",
   "New orange-and-red RF theme (Smith chart, carrier-wave line, new icon); chapters now run in order ch1, ch2, ch3…, with the former ch0 ngspice-netlist starting point folded into ch3"),

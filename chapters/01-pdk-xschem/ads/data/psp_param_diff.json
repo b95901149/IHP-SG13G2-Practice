@@ -1,0 +1,94 @@
+{
+ "route_B_builtin_psp103": {
+  "sg13_lv_nmos": {
+   "n_card_params": 371,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 364,
+   "other_warnings": []
+  },
+  "sg13_hv_nmos": {
+   "n_card_params": 377,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 370,
+   "other_warnings": []
+  },
+  "sg13_lv_pmos": {
+   "n_card_params": 371,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 364,
+   "other_warnings": []
+  },
+  "sg13_hv_pmos": {
+   "n_card_params": 377,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 370,
+   "other_warnings": []
+  }
+ },
+ "route_A_VA_warnings": {
+  "sg13_lv_nmos": [
+   "Warning detected by hpeesofsim during netlist flattening.",
+   "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+   "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+  ],
+  "sg13_hv_nmos": [
+   "Warning detected by hpeesofsim during netlist flattening.",
+   "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+   "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+  ],
+  "sg13_lv_pmos": [
+   "Warning detected by hpeesofsim during netlist flattening.",
+   "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork':",
+   "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+  ],
+  "sg13_hv_pmos": [
+   "Warning detected by hpeesofsim during netlist flattening.",
+   "Warning: On instance 'X1.Nsg13_hv_pmos' of cell type 'PSP103VA' from library 'amswork':",
+   "Warning: On instance 'X1.Nsg13_hv_pmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_hv_pmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+  ]
+ }
+}

@@ -36,6 +36,7 @@
 | 5.1 | 網站改用橘紅色 RF 主題 | Opus | ✅ | 史密斯圖、載波線條、新圖示；教材 PDF 同步換色 |
 | 5.2 | 章節依 ch1、ch2、ch3… 排列 | Opus | ✅ | 原 ch0 併入 ch3 |
 | 5.3 | IHP 文件 RAG（`rag/`） | Sonnet | ✅ | 111 份文件、395 段；BM25 + 向量混合檢索；索引不進 git |
+| 5.4 | ch1 ADS 交叉驗證（ngspice vs ADS） | Sonnet／Opus | ✅ | 路線 A、B 皆通過，差 ~1e-15；教材第 7 節；抽取流程 docs/MODEL_EXTRACTION_ngspice_to_ADS.md |
 
 ## 暫緩 / Deferred
 
@@ -53,3 +54,5 @@
 - 2026-12-07　ch1 模擬端完成（OSDI、目錄、mos_quick、transplant、Xschem 截圖、驗收全過）；中文教材完成；英文翻譯與 PDF 交給 Sonnet。
 - 2026-12-07　英文版與中英 PDF 完成；網站本機驗證通過。本輪完成，等你看過 ch1 再決定下一章。
 - 2026-12-08　推上 GitHub（b95901149/IHP-SG13G2-Practice）並開啟 GitHub Pages；RAG 完成（readthedocs 原始檔 + PDK 內 PDF），用它查證 npn13G2 fT/fmax 目標值 350/450 GHz 正確。
+- 2026-12-08　新增 ch1 的 ADS 交叉驗證：計畫寫在 PLAN.md 第 9 節；Fable 審核（4 個 must-fix：模型卡在子電路內含運算式、包裝範圍限 rfmode=0、ADS 內建 psp103 只跑 103.11、溫度／gmin 要釘住），修訂為 9.1；交由 Sonnet 執行（路線 A：ADS 編譯 PDK 的 Verilog-A；路線 B：ADS 內建 PSP103，只報告）。
+- 2026-12-08　ADS 交叉驗證完成：路線 A（ADS 編譯 PDK Verilog-A）與 B（內建 psp103）皆與 ngspice 一致到 ~1e-15；Opus 另以手寫網表在 VGS=0.61 V 複驗（282.98507 vs 282.9851 µA）。發現：內建 psp103 寫 version=103.11 會差 12.9 %、pmos 要用 Gender=-1。ch1 教材加第 7 節（中英、PDF）。

@@ -4,6 +4,7 @@
 
 | 時間 Time | 更新內容 | What changed |
 |---|---|---|
+| 2026-12-08 10:30 | 第 1 章新增第 7 節：同一個 IHP PSP103 模型搬進 Keysight ADS 交叉驗證（Verilog-A 與內建模型兩條路線），與 ngspice 差在 1e-15；抽取流程寫成 docs/MODEL_EXTRACTION_ngspice_to_ADS.md（中英文、PDF 更新） | Chapter 1 gains section 7: the same IHP PSP103 model moved into Keysight ADS for a cross-check (Verilog-A and built-in routes), agreeing with ngspice to 1e-15; the extraction method is written up in docs/MODEL_EXTRACTION_ngspice_to_ADS.md (Chinese and English, PDFs updated) |
 | 2026-12-07 23:58 | 網站改用橘紅色 RF 主題（史密斯圖、載波線條、新圖示）；章節依 ch1、ch2、ch3… 順序排列，原 ch0 的 ngspice 網表起點併入 ch3 | New orange-and-red RF theme (Smith chart, carrier-wave line, new icon); chapters now run in order ch1, ch2, ch3…, with the former ch0 ngspice-netlist starting point folded into ch3 |
 | 2026-12-07 23:50 | 第 1 章上線：IHP PDK 元件導覽、PSP103（OSDI）設定、電晶體移植（GF180 nfet_03v3 → IHP lv/hv nmos）與 Xschem 測試電路（中英文、PDF） | Chapter 1 is online: IHP PDK device tour, PSP103 (OSDI) setup, transistor transplant (GF180 nfet_03v3 → IHP lv/hv nmos) and an Xschem testbench (Chinese and English, PDF) |
 | 2026-12-07 23:21 | 網站骨架上線；第 1 章製作中 | Site skeleton online; chapter 1 in progress |

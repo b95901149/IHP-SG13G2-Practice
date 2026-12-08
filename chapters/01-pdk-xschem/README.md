@@ -59,3 +59,19 @@ SKIP_SHOTS=1 bash tools/run_all.sh   # 不拍截圖，約 40 秒
 
 會重產 `pdk_catalog.md`、`data/*`、`img/*`，並複製兩張重點圖到 `../../assets/img/c1_sweep.png`、`c1_transplant.png`。
 截圖需要 `xvfb openbox xterm xdotool imagemagick fonts-dejavu fonts-noto-cjk`（`apt install`）。
+
+## ADS 交叉驗證 / ADS cross-check（`ads/`）
+
+同一個 IHP PSP103 模型搬進 Keysight ADS 2025 與 ngspice 比較（教材第 7 節）。需要 Windows 上的 ADS 2025 Update 1。
+The same IHP PSP103 model, moved into Keysight ADS 2025 and compared with ngspice (guide section 7). Needs ADS 2025 Update 1 on Windows.
+
+| 檔案 File | 用途 Purpose |
+|---|---|
+| `ads/ng2ads_psp.py` | ngspice 子電路 + 模型卡 → ADS 網表（路線 A：Verilog-A；路線 B：內建 psp103）/ converter |
+| `ads/compare.py`、`ng_ref.py`、`adsrun.py`、`make_figs.py` | 測試矩陣、ngspice 參考值、跑 hpeesofsim、出圖 / test matrix, reference, runner, figures |
+| `ads/run_ads_compare.ps1` | 一行重跑（約 4–5 分鐘；`-ReuseNg`、`-Quick`）/ one-command rerun |
+| `ads/data/ads_compare.json` | 全部數字、版本、警告、通過與否 / all numbers, versions, warnings, pass/fail |
+| `ads/data/psp_param_diff.json` | 模型卡參數 vs ADS 接受的參數 / card vs ADS-accepted parameters |
+
+抽取方法（可重用）：[docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)
+Reusable extraction method: [docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)

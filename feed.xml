@@ -6,7 +6,14 @@
   <atom:link href="https://b95901149.github.io/IHP-SG13G2-Practice/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New chapters and site changes of IHP SG13G2 PDK Practice, an RF chip flow with open-source tools. IHP SG13G2 PDK 實作練習的新章節與網站更新。</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 23:58:00 +0800</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 10:30:00 +0800</lastBuildDate>
+  <item>
+   <title>Chapter 1 gains section 7: the same IHP PSP103 model moved into Keysight ADS for a cross-check (Verilog-A and built-in routes), agreeing with ngspice to 1e-15; the extraction method is written up in docs/MODEL_EXTRACTION_ngspice_to_ADS.md (Chinese and English, PDFs updated)</title>
+   <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>
+   <guid isPermaLink="false">ihp-sg13g2-practice-2026-12-08T10:30</guid>
+   <pubDate>Tue, 08 Dec 2026 10:30:00 +0800</pubDate>
+   <description>Chapter 1 gains section 7: the same IHP PSP103 model moved into Keysight ADS for a cross-check (Verilog-A and built-in routes), agreeing with ngspice to 1e-15; the extraction method is written up in docs/MODEL_EXTRACTION_ngspice_to_ADS.md (Chinese and English, PDFs updated) / 第 1 章新增第 7 節：同一個 IHP PSP103 模型搬進 Keysight ADS 交叉驗證（Verilog-A 與內建模型兩條路線），與 ngspice 差在 1e-15；抽取流程寫成 docs/MODEL_EXTRACTION_ngspice_to_ADS.md（中英文、PDF 更新）</description>
+  </item>
   <item>
    <title>New orange-and-red RF theme (Smith chart, carrier-wave line, new icon); chapters now run in order ch1, ch2, ch3…, with the former ch0 ngspice-netlist starting point folded into ch3</title>
    <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>

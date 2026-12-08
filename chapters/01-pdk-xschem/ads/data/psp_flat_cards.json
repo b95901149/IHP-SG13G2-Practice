@@ -1,0 +1,10498 @@
+{
+ "sg13_lv_nmos": {
+  "card": "sg13g2_lv_nmos_psp",
+  "type": 1,
+  "params": [
+   {
+    "name": "type",
+    "raw": "+1",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "level",
+    "raw": "103.60",
+    "kind": "num",
+    "ads": "103.6",
+    "value": 103.6
+   },
+   {
+    "name": "tr",
+    "raw": "27.0",
+    "kind": "num",
+    "ads": "27.0",
+    "value": 27.0
+   },
+   {
+    "name": "dta",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swigate",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swimpact",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swgidl",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swjuncap",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "swjunasym",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swnud",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swdelvtac",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swign",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "qmc",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lvaro",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lvarl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lap",
+    "raw": "2.9423e-08",
+    "kind": "num",
+    "ads": "2.9423e-08",
+    "value": 2.9423e-08
+   },
+   {
+    "name": "wvaro",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wot",
+    "raw": "-1e-08",
+    "kind": "num",
+    "ads": "-1e-08",
+    "value": -1e-08
+   },
+   {
+    "name": "dlq",
+    "raw": "'-1.3721e-08 -((1-pre_layout)*2e-08 )'",
+    "kind": "expr",
+    "ads": "(-1.3721e-08-((1-pre_layout)*2e-08))",
+    "value": null
+   },
+   {
+    "name": "dwq",
+    "raw": "-1e-08",
+    "kind": "num",
+    "ads": "-1e-08",
+    "value": -1e-08
+   },
+   {
+    "name": "vfbo",
+    "raw": "'-0.94312*sg13g2_lv_nmos_vfbo'",
+    "kind": "num",
+    "ads": "-0.94312",
+    "value": -0.94312
+   },
+   {
+    "name": "vfbl",
+    "raw": "0.013965",
+    "kind": "num",
+    "ads": "0.013965",
+    "value": 0.013965
+   },
+   {
+    "name": "vfbw",
+    "raw": "-0.027122",
+    "kind": "num",
+    "ads": "-0.027122",
+    "value": -0.027122
+   },
+   {
+    "name": "vfblw",
+    "raw": "0.0044814",
+    "kind": "num",
+    "ads": "0.0044814",
+    "value": 0.0044814
+   },
+   {
+    "name": "stvfbo",
+    "raw": "0.00068785",
+    "kind": "num",
+    "ads": "0.00068785",
+    "value": 0.00068785
+   },
+   {
+    "name": "stvfbl",
+    "raw": "2.8624e-05",
+    "kind": "num",
+    "ads": "2.8624e-05",
+    "value": 2.8624e-05
+   },
+   {
+    "name": "stvfbw",
+    "raw": "-1.8689e-05",
+    "kind": "num",
+    "ads": "-1.8689e-05",
+    "value": -1.8689e-05
+   },
+   {
+    "name": "stvfblw",
+    "raw": "5.1435e-07",
+    "kind": "num",
+    "ads": "5.1435e-07",
+    "value": 5.1435e-07
+   },
+   {
+    "name": "st2vfbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "toxo",
+    "raw": "'2.2404e-09*sg13g2_lv_nmos_toxo'",
+    "kind": "num",
+    "ads": "2.2404e-09",
+    "value": 2.2404e-09
+   },
+   {
+    "name": "epsroxo",
+    "raw": "3.9",
+    "kind": "num",
+    "ads": "3.9",
+    "value": 3.9
+   },
+   {
+    "name": "nsubo",
+    "raw": "1.0483e+23",
+    "kind": "num",
+    "ads": "1.0483e+23",
+    "value": 1.0483e+23
+   },
+   {
+    "name": "nsubw",
+    "raw": "7.5708",
+    "kind": "num",
+    "ads": "7.5708",
+    "value": 7.5708
+   },
+   {
+    "name": "wseg",
+    "raw": "5.3426e-06",
+    "kind": "num",
+    "ads": "5.3426e-06",
+    "value": 5.3426e-06
+   },
+   {
+    "name": "npck",
+    "raw": "1.743e+21",
+    "kind": "num",
+    "ads": "1.743e+21",
+    "value": 1.743e+21
+   },
+   {
+    "name": "npckw",
+    "raw": "-1.484",
+    "kind": "num",
+    "ads": "-1.484",
+    "value": -1.484
+   },
+   {
+    "name": "wsegp",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "lpck",
+    "raw": "3.171e-07",
+    "kind": "num",
+    "ads": "3.171e-07",
+    "value": 3.171e-07
+   },
+   {
+    "name": "lpckw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fol1",
+    "raw": "-0.0091066",
+    "kind": "num",
+    "ads": "-0.0091066",
+    "value": -0.0091066
+   },
+   {
+    "name": "fol2",
+    "raw": "0.0021139",
+    "kind": "num",
+    "ads": "0.0021139",
+    "value": 0.0021139
+   },
+   {
+    "name": "facneffaco",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "facneffacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vsbnudo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dvsbnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vnsubo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nslpo",
+    "raw": "0.05",
+    "kind": "num",
+    "ads": "0.05",
+    "value": 0.05
+   },
+   {
+    "name": "dnsubo",
+    "raw": "4.4409e-16",
+    "kind": "num",
+    "ads": "4.4409e-16",
+    "value": 4.4409e-16
+   },
+   {
+    "name": "dphibo",
+    "raw": "'-0.25737*sg13g2_lv_nmos_dphibo'",
+    "kind": "num",
+    "ads": "-0.255182355",
+    "value": -0.255182355
+   },
+   {
+    "name": "dphibl",
+    "raw": "'0.24027*sg13g2_lv_nmos_dphibl'",
+    "kind": "num",
+    "ads": "0.23289371100000003",
+    "value": 0.23289371100000003
+   },
+   {
+    "name": "dphiblexp",
+    "raw": "0.068979",
+    "kind": "num",
+    "ads": "0.068979",
+    "value": 0.068979
+   },
+   {
+    "name": "dphibw",
+    "raw": "'0.0168*sg13g2_lv_nmos_dphibw'",
+    "kind": "num",
+    "ads": "0.01637832",
+    "value": 0.01637832
+   },
+   {
+    "name": "dphiblw",
+    "raw": "'-0.0036959*sg13g2_lv_nmos_dphiblw'",
+    "kind": "num",
+    "ads": "-0.00360498086",
+    "value": -0.00360498086
+   },
+   {
+    "name": "delvtaco",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "delvtacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "npo",
+    "raw": "4.6457e+26",
+    "kind": "num",
+    "ads": "4.6457e+26",
+    "value": 4.6457e+26
+   },
+   {
+    "name": "npl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "toxovo",
+    "raw": "'2.2404e-09*sg13g2_lv_nmos_toxovo'",
+    "kind": "num",
+    "ads": "2.2404e-09",
+    "value": 2.2404e-09
+   },
+   {
+    "name": "toxovdo",
+    "raw": "2e-09",
+    "kind": "num",
+    "ads": "2e-09",
+    "value": 2e-09
+   },
+   {
+    "name": "lov",
+    "raw": "'2.9423e-08 -((1-pre_layout)*9e-09 )'",
+    "kind": "expr",
+    "ads": "(2.9423e-08-((1-pre_layout)*9e-09))",
+    "value": null
+   },
+   {
+    "name": "lovd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "novo",
+    "raw": "3.5714e+25",
+    "kind": "num",
+    "ads": "3.5714e+25",
+    "value": 3.5714e+25
+   },
+   {
+    "name": "novdo",
+    "raw": "5e+25",
+    "kind": "num",
+    "ads": "5e+25",
+    "value": 5e+25
+   },
+   {
+    "name": "cto",
+    "raw": "0.054556",
+    "kind": "num",
+    "ads": "0.054556",
+    "value": 0.054556
+   },
+   {
+    "name": "ctl",
+    "raw": "'0.015058*sg13g2_lv_nmos_ctl'",
+    "kind": "num",
+    "ads": "0.018190064",
+    "value": 0.018190064
+   },
+   {
+    "name": "ctlexp",
+    "raw": "0.85719",
+    "kind": "num",
+    "ads": "0.85719",
+    "value": 0.85719
+   },
+   {
+    "name": "ctw",
+    "raw": "-0.096878",
+    "kind": "num",
+    "ads": "-0.096878",
+    "value": -0.096878
+   },
+   {
+    "name": "ctlw",
+    "raw": "0.008767",
+    "kind": "num",
+    "ads": "0.008767",
+    "value": 0.008767
+   },
+   {
+    "name": "ctgo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stcto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "cfl",
+    "raw": "8.9001e-08",
+    "kind": "num",
+    "ads": "8.9001e-08",
+    "value": 8.9001e-08
+   },
+   {
+    "name": "cflexp",
+    "raw": "3.9688",
+    "kind": "num",
+    "ads": "3.9688",
+    "value": 3.9688
+   },
+   {
+    "name": "cfw",
+    "raw": "-0.17956",
+    "kind": "num",
+    "ads": "-0.17956",
+    "value": -0.17956
+   },
+   {
+    "name": "cfbo",
+    "raw": "0.6952",
+    "kind": "num",
+    "ads": "0.6952",
+    "value": 0.6952
+   },
+   {
+    "name": "cfdo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "pscew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscedo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "uo",
+    "raw": "0.045582",
+    "kind": "num",
+    "ads": "0.045582",
+    "value": 0.045582
+   },
+   {
+    "name": "fbet1",
+    "raw": "12.168",
+    "kind": "num",
+    "ads": "12.168",
+    "value": 12.168
+   },
+   {
+    "name": "fbet1w",
+    "raw": "0.38931",
+    "kind": "num",
+    "ads": "0.38931",
+    "value": 0.38931
+   },
+   {
+    "name": "lp1",
+    "raw": "5.1674e-09",
+    "kind": "num",
+    "ads": "5.1674e-09",
+    "value": 5.1674e-09
+   },
+   {
+    "name": "lp1w",
+    "raw": "-0.1544",
+    "kind": "num",
+    "ads": "-0.1544",
+    "value": -0.1544
+   },
+   {
+    "name": "fbet2",
+    "raw": "-2.302",
+    "kind": "num",
+    "ads": "-2.302",
+    "value": -2.302
+   },
+   {
+    "name": "lp2",
+    "raw": "1.9441e-08",
+    "kind": "num",
+    "ads": "1.9441e-08",
+    "value": 1.9441e-08
+   },
+   {
+    "name": "betw1",
+    "raw": "-0.020925",
+    "kind": "num",
+    "ads": "-0.020925",
+    "value": -0.020925
+   },
+   {
+    "name": "betw2",
+    "raw": "0.0087681",
+    "kind": "num",
+    "ads": "0.0087681",
+    "value": 0.0087681
+   },
+   {
+    "name": "wbet",
+    "raw": "5.9171e-08",
+    "kind": "num",
+    "ads": "5.9171e-08",
+    "value": 5.9171e-08
+   },
+   {
+    "name": "stbeto",
+    "raw": "2.4165",
+    "kind": "num",
+    "ads": "2.4165",
+    "value": 2.4165
+   },
+   {
+    "name": "stbetl",
+    "raw": "-0.036997",
+    "kind": "num",
+    "ads": "-0.036997",
+    "value": -0.036997
+   },
+   {
+    "name": "stbetw",
+    "raw": "0.0046613",
+    "kind": "num",
+    "ads": "0.0046613",
+    "value": 0.0046613
+   },
+   {
+    "name": "stbetlw",
+    "raw": "0.0062828",
+    "kind": "num",
+    "ads": "0.0062828",
+    "value": 0.0062828
+   },
+   {
+    "name": "mueo",
+    "raw": "0.77874",
+    "kind": "num",
+    "ads": "0.77874",
+    "value": 0.77874
+   },
+   {
+    "name": "muew",
+    "raw": "'0.030943*sg13g2_lv_nmos_muew '",
+    "kind": "num",
+    "ads": "0.026301549999999996",
+    "value": 0.026301549999999996
+   },
+   {
+    "name": "stmueo",
+    "raw": "0.98971",
+    "kind": "num",
+    "ads": "0.98971",
+    "value": 0.98971
+   },
+   {
+    "name": "themuo",
+    "raw": "'2.0546*sg13g2_lv_nmos_themuo'",
+    "kind": "num",
+    "ads": "1.7992132200000002",
+    "value": 1.7992132200000002
+   },
+   {
+    "name": "stthemuo",
+    "raw": "4.441e-15",
+    "kind": "num",
+    "ads": "4.441e-15",
+    "value": 4.441e-15
+   },
+   {
+    "name": "cso",
+    "raw": "0.3164",
+    "kind": "num",
+    "ads": "0.3164",
+    "value": 0.3164
+   },
+   {
+    "name": "csl",
+    "raw": "0.12341",
+    "kind": "num",
+    "ads": "0.12341",
+    "value": 0.12341
+   },
+   {
+    "name": "cslexp",
+    "raw": "1.1398",
+    "kind": "num",
+    "ads": "1.1398",
+    "value": 1.1398
+   },
+   {
+    "name": "csw",
+    "raw": "0.19805",
+    "kind": "num",
+    "ads": "0.19805",
+    "value": 0.19805
+   },
+   {
+    "name": "cslw",
+    "raw": "-0.00044184",
+    "kind": "num",
+    "ads": "-0.00044184",
+    "value": -0.00044184
+   },
+   {
+    "name": "stcso",
+    "raw": "2.9406",
+    "kind": "num",
+    "ads": "2.9406",
+    "value": 2.9406
+   },
+   {
+    "name": "thecso",
+    "raw": "1.1822",
+    "kind": "num",
+    "ads": "1.1822",
+    "value": 1.1822
+   },
+   {
+    "name": "stthecso",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "xcoro",
+    "raw": "0.053934",
+    "kind": "num",
+    "ads": "0.053934",
+    "value": 0.053934
+   },
+   {
+    "name": "xcorl",
+    "raw": "-0.11292",
+    "kind": "num",
+    "ads": "-0.11292",
+    "value": -0.11292
+   },
+   {
+    "name": "xcorw",
+    "raw": "-0.10913",
+    "kind": "num",
+    "ads": "-0.10913",
+    "value": -0.10913
+   },
+   {
+    "name": "xcorlw",
+    "raw": "-0.014959",
+    "kind": "num",
+    "ads": "-0.014959",
+    "value": -0.014959
+   },
+   {
+    "name": "stxcoro",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "fetao",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "rsw1",
+    "raw": "'130.0*sg13g2_lv_nmos_rsw1'",
+    "kind": "num",
+    "ads": "93.6",
+    "value": 93.6
+   },
+   {
+    "name": "rsw2",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "strso",
+    "raw": "-0.49693",
+    "kind": "num",
+    "ads": "-0.49693",
+    "value": -0.49693
+   },
+   {
+    "name": "rsbo",
+    "raw": "-0.099725",
+    "kind": "num",
+    "ads": "-0.099725",
+    "value": -0.099725
+   },
+   {
+    "name": "rsgo",
+    "raw": "0.074518",
+    "kind": "num",
+    "ads": "0.074518",
+    "value": 0.074518
+   },
+   {
+    "name": "thesato",
+    "raw": "0.39843",
+    "kind": "num",
+    "ads": "0.39843",
+    "value": 0.39843
+   },
+   {
+    "name": "thesatl",
+    "raw": "'0.43388*sg13g2_lv_nmos_thesatl'",
+    "kind": "num",
+    "ads": "0.3405958",
+    "value": 0.3405958
+   },
+   {
+    "name": "thesatlexp",
+    "raw": "1.0316",
+    "kind": "num",
+    "ads": "1.0316",
+    "value": 1.0316
+   },
+   {
+    "name": "thesatw",
+    "raw": "'0.12825*sg13g2_lv_nmos_thesatw'",
+    "kind": "num",
+    "ads": "0.19237500000000002",
+    "value": 0.19237500000000002
+   },
+   {
+    "name": "thesatlw",
+    "raw": "'-0.0044*sg13g2_lv_nmos_thesatlw'",
+    "kind": "num",
+    "ads": "-0.0026958800000000003",
+    "value": -0.0026958800000000003
+   },
+   {
+    "name": "stthesato",
+    "raw": "2.7784",
+    "kind": "num",
+    "ads": "2.7784",
+    "value": 2.7784
+   },
+   {
+    "name": "stthesatl",
+    "raw": "-0.091893",
+    "kind": "num",
+    "ads": "-0.091893",
+    "value": -0.091893
+   },
+   {
+    "name": "stthesatw",
+    "raw": "-0.065908",
+    "kind": "num",
+    "ads": "-0.065908",
+    "value": -0.065908
+   },
+   {
+    "name": "stthesatlw",
+    "raw": "0.01292",
+    "kind": "num",
+    "ads": "0.01292",
+    "value": 0.01292
+   },
+   {
+    "name": "thesatbo",
+    "raw": "0.08213",
+    "kind": "num",
+    "ads": "0.08213",
+    "value": 0.08213
+   },
+   {
+    "name": "thesatgo",
+    "raw": "0.1146",
+    "kind": "num",
+    "ads": "0.1146",
+    "value": 0.1146
+   },
+   {
+    "name": "axo",
+    "raw": "13.547",
+    "kind": "num",
+    "ads": "13.547",
+    "value": 13.547
+   },
+   {
+    "name": "axl",
+    "raw": "1.0186",
+    "kind": "num",
+    "ads": "1.0186",
+    "value": 1.0186
+   },
+   {
+    "name": "alpl",
+    "raw": "0.0088345",
+    "kind": "num",
+    "ads": "0.0088345",
+    "value": 0.0088345
+   },
+   {
+    "name": "alplexp",
+    "raw": "0.68143",
+    "kind": "num",
+    "ads": "0.68143",
+    "value": 0.68143
+   },
+   {
+    "name": "alpw",
+    "raw": "1.0825",
+    "kind": "num",
+    "ads": "1.0825",
+    "value": 1.0825
+   },
+   {
+    "name": "alp1l1",
+    "raw": "0.021138",
+    "kind": "num",
+    "ads": "0.021138",
+    "value": 0.021138
+   },
+   {
+    "name": "alp1lexp",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "alp1l2",
+    "raw": "0.04044",
+    "kind": "num",
+    "ads": "0.04044",
+    "value": 0.04044
+   },
+   {
+    "name": "alp1w",
+    "raw": "-0.077622",
+    "kind": "num",
+    "ads": "-0.077622",
+    "value": -0.077622
+   },
+   {
+    "name": "alp2l1",
+    "raw": "2.6817",
+    "kind": "num",
+    "ads": "2.6817",
+    "value": 2.6817
+   },
+   {
+    "name": "alp2lexp",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "alp2l2",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "alp2w",
+    "raw": "-0.13012",
+    "kind": "num",
+    "ads": "-0.13012",
+    "value": -0.13012
+   },
+   {
+    "name": "vpo",
+    "raw": "0.32224",
+    "kind": "num",
+    "ads": "0.32224",
+    "value": 0.32224
+   },
+   {
+    "name": "a1o",
+    "raw": "6.239",
+    "kind": "num",
+    "ads": "6.239",
+    "value": 6.239
+   },
+   {
+    "name": "a1l",
+    "raw": "0.052176",
+    "kind": "num",
+    "ads": "0.052176",
+    "value": 0.052176
+   },
+   {
+    "name": "a1w",
+    "raw": "-0.052179",
+    "kind": "num",
+    "ads": "-0.052179",
+    "value": -0.052179
+   },
+   {
+    "name": "a2o",
+    "raw": "17.75",
+    "kind": "num",
+    "ads": "17.75",
+    "value": 17.75
+   },
+   {
+    "name": "sta2o",
+    "raw": "0.068723",
+    "kind": "num",
+    "ads": "0.068723",
+    "value": 0.068723
+   },
+   {
+    "name": "a3o",
+    "raw": "0.708",
+    "kind": "num",
+    "ads": "0.708",
+    "value": 0.708
+   },
+   {
+    "name": "a3l",
+    "raw": "-0.045201",
+    "kind": "num",
+    "ads": "-0.045201",
+    "value": -0.045201
+   },
+   {
+    "name": "a3w",
+    "raw": "-0.041992",
+    "kind": "num",
+    "ads": "-0.041992",
+    "value": -0.041992
+   },
+   {
+    "name": "a4o",
+    "raw": "0.04649",
+    "kind": "num",
+    "ads": "0.04649",
+    "value": 0.04649
+   },
+   {
+    "name": "a4l",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "a4w",
+    "raw": "1.581e-16",
+    "kind": "num",
+    "ads": "1.581e-16",
+    "value": 1.581e-16
+   },
+   {
+    "name": "gcoo",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "iginvlw",
+    "raw": "'121290.0 *(1+2.4761e-07 /l)*(1+-2.1167e-08 /w)'",
+    "kind": "expr",
+    "ads": "(121290.0*(1+2.4761e-07/l)*(1-2.1167e-08/w))",
+    "value": null
+   },
+   {
+    "name": "igovw",
+    "raw": "3026.8",
+    "kind": "num",
+    "ads": "3026.8",
+    "value": 3026.8
+   },
+   {
+    "name": "igovdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stigo",
+    "raw": "2.9949",
+    "kind": "num",
+    "ads": "2.9949",
+    "value": 2.9949
+   },
+   {
+    "name": "gc2o",
+    "raw": "0.8413",
+    "kind": "num",
+    "ads": "0.8413",
+    "value": 0.8413
+   },
+   {
+    "name": "gc3o",
+    "raw": "-0.4698",
+    "kind": "num",
+    "ads": "-0.4698",
+    "value": -0.4698
+   },
+   {
+    "name": "chibo",
+    "raw": "3.1",
+    "kind": "num",
+    "ads": "3.1",
+    "value": 3.1
+   },
+   {
+    "name": "agidlw",
+    "raw": "0.001262",
+    "kind": "num",
+    "ads": "0.001262",
+    "value": 0.001262
+   },
+   {
+    "name": "agidldw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "bgidlo",
+    "raw": "19.92",
+    "kind": "num",
+    "ads": "19.92",
+    "value": 19.92
+   },
+   {
+    "name": "bgidldo",
+    "raw": "41.0",
+    "kind": "num",
+    "ads": "41.0",
+    "value": 41.0
+   },
+   {
+    "name": "stbgidlo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgidlo",
+    "raw": "0.06641",
+    "kind": "num",
+    "ads": "0.06641",
+    "value": 0.06641
+   },
+   {
+    "name": "cgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgbovl",
+    "raw": "4.4409e-28",
+    "kind": "num",
+    "ads": "4.4409e-28",
+    "value": 4.4409e-28
+   },
+   {
+    "name": "cfrdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fnto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fntexcl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nfalw",
+    "raw": "7.616e+25",
+    "kind": "num",
+    "ads": "7.616e+25",
+    "value": 7.616e+25
+   },
+   {
+    "name": "nfblw",
+    "raw": "1026000000.0",
+    "kind": "num",
+    "ads": "1026000000.0",
+    "value": 1026000000.0
+   },
+   {
+    "name": "nfclw",
+    "raw": "-5e-08",
+    "kind": "num",
+    "ads": "-5e-08",
+    "value": -5e-08
+   },
+   {
+    "name": "efo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lintnoi",
+    "raw": "-3.7e-08",
+    "kind": "num",
+    "ads": "-3.7e-08",
+    "value": -3.7e-08
+   },
+   {
+    "name": "alpnoi",
+    "raw": "1.869",
+    "kind": "num",
+    "ads": "1.869",
+    "value": 1.869
+   },
+   {
+    "name": "wedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "wedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vfbedgeo",
+    "raw": "-1.0",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "stvfbedgeo",
+    "raw": "0.0005",
+    "kind": "num",
+    "ads": "0.0005",
+    "value": 0.0005
+   },
+   {
+    "name": "stvfbedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "dphibedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgeo",
+    "raw": "5e+23",
+    "kind": "num",
+    "ads": "5e+23",
+    "value": 5e+23
+   },
+   {
+    "name": "nsubedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nsubedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fbetedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lpedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "betedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "stbetedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "psceedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscededgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "cfedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfdedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfbedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fntedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nfaedgelw",
+    "raw": "8e+22",
+    "kind": "num",
+    "ads": "8e+22",
+    "value": 8e+22
+   },
+   {
+    "name": "nfbedgelw",
+    "raw": "30000000.0",
+    "kind": "num",
+    "ads": "30000000.0",
+    "value": 30000000.0
+   },
+   {
+    "name": "nfcedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "efedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "saref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "sbref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "wlod",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvsat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "tkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stetao",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lodetao",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "scref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "web",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wec",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "trj",
+    "raw": "21.0",
+    "kind": "num",
+    "ads": "21.0",
+    "value": 21.0
+   },
+   {
+    "name": "swjunexp",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "imax",
+    "raw": "0.0015358",
+    "kind": "num",
+    "ads": "0.0015358",
+    "value": 0.0015358
+   },
+   {
+    "name": "frev",
+    "raw": "1000.0",
+    "kind": "num",
+    "ads": "1000.0",
+    "value": 1000.0
+   },
+   {
+    "name": "cjorbot",
+    "raw": "'0.00097636*sg13g2_lv_nmos_cjorbot'",
+    "kind": "num",
+    "ads": "0.00097636",
+    "value": 0.00097636
+   },
+   {
+    "name": "cjorsti",
+    "raw": "'2.5279e-11*sg13g2_lv_nmos_cjorsti'",
+    "kind": "num",
+    "ads": "2.5279e-11",
+    "value": 2.5279e-11
+   },
+   {
+    "name": "cjorgat",
+    "raw": "'3e-11*sg13g2_lv_nmos_cjorgat'",
+    "kind": "num",
+    "ads": "3e-11",
+    "value": 3e-11
+   },
+   {
+    "name": "vbirbot",
+    "raw": "0.70829",
+    "kind": "num",
+    "ads": "0.70829",
+    "value": 0.70829
+   },
+   {
+    "name": "vbirsti",
+    "raw": "0.79368",
+    "kind": "num",
+    "ads": "0.79368",
+    "value": 0.79368
+   },
+   {
+    "name": "vbirgat",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "pbot",
+    "raw": "0.31309",
+    "kind": "num",
+    "ads": "0.31309",
+    "value": 0.31309
+   },
+   {
+    "name": "psti",
+    "raw": "0.27362",
+    "kind": "num",
+    "ads": "0.27362",
+    "value": 0.27362
+   },
+   {
+    "name": "pgat",
+    "raw": "0.5424",
+    "kind": "num",
+    "ads": "0.5424",
+    "value": 0.5424
+   },
+   {
+    "name": "cjorbotd",
+    "raw": "0.001",
+    "kind": "num",
+    "ads": "0.001",
+    "value": 0.001
+   },
+   {
+    "name": "cjorstid",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "cjorgatd",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "vbirbotd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirstid",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirgatd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "pbotd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pstid",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pgatd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "phigbot",
+    "raw": "1.1136",
+    "kind": "num",
+    "ads": "1.1136",
+    "value": 1.1136
+   },
+   {
+    "name": "phigsti",
+    "raw": "1.3844",
+    "kind": "num",
+    "ads": "1.3844",
+    "value": 1.3844
+   },
+   {
+    "name": "phiggat",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "idsatrbot",
+    "raw": "6.3087e-08",
+    "kind": "num",
+    "ads": "6.3087e-08",
+    "value": 6.3087e-08
+   },
+   {
+    "name": "idsatrsti",
+    "raw": "1.9278e-15",
+    "kind": "num",
+    "ads": "1.9278e-15",
+    "value": 1.9278e-15
+   },
+   {
+    "name": "idsatrgat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "csrhbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgat",
+    "raw": "6.682e-06",
+    "kind": "num",
+    "ads": "6.682e-06",
+    "value": 6.682e-06
+   },
+   {
+    "name": "xjunsti",
+    "raw": "1.5783e-07",
+    "kind": "num",
+    "ads": "1.5783e-07",
+    "value": 1.5783e-07
+   },
+   {
+    "name": "xjungat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "phigbotd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phigstid",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phiggatd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "idsatrbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "idsatrstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "idsatrgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "csrhbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunstid",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "xjungatd",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "ctatbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbot",
+    "raw": "5.204",
+    "kind": "num",
+    "ads": "5.204",
+    "value": 5.204
+   },
+   {
+    "name": "mefftatsti",
+    "raw": "3.364",
+    "kind": "num",
+    "ads": "3.364",
+    "value": 3.364
+   },
+   {
+    "name": "mefftatgat",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "ctatbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbotd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatstid",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatgatd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "cbbtbot",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtsti",
+    "raw": "1e-21",
+    "kind": "num",
+    "ads": "1e-21",
+    "value": 1e-21
+   },
+   {
+    "name": "cbbtgat",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbot",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrsti",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgat",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbot",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtsti",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgat",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "cbbtbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "cbbtgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbotd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrstid",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgatd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbotd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtstid",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgatd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "vbrbot",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrsti",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgat",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbot",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrsti",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgat",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vbrbotd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrstid",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgatd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbotd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrstid",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgatd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vjunref",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunq",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "vjunrefd",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunqd",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "rint",
+    "raw": "1.3025e-11",
+    "kind": "num",
+    "ads": "1.3025e-11",
+    "value": 1.3025e-11
+   },
+   {
+    "name": "rvpoly",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dlsil",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rsh",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rshd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfrw",
+    "raw": "'2e-16 / ng'",
+    "kind": "expr",
+    "ads": "(2e-16/ng)",
+    "value": null
+   },
+   {
+    "name": "swsoa",
+    "raw": "'SWSOA'",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vgs_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vgd_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vgb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vds_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vdb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vsb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   }
+  ]
+ },
+ "sg13_hv_nmos": {
+  "card": "sg13g2_hv_nmos_psp",
+  "type": 1,
+  "params": [
+   {
+    "name": "type",
+    "raw": "+1",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "level",
+    "raw": "103.60",
+    "kind": "num",
+    "ads": "103.6",
+    "value": 103.6
+   },
+   {
+    "name": "tr",
+    "raw": "27.0",
+    "kind": "num",
+    "ads": "27.0",
+    "value": 27.0
+   },
+   {
+    "name": "dta",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swigate",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swimpact",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swgidl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swjuncap",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "swjunasym",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swnud",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swdelvtac",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swign",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "qmc",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lvaro",
+    "raw": "3.499e-08",
+    "kind": "num",
+    "ads": "3.499e-08",
+    "value": 3.499e-08
+   },
+   {
+    "name": "lvarl",
+    "raw": "-0.09125",
+    "kind": "num",
+    "ads": "-0.09125",
+    "value": -0.09125
+   },
+   {
+    "name": "lvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lap",
+    "raw": "6.3866e-08",
+    "kind": "num",
+    "ads": "6.3866e-08",
+    "value": 6.3866e-08
+   },
+   {
+    "name": "wvaro",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wot",
+    "raw": "3e-08",
+    "kind": "num",
+    "ads": "3e-08",
+    "value": 3e-08
+   },
+   {
+    "name": "dlq",
+    "raw": "'5.2202e-08 -((1-pre_layout)*0.0 )'",
+    "kind": "expr",
+    "ads": "(5.2202e-08-((1-pre_layout)*0.0))",
+    "value": null
+   },
+   {
+    "name": "dwq",
+    "raw": "3e-08",
+    "kind": "num",
+    "ads": "3e-08",
+    "value": 3e-08
+   },
+   {
+    "name": "vfbo",
+    "raw": "'-0.89839*sg13g2_hv_nmos_vfbo'",
+    "kind": "num",
+    "ads": "-0.89839",
+    "value": -0.89839
+   },
+   {
+    "name": "vfbl",
+    "raw": "0.15096",
+    "kind": "num",
+    "ads": "0.15096",
+    "value": 0.15096
+   },
+   {
+    "name": "vfbw",
+    "raw": "0.0017033",
+    "kind": "num",
+    "ads": "0.0017033",
+    "value": 0.0017033
+   },
+   {
+    "name": "vfblw",
+    "raw": "0.019398",
+    "kind": "num",
+    "ads": "0.019398",
+    "value": 0.019398
+   },
+   {
+    "name": "stvfbo",
+    "raw": "0.0008739",
+    "kind": "num",
+    "ads": "0.0008739",
+    "value": 0.0008739
+   },
+   {
+    "name": "stvfbl",
+    "raw": "0.00014864",
+    "kind": "num",
+    "ads": "0.00014864",
+    "value": 0.00014864
+   },
+   {
+    "name": "stvfbw",
+    "raw": "-4.6174e-05",
+    "kind": "num",
+    "ads": "-4.6174e-05",
+    "value": -4.6174e-05
+   },
+   {
+    "name": "stvfblw",
+    "raw": "-2.445e-06",
+    "kind": "num",
+    "ads": "-2.445e-06",
+    "value": -2.445e-06
+   },
+   {
+    "name": "st2vfbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "toxo",
+    "raw": "'7.4256e-09*sg13g2_hv_nmos_toxo'",
+    "kind": "num",
+    "ads": "7.4256e-09",
+    "value": 7.4256e-09
+   },
+   {
+    "name": "epsroxo",
+    "raw": "3.9",
+    "kind": "num",
+    "ads": "3.9",
+    "value": 3.9
+   },
+   {
+    "name": "nsubo",
+    "raw": "1.8552e+23",
+    "kind": "num",
+    "ads": "1.8552e+23",
+    "value": 1.8552e+23
+   },
+   {
+    "name": "nsubw",
+    "raw": "-0.0050198",
+    "kind": "num",
+    "ads": "-0.0050198",
+    "value": -0.0050198
+   },
+   {
+    "name": "wseg",
+    "raw": "1.098e-10",
+    "kind": "num",
+    "ads": "1.098e-10",
+    "value": 1.098e-10
+   },
+   {
+    "name": "npck",
+    "raw": "3.178e+23",
+    "kind": "num",
+    "ads": "3.178e+23",
+    "value": 3.178e+23
+   },
+   {
+    "name": "npckw",
+    "raw": "-2.7604",
+    "kind": "num",
+    "ads": "-2.7604",
+    "value": -2.7604
+   },
+   {
+    "name": "wsegp",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "lpck",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "lpckw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fol1",
+    "raw": "0.21033",
+    "kind": "num",
+    "ads": "0.21033",
+    "value": 0.21033
+   },
+   {
+    "name": "fol2",
+    "raw": "0.0026472",
+    "kind": "num",
+    "ads": "0.0026472",
+    "value": 0.0026472
+   },
+   {
+    "name": "facneffaco",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "facneffacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vsbnudo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dvsbnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vnsubo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nslpo",
+    "raw": "0.05",
+    "kind": "num",
+    "ads": "0.05",
+    "value": 0.05
+   },
+   {
+    "name": "dnsubo",
+    "raw": "0.025686",
+    "kind": "num",
+    "ads": "0.025686",
+    "value": 0.025686
+   },
+   {
+    "name": "dphibo",
+    "raw": "'-0.042228*sg13g2_hv_nmos_dphibo'",
+    "kind": "num",
+    "ads": "-0.060757646400000004",
+    "value": -0.060757646400000004
+   },
+   {
+    "name": "dphibl",
+    "raw": "'-0.0035715*sg13g2_hv_nmos_dphibl'",
+    "kind": "num",
+    "ads": "-0.00546403785",
+    "value": -0.00546403785
+   },
+   {
+    "name": "dphiblexp",
+    "raw": "2.3956",
+    "kind": "num",
+    "ads": "2.3956",
+    "value": 2.3956
+   },
+   {
+    "name": "dphibw",
+    "raw": "'0.014614*sg13g2_hv_nmos_dphibw'",
+    "kind": "num",
+    "ads": "0.014614",
+    "value": 0.014614
+   },
+   {
+    "name": "dphiblw",
+    "raw": "'-0.02006*sg13g2_hv_nmos_dphiblw'",
+    "kind": "num",
+    "ads": "-0.017476272",
+    "value": -0.017476272
+   },
+   {
+    "name": "delvtaco",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "delvtacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "npo",
+    "raw": "3.897e+26",
+    "kind": "num",
+    "ads": "3.897e+26",
+    "value": 3.897e+26
+   },
+   {
+    "name": "npl",
+    "raw": "-0.1215",
+    "kind": "num",
+    "ads": "-0.1215",
+    "value": -0.1215
+   },
+   {
+    "name": "toxovo",
+    "raw": "'7.4256e-09*sg13g2_hv_nmos_toxovo'",
+    "kind": "num",
+    "ads": "7.4256e-09",
+    "value": 7.4256e-09
+   },
+   {
+    "name": "toxovdo",
+    "raw": "2e-09",
+    "kind": "num",
+    "ads": "2e-09",
+    "value": 2e-09
+   },
+   {
+    "name": "lov",
+    "raw": "'6.3866e-08 -((1-pre_layout)*1e-08 )'",
+    "kind": "expr",
+    "ads": "(6.3866e-08-((1-pre_layout)*1e-08))",
+    "value": null
+   },
+   {
+    "name": "lovd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "novo",
+    "raw": "5.5814e+24",
+    "kind": "num",
+    "ads": "5.5814e+24",
+    "value": 5.5814e+24
+   },
+   {
+    "name": "novdo",
+    "raw": "5e+25",
+    "kind": "num",
+    "ads": "5e+25",
+    "value": 5e+25
+   },
+   {
+    "name": "cto",
+    "raw": "-0.061658",
+    "kind": "num",
+    "ads": "-0.061658",
+    "value": -0.061658
+   },
+   {
+    "name": "ctl",
+    "raw": "'0.025*sg13g2_hv_nmos_ctl'",
+    "kind": "num",
+    "ads": "0.025",
+    "value": 0.025
+   },
+   {
+    "name": "ctlexp",
+    "raw": "1.6063",
+    "kind": "num",
+    "ads": "1.6063",
+    "value": 1.6063
+   },
+   {
+    "name": "ctw",
+    "raw": "-0.044911",
+    "kind": "num",
+    "ads": "-0.044911",
+    "value": -0.044911
+   },
+   {
+    "name": "ctlw",
+    "raw": "-0.0077386",
+    "kind": "num",
+    "ads": "-0.0077386",
+    "value": -0.0077386
+   },
+   {
+    "name": "ctgo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stcto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "cfl",
+    "raw": "0.0048288",
+    "kind": "num",
+    "ads": "0.0048288",
+    "value": 0.0048288
+   },
+   {
+    "name": "cflexp",
+    "raw": "1.3328",
+    "kind": "num",
+    "ads": "1.3328",
+    "value": 1.3328
+   },
+   {
+    "name": "cfw",
+    "raw": "0.037319",
+    "kind": "num",
+    "ads": "0.037319",
+    "value": 0.037319
+   },
+   {
+    "name": "cfbo",
+    "raw": "0.26069",
+    "kind": "num",
+    "ads": "0.26069",
+    "value": 0.26069
+   },
+   {
+    "name": "cfdo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "pscew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscedo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "uo",
+    "raw": "0.046687",
+    "kind": "num",
+    "ads": "0.046687",
+    "value": 0.046687
+   },
+   {
+    "name": "fbet1",
+    "raw": "-0.35712",
+    "kind": "num",
+    "ads": "-0.35712",
+    "value": -0.35712
+   },
+   {
+    "name": "fbet1w",
+    "raw": "-0.14995",
+    "kind": "num",
+    "ads": "-0.14995",
+    "value": -0.14995
+   },
+   {
+    "name": "lp1",
+    "raw": "4.5615e-08",
+    "kind": "num",
+    "ads": "4.5615e-08",
+    "value": 4.5615e-08
+   },
+   {
+    "name": "lp1w",
+    "raw": "0.4189",
+    "kind": "num",
+    "ads": "0.4189",
+    "value": 0.4189
+   },
+   {
+    "name": "fbet2",
+    "raw": "-1.0245",
+    "kind": "num",
+    "ads": "-1.0245",
+    "value": -1.0245
+   },
+   {
+    "name": "lp2",
+    "raw": "9.42e-09",
+    "kind": "num",
+    "ads": "9.42e-09",
+    "value": 9.42e-09
+   },
+   {
+    "name": "betw1",
+    "raw": "0.6567",
+    "kind": "num",
+    "ads": "0.6567",
+    "value": 0.6567
+   },
+   {
+    "name": "betw2",
+    "raw": "-0.083639",
+    "kind": "num",
+    "ads": "-0.083639",
+    "value": -0.083639
+   },
+   {
+    "name": "wbet",
+    "raw": "1.0063e-10",
+    "kind": "num",
+    "ads": "1.0063e-10",
+    "value": 1.0063e-10
+   },
+   {
+    "name": "stbeto",
+    "raw": "1.6942",
+    "kind": "num",
+    "ads": "1.6942",
+    "value": 1.6942
+   },
+   {
+    "name": "stbetl",
+    "raw": "-0.0065587",
+    "kind": "num",
+    "ads": "-0.0065587",
+    "value": -0.0065587
+   },
+   {
+    "name": "stbetw",
+    "raw": "-0.060053",
+    "kind": "num",
+    "ads": "-0.060053",
+    "value": -0.060053
+   },
+   {
+    "name": "stbetlw",
+    "raw": "0.00036994",
+    "kind": "num",
+    "ads": "0.00036994",
+    "value": 0.00036994
+   },
+   {
+    "name": "mueo",
+    "raw": "'0.85058*sg13g2_hv_nmos_mueo'",
+    "kind": "num",
+    "ads": "0.9169252400000001",
+    "value": 0.9169252400000001
+   },
+   {
+    "name": "muew",
+    "raw": "-0.018226",
+    "kind": "num",
+    "ads": "-0.018226",
+    "value": -0.018226
+   },
+   {
+    "name": "stmueo",
+    "raw": "0.34067",
+    "kind": "num",
+    "ads": "0.34067",
+    "value": 0.34067
+   },
+   {
+    "name": "themuo",
+    "raw": "2.5509",
+    "kind": "num",
+    "ads": "2.5509",
+    "value": 2.5509
+   },
+   {
+    "name": "stthemuo",
+    "raw": "0.63756",
+    "kind": "num",
+    "ads": "0.63756",
+    "value": 0.63756
+   },
+   {
+    "name": "cso",
+    "raw": "2.0494",
+    "kind": "num",
+    "ads": "2.0494",
+    "value": 2.0494
+   },
+   {
+    "name": "csl",
+    "raw": "-0.97261",
+    "kind": "num",
+    "ads": "-0.97261",
+    "value": -0.97261
+   },
+   {
+    "name": "cslexp",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "csw",
+    "raw": "0.044205",
+    "kind": "num",
+    "ads": "0.044205",
+    "value": 0.044205
+   },
+   {
+    "name": "cslw",
+    "raw": "-1.0021",
+    "kind": "num",
+    "ads": "-1.0021",
+    "value": -1.0021
+   },
+   {
+    "name": "stcso",
+    "raw": "2.5545",
+    "kind": "num",
+    "ads": "2.5545",
+    "value": 2.5545
+   },
+   {
+    "name": "thecso",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "stthecso",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "xcoro",
+    "raw": "0.04872",
+    "kind": "num",
+    "ads": "0.04872",
+    "value": 0.04872
+   },
+   {
+    "name": "xcorl",
+    "raw": "-0.27137",
+    "kind": "num",
+    "ads": "-0.27137",
+    "value": -0.27137
+   },
+   {
+    "name": "xcorw",
+    "raw": "-0.1948",
+    "kind": "num",
+    "ads": "-0.1948",
+    "value": -0.1948
+   },
+   {
+    "name": "xcorlw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stxcoro",
+    "raw": "1.1327",
+    "kind": "num",
+    "ads": "1.1327",
+    "value": 1.1327
+   },
+   {
+    "name": "fetao",
+    "raw": "1.0706",
+    "kind": "num",
+    "ads": "1.0706",
+    "value": 1.0706
+   },
+   {
+    "name": "rsw1",
+    "raw": "'407.81*sg13g2_hv_nmos_rsw1'",
+    "kind": "num",
+    "ads": "321.59896599999996",
+    "value": 321.59896599999996
+   },
+   {
+    "name": "rsw2",
+    "raw": "-0.07",
+    "kind": "num",
+    "ads": "-0.07",
+    "value": -0.07
+   },
+   {
+    "name": "strso",
+    "raw": "-0.058157",
+    "kind": "num",
+    "ads": "-0.058157",
+    "value": -0.058157
+   },
+   {
+    "name": "rsbo",
+    "raw": "-0.0025425",
+    "kind": "num",
+    "ads": "-0.0025425",
+    "value": -0.0025425
+   },
+   {
+    "name": "rsgo",
+    "raw": "'0.10986*sg13g2_hv_nmos_rsgo'",
+    "kind": "num",
+    "ads": "0.10986",
+    "value": 0.10986
+   },
+   {
+    "name": "thesato",
+    "raw": "'0.1*sg13g2_hv_nmos_thesato'",
+    "kind": "num",
+    "ads": "0.1",
+    "value": 0.1
+   },
+   {
+    "name": "thesatl",
+    "raw": "'0.4314*sg13g2_hv_nmos_thesatl'",
+    "kind": "num",
+    "ads": "0.446499",
+    "value": 0.446499
+   },
+   {
+    "name": "thesatlexp",
+    "raw": "1.0973",
+    "kind": "num",
+    "ads": "1.0973",
+    "value": 1.0973
+   },
+   {
+    "name": "thesatw",
+    "raw": "'0.082797*sg13g2_hv_nmos_thesatw'",
+    "kind": "num",
+    "ads": "0.082797",
+    "value": 0.082797
+   },
+   {
+    "name": "thesatlw",
+    "raw": "'-0.020497*sg13g2_hv_nmos_thesatlw'",
+    "kind": "num",
+    "ads": "-0.032897685",
+    "value": -0.032897685
+   },
+   {
+    "name": "stthesato",
+    "raw": "0.48396",
+    "kind": "num",
+    "ads": "0.48396",
+    "value": 0.48396
+   },
+   {
+    "name": "stthesatl",
+    "raw": "0.50226",
+    "kind": "num",
+    "ads": "0.50226",
+    "value": 0.50226
+   },
+   {
+    "name": "stthesatw",
+    "raw": "0.049985",
+    "kind": "num",
+    "ads": "0.049985",
+    "value": 0.049985
+   },
+   {
+    "name": "stthesatlw",
+    "raw": "-0.059487",
+    "kind": "num",
+    "ads": "-0.059487",
+    "value": -0.059487
+   },
+   {
+    "name": "thesatbo",
+    "raw": "0.06",
+    "kind": "num",
+    "ads": "0.06",
+    "value": 0.06
+   },
+   {
+    "name": "thesatgo",
+    "raw": "0.050814",
+    "kind": "num",
+    "ads": "0.050814",
+    "value": 0.050814
+   },
+   {
+    "name": "axo",
+    "raw": "8.7694",
+    "kind": "num",
+    "ads": "8.7694",
+    "value": 8.7694
+   },
+   {
+    "name": "axl",
+    "raw": "2.3029",
+    "kind": "num",
+    "ads": "2.3029",
+    "value": 2.3029
+   },
+   {
+    "name": "alpl",
+    "raw": "0.0019702",
+    "kind": "num",
+    "ads": "0.0019702",
+    "value": 0.0019702
+   },
+   {
+    "name": "alplexp",
+    "raw": "1.4003",
+    "kind": "num",
+    "ads": "1.4003",
+    "value": 1.4003
+   },
+   {
+    "name": "alpw",
+    "raw": "1.1052",
+    "kind": "num",
+    "ads": "1.1052",
+    "value": 1.1052
+   },
+   {
+    "name": "alp1l1",
+    "raw": "0.007475",
+    "kind": "num",
+    "ads": "0.007475",
+    "value": 0.007475
+   },
+   {
+    "name": "alp1lexp",
+    "raw": "0.80983",
+    "kind": "num",
+    "ads": "0.80983",
+    "value": 0.80983
+   },
+   {
+    "name": "alp1l2",
+    "raw": "0.719",
+    "kind": "num",
+    "ads": "0.719",
+    "value": 0.719
+   },
+   {
+    "name": "alp1w",
+    "raw": "0.56703",
+    "kind": "num",
+    "ads": "0.56703",
+    "value": 0.56703
+   },
+   {
+    "name": "alp2l1",
+    "raw": "5.413e-07",
+    "kind": "num",
+    "ads": "5.413e-07",
+    "value": 5.413e-07
+   },
+   {
+    "name": "alp2lexp",
+    "raw": "0.2541",
+    "kind": "num",
+    "ads": "0.2541",
+    "value": 0.2541
+   },
+   {
+    "name": "alp2l2",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "alp2w",
+    "raw": "-10.0",
+    "kind": "num",
+    "ads": "-10.0",
+    "value": -10.0
+   },
+   {
+    "name": "vpo",
+    "raw": "0.06567",
+    "kind": "num",
+    "ads": "0.06567",
+    "value": 0.06567
+   },
+   {
+    "name": "a1o",
+    "raw": "4.7288",
+    "kind": "num",
+    "ads": "4.7288",
+    "value": 4.7288
+   },
+   {
+    "name": "a1l",
+    "raw": "0.052459",
+    "kind": "num",
+    "ads": "0.052459",
+    "value": 0.052459
+   },
+   {
+    "name": "a1w",
+    "raw": "0.024056",
+    "kind": "num",
+    "ads": "0.024056",
+    "value": 0.024056
+   },
+   {
+    "name": "a2o",
+    "raw": "22.013",
+    "kind": "num",
+    "ads": "22.013",
+    "value": 22.013
+   },
+   {
+    "name": "sta2o",
+    "raw": "0.018532",
+    "kind": "num",
+    "ads": "0.018532",
+    "value": 0.018532
+   },
+   {
+    "name": "a3o",
+    "raw": "1.2047",
+    "kind": "num",
+    "ads": "1.2047",
+    "value": 1.2047
+   },
+   {
+    "name": "a3l",
+    "raw": "-0.10308",
+    "kind": "num",
+    "ads": "-0.10308",
+    "value": -0.10308
+   },
+   {
+    "name": "a3w",
+    "raw": "0.0069117",
+    "kind": "num",
+    "ads": "0.0069117",
+    "value": 0.0069117
+   },
+   {
+    "name": "a4o",
+    "raw": "0.12894",
+    "kind": "num",
+    "ads": "0.12894",
+    "value": 0.12894
+   },
+   {
+    "name": "a4l",
+    "raw": "-0.05413",
+    "kind": "num",
+    "ads": "-0.05413",
+    "value": -0.05413
+   },
+   {
+    "name": "a4w",
+    "raw": "-0.06197",
+    "kind": "num",
+    "ads": "-0.06197",
+    "value": -0.06197
+   },
+   {
+    "name": "gcoo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "iginvlw",
+    "raw": "'0.0 *(1+0.0 /l)*(1+0.0 /w)'",
+    "kind": "expr",
+    "ads": "(0.0*(1+0.0/l)*(1+0.0/w))",
+    "value": null
+   },
+   {
+    "name": "igovw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "igovdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stigo",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "gc2o",
+    "raw": "0.375",
+    "kind": "num",
+    "ads": "0.375",
+    "value": 0.375
+   },
+   {
+    "name": "gc3o",
+    "raw": "0.063",
+    "kind": "num",
+    "ads": "0.063",
+    "value": 0.063
+   },
+   {
+    "name": "chibo",
+    "raw": "3.1",
+    "kind": "num",
+    "ads": "3.1",
+    "value": 3.1
+   },
+   {
+    "name": "agidlw",
+    "raw": "70.0",
+    "kind": "num",
+    "ads": "70.0",
+    "value": 70.0
+   },
+   {
+    "name": "agidldw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "bgidlo",
+    "raw": "13.0",
+    "kind": "num",
+    "ads": "13.0",
+    "value": 13.0
+   },
+   {
+    "name": "bgidldo",
+    "raw": "41.0",
+    "kind": "num",
+    "ads": "41.0",
+    "value": 41.0
+   },
+   {
+    "name": "stbgidlo",
+    "raw": "-0.001067",
+    "kind": "num",
+    "ads": "-0.001067",
+    "value": -0.001067
+   },
+   {
+    "name": "stbgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgidlo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgbovl",
+    "raw": "2.522e-16",
+    "kind": "num",
+    "ads": "2.522e-16",
+    "value": 2.522e-16
+   },
+   {
+    "name": "cfrdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fnto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fntexcl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nfalw",
+    "raw": "1.42e+25",
+    "kind": "num",
+    "ads": "1.42e+25",
+    "value": 1.42e+25
+   },
+   {
+    "name": "nfblw",
+    "raw": "574300000.0",
+    "kind": "num",
+    "ads": "574300000.0",
+    "value": 574300000.0
+   },
+   {
+    "name": "nfclw",
+    "raw": "-3.015e-08",
+    "kind": "num",
+    "ads": "-3.015e-08",
+    "value": -3.015e-08
+   },
+   {
+    "name": "efo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lintnoi",
+    "raw": "-3.158e-08",
+    "kind": "num",
+    "ads": "-3.158e-08",
+    "value": -3.158e-08
+   },
+   {
+    "name": "alpnoi",
+    "raw": "2.708",
+    "kind": "num",
+    "ads": "2.708",
+    "value": 2.708
+   },
+   {
+    "name": "wedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "wedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vfbedgeo",
+    "raw": "-1.0",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "stvfbedgeo",
+    "raw": "0.0005",
+    "kind": "num",
+    "ads": "0.0005",
+    "value": 0.0005
+   },
+   {
+    "name": "stvfbedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "dphibedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgeo",
+    "raw": "5e+23",
+    "kind": "num",
+    "ads": "5e+23",
+    "value": 5e+23
+   },
+   {
+    "name": "nsubedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nsubedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fbetedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lpedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "betedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "stbetedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "psceedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscededgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "cfedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfdedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfbedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fntedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nfaedgelw",
+    "raw": "8e+22",
+    "kind": "num",
+    "ads": "8e+22",
+    "value": 8e+22
+   },
+   {
+    "name": "nfbedgelw",
+    "raw": "30000000.0",
+    "kind": "num",
+    "ads": "30000000.0",
+    "value": 30000000.0
+   },
+   {
+    "name": "nfcedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "efedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "saref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "sbref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "wlod",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvsat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "tkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stetao",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lodetao",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "scref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "web",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wec",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "trj",
+    "raw": "21.0",
+    "kind": "num",
+    "ads": "21.0",
+    "value": 21.0
+   },
+   {
+    "name": "swjunexp",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "imax",
+    "raw": "0.0020128",
+    "kind": "num",
+    "ads": "0.0020128",
+    "value": 0.0020128
+   },
+   {
+    "name": "frev",
+    "raw": "1000.0",
+    "kind": "num",
+    "ads": "1000.0",
+    "value": 1000.0
+   },
+   {
+    "name": "cjorbot",
+    "raw": "'0.00085856*sg13g2_hv_nmos_cjorbot'",
+    "kind": "num",
+    "ads": "0.00085856",
+    "value": 0.00085856
+   },
+   {
+    "name": "cjorsti",
+    "raw": "'2.4557e-11*sg13g2_hv_nmos_cjorsti'",
+    "kind": "num",
+    "ads": "2.4557e-11",
+    "value": 2.4557e-11
+   },
+   {
+    "name": "cjorgat",
+    "raw": "'1.3846e-11*sg13g2_hv_nmos_cjorgat'",
+    "kind": "num",
+    "ads": "1.3846e-11",
+    "value": 1.3846e-11
+   },
+   {
+    "name": "vbirbot",
+    "raw": "0.74373",
+    "kind": "num",
+    "ads": "0.74373",
+    "value": 0.74373
+   },
+   {
+    "name": "vbirsti",
+    "raw": "1.597",
+    "kind": "num",
+    "ads": "1.597",
+    "value": 1.597
+   },
+   {
+    "name": "vbirgat",
+    "raw": "0.6629",
+    "kind": "num",
+    "ads": "0.6629",
+    "value": 0.6629
+   },
+   {
+    "name": "pbot",
+    "raw": "0.27424",
+    "kind": "num",
+    "ads": "0.27424",
+    "value": 0.27424
+   },
+   {
+    "name": "psti",
+    "raw": "0.16571",
+    "kind": "num",
+    "ads": "0.16571",
+    "value": 0.16571
+   },
+   {
+    "name": "pgat",
+    "raw": "0.1451",
+    "kind": "num",
+    "ads": "0.1451",
+    "value": 0.1451
+   },
+   {
+    "name": "cjorbotd",
+    "raw": "0.001",
+    "kind": "num",
+    "ads": "0.001",
+    "value": 0.001
+   },
+   {
+    "name": "cjorstid",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "cjorgatd",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "vbirbotd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirstid",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirgatd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "pbotd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pstid",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pgatd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "phigbot",
+    "raw": "1.1984",
+    "kind": "num",
+    "ads": "1.1984",
+    "value": 1.1984
+   },
+   {
+    "name": "phigsti",
+    "raw": "1.006",
+    "kind": "num",
+    "ads": "1.006",
+    "value": 1.006
+   },
+   {
+    "name": "phiggat",
+    "raw": "0.3",
+    "kind": "num",
+    "ads": "0.3",
+    "value": 0.3
+   },
+   {
+    "name": "idsatrbot",
+    "raw": "5.397e-08",
+    "kind": "num",
+    "ads": "5.397e-08",
+    "value": 5.397e-08
+   },
+   {
+    "name": "idsatrsti",
+    "raw": "4.0612e-15",
+    "kind": "num",
+    "ads": "4.0612e-15",
+    "value": 4.0612e-15
+   },
+   {
+    "name": "idsatrgat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "csrhbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunsti",
+    "raw": "1.61e-08",
+    "kind": "num",
+    "ads": "1.61e-08",
+    "value": 1.61e-08
+   },
+   {
+    "name": "xjungat",
+    "raw": "6.134e-07",
+    "kind": "num",
+    "ads": "6.134e-07",
+    "value": 6.134e-07
+   },
+   {
+    "name": "phigbotd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phigstid",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phiggatd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "idsatrbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "idsatrstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "idsatrgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "csrhbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunstid",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "xjungatd",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "ctatbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbot",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatsti",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatgat",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "ctatbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbotd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatstid",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatgatd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "cbbtbot",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtsti",
+    "raw": "1e-21",
+    "kind": "num",
+    "ads": "1e-21",
+    "value": 1e-21
+   },
+   {
+    "name": "cbbtgat",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbot",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrsti",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgat",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbot",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtsti",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgat",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "cbbtbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "cbbtgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbotd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrstid",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgatd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbotd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtstid",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgatd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "vbrbot",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrsti",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgat",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbot",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrsti",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgat",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vbrbotd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrstid",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgatd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbotd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrstid",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgatd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vjunref",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunq",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "vjunrefd",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunqd",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "rint",
+    "raw": "3.0856e-12",
+    "kind": "num",
+    "ads": "3.0856e-12",
+    "value": 3.0856e-12
+   },
+   {
+    "name": "rvpoly",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dlsil",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rsh",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rshd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfrw",
+    "raw": "'pre_layout * 1.2e-16/ng'",
+    "kind": "expr",
+    "ads": "(pre_layout*1.2e-16/ng)",
+    "value": null
+   },
+   {
+    "name": "rshg",
+    "raw": "'20.0'",
+    "kind": "num",
+    "ads": "20.0",
+    "value": 20.0
+   },
+   {
+    "name": "rgo",
+    "raw": "'35.0'",
+    "kind": "num",
+    "ads": "35.0",
+    "value": 35.0
+   },
+   {
+    "name": "rbulko",
+    "raw": "'0.002 * ng/w'",
+    "kind": "expr",
+    "ads": "(0.002*ng/w)",
+    "value": null
+   },
+   {
+    "name": "rwello",
+    "raw": "'0.002 * ng/w'",
+    "kind": "expr",
+    "ads": "(0.002*ng/w)",
+    "value": null
+   },
+   {
+    "name": "rjunso",
+    "raw": "'5000.0 * l/w'",
+    "kind": "expr",
+    "ads": "(5000.0*l/w)",
+    "value": null
+   },
+   {
+    "name": "rjundo",
+    "raw": "'5000.0 * l/w'",
+    "kind": "expr",
+    "ads": "(5000.0*l/w)",
+    "value": null
+   },
+   {
+    "name": "swsoa",
+    "raw": "'SWSOA'",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vgs_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vgd_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vgb_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vds_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vdb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vsb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   }
+  ]
+ },
+ "sg13_lv_pmos": {
+  "card": "sg13g2_lv_pmos_psp",
+  "type": -1,
+  "params": [
+   {
+    "name": "type",
+    "raw": "-1",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "level",
+    "raw": "103.60",
+    "kind": "num",
+    "ads": "103.6",
+    "value": 103.6
+   },
+   {
+    "name": "tr",
+    "raw": "27.0",
+    "kind": "num",
+    "ads": "27.0",
+    "value": 27.0
+   },
+   {
+    "name": "dta",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swigate",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swimpact",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swgidl",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swjuncap",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "swjunasym",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swnud",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swdelvtac",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swign",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "qmc",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lvaro",
+    "raw": "9.695e-08",
+    "kind": "num",
+    "ads": "9.695e-08",
+    "value": 9.695e-08
+   },
+   {
+    "name": "lvarl",
+    "raw": "-0.03438",
+    "kind": "num",
+    "ads": "-0.03438",
+    "value": -0.03438
+   },
+   {
+    "name": "lvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lap",
+    "raw": "2.5254e-08",
+    "kind": "num",
+    "ads": "2.5254e-08",
+    "value": 2.5254e-08
+   },
+   {
+    "name": "wvaro",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wot",
+    "raw": "1.5e-08",
+    "kind": "num",
+    "ads": "1.5e-08",
+    "value": 1.5e-08
+   },
+   {
+    "name": "dlq",
+    "raw": "'-9.5922e-08 -((1-pre_layout)*3e-08 )'",
+    "kind": "expr",
+    "ads": "(-9.5922e-08-((1-pre_layout)*3e-08))",
+    "value": null
+   },
+   {
+    "name": "dwq",
+    "raw": "1.5e-08",
+    "kind": "num",
+    "ads": "1.5e-08",
+    "value": 1.5e-08
+   },
+   {
+    "name": "vfbo",
+    "raw": "'-0.88703*sg13g2_lv_pmos_vfbo'",
+    "kind": "num",
+    "ads": "-0.88703",
+    "value": -0.88703
+   },
+   {
+    "name": "vfbl",
+    "raw": "0.0089886",
+    "kind": "num",
+    "ads": "0.0089886",
+    "value": 0.0089886
+   },
+   {
+    "name": "vfbw",
+    "raw": "0.0071805",
+    "kind": "num",
+    "ads": "0.0071805",
+    "value": 0.0071805
+   },
+   {
+    "name": "vfblw",
+    "raw": "0.004075",
+    "kind": "num",
+    "ads": "0.004075",
+    "value": 0.004075
+   },
+   {
+    "name": "stvfbo",
+    "raw": "0.00075111",
+    "kind": "num",
+    "ads": "0.00075111",
+    "value": 0.00075111
+   },
+   {
+    "name": "stvfbl",
+    "raw": "2.4487e-06",
+    "kind": "num",
+    "ads": "2.4487e-06",
+    "value": 2.4487e-06
+   },
+   {
+    "name": "stvfbw",
+    "raw": "6.217e-06",
+    "kind": "num",
+    "ads": "6.217e-06",
+    "value": 6.217e-06
+   },
+   {
+    "name": "stvfblw",
+    "raw": "2.2668e-07",
+    "kind": "num",
+    "ads": "2.2668e-07",
+    "value": 2.2668e-07
+   },
+   {
+    "name": "st2vfbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "toxo",
+    "raw": "'1.9704e-09*sg13g2_lv_pmos_toxo'",
+    "kind": "num",
+    "ads": "1.9704e-09",
+    "value": 1.9704e-09
+   },
+   {
+    "name": "epsroxo",
+    "raw": "3.9",
+    "kind": "num",
+    "ads": "3.9",
+    "value": 3.9
+   },
+   {
+    "name": "nsubo",
+    "raw": "4.6011e+23",
+    "kind": "num",
+    "ads": "4.6011e+23",
+    "value": 4.6011e+23
+   },
+   {
+    "name": "nsubw",
+    "raw": "-0.013639",
+    "kind": "num",
+    "ads": "-0.013639",
+    "value": -0.013639
+   },
+   {
+    "name": "wseg",
+    "raw": "1.058e-08",
+    "kind": "num",
+    "ads": "1.058e-08",
+    "value": 1.058e-08
+   },
+   {
+    "name": "npck",
+    "raw": "5.7416e+24",
+    "kind": "num",
+    "ads": "5.7416e+24",
+    "value": 5.7416e+24
+   },
+   {
+    "name": "npckw",
+    "raw": "-1.0",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "wsegp",
+    "raw": "1e-10",
+    "kind": "num",
+    "ads": "1e-10",
+    "value": 1e-10
+   },
+   {
+    "name": "lpck",
+    "raw": "1.1576e-10",
+    "kind": "num",
+    "ads": "1.1576e-10",
+    "value": 1.1576e-10
+   },
+   {
+    "name": "lpckw",
+    "raw": "-0.022414",
+    "kind": "num",
+    "ads": "-0.022414",
+    "value": -0.022414
+   },
+   {
+    "name": "fol1",
+    "raw": "-0.0081173",
+    "kind": "num",
+    "ads": "-0.0081173",
+    "value": -0.0081173
+   },
+   {
+    "name": "fol2",
+    "raw": "0.0081347",
+    "kind": "num",
+    "ads": "0.0081347",
+    "value": 0.0081347
+   },
+   {
+    "name": "facneffaco",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "facneffacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vsbnudo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dvsbnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vnsubo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nslpo",
+    "raw": "0.05",
+    "kind": "num",
+    "ads": "0.05",
+    "value": 0.05
+   },
+   {
+    "name": "dnsubo",
+    "raw": "0.039707",
+    "kind": "num",
+    "ads": "0.039707",
+    "value": 0.039707
+   },
+   {
+    "name": "dphibo",
+    "raw": "'-0.099209*sg13g2_lv_pmos_dphibo'",
+    "kind": "num",
+    "ads": "-0.08978414500000001",
+    "value": -0.08978414500000001
+   },
+   {
+    "name": "dphibl",
+    "raw": "'0.00020745*sg13g2_lv_pmos_dphibl'",
+    "kind": "num",
+    "ads": "0.00017736975",
+    "value": 0.00017736975
+   },
+   {
+    "name": "dphiblexp",
+    "raw": "2.9957",
+    "kind": "num",
+    "ads": "2.9957",
+    "value": 2.9957
+   },
+   {
+    "name": "dphibw",
+    "raw": "'-0.00069395*sg13g2_lv_pmos_dphibw'",
+    "kind": "num",
+    "ads": "0.001096441",
+    "value": 0.001096441
+   },
+   {
+    "name": "dphiblw",
+    "raw": "'-0.0030829*sg13g2_lv_pmos_dphiblw'",
+    "kind": "num",
+    "ads": "-0.0030829",
+    "value": -0.0030829
+   },
+   {
+    "name": "delvtaco",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "delvtacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "npo",
+    "raw": "1.2699e+26",
+    "kind": "num",
+    "ads": "1.2699e+26",
+    "value": 1.2699e+26
+   },
+   {
+    "name": "npl",
+    "raw": "-0.095923",
+    "kind": "num",
+    "ads": "-0.095923",
+    "value": -0.095923
+   },
+   {
+    "name": "toxovo",
+    "raw": "'1.9704e-09*sg13g2_lv_pmos_toxovo'",
+    "kind": "num",
+    "ads": "1.9704e-09",
+    "value": 1.9704e-09
+   },
+   {
+    "name": "toxovdo",
+    "raw": "2e-09",
+    "kind": "num",
+    "ads": "2e-09",
+    "value": 2e-09
+   },
+   {
+    "name": "lov",
+    "raw": "'2.5254e-08 -((1-pre_layout)*8.85e-09 ) '",
+    "kind": "expr",
+    "ads": "(2.5254e-08-((1-pre_layout)*8.85e-09))",
+    "value": null
+   },
+   {
+    "name": "lovd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "novo",
+    "raw": "3.104e+25",
+    "kind": "num",
+    "ads": "3.104e+25",
+    "value": 3.104e+25
+   },
+   {
+    "name": "novdo",
+    "raw": "5e+25",
+    "kind": "num",
+    "ads": "5e+25",
+    "value": 5e+25
+   },
+   {
+    "name": "cto",
+    "raw": "1.1814e-05",
+    "kind": "num",
+    "ads": "1.1814e-05",
+    "value": 1.1814e-05
+   },
+   {
+    "name": "ctl",
+    "raw": "'0.0069387*sg13g2_lv_pmos_ctl'",
+    "kind": "num",
+    "ads": "0.0135790359",
+    "value": 0.0135790359
+   },
+   {
+    "name": "ctlexp",
+    "raw": "1.4316",
+    "kind": "num",
+    "ads": "1.4316",
+    "value": 1.4316
+   },
+   {
+    "name": "ctw",
+    "raw": "0.36122",
+    "kind": "num",
+    "ads": "0.36122",
+    "value": 0.36122
+   },
+   {
+    "name": "ctlw",
+    "raw": "-0.014902",
+    "kind": "num",
+    "ads": "-0.014902",
+    "value": -0.014902
+   },
+   {
+    "name": "ctgo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stcto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "cfl",
+    "raw": "0.00011247",
+    "kind": "num",
+    "ads": "0.00011247",
+    "value": 0.00011247
+   },
+   {
+    "name": "cflexp",
+    "raw": "3.0355",
+    "kind": "num",
+    "ads": "3.0355",
+    "value": 3.0355
+   },
+   {
+    "name": "cfw",
+    "raw": "-0.012199",
+    "kind": "num",
+    "ads": "-0.012199",
+    "value": -0.012199
+   },
+   {
+    "name": "cfbo",
+    "raw": "0.57877",
+    "kind": "num",
+    "ads": "0.57877",
+    "value": 0.57877
+   },
+   {
+    "name": "cfdo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "pscew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscedo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "uo",
+    "raw": "0.017232",
+    "kind": "num",
+    "ads": "0.017232",
+    "value": 0.017232
+   },
+   {
+    "name": "fbet1",
+    "raw": "-0.2152",
+    "kind": "num",
+    "ads": "-0.2152",
+    "value": -0.2152
+   },
+   {
+    "name": "fbet1w",
+    "raw": "-0.065541",
+    "kind": "num",
+    "ads": "-0.065541",
+    "value": -0.065541
+   },
+   {
+    "name": "lp1",
+    "raw": "0.00019766",
+    "kind": "num",
+    "ads": "0.00019766",
+    "value": 0.00019766
+   },
+   {
+    "name": "lp1w",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fbet2",
+    "raw": "-6.171",
+    "kind": "num",
+    "ads": "-6.171",
+    "value": -6.171
+   },
+   {
+    "name": "lp2",
+    "raw": "1.2564e-08",
+    "kind": "num",
+    "ads": "1.2564e-08",
+    "value": 1.2564e-08
+   },
+   {
+    "name": "betw1",
+    "raw": "-0.3268",
+    "kind": "num",
+    "ads": "-0.3268",
+    "value": -0.3268
+   },
+   {
+    "name": "betw2",
+    "raw": "0.060181",
+    "kind": "num",
+    "ads": "0.060181",
+    "value": 0.060181
+   },
+   {
+    "name": "wbet",
+    "raw": "5.424e-10",
+    "kind": "num",
+    "ads": "5.424e-10",
+    "value": 5.424e-10
+   },
+   {
+    "name": "stbeto",
+    "raw": "1.6974",
+    "kind": "num",
+    "ads": "1.6974",
+    "value": 1.6974
+   },
+   {
+    "name": "stbetl",
+    "raw": "-0.037605",
+    "kind": "num",
+    "ads": "-0.037605",
+    "value": -0.037605
+   },
+   {
+    "name": "stbetw",
+    "raw": "-0.0083384",
+    "kind": "num",
+    "ads": "-0.0083384",
+    "value": -0.0083384
+   },
+   {
+    "name": "stbetlw",
+    "raw": "0.0013663",
+    "kind": "num",
+    "ads": "0.0013663",
+    "value": 0.0013663
+   },
+   {
+    "name": "mueo",
+    "raw": "2.3326",
+    "kind": "num",
+    "ads": "2.3326",
+    "value": 2.3326
+   },
+   {
+    "name": "muew",
+    "raw": "'-0.067414*sg13g2_lv_pmos_muew'",
+    "kind": "num",
+    "ads": "-0.07091952800000001",
+    "value": -0.07091952800000001
+   },
+   {
+    "name": "stmueo",
+    "raw": "0.84805",
+    "kind": "num",
+    "ads": "0.84805",
+    "value": 0.84805
+   },
+   {
+    "name": "themuo",
+    "raw": "'1.3169*sg13g2_lv_pmos_themuo'",
+    "kind": "num",
+    "ads": "1.2615901999999999",
+    "value": 1.2615901999999999
+   },
+   {
+    "name": "stthemuo",
+    "raw": "4.441e-15",
+    "kind": "num",
+    "ads": "4.441e-15",
+    "value": 4.441e-15
+   },
+   {
+    "name": "cso",
+    "raw": "0.94214",
+    "kind": "num",
+    "ads": "0.94214",
+    "value": 0.94214
+   },
+   {
+    "name": "csl",
+    "raw": "0.34682",
+    "kind": "num",
+    "ads": "0.34682",
+    "value": 0.34682
+   },
+   {
+    "name": "cslexp",
+    "raw": "1.5813",
+    "kind": "num",
+    "ads": "1.5813",
+    "value": 1.5813
+   },
+   {
+    "name": "csw",
+    "raw": "-0.11045",
+    "kind": "num",
+    "ads": "-0.11045",
+    "value": -0.11045
+   },
+   {
+    "name": "cslw",
+    "raw": "0.014762",
+    "kind": "num",
+    "ads": "0.014762",
+    "value": 0.014762
+   },
+   {
+    "name": "stcso",
+    "raw": "1.0269",
+    "kind": "num",
+    "ads": "1.0269",
+    "value": 1.0269
+   },
+   {
+    "name": "thecso",
+    "raw": "1.4566",
+    "kind": "num",
+    "ads": "1.4566",
+    "value": 1.4566
+   },
+   {
+    "name": "stthecso",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "xcoro",
+    "raw": "0.092591",
+    "kind": "num",
+    "ads": "0.092591",
+    "value": 0.092591
+   },
+   {
+    "name": "xcorl",
+    "raw": "0.11698",
+    "kind": "num",
+    "ads": "0.11698",
+    "value": 0.11698
+   },
+   {
+    "name": "xcorw",
+    "raw": "-0.095907",
+    "kind": "num",
+    "ads": "-0.095907",
+    "value": -0.095907
+   },
+   {
+    "name": "xcorlw",
+    "raw": "0.029574",
+    "kind": "num",
+    "ads": "0.029574",
+    "value": 0.029574
+   },
+   {
+    "name": "stxcoro",
+    "raw": "2.7756e-17",
+    "kind": "num",
+    "ads": "2.7756e-17",
+    "value": 2.7756e-17
+   },
+   {
+    "name": "fetao",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "rsw1",
+    "raw": "'697.38*sg13g2_lv_pmos_rsw1'",
+    "kind": "num",
+    "ads": "538.37736",
+    "value": 538.37736
+   },
+   {
+    "name": "rsw2",
+    "raw": "-0.088444",
+    "kind": "num",
+    "ads": "-0.088444",
+    "value": -0.088444
+   },
+   {
+    "name": "strso",
+    "raw": "-0.3508",
+    "kind": "num",
+    "ads": "-0.3508",
+    "value": -0.3508
+   },
+   {
+    "name": "rsbo",
+    "raw": "0.06",
+    "kind": "num",
+    "ads": "0.06",
+    "value": 0.06
+   },
+   {
+    "name": "rsgo",
+    "raw": "0.495",
+    "kind": "num",
+    "ads": "0.495",
+    "value": 0.495
+   },
+   {
+    "name": "thesato",
+    "raw": "0.099164",
+    "kind": "num",
+    "ads": "0.099164",
+    "value": 0.099164
+   },
+   {
+    "name": "thesatl",
+    "raw": "'0.010142*sg13g2_lv_pmos_thesatl'",
+    "kind": "num",
+    "ads": "0.005588242",
+    "value": 0.005588242
+   },
+   {
+    "name": "thesatlexp",
+    "raw": "2.4434",
+    "kind": "num",
+    "ads": "2.4434",
+    "value": 2.4434
+   },
+   {
+    "name": "thesatw",
+    "raw": "'-0.13745*sg13g2_lv_pmos_thesatw'",
+    "kind": "num",
+    "ads": "-0.148446",
+    "value": -0.148446
+   },
+   {
+    "name": "thesatlw",
+    "raw": "'-0.103*sg13g2_lv_pmos_thesatlw'",
+    "kind": "num",
+    "ads": "-0.103",
+    "value": -0.103
+   },
+   {
+    "name": "stthesato",
+    "raw": "12.733",
+    "kind": "num",
+    "ads": "12.733",
+    "value": 12.733
+   },
+   {
+    "name": "stthesatl",
+    "raw": "-1.9651",
+    "kind": "num",
+    "ads": "-1.9651",
+    "value": -1.9651
+   },
+   {
+    "name": "stthesatw",
+    "raw": "-0.047465",
+    "kind": "num",
+    "ads": "-0.047465",
+    "value": -0.047465
+   },
+   {
+    "name": "stthesatlw",
+    "raw": "0.07117",
+    "kind": "num",
+    "ads": "0.07117",
+    "value": 0.07117
+   },
+   {
+    "name": "thesatbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "thesatgo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "axo",
+    "raw": "8.1825",
+    "kind": "num",
+    "ads": "8.1825",
+    "value": 8.1825
+   },
+   {
+    "name": "axl",
+    "raw": "0.58095",
+    "kind": "num",
+    "ads": "0.58095",
+    "value": 0.58095
+   },
+   {
+    "name": "alpl",
+    "raw": "0.0047346",
+    "kind": "num",
+    "ads": "0.0047346",
+    "value": 0.0047346
+   },
+   {
+    "name": "alplexp",
+    "raw": "0.8468",
+    "kind": "num",
+    "ads": "0.8468",
+    "value": 0.8468
+   },
+   {
+    "name": "alpw",
+    "raw": "-0.21042",
+    "kind": "num",
+    "ads": "-0.21042",
+    "value": -0.21042
+   },
+   {
+    "name": "alp1l1",
+    "raw": "0.0040221",
+    "kind": "num",
+    "ads": "0.0040221",
+    "value": 0.0040221
+   },
+   {
+    "name": "alp1lexp",
+    "raw": "0.6408",
+    "kind": "num",
+    "ads": "0.6408",
+    "value": 0.6408
+   },
+   {
+    "name": "alp1l2",
+    "raw": "1.611e-08",
+    "kind": "num",
+    "ads": "1.611e-08",
+    "value": 1.611e-08
+   },
+   {
+    "name": "alp1w",
+    "raw": "-0.057981",
+    "kind": "num",
+    "ads": "-0.057981",
+    "value": -0.057981
+   },
+   {
+    "name": "alp2l1",
+    "raw": "0.005286",
+    "kind": "num",
+    "ads": "0.005286",
+    "value": 0.005286
+   },
+   {
+    "name": "alp2lexp",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "alp2l2",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "alp2w",
+    "raw": "0.063581",
+    "kind": "num",
+    "ads": "0.063581",
+    "value": 0.063581
+   },
+   {
+    "name": "vpo",
+    "raw": "7.3803e-06",
+    "kind": "num",
+    "ads": "7.3803e-06",
+    "value": 7.3803e-06
+   },
+   {
+    "name": "a1o",
+    "raw": "0.0001107",
+    "kind": "num",
+    "ads": "0.0001107",
+    "value": 0.0001107
+   },
+   {
+    "name": "a1l",
+    "raw": "5.741",
+    "kind": "num",
+    "ads": "5.741",
+    "value": 5.741
+   },
+   {
+    "name": "a1w",
+    "raw": "5.78",
+    "kind": "num",
+    "ads": "5.78",
+    "value": 5.78
+   },
+   {
+    "name": "a2o",
+    "raw": "13.33",
+    "kind": "num",
+    "ads": "13.33",
+    "value": 13.33
+   },
+   {
+    "name": "sta2o",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "a3o",
+    "raw": "1.526",
+    "kind": "num",
+    "ads": "1.526",
+    "value": 1.526
+   },
+   {
+    "name": "a3l",
+    "raw": "-0.08391",
+    "kind": "num",
+    "ads": "-0.08391",
+    "value": -0.08391
+   },
+   {
+    "name": "a3w",
+    "raw": "-0.004911",
+    "kind": "num",
+    "ads": "-0.004911",
+    "value": -0.004911
+   },
+   {
+    "name": "a4o",
+    "raw": "-0.005545",
+    "kind": "num",
+    "ads": "-0.005545",
+    "value": -0.005545
+   },
+   {
+    "name": "a4l",
+    "raw": "0.2771",
+    "kind": "num",
+    "ads": "0.2771",
+    "value": 0.2771
+   },
+   {
+    "name": "a4w",
+    "raw": "0.7101",
+    "kind": "num",
+    "ads": "0.7101",
+    "value": 0.7101
+   },
+   {
+    "name": "gcoo",
+    "raw": "0.01231",
+    "kind": "num",
+    "ads": "0.01231",
+    "value": 0.01231
+   },
+   {
+    "name": "iginvlw",
+    "raw": "'4880.4 *(1+-5.803e-09 /l)*(1+5.1659e-08 /w)'",
+    "kind": "expr",
+    "ads": "(4880.4*(1-5.803e-09/l)*(1+5.1659e-08/w))",
+    "value": null
+   },
+   {
+    "name": "igovw",
+    "raw": "1327.0",
+    "kind": "num",
+    "ads": "1327.0",
+    "value": 1327.0
+   },
+   {
+    "name": "igovdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stigo",
+    "raw": "2.3506",
+    "kind": "num",
+    "ads": "2.3506",
+    "value": 2.3506
+   },
+   {
+    "name": "gc2o",
+    "raw": "0.54762",
+    "kind": "num",
+    "ads": "0.54762",
+    "value": 0.54762
+   },
+   {
+    "name": "gc3o",
+    "raw": "-0.29543",
+    "kind": "num",
+    "ads": "-0.29543",
+    "value": -0.29543
+   },
+   {
+    "name": "chibo",
+    "raw": "3.1",
+    "kind": "num",
+    "ads": "3.1",
+    "value": 3.1
+   },
+   {
+    "name": "agidlw",
+    "raw": "7.371e-05",
+    "kind": "num",
+    "ads": "7.371e-05",
+    "value": 7.371e-05
+   },
+   {
+    "name": "agidldw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "bgidlo",
+    "raw": "15.12",
+    "kind": "num",
+    "ads": "15.12",
+    "value": 15.12
+   },
+   {
+    "name": "bgidldo",
+    "raw": "41.0",
+    "kind": "num",
+    "ads": "41.0",
+    "value": 41.0
+   },
+   {
+    "name": "stbgidlo",
+    "raw": "-0.0014941",
+    "kind": "num",
+    "ads": "-0.0014941",
+    "value": -0.0014941
+   },
+   {
+    "name": "stbgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgidlo",
+    "raw": "0.02068",
+    "kind": "num",
+    "ads": "0.02068",
+    "value": 0.02068
+   },
+   {
+    "name": "cgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgbovl",
+    "raw": "2.186e-17",
+    "kind": "num",
+    "ads": "2.186e-17",
+    "value": 2.186e-17
+   },
+   {
+    "name": "cfrdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fnto",
+    "raw": "1.85",
+    "kind": "num",
+    "ads": "1.85",
+    "value": 1.85
+   },
+   {
+    "name": "fntexcl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nfalw",
+    "raw": "2.209e+26",
+    "kind": "num",
+    "ads": "2.209e+26",
+    "value": 2.209e+26
+   },
+   {
+    "name": "nfblw",
+    "raw": "572300000.0",
+    "kind": "num",
+    "ads": "572300000.0",
+    "value": 572300000.0
+   },
+   {
+    "name": "nfclw",
+    "raw": "5.641e-07",
+    "kind": "num",
+    "ads": "5.641e-07",
+    "value": 5.641e-07
+   },
+   {
+    "name": "efo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lintnoi",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "alpnoi",
+    "raw": "2.118",
+    "kind": "num",
+    "ads": "2.118",
+    "value": 2.118
+   },
+   {
+    "name": "wedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "wedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vfbedgeo",
+    "raw": "-1.0",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "stvfbedgeo",
+    "raw": "0.0005",
+    "kind": "num",
+    "ads": "0.0005",
+    "value": 0.0005
+   },
+   {
+    "name": "stvfbedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "dphibedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgeo",
+    "raw": "5e+23",
+    "kind": "num",
+    "ads": "5e+23",
+    "value": 5e+23
+   },
+   {
+    "name": "nsubedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nsubedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fbetedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lpedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "betedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "stbetedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "psceedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscededgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "cfedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfdedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfbedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fntedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nfaedgelw",
+    "raw": "8e+22",
+    "kind": "num",
+    "ads": "8e+22",
+    "value": 8e+22
+   },
+   {
+    "name": "nfbedgelw",
+    "raw": "30000000.0",
+    "kind": "num",
+    "ads": "30000000.0",
+    "value": 30000000.0
+   },
+   {
+    "name": "nfcedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "efedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "saref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "sbref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "wlod",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvsat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "tkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stetao",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lodetao",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "scref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "web",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wec",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "trj",
+    "raw": "21.0",
+    "kind": "num",
+    "ads": "21.0",
+    "value": 21.0
+   },
+   {
+    "name": "swjunexp",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "imax",
+    "raw": "0.0016551",
+    "kind": "num",
+    "ads": "0.0016551",
+    "value": 0.0016551
+   },
+   {
+    "name": "frev",
+    "raw": "1000.0",
+    "kind": "num",
+    "ads": "1000.0",
+    "value": 1000.0
+   },
+   {
+    "name": "cjorbot",
+    "raw": "'0.00086306*sg13g2_lv_pmos_cjorbot'",
+    "kind": "num",
+    "ads": "0.00086306",
+    "value": 0.00086306
+   },
+   {
+    "name": "cjorsti",
+    "raw": "'3.1915e-11*sg13g2_lv_pmos_cjorsti'",
+    "kind": "num",
+    "ads": "3.1915e-11",
+    "value": 3.1915e-11
+   },
+   {
+    "name": "cjorgat",
+    "raw": "'2.7474e-11*sg13g2_lv_pmos_cjorgat'",
+    "kind": "num",
+    "ads": "2.7474e-11",
+    "value": 2.7474e-11
+   },
+   {
+    "name": "vbirbot",
+    "raw": "0.7686",
+    "kind": "num",
+    "ads": "0.7686",
+    "value": 0.7686
+   },
+   {
+    "name": "vbirsti",
+    "raw": "1.7036",
+    "kind": "num",
+    "ads": "1.7036",
+    "value": 1.7036
+   },
+   {
+    "name": "vbirgat",
+    "raw": "1.399",
+    "kind": "num",
+    "ads": "1.399",
+    "value": 1.399
+   },
+   {
+    "name": "pbot",
+    "raw": "0.3618",
+    "kind": "num",
+    "ads": "0.3618",
+    "value": 0.3618
+   },
+   {
+    "name": "psti",
+    "raw": "0.2548",
+    "kind": "num",
+    "ads": "0.2548",
+    "value": 0.2548
+   },
+   {
+    "name": "pgat",
+    "raw": "0.6475",
+    "kind": "num",
+    "ads": "0.6475",
+    "value": 0.6475
+   },
+   {
+    "name": "cjorbotd",
+    "raw": "0.001",
+    "kind": "num",
+    "ads": "0.001",
+    "value": 0.001
+   },
+   {
+    "name": "cjorstid",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "cjorgatd",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "vbirbotd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirstid",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirgatd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "pbotd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pstid",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pgatd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "phigbot",
+    "raw": "1.204",
+    "kind": "num",
+    "ads": "1.204",
+    "value": 1.204
+   },
+   {
+    "name": "phigsti",
+    "raw": "0.8186",
+    "kind": "num",
+    "ads": "0.8186",
+    "value": 0.8186
+   },
+   {
+    "name": "phiggat",
+    "raw": "1.65",
+    "kind": "num",
+    "ads": "1.65",
+    "value": 1.65
+   },
+   {
+    "name": "idsatrbot",
+    "raw": "2.6746e-08",
+    "kind": "num",
+    "ads": "2.6746e-08",
+    "value": 2.6746e-08
+   },
+   {
+    "name": "idsatrsti",
+    "raw": "1.1115e-15",
+    "kind": "num",
+    "ads": "1.1115e-15",
+    "value": 1.1115e-15
+   },
+   {
+    "name": "idsatrgat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "csrhbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunsti",
+    "raw": "6.292e-08",
+    "kind": "num",
+    "ads": "6.292e-08",
+    "value": 6.292e-08
+   },
+   {
+    "name": "xjungat",
+    "raw": "9.105e-05",
+    "kind": "num",
+    "ads": "9.105e-05",
+    "value": 9.105e-05
+   },
+   {
+    "name": "phigbotd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phigstid",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phiggatd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "idsatrbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "idsatrstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "idsatrgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "csrhbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunstid",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "xjungatd",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "ctatbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbot",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "mefftatsti",
+    "raw": "4.363",
+    "kind": "num",
+    "ads": "4.363",
+    "value": 4.363
+   },
+   {
+    "name": "mefftatgat",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "ctatbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbotd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatstid",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatgatd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "cbbtbot",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtsti",
+    "raw": "1e-21",
+    "kind": "num",
+    "ads": "1e-21",
+    "value": 1e-21
+   },
+   {
+    "name": "cbbtgat",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbot",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrsti",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgat",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbot",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtsti",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgat",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "cbbtbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "cbbtgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbotd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrstid",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgatd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbotd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtstid",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgatd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "vbrbot",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrsti",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgat",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbot",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrsti",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgat",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vbrbotd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrstid",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgatd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbotd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrstid",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgatd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vjunref",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunq",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "vjunrefd",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunqd",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "rint",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "rvpoly",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dlsil",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rsh",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rshd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfrw",
+    "raw": "'1e-16 / ng'",
+    "kind": "expr",
+    "ads": "(1e-16/ng)",
+    "value": null
+   },
+   {
+    "name": "swsoa",
+    "raw": "'SWSOA'",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vgs_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vgd_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vgb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vds_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vdb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vsb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   }
+  ]
+ },
+ "sg13_hv_pmos": {
+  "card": "sg13g2_hv_pmos_psp",
+  "type": -1,
+  "params": [
+   {
+    "name": "type",
+    "raw": "-1",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "level",
+    "raw": "103.60",
+    "kind": "num",
+    "ads": "103.6",
+    "value": 103.6
+   },
+   {
+    "name": "tr",
+    "raw": "27.0",
+    "kind": "num",
+    "ads": "27.0",
+    "value": 27.0
+   },
+   {
+    "name": "dta",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swigate",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swimpact",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swgidl",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "swjuncap",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "swjunasym",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swnud",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swdelvtac",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "swign",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "qmc",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "lvaro",
+    "raw": "-1.735e-09",
+    "kind": "num",
+    "ads": "-1.735e-09",
+    "value": -1.735e-09
+   },
+   {
+    "name": "lvarl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lap",
+    "raw": "3.471e-08",
+    "kind": "num",
+    "ads": "3.471e-08",
+    "value": 3.471e-08
+   },
+   {
+    "name": "wvaro",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wvarw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wot",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dlq",
+    "raw": "'3.537e-08 -((1-pre_layout)*1e-07 )'",
+    "kind": "expr",
+    "ads": "(3.537e-08-((1-pre_layout)*1e-07))",
+    "value": null
+   },
+   {
+    "name": "dwq",
+    "raw": "3e-08",
+    "kind": "num",
+    "ads": "3e-08",
+    "value": 3e-08
+   },
+   {
+    "name": "vfbo",
+    "raw": "'-1.0717*sg13g2_hv_pmos_vfbo'",
+    "kind": "num",
+    "ads": "-1.0717",
+    "value": -1.0717
+   },
+   {
+    "name": "vfbl",
+    "raw": "-0.03",
+    "kind": "num",
+    "ads": "-0.03",
+    "value": -0.03
+   },
+   {
+    "name": "vfbw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vfblw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbo",
+    "raw": "0.00057379",
+    "kind": "num",
+    "ads": "0.00057379",
+    "value": 0.00057379
+   },
+   {
+    "name": "stvfbl",
+    "raw": "8.6794e-05",
+    "kind": "num",
+    "ads": "8.6794e-05",
+    "value": 8.6794e-05
+   },
+   {
+    "name": "stvfbw",
+    "raw": "4.9309e-05",
+    "kind": "num",
+    "ads": "4.9309e-05",
+    "value": 4.9309e-05
+   },
+   {
+    "name": "stvfblw",
+    "raw": "-3.6436e-05",
+    "kind": "num",
+    "ads": "-3.6436e-05",
+    "value": -3.6436e-05
+   },
+   {
+    "name": "st2vfbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "toxo",
+    "raw": "'6.945e-09*sg13g2_hv_pmos_toxo'",
+    "kind": "num",
+    "ads": "6.945e-09",
+    "value": 6.945e-09
+   },
+   {
+    "name": "epsroxo",
+    "raw": "3.9",
+    "kind": "num",
+    "ads": "3.9",
+    "value": 3.9
+   },
+   {
+    "name": "nsubo",
+    "raw": "4.2268e+23",
+    "kind": "num",
+    "ads": "4.2268e+23",
+    "value": 4.2268e+23
+   },
+   {
+    "name": "nsubw",
+    "raw": "0.01112",
+    "kind": "num",
+    "ads": "0.01112",
+    "value": 0.01112
+   },
+   {
+    "name": "wseg",
+    "raw": "5.362e-08",
+    "kind": "num",
+    "ads": "5.362e-08",
+    "value": 5.362e-08
+   },
+   {
+    "name": "npck",
+    "raw": "8.0711e+23",
+    "kind": "num",
+    "ads": "8.0711e+23",
+    "value": 8.0711e+23
+   },
+   {
+    "name": "npckw",
+    "raw": "-0.011403",
+    "kind": "num",
+    "ads": "-0.011403",
+    "value": -0.011403
+   },
+   {
+    "name": "wsegp",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "lpck",
+    "raw": "8.3733e-09",
+    "kind": "num",
+    "ads": "8.3733e-09",
+    "value": 8.3733e-09
+   },
+   {
+    "name": "lpckw",
+    "raw": "0.077499",
+    "kind": "num",
+    "ads": "0.077499",
+    "value": 0.077499
+   },
+   {
+    "name": "fol1",
+    "raw": "0.065253",
+    "kind": "num",
+    "ads": "0.065253",
+    "value": 0.065253
+   },
+   {
+    "name": "fol2",
+    "raw": "0.010199",
+    "kind": "num",
+    "ads": "0.010199",
+    "value": 0.010199
+   },
+   {
+    "name": "facneffaco",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "facneffacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "facneffaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "gfacnudw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "gfacnudlw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vsbnudo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dvsbnudo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vnsubo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nslpo",
+    "raw": "0.05",
+    "kind": "num",
+    "ads": "0.05",
+    "value": 0.05
+   },
+   {
+    "name": "dnsubo",
+    "raw": "0.03585",
+    "kind": "num",
+    "ads": "0.03585",
+    "value": 0.03585
+   },
+   {
+    "name": "dphibo",
+    "raw": "'-0.077807*sg13g2_hv_pmos_dphibo'",
+    "kind": "num",
+    "ads": "-0.07788480699999999",
+    "value": -0.07788480699999999
+   },
+   {
+    "name": "dphibl",
+    "raw": "'0.0055386*sg13g2_hv_pmos_dphibl'",
+    "kind": "num",
+    "ads": "0.00526388544",
+    "value": 0.00526388544
+   },
+   {
+    "name": "dphiblexp",
+    "raw": "2.1893",
+    "kind": "num",
+    "ads": "2.1893",
+    "value": 2.1893
+   },
+   {
+    "name": "dphibw",
+    "raw": "'-0.007913*sg13g2_hv_pmos_dphibw '",
+    "kind": "num",
+    "ads": "-0.011141504",
+    "value": -0.011141504
+   },
+   {
+    "name": "dphiblw",
+    "raw": "'0.00055473*sg13g2_hv_pmos_dphiblw'",
+    "kind": "num",
+    "ads": "-9.3915789e-05",
+    "value": -9.3915789e-05
+   },
+   {
+    "name": "delvtaco",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtacl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "delvtacw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "delvtaclw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "npo",
+    "raw": "1.092e+26",
+    "kind": "num",
+    "ads": "1.092e+26",
+    "value": 1.092e+26
+   },
+   {
+    "name": "npl",
+    "raw": "0.2188",
+    "kind": "num",
+    "ads": "0.2188",
+    "value": 0.2188
+   },
+   {
+    "name": "toxovo",
+    "raw": "'6.945e-09*sg13g2_hv_pmos_toxovo'",
+    "kind": "num",
+    "ads": "6.945e-09",
+    "value": 6.945e-09
+   },
+   {
+    "name": "toxovdo",
+    "raw": "2e-09",
+    "kind": "num",
+    "ads": "2e-09",
+    "value": 2e-09
+   },
+   {
+    "name": "lov",
+    "raw": "'3.471e-08 -((1-pre_layout)*2.4e-08 )'",
+    "kind": "expr",
+    "ads": "(3.471e-08-((1-pre_layout)*2.4e-08))",
+    "value": null
+   },
+   {
+    "name": "lovd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "novo",
+    "raw": "1.99e+26",
+    "kind": "num",
+    "ads": "1.99e+26",
+    "value": 1.99e+26
+   },
+   {
+    "name": "novdo",
+    "raw": "5e+25",
+    "kind": "num",
+    "ads": "5e+25",
+    "value": 5e+25
+   },
+   {
+    "name": "cto",
+    "raw": "-0.006328",
+    "kind": "num",
+    "ads": "-0.006328",
+    "value": -0.006328
+   },
+   {
+    "name": "ctl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctlexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "ctw",
+    "raw": "0.3006",
+    "kind": "num",
+    "ads": "0.3006",
+    "value": 0.3006
+   },
+   {
+    "name": "ctlw",
+    "raw": "-0.01196",
+    "kind": "num",
+    "ads": "-0.01196",
+    "value": -0.01196
+   },
+   {
+    "name": "ctgo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctbo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stcto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "cfl",
+    "raw": "0.00045884",
+    "kind": "num",
+    "ads": "0.00045884",
+    "value": 0.00045884
+   },
+   {
+    "name": "cflexp",
+    "raw": "2.2055",
+    "kind": "num",
+    "ads": "2.2055",
+    "value": 2.2055
+   },
+   {
+    "name": "cfw",
+    "raw": "0.45909",
+    "kind": "num",
+    "ads": "0.45909",
+    "value": 0.45909
+   },
+   {
+    "name": "cfbo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "cfdo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "pscew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscedo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "uo",
+    "raw": "0.018428",
+    "kind": "num",
+    "ads": "0.018428",
+    "value": 0.018428
+   },
+   {
+    "name": "fbet1",
+    "raw": "0.15952",
+    "kind": "num",
+    "ads": "0.15952",
+    "value": 0.15952
+   },
+   {
+    "name": "fbet1w",
+    "raw": "-2.1872",
+    "kind": "num",
+    "ads": "-2.1872",
+    "value": -2.1872
+   },
+   {
+    "name": "lp1",
+    "raw": "9.9822e-08",
+    "kind": "num",
+    "ads": "9.9822e-08",
+    "value": 9.9822e-08
+   },
+   {
+    "name": "lp1w",
+    "raw": "-1.0871",
+    "kind": "num",
+    "ads": "-1.0871",
+    "value": -1.0871
+   },
+   {
+    "name": "fbet2",
+    "raw": "-2.7066",
+    "kind": "num",
+    "ads": "-2.7066",
+    "value": -2.7066
+   },
+   {
+    "name": "lp2",
+    "raw": "5.8401e-08",
+    "kind": "num",
+    "ads": "5.8401e-08",
+    "value": 5.8401e-08
+   },
+   {
+    "name": "betw1",
+    "raw": "-0.097534",
+    "kind": "num",
+    "ads": "-0.097534",
+    "value": -0.097534
+   },
+   {
+    "name": "betw2",
+    "raw": "0.022314",
+    "kind": "num",
+    "ads": "0.022314",
+    "value": 0.022314
+   },
+   {
+    "name": "wbet",
+    "raw": "7.9844e-10",
+    "kind": "num",
+    "ads": "7.9844e-10",
+    "value": 7.9844e-10
+   },
+   {
+    "name": "stbeto",
+    "raw": "1.6489",
+    "kind": "num",
+    "ads": "1.6489",
+    "value": 1.6489
+   },
+   {
+    "name": "stbetl",
+    "raw": "0.029528",
+    "kind": "num",
+    "ads": "0.029528",
+    "value": 0.029528
+   },
+   {
+    "name": "stbetw",
+    "raw": "0.037078",
+    "kind": "num",
+    "ads": "0.037078",
+    "value": 0.037078
+   },
+   {
+    "name": "stbetlw",
+    "raw": "0.046991",
+    "kind": "num",
+    "ads": "0.046991",
+    "value": 0.046991
+   },
+   {
+    "name": "mueo",
+    "raw": "'1.8162*sg13g2_hv_pmos_mueo'",
+    "kind": "num",
+    "ads": "1.7444601000000002",
+    "value": 1.7444601000000002
+   },
+   {
+    "name": "muew",
+    "raw": "-0.06367",
+    "kind": "num",
+    "ads": "-0.06367",
+    "value": -0.06367
+   },
+   {
+    "name": "stmueo",
+    "raw": "1.0816",
+    "kind": "num",
+    "ads": "1.0816",
+    "value": 1.0816
+   },
+   {
+    "name": "themuo",
+    "raw": "1.0324",
+    "kind": "num",
+    "ads": "1.0324",
+    "value": 1.0324
+   },
+   {
+    "name": "stthemuo",
+    "raw": "0.26337",
+    "kind": "num",
+    "ads": "0.26337",
+    "value": 0.26337
+   },
+   {
+    "name": "cso",
+    "raw": "0.18648",
+    "kind": "num",
+    "ads": "0.18648",
+    "value": 0.18648
+   },
+   {
+    "name": "csl",
+    "raw": "'0.21903*sg13g2_hv_pmos_csl'",
+    "kind": "num",
+    "ads": "0.21903",
+    "value": 0.21903
+   },
+   {
+    "name": "cslexp",
+    "raw": "2.0917",
+    "kind": "num",
+    "ads": "2.0917",
+    "value": 2.0917
+   },
+   {
+    "name": "csw",
+    "raw": "0.0072837",
+    "kind": "num",
+    "ads": "0.0072837",
+    "value": 0.0072837
+   },
+   {
+    "name": "cslw",
+    "raw": "0.02",
+    "kind": "num",
+    "ads": "0.02",
+    "value": 0.02
+   },
+   {
+    "name": "stcso",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "thecso",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "stthecso",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "xcoro",
+    "raw": "0.001363",
+    "kind": "num",
+    "ads": "0.001363",
+    "value": 0.001363
+   },
+   {
+    "name": "xcorl",
+    "raw": "8.0",
+    "kind": "num",
+    "ads": "8.0",
+    "value": 8.0
+   },
+   {
+    "name": "xcorw",
+    "raw": "0.0060537",
+    "kind": "num",
+    "ads": "0.0060537",
+    "value": 0.0060537
+   },
+   {
+    "name": "xcorlw",
+    "raw": "0.058951",
+    "kind": "num",
+    "ads": "0.058951",
+    "value": 0.058951
+   },
+   {
+    "name": "stxcoro",
+    "raw": "-6.939e-18",
+    "kind": "num",
+    "ads": "-6.939e-18",
+    "value": -6.939e-18
+   },
+   {
+    "name": "fetao",
+    "raw": "1.2853",
+    "kind": "num",
+    "ads": "1.2853",
+    "value": 1.2853
+   },
+   {
+    "name": "rsw1",
+    "raw": "'1970.0*sg13g2_hv_pmos_rsw1'",
+    "kind": "num",
+    "ads": "1970.0",
+    "value": 1970.0
+   },
+   {
+    "name": "rsw2",
+    "raw": "-0.057547",
+    "kind": "num",
+    "ads": "-0.057547",
+    "value": -0.057547
+   },
+   {
+    "name": "strso",
+    "raw": "-0.24812",
+    "kind": "num",
+    "ads": "-0.24812",
+    "value": -0.24812
+   },
+   {
+    "name": "rsbo",
+    "raw": "0.074639",
+    "kind": "num",
+    "ads": "0.074639",
+    "value": 0.074639
+   },
+   {
+    "name": "rsgo",
+    "raw": "'0.21144*sg13g2_hv_pmos_rsgo'",
+    "kind": "num",
+    "ads": "0.23490983999999998",
+    "value": 0.23490983999999998
+   },
+   {
+    "name": "thesato",
+    "raw": "'8.4917e-05*sg13g2_hv_pmos_thesato'",
+    "kind": "num",
+    "ads": "8.4917e-05",
+    "value": 8.4917e-05
+   },
+   {
+    "name": "thesatl",
+    "raw": "'0.014*sg13g2_hv_pmos_thesatl'",
+    "kind": "num",
+    "ads": "0.0067396",
+    "value": 0.0067396
+   },
+   {
+    "name": "thesatlexp",
+    "raw": "2.395",
+    "kind": "num",
+    "ads": "2.395",
+    "value": 2.395
+   },
+   {
+    "name": "thesatw",
+    "raw": "'0.2*sg13g2_hv_pmos_thesatw'",
+    "kind": "num",
+    "ads": "1.1549",
+    "value": 1.1549
+   },
+   {
+    "name": "thesatlw",
+    "raw": "'-0.01*sg13g2_hv_pmos_thesatlw'",
+    "kind": "num",
+    "ads": "-0.01",
+    "value": -0.01
+   },
+   {
+    "name": "stthesato",
+    "raw": "3.0405",
+    "kind": "num",
+    "ads": "3.0405",
+    "value": 3.0405
+   },
+   {
+    "name": "stthesatl",
+    "raw": "-0.16001",
+    "kind": "num",
+    "ads": "-0.16001",
+    "value": -0.16001
+   },
+   {
+    "name": "stthesatw",
+    "raw": "-0.96988",
+    "kind": "num",
+    "ads": "-0.96988",
+    "value": -0.96988
+   },
+   {
+    "name": "stthesatlw",
+    "raw": "0.36213",
+    "kind": "num",
+    "ads": "0.36213",
+    "value": 0.36213
+   },
+   {
+    "name": "thesatbo",
+    "raw": "0.1",
+    "kind": "num",
+    "ads": "0.1",
+    "value": 0.1
+   },
+   {
+    "name": "thesatgo",
+    "raw": "0.6304",
+    "kind": "num",
+    "ads": "0.6304",
+    "value": 0.6304
+   },
+   {
+    "name": "axo",
+    "raw": "16.822",
+    "kind": "num",
+    "ads": "16.822",
+    "value": 16.822
+   },
+   {
+    "name": "axl",
+    "raw": "3.0092",
+    "kind": "num",
+    "ads": "3.0092",
+    "value": 3.0092
+   },
+   {
+    "name": "alpl",
+    "raw": "0.0058454",
+    "kind": "num",
+    "ads": "0.0058454",
+    "value": 0.0058454
+   },
+   {
+    "name": "alplexp",
+    "raw": "0.47562",
+    "kind": "num",
+    "ads": "0.47562",
+    "value": 0.47562
+   },
+   {
+    "name": "alpw",
+    "raw": "-0.065973",
+    "kind": "num",
+    "ads": "-0.065973",
+    "value": -0.065973
+   },
+   {
+    "name": "alp1l1",
+    "raw": "4.4409e-16",
+    "kind": "num",
+    "ads": "4.4409e-16",
+    "value": 4.4409e-16
+   },
+   {
+    "name": "alp1lexp",
+    "raw": "1.347",
+    "kind": "num",
+    "ads": "1.347",
+    "value": 1.347
+   },
+   {
+    "name": "alp1l2",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "alp1w",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "alp2l1",
+    "raw": "3.6779e-06",
+    "kind": "num",
+    "ads": "3.6779e-06",
+    "value": 3.6779e-06
+   },
+   {
+    "name": "alp2lexp",
+    "raw": "0.2531",
+    "kind": "num",
+    "ads": "0.2531",
+    "value": 0.2531
+   },
+   {
+    "name": "alp2l2",
+    "raw": "2.2204e-15",
+    "kind": "num",
+    "ads": "2.2204e-15",
+    "value": 2.2204e-15
+   },
+   {
+    "name": "alp2w",
+    "raw": "0.9582",
+    "kind": "num",
+    "ads": "0.9582",
+    "value": 0.9582
+   },
+   {
+    "name": "vpo",
+    "raw": "1.8436e-06",
+    "kind": "num",
+    "ads": "1.8436e-06",
+    "value": 1.8436e-06
+   },
+   {
+    "name": "a1o",
+    "raw": "47.788",
+    "kind": "num",
+    "ads": "47.788",
+    "value": 47.788
+   },
+   {
+    "name": "a1l",
+    "raw": "0.029145",
+    "kind": "num",
+    "ads": "0.029145",
+    "value": 0.029145
+   },
+   {
+    "name": "a1w",
+    "raw": "0.01435",
+    "kind": "num",
+    "ads": "0.01435",
+    "value": 0.01435
+   },
+   {
+    "name": "a2o",
+    "raw": "38.581",
+    "kind": "num",
+    "ads": "38.581",
+    "value": 38.581
+   },
+   {
+    "name": "sta2o",
+    "raw": "-0.0049931",
+    "kind": "num",
+    "ads": "-0.0049931",
+    "value": -0.0049931
+   },
+   {
+    "name": "a3o",
+    "raw": "1.1753",
+    "kind": "num",
+    "ads": "1.1753",
+    "value": 1.1753
+   },
+   {
+    "name": "a3l",
+    "raw": "-0.069795",
+    "kind": "num",
+    "ads": "-0.069795",
+    "value": -0.069795
+   },
+   {
+    "name": "a3w",
+    "raw": "0.0032538",
+    "kind": "num",
+    "ads": "0.0032538",
+    "value": 0.0032538
+   },
+   {
+    "name": "a4o",
+    "raw": "0.12593",
+    "kind": "num",
+    "ads": "0.12593",
+    "value": 0.12593
+   },
+   {
+    "name": "a4l",
+    "raw": "-0.07",
+    "kind": "num",
+    "ads": "-0.07",
+    "value": -0.07
+   },
+   {
+    "name": "a4w",
+    "raw": "-0.04811",
+    "kind": "num",
+    "ads": "-0.04811",
+    "value": -0.04811
+   },
+   {
+    "name": "gcoo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "iginvlw",
+    "raw": "'0.0 *(1+0.0 /l)*(1+0.0 /w)'",
+    "kind": "expr",
+    "ads": "(0.0*(1+0.0/l)*(1+0.0/w))",
+    "value": null
+   },
+   {
+    "name": "igovw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "igovdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stigo",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "gc2o",
+    "raw": "0.375",
+    "kind": "num",
+    "ads": "0.375",
+    "value": 0.375
+   },
+   {
+    "name": "gc3o",
+    "raw": "0.063",
+    "kind": "num",
+    "ads": "0.063",
+    "value": 0.063
+   },
+   {
+    "name": "chibo",
+    "raw": "3.1",
+    "kind": "num",
+    "ads": "3.1",
+    "value": 3.1
+   },
+   {
+    "name": "agidlw",
+    "raw": "6e-10",
+    "kind": "num",
+    "ads": "6e-10",
+    "value": 6e-10
+   },
+   {
+    "name": "agidldw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "bgidlo",
+    "raw": "'6.656*sg13g2_hv_pmos_bgidlo'",
+    "kind": "num",
+    "ads": "5.5970303999999995",
+    "value": 5.5970303999999995
+   },
+   {
+    "name": "bgidldo",
+    "raw": "41.0",
+    "kind": "num",
+    "ads": "41.0",
+    "value": 41.0
+   },
+   {
+    "name": "stbgidlo",
+    "raw": "-0.0049461",
+    "kind": "num",
+    "ads": "-0.0049461",
+    "value": -0.0049461
+   },
+   {
+    "name": "stbgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgidlo",
+    "raw": "0.23693",
+    "kind": "num",
+    "ads": "0.23693",
+    "value": 0.23693
+   },
+   {
+    "name": "cgidldo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cgbovl",
+    "raw": "-4.669e-16",
+    "kind": "num",
+    "ads": "-4.669e-16",
+    "value": -4.669e-16
+   },
+   {
+    "name": "cfrdw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fnto",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fntexcl",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nfalw",
+    "raw": "1.3e+25",
+    "kind": "num",
+    "ads": "1.3e+25",
+    "value": 1.3e+25
+   },
+   {
+    "name": "nfblw",
+    "raw": "5289000000.0",
+    "kind": "num",
+    "ads": "5289000000.0",
+    "value": 5289000000.0
+   },
+   {
+    "name": "nfclw",
+    "raw": "2e-07",
+    "kind": "num",
+    "ads": "2e-07",
+    "value": 2e-07
+   },
+   {
+    "name": "efo",
+    "raw": "1.152",
+    "kind": "num",
+    "ads": "1.152",
+    "value": 1.152
+   },
+   {
+    "name": "lintnoi",
+    "raw": "2.5e-08",
+    "kind": "num",
+    "ads": "2.5e-08",
+    "value": 2.5e-08
+   },
+   {
+    "name": "alpnoi",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "wedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "wedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vfbedgeo",
+    "raw": "-1.0",
+    "kind": "num",
+    "ads": "-1.0",
+    "value": -1.0
+   },
+   {
+    "name": "stvfbedgeo",
+    "raw": "0.0005",
+    "kind": "num",
+    "ads": "0.0005",
+    "value": 0.0005
+   },
+   {
+    "name": "stvfbedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stvfbedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "dphibedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dphibedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgeo",
+    "raw": "5e+23",
+    "kind": "num",
+    "ads": "5e+23",
+    "value": 5e+23
+   },
+   {
+    "name": "nsubedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nsubedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "nsubedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "ctedgelexp",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "fbetedge",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lpedge",
+    "raw": "1e-08",
+    "kind": "num",
+    "ads": "1e-08",
+    "value": 1e-08
+   },
+   {
+    "name": "betedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "stbetedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stbetedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "psceedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "psceedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscebedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pscededgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfedgelexp",
+    "raw": "2.0",
+    "kind": "num",
+    "ads": "2.0",
+    "value": 2.0
+   },
+   {
+    "name": "cfedgew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfdedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfbedgeo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "fntedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "nfaedgelw",
+    "raw": "8e+22",
+    "kind": "num",
+    "ads": "8e+22",
+    "value": 8e+22
+   },
+   {
+    "name": "nfbedgelw",
+    "raw": "30000000.0",
+    "kind": "num",
+    "ads": "30000000.0",
+    "value": 30000000.0
+   },
+   {
+    "name": "nfcedgelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "efedgeo",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "saref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "sbref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "wlod",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvsat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "tkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodkuo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "pkvtho",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "llodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wlodvth",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "stetao",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "lodetao",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "scref",
+    "raw": "1e-06",
+    "kind": "num",
+    "ads": "1e-06",
+    "value": 1e-06
+   },
+   {
+    "name": "web",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "wec",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kvthowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuoweo",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowel",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowew",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "kuowelw",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "trj",
+    "raw": "21.0",
+    "kind": "num",
+    "ads": "21.0",
+    "value": 21.0
+   },
+   {
+    "name": "swjunexp",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "imax",
+    "raw": "0.0024527",
+    "kind": "num",
+    "ads": "0.0024527",
+    "value": 0.0024527
+   },
+   {
+    "name": "frev",
+    "raw": "1000.0",
+    "kind": "num",
+    "ads": "1000.0",
+    "value": 1000.0
+   },
+   {
+    "name": "cjorbot",
+    "raw": "'0.0008095*sg13g2_hv_pmos_cjorbot'",
+    "kind": "num",
+    "ads": "0.0008095",
+    "value": 0.0008095
+   },
+   {
+    "name": "cjorsti",
+    "raw": "'4.2583e-11*sg13g2_hv_pmos_cjorsti'",
+    "kind": "num",
+    "ads": "4.2583e-11",
+    "value": 4.2583e-11
+   },
+   {
+    "name": "cjorgat",
+    "raw": "'3.1e-11*sg13g2_hv_pmos_cjorgat'",
+    "kind": "num",
+    "ads": "3.1e-11",
+    "value": 3.1e-11
+   },
+   {
+    "name": "vbirbot",
+    "raw": "0.72606",
+    "kind": "num",
+    "ads": "0.72606",
+    "value": 0.72606
+   },
+   {
+    "name": "vbirsti",
+    "raw": "0.69819",
+    "kind": "num",
+    "ads": "0.69819",
+    "value": 0.69819
+   },
+   {
+    "name": "vbirgat",
+    "raw": "1.199",
+    "kind": "num",
+    "ads": "1.199",
+    "value": 1.199
+   },
+   {
+    "name": "pbot",
+    "raw": "0.33078",
+    "kind": "num",
+    "ads": "0.33078",
+    "value": 0.33078
+   },
+   {
+    "name": "psti",
+    "raw": "0.22409",
+    "kind": "num",
+    "ads": "0.22409",
+    "value": 0.22409
+   },
+   {
+    "name": "pgat",
+    "raw": "0.4474",
+    "kind": "num",
+    "ads": "0.4474",
+    "value": 0.4474
+   },
+   {
+    "name": "cjorbotd",
+    "raw": "0.001",
+    "kind": "num",
+    "ads": "0.001",
+    "value": 0.001
+   },
+   {
+    "name": "cjorstid",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "cjorgatd",
+    "raw": "1e-09",
+    "kind": "num",
+    "ads": "1e-09",
+    "value": 1e-09
+   },
+   {
+    "name": "vbirbotd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirstid",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "vbirgatd",
+    "raw": "1.0",
+    "kind": "num",
+    "ads": "1.0",
+    "value": 1.0
+   },
+   {
+    "name": "pbotd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pstid",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "pgatd",
+    "raw": "0.5",
+    "kind": "num",
+    "ads": "0.5",
+    "value": 0.5
+   },
+   {
+    "name": "phigbot",
+    "raw": "1.0641",
+    "kind": "num",
+    "ads": "1.0641",
+    "value": 1.0641
+   },
+   {
+    "name": "phigsti",
+    "raw": "1.3946",
+    "kind": "num",
+    "ads": "1.3946",
+    "value": 1.3946
+   },
+   {
+    "name": "phiggat",
+    "raw": "1.83",
+    "kind": "num",
+    "ads": "1.83",
+    "value": 1.83
+   },
+   {
+    "name": "idsatrbot",
+    "raw": "3.0606e-08",
+    "kind": "num",
+    "ads": "3.0606e-08",
+    "value": 3.0606e-08
+   },
+   {
+    "name": "idsatrsti",
+    "raw": "3.6127e-15",
+    "kind": "num",
+    "ads": "3.6127e-15",
+    "value": 3.6127e-15
+   },
+   {
+    "name": "idsatrgat",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "csrhbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunsti",
+    "raw": "4.93e-08",
+    "kind": "num",
+    "ads": "4.93e-08",
+    "value": 4.93e-08
+   },
+   {
+    "name": "xjungat",
+    "raw": "7.062e-07",
+    "kind": "num",
+    "ads": "7.062e-07",
+    "value": 7.062e-07
+   },
+   {
+    "name": "phigbotd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phigstid",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "phiggatd",
+    "raw": "1.16",
+    "kind": "num",
+    "ads": "1.16",
+    "value": 1.16
+   },
+   {
+    "name": "idsatrbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "idsatrstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "idsatrgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "csrhbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "csrhstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "csrhgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "xjunstid",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "xjungatd",
+    "raw": "1e-07",
+    "kind": "num",
+    "ads": "1e-07",
+    "value": 1e-07
+   },
+   {
+    "name": "ctatbot",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatsti",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgat",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbot",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatsti",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatgat",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "ctatbotd",
+    "raw": "100.0",
+    "kind": "num",
+    "ads": "100.0",
+    "value": 100.0
+   },
+   {
+    "name": "ctatstid",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "ctatgatd",
+    "raw": "0.0001",
+    "kind": "num",
+    "ads": "0.0001",
+    "value": 0.0001
+   },
+   {
+    "name": "mefftatbotd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatstid",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "mefftatgatd",
+    "raw": "0.25",
+    "kind": "num",
+    "ads": "0.25",
+    "value": 0.25
+   },
+   {
+    "name": "cbbtbot",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtsti",
+    "raw": "1e-21",
+    "kind": "num",
+    "ads": "1e-21",
+    "value": 1e-21
+   },
+   {
+    "name": "cbbtgat",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbot",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrsti",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgat",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbot",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtsti",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgat",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "cbbtbotd",
+    "raw": "1e-12",
+    "kind": "num",
+    "ads": "1e-12",
+    "value": 1e-12
+   },
+   {
+    "name": "cbbtstid",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "cbbtgatd",
+    "raw": "1e-18",
+    "kind": "num",
+    "ads": "1e-18",
+    "value": 1e-18
+   },
+   {
+    "name": "fbbtrbotd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrstid",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "fbbtrgatd",
+    "raw": "1000000000.0",
+    "kind": "num",
+    "ads": "1000000000.0",
+    "value": 1000000000.0
+   },
+   {
+    "name": "stfbbtbotd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtstid",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "stfbbtgatd",
+    "raw": "-0.001",
+    "kind": "num",
+    "ads": "-0.001",
+    "value": -0.001
+   },
+   {
+    "name": "vbrbot",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrsti",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgat",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbot",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrsti",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgat",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vbrbotd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrstid",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "vbrgatd",
+    "raw": "10.0",
+    "kind": "num",
+    "ads": "10.0",
+    "value": 10.0
+   },
+   {
+    "name": "pbrbotd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrstid",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "pbrgatd",
+    "raw": "4.0",
+    "kind": "num",
+    "ads": "4.0",
+    "value": 4.0
+   },
+   {
+    "name": "vjunref",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunq",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "vjunrefd",
+    "raw": "2.5",
+    "kind": "num",
+    "ads": "2.5",
+    "value": 2.5
+   },
+   {
+    "name": "fjunqd",
+    "raw": "0.03",
+    "kind": "num",
+    "ads": "0.03",
+    "value": 0.03
+   },
+   {
+    "name": "rint",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rvpoly",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "dlsil",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rsh",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "rshd",
+    "raw": "0.0",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "cfrw",
+    "raw": "'pre_layout * 0.0/ng'",
+    "kind": "expr",
+    "ads": "(pre_layout*0.0/ng)",
+    "value": null
+   },
+   {
+    "name": "rshg",
+    "raw": "'40.0'",
+    "kind": "num",
+    "ads": "40.0",
+    "value": 40.0
+   },
+   {
+    "name": "rgo",
+    "raw": "'15.0'",
+    "kind": "num",
+    "ads": "15.0",
+    "value": 15.0
+   },
+   {
+    "name": "rbulko",
+    "raw": "'0.002 * ng/w'",
+    "kind": "expr",
+    "ads": "(0.002*ng/w)",
+    "value": null
+   },
+   {
+    "name": "rwello",
+    "raw": "'0.001 * ng/w'",
+    "kind": "expr",
+    "ads": "(0.001*ng/w)",
+    "value": null
+   },
+   {
+    "name": "rjunso",
+    "raw": "'5000.0 * l/w'",
+    "kind": "expr",
+    "ads": "(5000.0*l/w)",
+    "value": null
+   },
+   {
+    "name": "rjundo",
+    "raw": "'5000.0 * l/w'",
+    "kind": "expr",
+    "ads": "(5000.0*l/w)",
+    "value": null
+   },
+   {
+    "name": "swsoa",
+    "raw": "'SWSOA'",
+    "kind": "num",
+    "ads": "0.0",
+    "value": 0.0
+   },
+   {
+    "name": "vgs_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vgd_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vgb_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vds_max",
+    "raw": "3.0",
+    "kind": "num",
+    "ads": "3.0",
+    "value": 3.0
+   },
+   {
+    "name": "vdb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   },
+   {
+    "name": "vsb_max",
+    "raw": "1.6",
+    "kind": "num",
+    "ads": "1.6",
+    "value": 1.6
+   }
+  ]
+ }
+}

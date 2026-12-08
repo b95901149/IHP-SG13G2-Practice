@@ -13,3 +13,9 @@ Chapters_private/
 # rag
 rag/sources/
 rag/index/
+
+# ADS cross-check (chapter 1): datasets, workspaces, venv, PDK snapshot
+chapters/01-pdk-xschem/ads/work/
+chapters/01-pdk-xschem/ads/.venv/
+chapters/01-pdk-xschem/ads/**/*.ds
+chapters/01-pdk-xschem/ads/**/*.raw

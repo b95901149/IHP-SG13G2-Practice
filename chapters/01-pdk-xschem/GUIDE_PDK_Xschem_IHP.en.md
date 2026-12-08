@@ -16,6 +16,7 @@
 | Look up Id, gm, Cgg and fT with one command, and plot the sweep | 4 |
 | How the same LNA transistor differs on GF180 and on IHP | 5 |
 | Draw a testbench in Xschem and cross-check the results | 6 |
+| Move the same model into ADS: how far apart are two simulators? | 7 |
 
 ---
 
@@ -299,14 +300,70 @@ Click **Netlist** to generate the netlist, then click **Simulate** to run it. M1
 
 ---
 
-## 7. Tips for beginners
+## 7. Cross-check with ADS: one model, two simulators
+
+All the numbers so far come from ngspice. Can we trust them? The most direct test is to move **the same IHP model** into the commercial simulator Keysight ADS 2025, compute again at the same bias, and see how far apart the two are. This follows the GF180 course's chapter 0 (ngspice × ADS).
+
+### 7.1 Why two routes
+
+IHP's model source is PSP **103.8.2** (Verilog-A); the ADS documentation says its built-in `psp103` is 103.11. Compared directly, a difference could come from the simulator or from the model version, and you could not tell which. So we do both:
+
+| Route | Model used in ADS | What it shows |
+|---|---|---|
+| A | ADS compiles the PDK's own `psp103.va` (the **same source code** as ngspice's OSDI) | Only simulator differences remain |
+| B | ADS built-in `psp103`, with the PDK model-card parameters copied over | The usual commercial-PDK approach; simulator + model-version differences |
+
+Where porting a model usually goes wrong (full method in [docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)):
+
+1. **The model card is not a fixed list of numbers.** IHP puts the card inside the subcircuit; some parameters are expressions of w, l and ng (e.g. `cfrw='2e-16/ng'`), and the source/drain areas depend on whether ng is odd or even. All of this must be translated to ADS syntax, not pre-computed.
+2. **Same environment on both sides**: temperature 27 °C, Tnom 27 °C, gmin 1e-12.
+3. **Compare like with like**: PSP's `cgg` excludes overlap capacitance and `ids` excludes junction currents; fT uses the same frequencies and interpolation as `mos_quick.py`.
+
+```powershell
+cd chapters\01-pdk-xschem\ads
+.\run_ads_compare.ps1        # about 4-5 minutes; writes data\ads_compare.json and img\ads_vs_ngspice_*.png
+```
+
+### 7.2 Results
+
+(Relative error = |ADS − ngspice| ÷ ngspice; the two numbers are route A / route B.)
+
+| Case | Id (mA) | gm (mS) | fT (GHz) | Id error | gm error | fT error |
+|---|---|---|---|---|---|---|
+| Section 4 example: lv w=10u l=0.13u ng=2, VGS=VDS=0.6 V | 0.257328 | 2.485762 | 31.2773 | 1.5e-15 / 1.3e-15 | 2.4e-15 / 2.6e-15 | 2.3e-9 / 2.3e-9 |
+| Same, m=2 | 0.514656 | 4.971523 | 31.2773 | 1.5e-15 / 1.3e-15 | 2.6e-15 / 2.8e-15 | 1.1e-9 / 1.1e-9 |
+| Transplant case 1 (hv) | 3.960816 | 20.96270 | 10.9237 | 4.4e-16 / 4.4e-16 | 0 / 5e-16 | 7.5e-10 / 7.5e-10 |
+| Transplant case 2a (lv, ng=5) | 3.960905 | 22.66559 | 66.0259 | 1.1e-15 / 4.4e-16 | 1.5e-16 / 6.1e-16 | 9e-11 / 9e-11 |
+| Transplant case 2b (lv, ng=18) | 1.743490 | 22.66486 | 19.7160 | 2.4e-15 / 2.5e-15 | 2.4e-15 / 2.3e-15 | 3.7e-10 / 3.7e-10 |
+
+Also: the largest Id error over the Id–VGS and Id–VDS sweeps is 1.1e-10; S-parameters over 0.1–100 GHz differ by at most 1.3e-8 dB and 9.2e-6°; all 129 internal PSP parameters agree to 1e-15. Every acceptance criterion for route A (Id, gm < 0.01 %; S ≤ 0.05 dB / 0.5°; fT < 0.5 %) passes, and route B passes them too. As an extra check at a point outside the test list (VGS = 0.61 V), a hand-written deck gives ADS 282.98507 µA and ngspice 282.9851 µA.
+
+![ADS vs ngspice Id–VGS](ads/img/ads_vs_ngspice_idvg.png)
+
+![ADS vs ngspice error](ads/img/ads_vs_ngspice_err.png)
+
+> The two simulators differ only in the 15th digit: they solve **the same equations**, and what is left is floating-point rounding. ngspice + OSDI is as trustworthy as the commercial tool, provided the model and the environment really are the same.
+
+### 7.3 Pitfalls we hit (all in the extraction guide)
+
+| Pitfall | Effect | Fix |
+|---|---|---|
+| Built-in psp103 with `version=103.11` | Switches to older code; Id off by **12.9 %** | Leave version out (or use 103.82); then it matches 103.8.2 |
+| pmos written as `type=-1` | ADS silently ignores it; the pmos becomes an nmos | Use `Gender=-1` in ADS |
+| 1 H inductor as the bias tee | Cgg at 100 MHz off by 1.8e-4 (the inductor shunts the gate) | A measurement artifact, not a model difference; disappears with a larger L |
+| ngspice DC sweep without `save` for op variables | gm etc. read as 0, looking like a 100 % error | `save @n.xm1...[gm]` before the sweep |
+| Route B ignores 7 parameters (`swsoa` and six `v*_max`) | Only safe-operating-area warnings; I–V unaffected | Listed in the parameter-diff table |
+
+This section verifies only the standard MOS model (`rfmode=0`, pre-layout); the RF variant (`rfmode=1`), noise, HBTs and passives are left for later chapters.
+
+## 8. Tips for beginners
 
 1. **Run the PDK's own test circuits first.** If they run, your environment is fine; then if your own circuit fails, the problem is in your circuit.
 2. **State the conditions for every number**: VGS, VDS, W/L/ng/m, process corner, temperature. The comparison table above could not be compared if the VDS row were missing.
 3. **One quantity can have several definitions** (Vth, fT). Use the same one when you compare.
 4. **Simulation is not measurement.** Everything here is typical corner, 27 °C, with no layout parasitics.
 
-## 8. Command cheat sheet
+## 9. Command cheat sheet
 
 | What you want | Command |
 |---|---|
@@ -318,7 +375,7 @@ Click **Netlist** to generate the netlist, then click **Simulate** to run it. M1
 | Transplant table | `python3 tools/transplant.py` |
 | Regenerate everything in this chapter | `bash tools/run_all.sh` (or `make ch1`; `SKIP_SHOTS=1` skips screenshots, about 40 seconds) |
 
-## 9. Common errors
+## 10. Common errors
 
 | Symptom | Cause | Fix |
 |---|---|---|

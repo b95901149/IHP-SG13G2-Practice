@@ -18,7 +18,7 @@ hr { border: none; border-top: 1px solid #ccd; margin: 18px 0; }
 </style></head><body><h1>IHP SG13G2 PDK 元件導覽、電晶體移植與 Xschem 繪圖（WSL 版）</h1>
 <blockquote><p>本章是 [GF180PDK 實作練習](https://b95901149.github.io/GF180PDK-Practice/) 第一章的 IHP 版。架構相同：先認識 PDK，再一行指令查電晶體參數，最後用 Xschem 畫電路圖、跑 ngspice。 多了一節「電晶體移植」：把 GF180 版 RX-5G LNA 的輸入電晶體搬到 IHP 製程，重新調尺寸與偏壓。</p>
 <p>對象：修過「微波系統導論」、量測與 EDA 經驗不多的同學。 本章所有數字都出自 <code>data/ch1_results.json</code>，用 <code>bash tools/run_all.sh</code> 可以一行重產。 環境：IHP-Open-PDK commit <code>e73adb40</code>（v0.3.0-1152）、ngspice 45.2、OpenVAF 23.5.0、Xschem 3.4.4，模擬溫度 27 °C、製程角 typical（<code>mos_tt</code>）。</p></blockquote>
-<table><tr><th>你會學到</th><th>對應小節</th></tr><tr><td>裝好 IHP PDK，讓 ngspice 認得 PSP103 電晶體模型（OSDI）</td><td>1</td></tr><tr><td>PDK 裡有哪些元件、名字怎麼讀</td><td>2、3</td></tr><tr><td>一行指令查 Id、gm、Cgg、fT，並畫出掃描圖</td><td>4</td></tr><tr><td>同一顆 LNA 電晶體，在 GF180 和 IHP 上差在哪裡</td><td>5</td></tr><tr><td>用 Xschem 畫測試電路並交叉驗證</td><td>6</td></tr></table>
+<table><tr><th>你會學到</th><th>對應小節</th></tr><tr><td>裝好 IHP PDK，讓 ngspice 認得 PSP103 電晶體模型（OSDI）</td><td>1</td></tr><tr><td>PDK 裡有哪些元件、名字怎麼讀</td><td>2、3</td></tr><tr><td>一行指令查 Id、gm、Cgg、fT，並畫出掃描圖</td><td>4</td></tr><tr><td>同一顆 LNA 電晶體，在 GF180 和 IHP 上差在哪裡</td><td>5</td></tr><tr><td>用 Xschem 畫測試電路並交叉驗證</td><td>6</td></tr><tr><td>同一個模型搬到 ADS，兩個模擬器差多少</td><td>7</td></tr></table>
 <hr>
 <h2>1. 準備環境</h2>
 <h3>1.1 需要的軟體</h3>
@@ -118,11 +118,30 @@ xschem tb_nmos_char.sch</code></pre>
 <p><b>用不同的方法算同一個數字</b>，是模擬和量測最好的習慣：</p>
 <table><tr><th>比對</th><th>A</th><th>B</th><th>差異</th></tr><tr><td>本章測試電路 vs <code>mos_quick.py</code></td><td>257.328 µA</td><td>257.328 µA</td><td>0.0000%</td></tr><tr><td>PDK <code>dc_lv_nmos.sch</code>（原封不動） vs <code>mos_quick.py</code></td><td>259.054 µA</td><td>259.054 µA</td><td>0.0001%</td></tr><tr><td>PDK <code>dc_hv_nmos.sch</code>（原封不動） vs <code>mos_quick.py</code></td><td>—</td><td>—</td><td>0.0002%</td></tr><tr><td>AC 求得的 gm vs 模型 op 的 gm</td><td>四個移植案例</td><td></td><td>0.000%</td></tr><tr><td>AC 求得的 Cgg vs 模型 op 的 Cgg</td><td>案例 0、2a、2b</td><td>案例 1</td><td>0.000%／0.75%</td></tr></table>
 <hr>
-<h2>7. 給初學者的提醒</h2>
+<h2>7. 用 ADS 交叉驗證：同一個模型，兩個模擬器</h2>
+<p>前面的數字全部來自 ngspice。它們可不可信？最直接的方法是把<b>同一套 IHP 模型</b>搬進商用模擬器 Keysight ADS 2025，用一樣的偏壓再算一次，看兩邊差多少。這和 GF180 版第 0 章（ngspice × ADS）的精神相同。</p>
+<h3>7.1 為什麼要分兩條路線</h3>
+<p>IHP 的模型原始碼是 PSP <b>103.8.2</b>（Verilog-A），ADS 內建的 <code>psp103</code> 文件上寫的是 103.11。如果直接比，看到差異時分不清是「模擬器不同」還是「模型版本不同」。所以兩條路線都做：</p>
+<table><tr><th>路線</th><th>ADS 用的模型</th><th>能看出什麼</th></tr><tr><td>A</td><td>ADS 自己編譯 PDK 的 <code>psp103.va</code>（和 ngspice 的 OSDI 是<b>同一份原始碼</b>）</td><td>只剩模擬器本身的差異</td></tr><tr><td>B</td><td>ADS 內建的 <code>psp103</code>，把 PDK 的模型卡參數搬過去</td><td>商用 PDK 的常見做法；模擬器 + 模型版本的差異</td></tr></table>
+<p>搬模型時最容易出錯的地方（完整做法見 [docs/MODEL_EXTRACTION_ngspice_to_ADS.md](../../docs/MODEL_EXTRACTION_ngspice_to_ADS.md)）：</p>
+<ol><li><b>模型卡不是一串固定數字。</b> IHP 把模型卡放在子電路裡面，部分參數是 w、l、ng 的運算式（例如 <code>cfrw='2e-16/ng'</code>），源汲極面積還要看 ng 是奇數或偶數。這些都要翻成 ADS 的語法，不能先算成數字。</li><li><b>兩邊的環境要一樣</b>：溫度 27 °C、Tnom 27 °C、gmin 1e-12。</li><li><b>比較要用同一種定義</b>：PSP 的 <code>cgg</code> 不含重疊電容、<code>ids</code> 不含接面電流；fT 用和 <code>mos_quick.py</code> 一樣的頻點與內插方法。</li></ol>
+<pre><code>cd chapters\01-pdk-xschem\ads
+.\run_ads_compare.ps1        # 約 4–5 分鐘；產生 data\ads_compare.json 與 img\ads_vs_ngspice_*.png</code></pre>
+<h3>7.2 結果</h3>
+<p>（相對誤差 = |ADS − ngspice| ÷ ngspice；左右兩個數字分別是路線 A／B）</p>
+<table><tr><th>案例</th><th>Id (mA)</th><th>gm (mS)</th><th>fT (GHz)</th><th>Id 誤差</th><th>gm 誤差</th><th>fT 誤差</th></tr><tr><td>第 4 節的例子：lv w=10u l=0.13u ng=2，VGS=VDS=0.6 V</td><td>0.257328</td><td>2.485762</td><td>31.2773</td><td>1.5e-15／1.3e-15</td><td>2.4e-15／2.6e-15</td><td>2.3e-9／2.3e-9</td></tr><tr><td>同上，m=2</td><td>0.514656</td><td>4.971523</td><td>31.2773</td><td>1.5e-15／1.3e-15</td><td>2.6e-15／2.8e-15</td><td>1.1e-9／1.1e-9</td></tr><tr><td>移植案例 1（hv）</td><td>3.960816</td><td>20.96270</td><td>10.9237</td><td>4.4e-16／4.4e-16</td><td>0／5e-16</td><td>7.5e-10／7.5e-10</td></tr><tr><td>移植案例 2a（lv，ng=5）</td><td>3.960905</td><td>22.66559</td><td>66.0259</td><td>1.1e-15／4.4e-16</td><td>1.5e-16／6.1e-16</td><td>9e-11／9e-11</td></tr><tr><td>移植案例 2b（lv，ng=18）</td><td>1.743490</td><td>22.66486</td><td>19.7160</td><td>2.4e-15／2.5e-15</td><td>2.4e-15／2.3e-15</td><td>3.7e-10／3.7e-10</td></tr></table>
+<p>其他項目：Id–VGS、Id–VDS 掃描的最大誤差 1.1e-10（Id）；0.1–100 GHz 的 S 參數最大差 1.3e-8 dB、9.2e-6°；兩邊 129 個 PSP 內部參數全部一致到 1e-15。允收標準（路線 A：Id、gm &lt; 0.01 %，S ≤ 0.05 dB／0.5°，fT &lt; 0.5 %）全部通過，路線 B 也一樣。另外用一個不在測試清單裡的點（VGS = 0.61 V）手動再算一次：ADS 282.98507 µA，ngspice 282.9851 µA。</p>
+<div class="fig"><img src="ads/img/ads_vs_ngspice_idvg.png"><div class="cap">ADS 與 ngspice 的 Id–VGS</div></div>
+<div class="fig"><img src="ads/img/ads_vs_ngspice_err.png"><div class="cap">ADS 與 ngspice 的誤差</div></div>
+<blockquote><p>小數點後第 15 位才不同，代表兩個模擬器解的是<b>同一組方程式</b>，差異只是浮點數的捨入。這說明 ngspice + OSDI 的結果和商用工具一樣可信——前提是模型和環境真的一樣。</p></blockquote>
+<h3>7.3 過程中踩到的坑（都寫進了抽取指南）</h3>
+<table><tr><th>坑</th><th>後果</th><th>正解</th></tr><tr><td>ADS 內建 psp103 寫 <code>version=103.11</code></td><td>會切到舊版程式碼，Id 差 <b>12.9 %</b></td><td>不要寫 version（或寫 103.82），結果才和 103.8.2 一致</td></tr><tr><td>pmos 用 <code>type=-1</code></td><td>ADS 默默忽略，pmos 變成 nmos</td><td>ADS 要用 <code>Gender=-1</code></td></tr><tr><td>偏壓用 1 H 電感當 bias tee</td><td>100 MHz 時 Cgg 多出 1.8e-4 的誤差（電感分流）</td><td>量測假象，不是模型差；電感加大就消失</td></tr><tr><td>ngspice DC 掃描沒有 <code>save</code> op 變數</td><td>掃描時 gm 等全是 0，看起來差 100 %</td><td>先 <code>save @n.xm1...[gm]</code> 再掃描</td></tr><tr><td>路線 B 有 7 個參數被忽略（<code>swsoa</code> 與六個 <code>v*_max</code>）</td><td>只影響安全工作區警告，不影響 I–V</td><td>記錄在參數差異表</td></tr></table>
+<p>本節只驗證了一般版本的 MOS 模型（<code>rfmode=0</code>、佈局前）；RF 版（<code>rfmode=1</code>）、雜訊、HBT 與被動元件留到之後的章節。</p>
+<h2>8. 給初學者的提醒</h2>
 <ol><li><b>先跑 PDK 自己的測試電路。</b> 它跑得動，代表環境沒問題；再跑自己的電路時出錯，問題才會在自己身上。</li><li><b>每個數字都要寫清楚條件</b>：VGS、VDS、W/L/ng/m、製程角、溫度。上面的對照表若少了 VDS 這一欄，就沒辦法比。</li><li><b>同一個量可能有好幾種定義</b>（Vth、fT），比較時要用同一種。</li><li><b>模擬不等於量測。</b> 這裡全部是 typical 製程角、27 °C、沒有佈局寄生。</li></ol>
-<h2>8. 常用指令速查</h2>
+<h2>9. 常用指令速查</h2>
 <table><tr><th>想做什麼</th><th>指令</th></tr><tr><td>搜元件</td><td><code>python3 tools/pdk_catalog.py find &lt;關鍵字&gt;</code></td></tr><tr><td>看元件</td><td><code>python3 tools/pdk_catalog.py show sg13_lv_nmos</code></td></tr><tr><td>查工作點</td><td><code>python3 tools/mos_quick.py sg13_lv_nmos --w 10u --l 0.13u --ng 2 --vgs 0.6 --vds 0.6</code></td></tr><tr><td>畫掃描圖</td><td>上一行加 <code>--sweep --png out.png</code></td></tr><tr><td>查 GF180 對照</td><td><code>python3 tools/mos_quick.py nfet_03v3 --pdk gf180mcuD --w 100u --l 0.28u --nf 10 --m 2 --vgs 0.9 --vds 0.85</code></td></tr><tr><td>電晶體移植表</td><td><code>python3 tools/transplant.py</code></td></tr><tr><td>重產本章全部</td><td><code>bash tools/run_all.sh</code>（或 <code>make ch1</code>；<code>SKIP_SHOTS=1</code> 不拍截圖，約 40 秒）</td></tr></table>
-<h2>9. 常見錯誤</h2>
+<h2>10. 常見錯誤</h2>
 <table><tr><th>症狀</th><th>原因</th><th>解法</th></tr><tr><td><code>unknown device</code> 或找不到 <code>sg13_lv_nmos</code> 模型</td><td>ngspice 沒讀到 <code>.spiceinit</code>，或 <code>.osdi</code> 還沒編譯</td><td>跑 <code>openvaf-compile-va.sh</code>；把 <code>.spiceinit</code> 放到家目錄或模擬資料夾</td></tr><tr><td>改了 <code>nf</code> 但結果沒變</td><td>IHP 的 finger 參數叫 <code>ng</code></td><td>改用 <code>ng</code></td></tr><tr><td><code>@m.xm1.m0[gm]</code> 印不出來</td><td>OSDI 元件的名稱不同</td><td>改用 <code>@n.xm1.nsg13_lv_nmos[gm]</code>（可用 ngspice 的 <code>show</code> 查）</td></tr><tr><td>Cgg 比預期小</td><td>只取了 <code>cgg</code></td><td>加上 <code>cgsol + cgdol</code></td></tr><tr><td>波形視窗找不到 <code>id</code></td><td>raw 檔裡的名字是 <code>i(id)</code></td><td>改打 <code>i(id)</code></td></tr><tr><td>VDD 設成 1.8 V 後 lv 元件結果怪怪的</td><td>超過 lv 的最大電壓 1.5 V</td><td>lv 用 1.2 V；需要 1.8 V 以上請改用 hv</td></tr></table>
 <hr>
 <p>*本教材在 Claude Code 協助下完成：Opus 5.5 撰寫計畫與本文，Fable 5.2 審核計畫，Sonnet 5.5 撰寫並執行模擬腳本。數字皆可用 <code>tools/run_all.sh</code> 重現。*</p></body></html>

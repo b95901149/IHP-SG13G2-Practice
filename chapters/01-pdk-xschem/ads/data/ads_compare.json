@@ -1,0 +1,4824 @@
+{
+ "versions": {
+  "ads_install": "C:\\Program Files\\Keysight\\ADS2025_Update1",
+  "ads": "ADS2025_Update1",
+  "ads_log_head": "Warning detected by hpeesofsim during netlist flattening.",
+  "simkit": "NXP SiMKit (loader release 5.7, device release 5.7)",
+  "ngspice": "['** ngspice-45.2 : Circuit level simulation program', '** Compiled with KLU Direct Linear Solver']",
+  "pdk_commit": "e73adb40",
+  "va_version": "PSP 103.8.2 (releasenotesPSP103.8.2.txt)",
+  "card_level": "103.6",
+  "ads_builtin_psp103_simulates": "103.11 (PSP.html)"
+ },
+ "environment": {
+  "ads_options": "Options Temp=27 Tnom=27 Gmin=1e-12",
+  "ads_probe": {
+   "pinned_gmin1e-12": {
+    "simparam_gmin": 1e-12,
+    "temperature_K": 300.15,
+    "simparam_tnom": 300.15,
+    "options": "Options Temp=27 Tnom=27 Gmin=1e-12"
+   },
+   "default_options_temp27": {
+    "simparam_gmin": 1e-12,
+    "temperature_K": 300.15,
+    "simparam_tnom": 300.15,
+    "options": "Options Temp=27 Tnom=27"
+   },
+   "gmin1e-9_(control)": {
+    "simparam_gmin": 1e-09,
+    "temperature_K": 300.15,
+    "simparam_tnom": 300.15,
+    "options": "Options Temp=27 Tnom=27 Gmin=1e-9"
+   }
+  },
+  "ngspice": "TEMP=27 TNOM=27 (log), gmin = ngspice default 1e-12 (not probed: openvaf crashes compiling the probe module)",
+  "card_tr": 27.0,
+  "card_trj": 21.0
+ },
+ "thresholds": {
+  "id_gm_rel": 0.0001,
+  "s_db": 0.05,
+  "s_deg": 0.5,
+  "ft_rel": 0.005
+ },
+ "acceptance": {
+  "A": {
+   "id_gm_rel_points_max": 1.765864908351895e-14,
+   "id_gm_rel_sweeps_max": 5.241372660213434e-07,
+   "S_dB_max": 1.2748270235323962e-08,
+   "S_deg_max": 9.166097702182963e-06,
+   "ft_rel_max": 1.1832114302307933e-07,
+   "pass": {
+    "id_gm<0.01%": true,
+    "S<=0.05dB": true,
+    "S<=0.5deg": true,
+    "ft<0.5%": true
+   },
+   "id_gm_rel_max_all": 5.241372660213434e-07,
+   "all_pass": true,
+   "acceptance_applies": true
+  },
+  "B": {
+   "id_gm_rel_points_max": 1.8004897104764418e-14,
+   "id_gm_rel_sweeps_max": 5.241372659068844e-07,
+   "S_dB_max": 1.274827409263382e-08,
+   "S_deg_max": 9.166097702269035e-06,
+   "ft_rel_max": 1.1832113946635344e-07,
+   "pass": {
+    "id_gm<0.01%": true,
+    "S<=0.05dB": true,
+    "S<=0.5deg": true,
+    "ft<0.5%": true
+   },
+   "id_gm_rel_max_all": 5.241372659068844e-07,
+   "all_pass": true,
+   "acceptance_applies": false
+  }
+ },
+ "route_B_version_gate": {
+  "(default)": {
+   "ids": 0.0002573279939644292,
+   "gm": 0.0024857616825030905,
+   "cgg": 3.792296311657472e-15,
+   "dids_vs_default": 0.0,
+   "rel_ids_vs_default": 0.0,
+   "n_ignored_params": 7,
+   "ignored_beyond_SOA": [],
+   "model_name_in_warning": "psp103",
+   "other_warnings": []
+  },
+  "version=103.82": {
+   "ids": 0.0002573279939644292,
+   "gm": 0.0024857616825030905,
+   "cgg": 3.792296311657472e-15,
+   "dids_vs_default": 0.0,
+   "rel_ids_vs_default": 0.0,
+   "n_ignored_params": 7,
+   "ignored_beyond_SOA": [],
+   "model_name_in_warning": "psp103",
+   "other_warnings": []
+  },
+  "version=103.6": {
+   "ids": 0.0002573279939644292,
+   "gm": 0.0024857616825030905,
+   "cgg": 3.792296311657472e-15,
+   "dids_vs_default": 0.0,
+   "rel_ids_vs_default": 0.0,
+   "n_ignored_params": 7,
+   "ignored_beyond_SOA": [],
+   "model_name_in_warning": "psp103_simkit_release_5_1",
+   "other_warnings": []
+  },
+  "version=103.11": {
+   "ids": 0.00029061238260653314,
+   "gm": 0.002967483878818109,
+   "cgg": 3.8040498777720225e-15,
+   "dids_vs_default": 3.328438864210392e-05,
+   "rel_ids_vs_default": 0.12934616296237425,
+   "n_ignored_params": 10,
+   "ignored_beyond_SOA": [
+    "cfdo",
+    "ctbo",
+    "ctgo",
+    "pscel",
+    "pscelexp",
+    "pscew",
+    "st2vfbo",
+    "stcto",
+    "swedge",
+    "swign"
+   ],
+   "model_name_in_warning": "psp103_simkit_release_4_0",
+   "other_warnings": []
+  }
+ },
+ "param_diff": {
+  "sg13_lv_nmos": {
+   "n_card_params": 371,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 364,
+   "other_warnings": []
+  },
+  "sg13_hv_nmos": {
+   "n_card_params": 377,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 370,
+   "other_warnings": []
+  },
+  "sg13_lv_pmos": {
+   "n_card_params": 371,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 364,
+   "other_warnings": []
+  },
+  "sg13_hv_pmos": {
+   "n_card_params": 377,
+   "n_ignored_model_params": 7,
+   "ignored_model_params": [
+    "swsoa",
+    "vdb_max",
+    "vds_max",
+    "vgb_max",
+    "vgd_max",
+    "vgs_max",
+    "vsb_max"
+   ],
+   "ignored_instance_params": [],
+   "n_accepted": 370,
+   "other_warnings": []
+  }
+ },
+ "crosscheck_vs_existing_json": {
+  "ch1_results.json": {
+   "id_uA": 257.328,
+   "fresh_id_uA": 257.3279939644289,
+   "vth_op_mV": 434.4268,
+   "fresh_vth_op_mV": 434.42677718146626,
+   "gm_op_mS": 2.485762,
+   "fresh_gm_mS": 2.485761682503084,
+   "gds_uS": 133.2621,
+   "fresh_gds_uS": 133.2620547470994,
+   "ft_ac_GHz": 31.29148,
+   "fresh_ft_GHz_loglog": 31.277285632205786,
+   "fresh_ft_GHz_linear_interp(meas-like)": 31.291480001204086,
+   "cgg_ac_fF": 14.16302,
+   "fresh_cgg_ac_fF": 14.163018231831956,
+   "cgg_op_fF_(incl overlap)": 14.163018,
+   "fresh_cgg+cgsol+cgdol_fF": 14.163018352164233
+  },
+  "transplant_case_1": {
+   "id_mA": [
+    3.960816,
+    3.960816306773603
+   ],
+   "gm_mS": [
+    20.9627,
+    20.96270282129218
+   ],
+   "ft_GHz": [
+    10.93171,
+    10.923716067866273
+   ],
+   "pair": "[transplant.json, fresh]"
+  },
+  "transplant_case_2a": {
+   "id_mA": [
+    3.9609019999999995,
+    3.960904939938849
+   ],
+   "gm_mS": [
+    22.665580000000002,
+    22.66559430383116
+   ],
+   "ft_GHz": [
+    66.05809,
+    66.02585324674241
+   ],
+   "pair": "[transplant.json, fresh]"
+  },
+  "transplant_case_2b": {
+   "id_mA": [
+    1.7434900000000002,
+    1.743489555334779
+   ],
+   "gm_mS": [
+    22.664859999999997,
+    22.66486414997462
+   ],
+   "ft_GHz": [
+    19.72558,
+    19.716007543519385
+   ],
+   "pair": "[transplant.json, fresh]"
+  }
+ },
+ "m2_over_m1_ratio": {
+  "A": {
+   "ids": 2.0,
+   "gm": 2.0,
+   "cgg": 2.0,
+   "ide": 2.0
+  },
+  "B": {
+   "ids": 2.0,
+   "gm": 2.0,
+   "cgg": 2.0,
+   "ide": 2.0
+  },
+  "ngspice": {
+   "ids": 2.0,
+   "gm": 1.9999999999999996,
+   "cgg": 2.0,
+   "ide": 1.9999999999999996
+  }
+ },
+ "bias_tee_artifact_T1_routeA": {
+  "L=1H": {
+   "cgg_ac_rel": 0.00017884813682815282,
+   "predicted_1/(w^2 L Cgg)": 0.0001788481487205431,
+   "gm_ac_rel": 3.2625139849951487e-14,
+   "ft_rel": 2.2515003110227086e-09
+  },
+  "L=10000H": {
+   "cgg_ac_rel": 1.787292498563494e-08,
+   "predicted_1/(w^2 L Cgg)": 1.788481487205431e-08,
+   "gm_ac_rel": 1.8144462804251096e-14,
+   "ft_rel": 2.6343453549018803e-11
+  }
+ },
+ "warnings_unique": {
+  "A": [
+   "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+   "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+   "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+   "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+   "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer.",
+   "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer.",
+   "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+   "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+  ],
+  "B": [
+   "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+   "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+   "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+   "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+  ]
+ },
+ "results": {
+  "routes": {
+   "A": {
+    "cases": {
+     "T1": {
+      "route": "A",
+      "case": "T1",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.6,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0002573279939644293,
+        "ng": 0.0002573279939644289,
+        "abs": 3.7947076036992655e-19,
+        "rel": 1.4746579045822033e-15
+       },
+       "gm": {
+        "ads": 0.00248576168250309,
+        "ng": 0.002485761682503084,
+        "abs": 6.071532165918825e-18,
+        "rel": 2.442523838329096e-15
+       },
+       "gds": {
+        "ads": 0.00013326205474709925,
+        "ng": 0.0001332620547470994,
+        "abs": 1.3552527156068805e-19,
+        "rel": 1.0169832051433075e-15
+       },
+       "gmb": {
+        "ads": 0.00028964643149955187,
+        "ng": 0.0002896464314995515,
+        "abs": 3.7947076036992655e-19,
+        "rel": 1.3101171604474407e-15
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.1939111959665648,
+        "ng": 0.1939111959665647,
+        "abs": 1.1102230246251565e-16,
+        "rel": 5.725419922718581e-16
+       },
+       "cgg": {
+        "ads": 3.792296311657473e-15,
+        "ng": 3.792296311657468e-15,
+        "abs": 4.733165431326071e-30,
+        "rel": 1.248100106728576e-15
+       },
+       "cgs": {
+        "ads": 3.4268568694585326e-15,
+        "ng": 3.426856869458529e-15,
+        "abs": 3.549874073494553e-30,
+        "rel": 1.0358979696912354e-15
+       },
+       "cgd": {
+        "ads": 2.7995897478220954e-17,
+        "ng": 2.799589747822098e-17,
+        "abs": 2.465190328815662e-32,
+        "rel": 8.805541350240415e-16
+       },
+       "cgb": {
+        "ads": 3.3744354472071915e-16,
+        "ng": 3.374435447207185e-16,
+        "abs": 6.409494854920721e-31,
+        "rel": 1.899427313160034e-15
+       },
+       "cgsol": {
+        "ads": 5.3188731667658216e-15,
+        "ng": 5.318873166765822e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 1.4831353944480013e-16
+       },
+       "cgdol": {
+        "ads": 5.051848873740942e-15,
+        "ng": 5.051848873740942e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 2.713021799140271e-17,
+        "ng": 2.713021799140275e-17,
+        "abs": 3.697785493223493e-32,
+        "rel": 1.3629766979370671e-15
+       },
+       "ide": {
+        "ads": 0.00025732799288056445,
+        "ng": 0.0002573279928805641,
+        "abs": 3.2526065174565133e-19,
+        "rel": 1.2639924949658212e-15
+       },
+       "ige": {
+        "ads": 2.83712693632973e-12,
+        "ng": 2.83712693632973e-12,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ise": {
+        "ads": -0.0002573279957119399,
+        "ng": -0.00025732799571194,
+        "abs": 1.0842021724855044e-19,
+        "rel": 4.2133082701937726e-16
+       },
+       "ibe": {
+        "ads": -5.751465122911174e-15,
+        "ng": -5.75146512291117e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 6.857912621938327e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 6.857542921481598e-15,
+       "worst5": [
+        [
+         "igd",
+         6.857542921481598e-15
+        ],
+        [
+         "igcd",
+         6.8575429214680805e-15
+        ],
+        [
+         "igcs",
+         6.460395942216867e-15
+        ],
+        [
+         "iavl",
+         5.887055446227428e-15
+        ],
+        [
+         "cdb",
+         5.379558876773338e-15
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2660341561385046e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.0024857616817859853,
+        "ng": 0.002485761681785904,
+        "abs": 8.109832250191573e-17,
+        "rel": 3.2625139849951487e-14
+       },
+       "cgg_ac": {
+        "ads": 1.4160485202409329e-14,
+        "ng": 1.4163018231831955e-14,
+        "abs": 2.5330294226263043e-18,
+        "rel": 0.00017884813682815282
+       },
+       "ft": {
+        "ads": 31277285702.626602,
+        "ng": 31277285632.205784,
+        "abs": 70.42081832885742,
+        "rel": 2.2515003110227086e-09
+       },
+       "ft_lin": {
+        "ads": 31291480069.433434,
+        "ng": 31291480001.204086,
+        "abs": 68.2293472290039,
+        "rel": 2.1804448759335915e-09
+       },
+       "ft_formula": {
+        "ads": 27938397120.55557,
+        "ng": 27933400390.28368,
+        "abs": 4996730.271888733,
+        "rel": 0.00017888012923864398
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.966436623946895e-10,
+       "deg": 9.119309901596215e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.966436623946895e-10,
+       "deg": 0.0009119311235262966,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T1_m2": {
+      "route": "A",
+      "case": "T1_m2",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 2,
+       "vgs": 0.6,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0005146559879288586,
+        "ng": 0.0005146559879288578,
+        "abs": 7.589415207398531e-19,
+        "rel": 1.4746579045822033e-15
+       },
+       "gm": {
+        "ads": 0.00497152336500618,
+        "ng": 0.004971523365006167,
+        "abs": 1.3010426069826053e-17,
+        "rel": 2.616989826781175e-15
+       },
+       "gds": {
+        "ads": 0.0002665241094941985,
+        "ng": 0.0002665241094941987,
+        "abs": 2.168404344971009e-19,
+        "rel": 8.135865641146461e-16
+       },
+       "gmb": {
+        "ads": 0.0005792928629991037,
+        "ng": 0.0005792928629991031,
+        "abs": 6.505213034913027e-19,
+        "rel": 1.1229575660978061e-15
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.1939111959665648,
+        "ng": 0.1939111959665647,
+        "abs": 1.1102230246251565e-16,
+        "rel": 5.725419922718581e-16
+       },
+       "cgg": {
+        "ads": 7.584592623314946e-15,
+        "ng": 7.584592623314936e-15,
+        "abs": 9.466330862652142e-30,
+        "rel": 1.248100106728576e-15
+       },
+       "cgs": {
+        "ads": 6.853713738917065e-15,
+        "ng": 6.853713738917057e-15,
+        "abs": 7.888609052210118e-30,
+        "rel": 1.1509977441013728e-15
+       },
+       "cgd": {
+        "ads": 5.599179495644191e-17,
+        "ng": 5.599179495644197e-17,
+        "abs": 6.162975822039155e-32,
+        "rel": 1.1006926687800517e-15
+       },
+       "cgb": {
+        "ads": 6.748870894414383e-16,
+        "ng": 6.74887089441437e-16,
+        "abs": 1.2818989709841442e-30,
+        "rel": 1.899427313160034e-15
+       },
+       "cgsol": {
+        "ads": 1.0637746333531643e-14,
+        "ng": 1.063774633353164e-14,
+        "abs": 3.1554436208840472e-30,
+        "rel": 2.966270788896004e-16
+       },
+       "cgdol": {
+        "ads": 1.0103697747481884e-14,
+        "ng": 1.010369774748188e-14,
+        "abs": 4.733165431326071e-30,
+        "rel": 4.684587316070205e-16
+       },
+       "cdd": {
+        "ads": 5.426043598280542e-17,
+        "ng": 5.426043598280549e-17,
+        "abs": 6.77927340424307e-32,
+        "rel": 1.2493953064423117e-15
+       },
+       "ide": {
+        "ads": 0.0005146559857611289,
+        "ng": 0.0005146559857611281,
+        "abs": 7.589415207398531e-19,
+        "rel": 1.4746579107934584e-15
+       },
+       "ige": {
+        "ads": 5.67425387265946e-12,
+        "ng": 5.674253872659461e-12,
+        "abs": 8.077935669463161e-28,
+        "rel": 1.4236119586375013e-16
+       },
+       "ise": {
+        "ads": -0.0005146559914238798,
+        "ng": -0.000514655991423879,
+        "abs": 7.589415207398531e-19,
+        "rel": 1.4746578945678231e-15
+       },
+       "ibe": {
+        "ads": -1.1502930245822348e-14,
+        "ng": -1.15029302458223e-14,
+        "abs": 4.890937612370273e-29,
+        "rel": 4.251905825601779e-15
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 7.413559915115245e-15,
+       "worst5": [
+        [
+         "igd",
+         7.413559915115245e-15
+        ],
+        [
+         "igcd",
+         7.413559915100632e-15
+        ],
+        [
+         "igcs",
+         6.460395942216867e-15
+        ],
+        [
+         "iavl",
+         5.887055446227428e-15
+        ],
+        [
+         "cdb",
+         5.053525005453743e-15
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2660341561385046e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.004971523363571866,
+        "ng": 0.004971523363571808,
+        "abs": 5.724587470723463e-17,
+        "rel": 1.1514755241159348e-14
+       },
+       "cgg_ac": {
+        "ads": 2.8323503434409204e-14,
+        "ng": 2.8326036463663916e-14,
+        "abs": 2.5330292547125274e-18,
+        "rel": 8.942406248618114e-05
+       },
+       "ft": {
+        "ads": 31277285667.00044,
+        "ng": 31277285632.205784,
+        "abs": 34.794654846191406,
+        "rel": 1.112457623572163e-09
+       },
+       "ft_lin": {
+        "ads": 31291480034.9161,
+        "ng": 31291480001.204082,
+        "abs": 33.71201705932617,
+        "rel": 1.0773545085764224e-09
+       },
+       "ft_formula": {
+        "ads": 27935898531.819916,
+        "ng": 27933400390.283676,
+        "abs": 2498141.536239624,
+        "rel": 8.943205987583863e-05
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 1.210061248805973e-09,
+       "deg": 9.120519870542595e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 1.210061248805973e-09,
+       "deg": 0.0009120525573419339,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T4_1": {
+      "route": "A",
+      "case": "T4_1",
+      "geom": {
+       "dev": "sg13_hv_nmos",
+       "w": 9.999999999999999e-05,
+       "l": 4.4999999999999993e-07,
+       "ng": 10,
+       "m": 2,
+       "vgs": 0.9926050186157226,
+       "vds": 0.85
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.003960816306773601,
+        "ng": 0.003960816306773603,
+        "abs": 1.734723475976807e-18,
+        "rel": 4.3797120129256287e-16
+       },
+       "gm": {
+        "ads": 0.02096270282129218,
+        "ng": 0.02096270282129218,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "gds": {
+        "ads": 0.0006051377266631387,
+        "ng": 0.0006051377266631384,
+        "abs": 3.2526065174565133e-19,
+        "rel": 5.374985518407679e-16
+       },
+       "gmb": {
+        "ads": 0.004812571874054009,
+        "ng": 0.004812571874053997,
+        "abs": 1.214306433183765e-17,
+        "rel": 2.5231964632683232e-15
+       },
+       "vth": {
+        "ads": 0.62250664133075,
+        "ng": 0.62250664133075,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "vdss": {
+        "ads": 0.29953799864152025,
+        "ng": 0.2995379986415203,
+        "abs": 5.551115123125783e-17,
+        "rel": 1.8532256836533185e-16
+       },
+       "cgg": {
+        "ads": 2.3636254534148e-13,
+        "ng": 2.363625453414794e-13,
+        "abs": 6.058451752097371e-28,
+        "rel": 2.5632029572809686e-15
+       },
+       "cgs": {
+        "ads": 2.1814796100199486e-13,
+        "ng": 2.181479610019982e-13,
+        "abs": 3.332148463653554e-27,
+        "rel": 1.5274717436497297e-14
+       },
+       "cgd": {
+        "ads": -2.7915163171401646e-15,
+        "ng": -2.79151631714015e-15,
+        "abs": 1.4593926746588718e-29,
+        "rel": 5.22795681221018e-15
+       },
+       "cgb": {
+        "ads": 2.10061006566253e-14,
+        "ng": 2.10061006566214e-14,
+        "abs": 3.9001283154126824e-27,
+        "rel": 1.8566645848111324e-13
+       },
+       "cgsol": {
+        "ads": 6.001161236759592e-14,
+        "ng": 6.001161236759593e-14,
+        "abs": 1.262177448353619e-29,
+        "rel": 2.1032220241346963e-16
+       },
+       "cgdol": {
+        "ads": 5.742650028289964e-14,
+        "ng": 5.742650028289966e-14,
+        "abs": 1.262177448353619e-29,
+        "rel": 2.1979006941669182e-16
+       },
+       "cdd": {
+        "ads": -6.878037623262462e-17,
+        "ng": -6.87803762326187e-17,
+        "abs": 5.928782740801667e-30,
+        "rel": 8.619875414391781e-14
+       },
+       "ide": {
+        "ads": 0.003960816306833947,
+        "ng": 0.003960816306833949,
+        "abs": 1.734723475976807e-18,
+        "rel": 4.379712012858901e-16
+       },
+       "ige": {
+        "ads": 0.0,
+        "ng": 0.0,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ise": {
+        "ads": -0.003960816306773601,
+        "ng": -0.0039608163067736,
+        "abs": 8.673617379884035e-19,
+        "rel": 2.1898560064628158e-16
+       },
+       "ibe": {
+        "ads": -6.034572660919991e-14,
+        "ng": -6.03457266092e-14,
+        "abs": 8.835242138475332e-29,
+        "rel": 1.464104027728843e-15
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 1.8566645848111324e-13,
+       "worst5": [
+        [
+         "cgb",
+         1.8566645848111324e-13
+        ],
+        [
+         "cdb",
+         1.474271156227961e-13
+        ],
+        [
+         "cdd",
+         8.619875414391781e-14
+        ],
+        [
+         "csb",
+         5.391269292440084e-14
+        ],
+        [
+         "cds",
+         2.7364047529483992e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 8.423433637331029e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.02096270277410479,
+        "ng": 0.02096270277411364,
+        "abs": 8.85055917443367e-15,
+        "rel": 4.2220505961488046e-13
+       },
+       "cgg_ac": {
+        "ads": 3.5646354725273887e-13,
+        "ng": 3.564660802782332e-13,
+        "abs": 2.533025494310411e-18,
+        "rel": 7.105936958527172e-06
+       },
+       "ft": {
+        "ads": 10923716076.07504,
+        "ng": 10923716067.866274,
+        "abs": 8.20876693725586,
+        "rel": 7.514628617456619e-10
+       },
+       "ft_lin": {
+        "ads": 10931709499.222961,
+        "ng": 10931709491.037584,
+        "abs": 8.18537712097168,
+        "rel": 7.487737510480407e-10
+       },
+       "ft_formula": {
+        "ads": 9359492135.389252,
+        "ng": 9359425627.432125,
+        "abs": 66507.95712661743,
+        "rel": 7.105987031050827e-06
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 1.2748270235323962e-08,
+       "deg": 9.126436955734752e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 1.2748270235323962e-08,
+       "deg": 0.0009127258927810323,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_hv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T4_2a": {
+      "route": "A",
+      "case": "T4_2a",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 2.1733013739727482e-05,
+       "l": 1.3e-07,
+       "ng": 5,
+       "m": 2,
+       "vgs": 0.7753841400146483,
+       "vds": 0.55
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.003960904939938845,
+        "ng": 0.003960904939938849,
+        "abs": 4.336808689942018e-18,
+        "rel": 1.094903502028749e-15
+       },
+       "gm": {
+        "ads": 0.022665594303831155,
+        "ng": 0.02266559430383116,
+        "abs": 3.469446951953614e-18,
+        "rel": 1.5307107792744595e-16
+       },
+       "gds": {
+        "ads": 0.0014362056278578541,
+        "ng": 0.001436205627857853,
+        "abs": 1.0842021724855044e-18,
+        "rel": 7.549073415779792e-16
+       },
+       "gmb": {
+        "ads": 0.0028760858692728577,
+        "ng": 0.002876085869272882,
+        "abs": 2.42861286636753e-17,
+        "rel": 8.444159794789159e-15
+       },
+       "vth": {
+        "ads": 0.43750611792202354,
+        "ng": 0.4375061179220235,
+        "abs": 5.551115123125783e-17,
+        "rel": 1.2688085710644064e-16
+       },
+       "vdss": {
+        "ads": 0.2892915592270148,
+        "ng": 0.2892915592270145,
+        "abs": 3.3306690738754696e-16,
+        "rel": 1.1513191338091578e-15
+       },
+       "cgg": {
+        "ads": 2.0886765832890834e-14,
+        "ng": 2.088676583289085e-14,
+        "abs": 1.5777218104420236e-29,
+        "rel": 7.553691285021974e-16
+       },
+       "cgs": {
+        "ads": 1.9261404097803856e-14,
+        "ng": 1.926140409780389e-14,
+        "abs": 3.470987982972452e-29,
+        "rel": 1.8020430729492873e-15
+       },
+       "cgd": {
+        "ads": 6.385536770873106e-16,
+        "ng": 6.385536770873137e-16,
+        "abs": 3.1554436208840472e-30,
+        "rel": 4.94154796081862e-15
+       },
+       "cgb": {
+        "ads": 9.868080579996682e-16,
+        "ng": 9.868080579996396e-16,
+        "abs": 2.859620781426168e-29,
+        "rel": 2.8978490378594096e-14
+       },
+       "cgsol": {
+        "ads": 2.072800329625153e-14,
+        "ng": 2.072800329625153e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 1.9883844345085264e-14,
+        "ng": 1.988384434508526e-14,
+        "abs": 3.1554436208840472e-30,
+        "rel": 1.5869384039228743e-16
+       },
+       "cdd": {
+        "ads": 5.415073256920517e-16,
+        "ng": 5.415073256920533e-16,
+        "abs": 1.5777218104420236e-30,
+        "rel": 2.9135742686872705e-15
+       },
+       "ide": {
+        "ads": 0.003960904920619676,
+        "ng": 0.003960904920619681,
+        "abs": 4.336808689942018e-18,
+        "rel": 1.0949035073691006e-15
+       },
+       "ige": {
+        "ads": 5.1771142175212686e-11,
+        "ng": 5.177114217521311e-11,
+        "abs": 4.265150033476549e-25,
+        "rel": 8.238470032284914e-15
+       },
+       "ise": {
+        "ads": -0.003960904972367494,
+        "ng": -0.0039609049723675,
+        "abs": 6.071532165918825e-18,
+        "rel": 1.5328648902904043e-15
+       },
+       "ibe": {
+        "ads": -2.332389507796581e-14,
+        "ng": -2.33238950779607e-14,
+        "abs": 5.1086632222112725e-27,
+        "rel": 2.1903130695518215e-13
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 5.149162315046141e-09,
+       "worst5": [
+        [
+         "igb",
+         5.149162315046141e-09
+        ],
+        [
+         "ibe",
+         2.1903130695518215e-13
+        ],
+        [
+         "cgb",
+         2.8978490378594096e-14
+        ],
+        [
+         "cdb",
+         1.5594702300025075e-14
+        ],
+        [
+         "csb",
+         1.1523216201181036e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2731009302760537e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.022665594283954937,
+        "ng": 0.02266559428395585,
+        "abs": 9.124645483638005e-16,
+        "rel": 4.0257693530219985e-14
+       },
+       "cgg_ac": {
+        "ads": 6.149607985057103e-14,
+        "ng": 6.149861287943428e-14,
+        "abs": 2.5330288632513473e-18,
+        "rel": 4.1188390187226746e-05
+       },
+       "ft": {
+        "ads": 66025853252.71694,
+        "ng": 66025853246.74242,
+        "abs": 5.974525451660156,
+        "rel": 9.04876674494915e-11
+       },
+       "ft_lin": {
+        "ads": 66058090451.09447,
+        "ng": 66058090445.29166,
+        "abs": 5.8028106689453125,
+        "rel": 8.78440570992756e-11
+       },
+       "ft_formula": {
+        "ads": 58659696311.89979,
+        "ng": 58657280213.44219,
+        "abs": 2416098.457595825,
+        "rel": 4.119008670030596e-05
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 2.9864874476133094e-09,
+       "deg": 9.166097702182963e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 2.9864874476133094e-09,
+       "deg": 0.0009166154974143215,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T4_2b": {
+      "route": "A",
+      "case": "T4_2b",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 8.777369796769911e-05,
+       "l": 1.3e-07,
+       "ng": 18,
+       "m": 2,
+       "vgs": 0.5184597015380858,
+       "vds": 0.55
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0017434895553347749,
+        "ng": 0.001743489555334779,
+        "abs": 4.119968255444917e-18,
+        "rel": 2.3630587535431573e-15
+       },
+       "gm": {
+        "ads": 0.022664864149974675,
+        "ng": 0.02266486414997462,
+        "abs": 5.551115123125783e-17,
+        "rel": 2.4492161463637093e-15
+       },
+       "gds": {
+        "ads": 0.0013798613862438139,
+        "ng": 0.001379861386243819,
+        "abs": 5.204170427930421e-18,
+        "rel": 3.7715168203212936e-15
+       },
+       "gmb": {
+        "ads": 0.0025411747235359943,
+        "ng": 0.002541174723536007,
+        "abs": 1.2576745200831851e-17,
+        "rel": 4.949185541768453e-15
+       },
+       "vth": {
+        "ads": 0.43512016021319766,
+        "ng": 0.4351201602131977,
+        "abs": 5.551115123125783e-17,
+        "rel": 1.275766013784762e-16
+       },
+       "vdss": {
+        "ads": 0.15649764829407767,
+        "ng": 0.1564976482940774,
+        "abs": 2.7755575615628914e-16,
+        "rel": 1.7735458595181533e-15
+       },
+       "cgg": {
+        "ads": 5.360299720418957e-14,
+        "ng": 5.360299720418952e-14,
+        "abs": 5.048709793414476e-29,
+        "rel": 9.41870801399866e-16
+       },
+       "cgs": {
+        "ads": 4.595845423143895e-14,
+        "ng": 4.595845423143887e-14,
+        "abs": 7.573064690121713e-29,
+        "rel": 1.647806658593229e-15
+       },
+       "cgd": {
+        "ads": 1.543713098098652e-16,
+        "ng": 1.543713098098665e-16,
+        "abs": 1.2818989709841442e-30,
+        "rel": 8.303997501627811e-15
+       },
+       "cgb": {
+        "ads": 7.490171662940751e-15,
+        "ng": 7.490171662940781e-15,
+        "abs": 2.997671439839845e-29,
+        "rel": 4.002139837023312e-15
+       },
+       "cgsol": {
+        "ads": 7.733935324794308e-14,
+        "ng": 7.733935324794308e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 7.278750829737404e-14,
+        "ng": 7.278750829737404e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 1.9330717634925546e-16,
+        "ng": 1.933071763492565e-16,
+        "abs": 1.035379938102578e-30,
+        "rel": 5.3561381302880966e-15
+       },
+       "ide": {
+        "ads": 0.0017434895478405906,
+        "ng": 0.001743489547840595,
+        "abs": 4.336808689942018e-18,
+        "rel": 2.48743027757946e-15
+       },
+       "ige": {
+        "ads": 2.064429153256653e-11,
+        "ng": 2.064429153256667e-11,
+        "abs": 1.4217166778255163e-25,
+        "rel": 6.886730288529095e-15
+       },
+       "ise": {
+        "ads": -0.001743489568392569,
+        "ng": -0.00174348956839257,
+        "abs": 8.673617379884035e-19,
+        "rel": 4.974860496516062e-16
+       },
+       "ibe": {
+        "ads": -9.231289973793018e-14,
+        "ng": -9.23128997379303e-14,
+        "abs": 1.262177448353619e-28,
+        "rel": 1.367281768785132e-15
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 3.496002636340368e-14,
+       "worst5": [
+        [
+         "igcs",
+         3.496002636340368e-14
+        ],
+        [
+         "igs",
+         2.4373999316877257e-14
+        ],
+        [
+         "csd",
+         2.3821794928952992e-14
+        ],
+        [
+         "igd",
+         2.2999205222571867e-14
+        ],
+        [
+         "igcd",
+         2.2837312937944192e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2672216173117672e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.022664864146276123,
+        "ng": 0.02266486414628183,
+        "abs": 5.707240235963695e-15,
+        "rel": 2.5181003508904633e-13
+       },
+       "cgg_ac": {
+        "ads": 2.0372732457608115e-13,
+        "ng": 2.0372985760329502e-13,
+        "abs": 2.533027213875723e-18,
+        "rel": 1.243326453802398e-05
+       },
+       "ft": {
+        "ads": 19716007550.793877,
+        "ng": 19716007543.519386,
+        "abs": 7.2744903564453125,
+        "rel": 3.68963662667923e-10
+       },
+       "ft_lin": {
+        "ads": 19725579599.143833,
+        "ng": 19725579592.084324,
+        "abs": 7.05950927734375,
+        "rel": 3.578860253199688e-10
+       },
+       "ft_formula": {
+        "ads": 17706143105.21224,
+        "ng": 17705922960.055523,
+        "abs": 220145.15671539307,
+        "rel": 1.2433418874127007e-05
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 9.809266275466656e-09,
+       "deg": 9.161846824961009e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 9.809266275466656e-09,
+       "deg": 0.000916250301981861,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T3_vg0.4": {
+      "route": "A",
+      "case": "T3_vg0.4",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.4,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 1.4136873737066268e-05,
+        "ng": 1.413687373706627e-05,
+        "abs": 1.6940658945086007e-21,
+        "rel": 1.1983313468145601e-16
+       },
+       "gm": {
+        "ads": 0.0003131287706961039,
+        "ng": 0.0003131287706960984,
+        "abs": 5.5294310796760726e-18,
+        "rel": 1.765864908351895e-14
+       },
+       "gds": {
+        "ads": 1.7001574105083364e-05,
+        "ng": 1.700157410508334e-05,
+        "abs": 2.371692252312041e-20,
+        "rel": 1.3949839218728125e-15
+       },
+       "gmb": {
+        "ads": 3.39000625824119e-05,
+        "ng": 3.390006258241431e-05,
+        "abs": 2.4123498337802474e-18,
+        "rel": 7.116063068956268e-14
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.12853051145623495,
+        "ng": 0.128530511456235,
+        "abs": 5.551115123125783e-17,
+        "rel": 4.3189084523451484e-16
+       },
+       "cgg": {
+        "ads": 1.370158584001749e-15,
+        "ng": 1.370158584001778e-15,
+        "abs": 2.8990638266872184e-29,
+        "rel": 2.1158600621396802e-14
+       },
+       "cgs": {
+        "ads": 7.222789391847405e-16,
+        "ng": 7.222789391847349e-16,
+        "abs": 5.620633949699709e-30,
+        "rel": 7.781805123715698e-15
+       },
+       "cgd": {
+        "ads": -2.206913478528755e-18,
+        "ng": -2.20691347852885e-18,
+        "abs": 9.4755753263852e-32,
+        "rel": 4.2935871381336217e-14
+       },
+       "cgb": {
+        "ads": 6.500865582955372e-16,
+        "ng": 6.500865582955715e-16,
+        "abs": 3.4216841763961387e-29,
+        "rel": 5.2634285892132224e-14
+       },
+       "cgsol": {
+        "ads": 5.248856815779208e-15,
+        "ng": 5.248856815779208e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 4.927728122835083e-15,
+        "ng": 4.927728122835083e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 7.664864806441696e-19,
+        "ng": 7.664864806441754e-19,
+        "abs": 5.7777898331617076e-33,
+        "rel": 7.538019233301937e-15
+       },
+       "ide": {
+        "ads": 1.413687375032334e-05,
+        "ng": 1.413687375032334e-05,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ige": {
+        "ads": 1.6486468014365834e-13,
+        "ng": 1.648646801436592e-13,
+        "abs": 8.582806648804608e-28,
+        "rel": 5.20597052159732e-15
+       },
+       "ise": {
+        "ads": -1.413687390949185e-05,
+        "ng": -1.41368739094919e-05,
+        "abs": 4.912791094074942e-20,
+        "rel": 3.4751608633761347e-15
+       },
+       "ibe": {
+        "ads": -5.6961699878583464e-15,
+        "ng": -5.69616998785835e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 6.924485284871285e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 1.6852773330427278e-13,
+       "worst5": [
+        [
+         "cdb",
+         1.6852773330427278e-13
+        ],
+        [
+         "cbs",
+         1.4859658779990875e-13
+        ],
+        [
+         "csb",
+         1.218669871672506e-13
+        ],
+        [
+         "gmb",
+         7.116063068956268e-14
+        ],
+        [
+         "cbb",
+         6.285567635884406e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2660341561385046e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.0003131287706601116,
+        "ng": 0.0003131287706600958,
+        "abs": 1.577514160966409e-17,
+        "rel": 5.0379087097008254e-14
+       },
+       "cgg_ac": {
+        "ads": 1.1544210431248246e-14,
+        "ng": 1.1546743460701982e-14,
+        "abs": 2.533029453735823e-18,
+        "rel": 0.00021937176160158908
+       },
+       "ft": {
+        "ads": 4826388157.56802,
+        "ng": 4826387586.504324,
+        "abs": 571.0636959075928,
+        "rel": 1.1832114302307933e-07
+       },
+       "ft_lin": {
+        "ads": 4829662234.869407,
+        "ng": 4829661654.200867,
+        "abs": 580.6685400009155,
+        "rel": 1.202296520079925e-07
+       },
+       "ft_formula": {
+        "ads": 4316968403.481933,
+        "ng": 4316021382.518265,
+        "abs": 947020.9636678696,
+        "rel": 0.00021941989618117047
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.181975516514501e-10,
+       "deg": 9.118912152429084e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.181975516514501e-10,
+       "deg": 0.0009118913114704356,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T3_vg0.5": {
+      "route": "A",
+      "case": "T3_vg0.5",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.5,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 8.137137877435444e-05,
+        "ng": 8.137137877435418e-05,
+        "abs": 2.574980159653073e-19,
+        "rel": 3.164478958619575e-15
+       },
+       "gm": {
+        "ads": 0.0011180980889314348,
+        "ng": 0.001118098088931432,
+        "abs": 2.8189256484623115e-18,
+        "rel": 2.5211792027624006e-15
+       },
+       "gds": {
+        "ads": 6.614052732834194e-05,
+        "ng": 6.614052732834175e-05,
+        "abs": 1.8973538018496328e-19,
+        "rel": 2.868670508825232e-15
+       },
+       "gmb": {
+        "ads": 0.00012256736453182372,
+        "ng": 0.0001225673645318247,
+        "abs": 9.75781955236954e-19,
+        "rel": 7.96118900789118e-15
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.15000422559224075,
+        "ng": 0.1500042255922414,
+        "abs": 6.661338147750939e-16,
+        "rel": 4.440766999363437e-15
+       },
+       "cgg": {
+        "ads": 2.821614573770292e-15,
+        "ng": 2.821614573770293e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 2.795778390692537e-16
+       },
+       "cgs": {
+        "ads": 2.362211261821873e-15,
+        "ng": 2.362211261821874e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 3.3395019233487046e-16
+       },
+       "cgd": {
+        "ads": 4.3695706165398005e-18,
+        "ng": 4.369570616539751e-18,
+        "abs": 4.930380657631324e-32,
+        "rel": 1.1283444279327556e-14
+       },
+       "cgb": {
+        "ads": 4.550337413318793e-16,
+        "ng": 4.550337413318794e-16,
+        "abs": 9.860761315262648e-32,
+        "rel": 2.1670395884050915e-16
+       },
+       "cgsol": {
+        "ads": 5.286134231983051e-15,
+        "ng": 5.286134231983051e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 4.99150671445269e-15,
+        "ng": 4.99150671445269e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 7.315224431416891e-18,
+        "ng": 7.315224431416862e-18,
+        "abs": 2.9274135154685985e-32,
+        "rel": 4.0018095725076716e-15
+       },
+       "ide": {
+        "ads": 8.13713784571892e-05,
+        "ng": 8.137137845718895e-05,
+        "abs": 2.574980159653073e-19,
+        "rel": 3.164478970953921e-15
+       },
+       "ige": {
+        "ads": 9.245678429577915e-13,
+        "ng": 9.245678429577845e-13,
+        "abs": 7.068193710780266e-27,
+        "rel": 7.644862153293598e-15
+       },
+       "ise": {
+        "ads": -8.137137937602845e-05,
+        "ng": -8.13713793760282e-05,
+        "abs": 2.574980159653073e-19,
+        "rel": 3.164478935220872e-15
+       },
+       "ibe": {
+        "ads": -5.728591220017738e-15,
+        "ng": -5.72859122001782e-15,
+        "abs": 8.125267323776422e-29,
+        "rel": 1.4183709417742582e-14
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 7.854114342107412e-11,
+       "worst5": [
+        [
+         "igb",
+         7.854114342107412e-11
+        ],
+        [
+         "igd",
+         2.0701826022585224e-13
+        ],
+        [
+         "igcs",
+         1.9898165086711222e-13
+        ],
+        [
+         "igcd",
+         1.9716759590400937e-13
+        ],
+        [
+         "igs",
+         1.2267795327371928e-13
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2660341561385046e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.0011180980887625434,
+        "ng": 0.001118098088762506,
+        "abs": 3.7513395167998453e-17,
+        "rel": 3.355107708798404e-14
+       },
+       "cgg_ac": {
+        "ads": 1.3096722398461785e-14,
+        "ng": 1.3099255427897052e-14,
+        "abs": 2.5330294352670114e-18,
+        "rel": 0.0001933720163874736
+       },
+       "ft": {
+        "ads": 15177495568.758537,
+        "ng": 15177495409.00268,
+        "abs": 159.75585746765137,
+        "rel": 1.0525837970136405e-08
+       },
+       "ft_lin": {
+        "ads": 15186036743.02681,
+        "ng": 15186036578.966293,
+        "abs": 164.06051635742188,
+        "rel": 1.0803379506187742e-08
+       },
+       "ft_formula": {
+        "ads": 13587432967.889732,
+        "ng": 13584805538.578745,
+        "abs": 2627429.3109874725,
+        "rel": 0.00019340941638994977
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.589384584553983e-10,
+       "deg": 9.119005110664311e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.589384584553983e-10,
+       "deg": 0.0009119006217126002,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T3_vg0.8": {
+      "route": "A",
+      "case": "T3_vg0.8",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.8,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0010845815366121048,
+        "ng": 0.001084581536612108,
+        "abs": 3.2526065174565133e-18,
+        "rel": 2.998950662221887e-15
+       },
+       "gm": {
+        "ads": 0.005721104136287987,
+        "ng": 0.005721104136287999,
+        "abs": 1.214306433183765e-17,
+        "rel": 2.1225036361104213e-15
+       },
+       "gds": {
+        "ads": 0.00034754146053048087,
+        "ng": 0.0003475414605304818,
+        "abs": 9.215718466126788e-19,
+        "rel": 2.651688938654991e-15
+       },
+       "gmb": {
+        "ads": 0.0007248791915911588,
+        "ng": 0.0007248791915911604,
+        "abs": 1.5178830414797062e-18,
+        "rel": 2.0939807061475268e-15
+       },
+       "vth": {
+        "ads": 0.43442677718146616,
+        "ng": 0.4344267771814663,
+        "abs": 1.1102230246251565e-16,
+        "rel": 2.555604495257438e-16
+       },
+       "vdss": {
+        "ads": 0.3047651347425183,
+        "ng": 0.3047651347425186,
+        "abs": 2.7755575615628914e-16,
+        "rel": 9.107201727349247e-16
+       },
+       "cgg": {
+        "ads": 4.887184215636843e-15,
+        "ng": 4.887184215636852e-15,
+        "abs": 8.67746995743113e-30,
+        "rel": 1.775556143283288e-15
+       },
+       "cgs": {
+        "ads": 4.528855006831814e-15,
+        "ng": 4.528855006831824e-15,
+        "abs": 1.0255191767873153e-29,
+        "rel": 2.264411590214986e-15
+       },
+       "cgd": {
+        "ads": 1.4283358675428544e-16,
+        "ng": 1.428335867542857e-16,
+        "abs": 2.711709361697228e-31,
+        "rel": 1.8985096036005436e-15
+       },
+       "cgb": {
+        "ads": 2.154956220507441e-16,
+        "ng": 2.154956220507426e-16,
+        "abs": 1.5037661005775538e-30,
+        "rel": 6.978174713096784e-15
+       },
+       "cgsol": {
+        "ads": 5.37215152760742e-15,
+        "ng": 5.37215152760742e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 5.15986343190985e-15,
+        "ng": 5.15986343190985e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 1.216086281048906e-16,
+        "ng": 1.216086281048909e-16,
+        "abs": 2.9582283945787943e-31,
+        "rel": 2.432581010639507e-15
+       },
+       "ide": {
+        "ads": 0.001084581531342904,
+        "ng": 0.001084581531342907,
+        "abs": 3.0357660829594124e-18,
+        "rel": 2.799020631672188e-15
+       },
+       "ige": {
+        "ads": 1.4274130582182972e-11,
+        "ng": 1.427413058218301e-11,
+        "abs": 3.877409121342317e-26,
+        "rel": 2.7163889940744304e-15
+       },
+       "ise": {
+        "ads": -0.0010845815456112964,
+        "ng": -0.0010845815456113,
+        "abs": 3.686287386450715e-18,
+        "rel": 3.398810722316893e-15
+       },
+       "ibe": {
+        "ads": -5.738080416373244e-15,
+        "ng": -5.73808041637324e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 6.873909460819409e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 9.885797619216303e-15,
+       "worst5": [
+        [
+         "iavl",
+         9.885797619216303e-15
+        ],
+        [
+         "cgb",
+         6.978174713096784e-15
+        ],
+        [
+         "cdb",
+         4.126979255411596e-15
+        ],
+        [
+         "beff",
+         3.633839378210733e-15
+        ],
+        [
+         "ise",
+         3.398810722316893e-15
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2660341561385046e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.005721104130461935,
+        "ng": 0.005721104130461788,
+        "abs": 1.465841337200402e-16,
+        "rel": 2.5621651061996738e-14
+       },
+       "cgg_ac": {
+        "ads": 1.5416665969322152e-14,
+        "ng": 1.5419198998729878e-14,
+        "abs": 2.5330294077262995e-18,
+        "rel": 0.00016427762609036643
+       },
+       "ft": {
+        "ads": 66593135109.52096,
+        "ng": 66593135080.35861,
+        "abs": 29.16234588623047,
+        "rel": 4.379182005928985e-10
+       },
+       "ft_lin": {
+        "ads": 66604524522.763756,
+        "ng": 66604524494.88302,
+        "abs": 27.8807373046875,
+        "rel": 4.186012514334439e-10
+       },
+       "ft_formula": {
+        "ads": 59062186604.96228,
+        "ng": 59052484009.153595,
+        "abs": 9702595.808685303,
+        "rel": 0.0001643046176885857
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 7.617319090717059e-10,
+       "deg": 9.121657909963425e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 7.617319090717059e-10,
+       "deg": 0.0009121659826821359,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T3_vg1.0": {
+      "route": "A",
+      "case": "T3_vg1.0",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 1.0,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.002453500055165351,
+        "ng": 0.00245350005516536,
+        "abs": 9.107298248878237e-18,
+        "rel": 3.711961705362353e-15
+       },
+       "gm": {
+        "ads": 0.007674192110038886,
+        "ng": 0.007674192110038912,
+        "abs": 2.6020852139652106e-17,
+        "rel": 3.3906959542507683e-15
+       },
+       "gds": {
+        "ads": 0.0007576726821209687,
+        "ng": 0.0007576726821209712,
+        "abs": 2.4936649967166602e-18,
+        "rel": 3.2912167160838957e-15
+       },
+       "gmb": {
+        "ads": 0.0010264551869082483,
+        "ng": 0.001026455186908241,
+        "abs": 7.37257477290143e-18,
+        "rel": 7.182558836404901e-15
+       },
+       "vth": {
+        "ads": 0.43442677718146616,
+        "ng": 0.4344267771814663,
+        "abs": 1.1102230246251565e-16,
+        "rel": 2.555604495257438e-16
+       },
+       "vdss": {
+        "ads": 0.4132346869342364,
+        "ng": 0.4132346869342368,
+        "abs": 4.440892098500626e-16,
+        "rel": 1.0746658591144262e-15
+       },
+       "cgg": {
+        "ads": 5.610305574969615e-15,
+        "ng": 5.610305574969628e-15,
+        "abs": 1.34106353887572e-29,
+        "rel": 2.3903573895491066e-15
+       },
+       "cgs": {
+        "ads": 5.134876049023313e-15,
+        "ng": 5.134876049023318e-15,
+        "abs": 4.733165431326071e-30,
+        "rel": 9.217681957924468e-16
+       },
+       "cgd": {
+        "ads": 3.3435981402410235e-16,
+        "ng": 3.343598140241042e-16,
+        "abs": 1.873544649899903e-30,
+        "rel": 5.6033786696772054e-15
+       },
+       "cgb": {
+        "ads": 1.410697119222e-16,
+        "ng": 1.410697119222058e-16,
+        "abs": 5.7931972727168054e-30,
+        "rel": 4.106620190669644e-14
+       },
+       "cgsol": {
+        "ads": 5.41189501790931e-15,
+        "ng": 5.411895017909308e-15,
+        "abs": 1.5777218104420236e-30,
+        "rel": 2.915285320984515e-16
+       },
+       "cgdol": {
+        "ads": 5.248856815571322e-15,
+        "ng": 5.248856815571322e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 2.763758676477524e-16,
+        "ng": 2.763758676477535e-16,
+        "abs": 1.1339875512552045e-30,
+        "rel": 4.103062835791778e-15
+       },
+       "ide": {
+        "ads": 0.0024535000366852225,
+        "ng": 0.002453500036685232,
+        "abs": 9.540979117872439e-18,
+        "rel": 3.8887218158605166e-15
+       },
+       "ige": {
+        "ads": 5.251106270096095e-11,
+        "ng": 5.251106270096146e-11,
+        "abs": 5.105255343100718e-25,
+        "rel": 9.722247238022936e-15
+       },
+       "ise": {
+        "ads": -0.0024535000891905707,
+        "ng": -0.00245350008919058,
+        "abs": 9.107298248878237e-18,
+        "rel": 3.7119616538847465e-15
+       },
+       "ibe": {
+        "ads": -5.714984686988311e-15,
+        "ng": -5.71498468698831e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 1.3803377409165495e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 4.106620190669644e-14,
+       "worst5": [
+        [
+         "cgb",
+         4.106620190669644e-14
+        ],
+        [
+         "igcs",
+         1.0520353670385289e-14
+        ],
+        [
+         "igcd",
+         1.0204556083331276e-14
+        ],
+        [
+         "csb",
+         1.0133672330491446e-14
+        ],
+        [
+         "igd",
+         9.963134157860699e-15
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.2660341561385046e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.007674192085506327,
+        "ng": 0.00767419208550614,
+        "abs": 1.8648277366750676e-16,
+        "rel": 2.4299987749812436e-14
+       },
+       "cgg_ac": {
+        "ads": 1.626852410454994e-14,
+        "ng": 1.6271057133947574e-14,
+        "abs": 2.533029397635191e-18,
+        "rel": 0.0001556770022244181
+       },
+       "ft": {
+        "ads": 85200059969.4478,
+        "ng": 85200059948.23125,
+        "abs": 21.216552734375,
+        "rel": 2.4902039678453835e-10
+       },
+       "ft_lin": {
+        "ads": 85243261330.707,
+        "ng": 85243261308.8597,
+        "abs": 21.847305297851562,
+        "rel": 2.562936349735938e-10
+       },
+       "ft_formula": {
+        "ads": 75076607859.18738,
+        "ng": 75064920157.93684,
+        "abs": 11687701.250534058,
+        "rel": 0.00015570124135139417
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 8.029337644039507e-10,
+       "deg": 9.132004896421186e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 8.029337644039507e-10,
+       "deg": 0.0009132007271746683,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_nmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     },
+     "T5_pmos": {
+      "route": "A",
+      "case": "T5_pmos",
+      "geom": {
+       "dev": "sg13_lv_pmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": -0.6,
+       "vds": -0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.00013155665715115715,
+        "ng": 0.0001315566571511571,
+        "abs": 5.421010862427522e-20,
+        "rel": 4.1206663196061924e-16
+       },
+       "gm": {
+        "ads": 0.0011861065342851228,
+        "ng": 0.001186106534285123,
+        "abs": 2.168404344971009e-19,
+        "rel": 1.8281699681200438e-16
+       },
+       "gds": {
+        "ads": 7.429989045911533e-05,
+        "ng": 7.429989045911527e-05,
+        "abs": 5.421010862427522e-20,
+        "rel": 7.296122280840403e-16
+       },
+       "gmb": {
+        "ads": 0.00018355868441270512,
+        "ng": 0.0001835586844127051,
+        "abs": 2.710505431213761e-20,
+        "rel": 1.4766424372053042e-16
+       },
+       "vth": {
+        "ads": 0.41263979044294347,
+        "ng": 0.4126397904429433,
+        "abs": 1.6653345369377348e-16,
+        "rel": 4.0358069568378297e-16
+       },
+       "vdss": {
+        "ads": 0.21329604354410842,
+        "ng": 0.2132960435441095,
+        "abs": 1.0824674490095276e-15,
+        "rel": 5.074953248186594e-15
+       },
+       "cgg": {
+        "ads": 3.934816562999064e-15,
+        "ng": 3.934816562999062e-15,
+        "abs": 1.5777218104420236e-30,
+        "rel": 4.0096451389324894e-16
+       },
+       "cgs": {
+        "ads": 3.492293070176146e-15,
+        "ng": 3.492293070176143e-15,
+        "abs": 3.1554436208840472e-30,
+        "rel": 9.035449080236827e-16
+       },
+       "cgd": {
+        "ads": -1.0530318587432045e-16,
+        "ng": -1.05303185874321e-16,
+        "abs": 5.546678239835239e-31,
+        "rel": 5.267341338043828e-15
+       },
+       "cgb": {
+        "ads": 5.478266786972384e-16,
+        "ng": 5.478266786972389e-16,
+        "abs": 4.930380657631324e-31,
+        "rel": 8.999891479100712e-16
+       },
+       "cgsol": {
+        "ads": 4.680729848661088e-15,
+        "ng": 4.680729848661089e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 1.685337395506095e-16
+       },
+       "cgdol": {
+        "ads": 4.341976617831937e-15,
+        "ng": 4.341976617831938e-15,
+        "abs": 1.5777218104420236e-30,
+        "rel": 3.633648794796645e-16
+       },
+       "cdd": {
+        "ads": -1.9222841188181686e-17,
+        "ng": -1.92228411881818e-17,
+        "abs": 1.1401505270772436e-31,
+        "rel": 5.931227938241554e-15
+       },
+       "ide": {
+        "ads": 0.00013155665534177272,
+        "ng": 0.0001315566553417727,
+        "abs": 2.710505431213761e-20,
+        "rel": 2.0603331881402007e-16
+       },
+       "ige": {
+        "ads": 8.848102003149103e-12,
+        "ng": 8.848102003149151e-12,
+        "abs": 4.8467614016778965e-26,
+        "rel": 5.477741327973924e-15
+       },
+       "ise": {
+        "ads": -0.00013155666406624818,
+        "ng": -0.000131556664066248,
+        "abs": 1.8973538018496328e-19,
+        "rel": 1.4422331360532084e-15
+       },
+       "ibe": {
+        "ads": -1.2362654324974208e-13,
+        "ng": -1.23626543249742e-13,
+        "abs": 7.573064690121713e-29,
+        "rel": 6.125759477738627e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 236,
+       "n_common": 236,
+       "max_rel_all": 4.60860489514938e-14,
+       "worst5": [
+        [
+         "igcs",
+         4.60860489514938e-14
+        ],
+        [
+         "igd",
+         3.7610454470073476e-14
+        ],
+        [
+         "igcd",
+         3.761045446976043e-14
+        ],
+        [
+         "cdd",
+         5.931227938241554e-15
+        ],
+        [
+         "ige",
+         5.477741327973924e-15
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.146210448880122e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": []
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.0011861065342524384,
+        "ng": 0.0011861065342524,
+        "abs": 3.838075690598686e-17,
+        "rel": 3.23586084366175e-14
+       },
+       "cgg_ac": {
+        "ads": 1.2959597582361547e-14,
+        "ng": 1.2962130611798427e-14,
+        "abs": 2.533029436879443e-18,
+        "rel": 0.0001954176757464411
+       },
+       "ft": {
+        "ads": 16198224724.484165,
+        "ng": 16198224575.04085,
+        "abs": 149.44331550598145,
+        "rel": 9.225907124182749e-09
+       },
+       "ft_lin": {
+        "ads": 16209706590.575275,
+        "ng": 16209706439.133986,
+        "abs": 151.4412899017334,
+        "rel": 9.34263001433012e-09
+       },
+       "ft_formula": {
+        "ads": 14566402757.505438,
+        "ng": 14563556224.934109,
+        "abs": 2846532.571329117,
+        "rel": 0.0001954558713108546
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.381591302076596e-10,
+       "deg": 9.119031451067477e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.381591302076596e-10,
+       "deg": 0.00091190323307375,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CG' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork':",
+       "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork': | Aliasparam override detected: 'dta' is being overridden by 'DTA'.",
+       "Warning: On instance 'X1.Nsg13_lv_pmos' of cell type 'PSP103VA' from library 'amswork': | On parameter 'LEVEL': Attempt to assign real value to integer parameter. Rounded to the nearest integer."
+      ]
+     }
+    },
+    "sweeps": {
+     "idvg_lv": {
+      "route": "A",
+      "sweep": "idvg_lv",
+      "n_points": 121,
+      "n_points_gt_1nA": 116,
+      "ids": {
+       "max_rel_gt_1nA": 1.0624473705579072e-10,
+       "max_abs": 1.7169425603480448e-14,
+       "max_abs_gt_1nA": 1.7169425603480448e-14,
+       "at_x": 0.07
+      },
+      "gm": {
+       "max_rel_gt_1nA": 4.457478532462371e-09,
+       "max_abs": 4.9595744178176915e-15,
+       "max_abs_gt_1nA": 4.9595744178176915e-15,
+       "at_x": 0.05
+      },
+      "gds": {
+       "max_rel_gt_1nA": 1.5879601975093321e-09,
+       "max_abs": 9.65980767597685e-15,
+       "max_abs_gt_1nA": 9.65980767597685e-15,
+       "at_x": 0.05
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0009780215579387865
+      },
+      "vth_cc": {
+       "ads": 0.37397704414642796,
+       "ng": 0.37397704414642724,
+       "abs": 7.216449660063518e-16,
+       "rel": 1.929650435238475e-15
+      }
+     },
+     "idvg_hv": {
+      "route": "A",
+      "sweep": "idvg_hv",
+      "n_points": 181,
+      "n_points_gt_1nA": 160,
+      "ids": {
+       "max_rel_gt_1nA": 4.310436546832839e-15,
+       "max_abs": 3.8163916471489756e-17,
+       "max_abs_gt_1nA": 3.8163916471489756e-17,
+       "at_x": 0.9500000000000006
+      },
+      "gm": {
+       "max_rel_gt_1nA": 5.241372660213434e-07,
+       "max_abs": 2.1653500221699864e-12,
+       "max_abs_gt_1nA": 1.515149036178162e-14,
+       "at_x": 0.21
+      },
+      "gds": {
+       "max_rel_gt_1nA": 5.926521539989224e-07,
+       "max_abs": 5.0873425679951877e-14,
+       "max_abs_gt_1nA": 3.46700295067408e-16,
+       "at_x": 0.21
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0010003707920358794
+      },
+      "vth_cc": {
+       "ads": 0.5986583193928597,
+       "ng": 0.5986583193928597,
+       "abs": 0.0,
+       "rel": 0.0
+      }
+     },
+     "idvd_lv_vg0.4": {
+      "route": "A",
+      "sweep": "idvd_lv_vg0.4",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 3.8278580968294386e-13,
+       "max_abs": 9.073416930988065e-18,
+       "max_abs_gt_1nA": 9.073416930988065e-18,
+       "at_x": 1.200000000000001
+      },
+      "gm": {
+       "max_rel_gt_1nA": 3.0806497652536255e-13,
+       "max_abs": 1.5406512871019018e-16,
+       "max_abs_gt_1nA": 1.5406512871019018e-16,
+       "at_x": 1.200000000000001
+      },
+      "gds": {
+       "max_rel_gt_1nA": 3.5053307317164865e-13,
+       "max_abs": 5.246522075293136e-18,
+       "max_abs_gt_1nA": 5.246522075293136e-18,
+       "at_x": 1.200000000000001
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0009862650316951715
+      }
+     },
+     "idvd_lv_vg0.6": {
+      "route": "A",
+      "sweep": "idvd_lv_vg0.6",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 3.0848726887937846e-13,
+       "max_abs": 5.651403824080692e-17,
+       "max_abs_gt_1nA": 5.651403824080692e-17,
+       "at_x": 0.17
+      },
+      "gm": {
+       "max_rel_gt_1nA": 1.8163465336837754e-13,
+       "max_abs": 3.452099717193846e-16,
+       "max_abs_gt_1nA": 3.452099717193846e-16,
+       "at_x": 0.17
+      },
+      "gds": {
+       "max_rel_gt_1nA": 3.580374000873187e-13,
+       "max_abs": 1.122149248522497e-16,
+       "max_abs_gt_1nA": 1.122149248522497e-16,
+       "at_x": 0.17
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0008230867489295866
+      }
+     },
+     "idvd_lv_vg0.8": {
+      "route": "A",
+      "sweep": "idvd_lv_vg0.8",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 5.437914078855883e-13,
+       "max_abs": 4.451734120225481e-16,
+       "max_abs_gt_1nA": 4.451734120225481e-16,
+       "at_x": 0.2
+      },
+      "gm": {
+       "max_rel_gt_1nA": 1.5745798003631007e-13,
+       "max_abs": 6.375108774214766e-16,
+       "max_abs_gt_1nA": 6.375108774214766e-16,
+       "at_x": 0.2
+      },
+      "gds": {
+       "max_rel_gt_1nA": 7.969663423193372e-13,
+       "max_abs": 1.3314002678121994e-15,
+       "max_abs_gt_1nA": 1.3314002678121994e-15,
+       "at_x": 0.2
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.000893221953910357
+      }
+     },
+     "idvd_lv_vg1.0": {
+      "route": "A",
+      "sweep": "idvd_lv_vg1.0",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 1.0200859064829216e-12,
+       "max_abs": 1.665551377372232e-15,
+       "max_abs_gt_1nA": 1.665551377372232e-15,
+       "at_x": 0.19
+      },
+      "gm": {
+       "max_rel_gt_1nA": 1.2585541673563377e-13,
+       "max_abs": 5.282232984349378e-16,
+       "max_abs_gt_1nA": 5.282232984349378e-16,
+       "at_x": 0.19
+      },
+      "gds": {
+       "max_rel_gt_1nA": 1.4506767067961338e-12,
+       "max_abs": 7.370840049425453e-15,
+       "max_abs_gt_1nA": 7.370840049425453e-15,
+       "at_x": 0.19
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0009700579327894001
+      }
+     }
+    }
+   },
+   "B": {
+    "cases": {
+     "T1": {
+      "route": "B",
+      "case": "T1",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.6,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0002573279939644292,
+        "ng": 0.0002573279939644289,
+        "abs": 3.2526065174565133e-19,
+        "rel": 1.2639924896418885e-15
+       },
+       "gm": {
+        "ads": 0.0024857616825030905,
+        "ng": 0.002485761682503084,
+        "abs": 6.5052130349130266e-18,
+        "rel": 2.6169898267811745e-15
+       },
+       "gds": {
+        "ads": 0.00013326205473852964,
+        "ng": 0.0001332620547470994,
+        "abs": 8.569750811759924e-15,
+        "rel": 6.430750920074984e-11
+       },
+       "gmb": {
+        "ads": 0.00028964643149955176,
+        "ng": 0.0002896464314995515,
+        "abs": 2.710505431213761e-19,
+        "rel": 9.357979717481719e-16
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.1939111959665649,
+        "ng": 0.1939111959665647,
+        "abs": 1.942890293094024e-16,
+        "rel": 1.0019484864757518e-15
+       },
+       "cgg": {
+        "ads": 3.792296311657472e-15,
+        "ng": 3.792296311657468e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 1.0400834222738134e-15
+       },
+       "cgs": {
+        "ads": 3.4268568694585314e-15,
+        "ng": 3.426856869458529e-15,
+        "abs": 2.3665827156630354e-30,
+        "rel": 6.905986464608236e-16
+       },
+       "cgd": {
+        "ads": 2.7995897478220917e-17,
+        "ng": 2.799589747822098e-17,
+        "abs": 6.162975822039155e-32,
+        "rel": 2.201385337560104e-15
+       },
+       "cgb": {
+        "ads": 3.374435447207194e-16,
+        "ng": 3.374435447207185e-16,
+        "abs": 8.874685183736383e-31,
+        "rel": 2.6299762797600467e-15
+       },
+       "cgsol": {
+        "ads": 5.3188731667658216e-15,
+        "ng": 5.318873166765822e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 1.4831353944480013e-16
+       },
+       "cgdol": {
+        "ads": 5.051848873740942e-15,
+        "ng": 5.051848873740942e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 2.713021799140269e-17,
+        "ng": 2.713021799140275e-17,
+        "abs": 5.854827030937197e-32,
+        "rel": 2.1580464384003564e-15
+       },
+       "ide": {
+        "ads": 0.0002573279928805644,
+        "ng": 0.0002573279928805641,
+        "abs": 2.710505431213761e-19,
+        "rel": 1.0533270791381843e-15
+       },
+       "ige": {
+        "ads": 2.83712693632973e-12,
+        "ng": 2.83712693632973e-12,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ise": {
+        "ads": -0.00025732799571193983,
+        "ng": -0.00025732799571194,
+        "abs": 1.6263032587282567e-19,
+        "rel": 6.319962405290659e-16
+       },
+       "ibe": {
+        "ads": -5.751465122911174e-15,
+        "ng": -5.75146512291117e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 6.857912621938327e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 6.431009086263458e-11,
+       "worst5": [
+        [
+         "u",
+         6.431009086263458e-11
+        ],
+        [
+         "vearly",
+         6.43085618155675e-11
+        ],
+        [
+         "gds",
+         6.430750920074984e-11
+        ],
+        [
+         "rout",
+         6.430738181364629e-11
+        ],
+        [
+         "igd",
+         1.056432287903922e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 7.27060017138555e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.0024857616817859853,
+        "ng": 0.002485761681785904,
+        "abs": 8.109832250191573e-17,
+        "rel": 3.2625139849951487e-14
+       },
+       "cgg_ac": {
+        "ads": 1.4160485202409329e-14,
+        "ng": 1.4163018231831955e-14,
+        "abs": 2.5330294226263043e-18,
+        "rel": 0.00017884813682815282
+       },
+       "ft": {
+        "ads": 31277285702.626602,
+        "ng": 31277285632.205784,
+        "abs": 70.42081832885742,
+        "rel": 2.2515003110227086e-09
+       },
+       "ft_lin": {
+        "ads": 31291480069.433453,
+        "ng": 31291480001.204086,
+        "abs": 68.22936630249023,
+        "rel": 2.1804454854760717e-09
+       },
+       "ft_formula": {
+        "ads": 27938397120.55557,
+        "ng": 27933400390.28368,
+        "abs": 4996730.271888733,
+        "rel": 0.00017888012923864398
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.966494483594884e-10,
+       "deg": 9.119309901596215e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.966494483594884e-10,
+       "deg": 0.0009119311235262966,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T1_m2": {
+      "route": "B",
+      "case": "T1_m2",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 2,
+       "vgs": 0.6,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0005146559879288584,
+        "ng": 0.0005146559879288578,
+        "abs": 6.505213034913027e-19,
+        "rel": 1.2639924896418885e-15
+       },
+       "gm": {
+        "ads": 0.004971523365006181,
+        "ng": 0.004971523365006167,
+        "abs": 1.3877787807814457e-17,
+        "rel": 2.7914558152332533e-15
+       },
+       "gds": {
+        "ads": 0.0002665241094770593,
+        "ng": 0.0002665241094941987,
+        "abs": 1.7139447413411224e-14,
+        "rel": 6.430730580410884e-11
+       },
+       "gmb": {
+        "ads": 0.0005792928629991035,
+        "ng": 0.0005792928629991031,
+        "abs": 4.336808689942018e-19,
+        "rel": 7.486383773985375e-16
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.1939111959665649,
+        "ng": 0.1939111959665647,
+        "abs": 1.942890293094024e-16,
+        "rel": 1.0019484864757518e-15
+       },
+       "cgg": {
+        "ads": 7.584592623314944e-15,
+        "ng": 7.584592623314936e-15,
+        "abs": 7.888609052210118e-30,
+        "rel": 1.0400834222738134e-15
+       },
+       "cgs": {
+        "ads": 6.853713738917063e-15,
+        "ng": 6.853713738917057e-15,
+        "abs": 5.5220263365470826e-30,
+        "rel": 8.05698420870961e-16
+       },
+       "cgd": {
+        "ads": 5.599179495644183e-17,
+        "ng": 5.599179495644197e-17,
+        "abs": 1.355854680848614e-31,
+        "rel": 2.4215238713161135e-15
+       },
+       "cgb": {
+        "ads": 6.748870894414388e-16,
+        "ng": 6.74887089441437e-16,
+        "abs": 1.7749370367472766e-30,
+        "rel": 2.6299762797600467e-15
+       },
+       "cgsol": {
+        "ads": 1.0637746333531643e-14,
+        "ng": 1.063774633353164e-14,
+        "abs": 3.1554436208840472e-30,
+        "rel": 2.966270788896004e-16
+       },
+       "cgdol": {
+        "ads": 1.0103697747481884e-14,
+        "ng": 1.010369774748188e-14,
+        "abs": 4.733165431326071e-30,
+        "rel": 4.684587316070205e-16
+       },
+       "cdd": {
+        "ads": 5.426043598280538e-17,
+        "ng": 5.426043598280549e-17,
+        "abs": 1.1093356479670479e-31,
+        "rel": 2.0444650469056008e-15
+       },
+       "ide": {
+        "ads": 0.0005146559857611288,
+        "ng": 0.0005146559857611281,
+        "abs": 6.505213034913027e-19,
+        "rel": 1.2639924949658214e-15
+       },
+       "ige": {
+        "ads": 5.67425387265946e-12,
+        "ng": 5.674253872659461e-12,
+        "abs": 8.077935669463161e-28,
+        "rel": 1.4236119586375013e-16
+       },
+       "ise": {
+        "ads": -0.0005146559914238797,
+        "ng": -0.000514655991423879,
+        "abs": 6.505213034913027e-19,
+        "rel": 1.2639924810581342e-15
+       },
+       "ibe": {
+        "ads": -1.1502930245822348e-14,
+        "ng": -1.15029302458223e-14,
+        "abs": 4.890937612370273e-29,
+        "rel": 4.251905825601779e-15
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 6.431009086263458e-11,
+       "worst5": [
+        [
+         "u",
+         6.431009086263458e-11
+        ],
+        [
+         "vearly",
+         6.43085618155675e-11
+        ],
+        [
+         "rout",
+         6.430738181364629e-11
+        ],
+        [
+         "gds",
+         6.430730580410884e-11
+        ],
+        [
+         "igd",
+         1.1120339872672869e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 7.27060017138555e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.004971523363571867,
+        "ng": 0.004971523363571808,
+        "abs": 5.898059818321144e-17,
+        "rel": 1.1863687218164177e-14
+       },
+       "cgg_ac": {
+        "ads": 2.8323503434409213e-14,
+        "ng": 2.8326036463663916e-14,
+        "abs": 2.533029254703061e-18,
+        "rel": 8.942406248584694e-05
+       },
+       "ft": {
+        "ads": 31277285667.00044,
+        "ng": 31277285632.205784,
+        "abs": 34.794654846191406,
+        "rel": 1.112457623572163e-09
+       },
+       "ft_lin": {
+        "ads": 31291480034.91614,
+        "ng": 31291480001.204082,
+        "abs": 33.712059020996094,
+        "rel": 1.0773558495698787e-09
+       },
+       "ft_formula": {
+        "ads": 27935898531.819916,
+        "ng": 27933400390.283676,
+        "abs": 2498141.536239624,
+        "rel": 8.943205987583863e-05
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 1.2100516055313088e-09,
+       "deg": 9.120519870568116e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 1.2100516055313088e-09,
+       "deg": 0.0009120525573419342,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T4_1": {
+      "route": "B",
+      "case": "T4_1",
+      "geom": {
+       "dev": "sg13_hv_nmos",
+       "w": 9.999999999999999e-05,
+       "l": 4.4999999999999993e-07,
+       "ng": 10,
+       "m": 2,
+       "vgs": 0.9926050186157226,
+       "vds": 0.85
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.003960816306773601,
+        "ng": 0.003960816306773603,
+        "abs": 1.734723475976807e-18,
+        "rel": 4.3797120129256287e-16
+       },
+       "gm": {
+        "ads": 0.02096270282129217,
+        "ng": 0.02096270282129218,
+        "abs": 1.0408340855860843e-17,
+        "rel": 4.965171211266188e-16
+       },
+       "gds": {
+        "ads": 0.0006051377266259037,
+        "ng": 0.0006051377266631384,
+        "abs": 3.723464678945243e-14,
+        "rel": 6.153086338670769e-11
+       },
+       "gmb": {
+        "ads": 0.004812571874054012,
+        "ng": 0.004812571874053997,
+        "abs": 1.5612511283791264e-17,
+        "rel": 3.2441097384878438e-15
+       },
+       "vth": {
+        "ads": 0.62250664133075,
+        "ng": 0.62250664133075,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "vdss": {
+        "ads": 0.2995379986415213,
+        "ng": 0.2995379986415203,
+        "abs": 9.992007221626409e-16,
+        "rel": 3.3358062305759733e-15
+       },
+       "cgg": {
+        "ads": 2.3636254534147987e-13,
+        "ng": 2.363625453414794e-13,
+        "abs": 4.543838814073028e-28,
+        "rel": 1.9224022179607266e-15
+       },
+       "cgs": {
+        "ads": 2.1814796100199476e-13,
+        "ng": 2.181479610019982e-13,
+        "abs": 3.4331226595218434e-27,
+        "rel": 1.5737587661845698e-14
+       },
+       "cgd": {
+        "ads": -2.7915163171401736e-15,
+        "ng": -2.79151631714015e-15,
+        "abs": 2.3665827156630354e-29,
+        "rel": 8.477767803584074e-15
+       },
+       "cgb": {
+        "ads": 2.100610065662531e-14,
+        "ng": 2.10061006566214e-14,
+        "abs": 3.9095946462753345e-27,
+        "rel": 1.8611710522499944e-13
+       },
+       "cgsol": {
+        "ads": 6.001161236759592e-14,
+        "ng": 6.001161236759593e-14,
+        "abs": 1.262177448353619e-29,
+        "rel": 2.1032220241346963e-16
+       },
+       "cgdol": {
+        "ads": 5.742650028289966e-14,
+        "ng": 5.742650028289966e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": -6.878037623263209e-17,
+        "ng": -6.87803762326187e-17,
+        "abs": 1.3398309437113122e-29,
+        "rel": 1.947984319219099e-13
+       },
+       "ide": {
+        "ads": 0.003960816306833947,
+        "ng": 0.003960816306833949,
+        "abs": 1.734723475976807e-18,
+        "rel": 4.379712012858901e-16
+       },
+       "ige": {
+        "ads": 0.0,
+        "ng": 0.0,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ise": {
+        "ads": -0.003960816306773601,
+        "ng": -0.0039608163067736,
+        "abs": 8.673617379884035e-19,
+        "rel": 2.1898560064628158e-16
+       },
+       "ibe": {
+        "ads": -6.034572660919991e-14,
+        "ng": -6.03457266092e-14,
+        "abs": 8.835242138475332e-29,
+        "rel": 1.464104027728843e-15
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 6.153104120319363e-11,
+       "worst5": [
+        [
+         "rout",
+         6.153104120319363e-11
+        ],
+        [
+         "gds",
+         6.153086338670769e-11
+        ],
+        [
+         "vearly",
+         6.15303766305383e-11
+        ],
+        [
+         "u",
+         6.153015493446721e-11
+        ],
+        [
+         "cdd",
+         1.947984319219099e-13
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.0529292046663786e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.02096270277410479,
+        "ng": 0.02096270277411364,
+        "abs": 8.85055917443367e-15,
+        "rel": 4.2220505961488046e-13
+       },
+       "cgg_ac": {
+        "ads": 3.564635472527388e-13,
+        "ng": 3.564660802782332e-13,
+        "abs": 2.533025494360898e-18,
+        "rel": 7.105936958668804e-06
+       },
+       "ft": {
+        "ads": 10923716076.07504,
+        "ng": 10923716067.866274,
+        "abs": 8.20876693725586,
+        "rel": 7.514628617456619e-10
+       },
+       "ft_lin": {
+        "ads": 10931709499.222963,
+        "ng": 10931709491.037584,
+        "abs": 8.185379028320312,
+        "rel": 7.487739255265735e-10
+       },
+       "ft_formula": {
+        "ads": 9359492135.389254,
+        "ng": 9359425627.432125,
+        "abs": 66507.95712852478,
+        "rel": 7.105987031254616e-06
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 1.274827409263382e-08,
+       "deg": 9.126436956051544e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 1.274827409263382e-08,
+       "deg": 0.0009127258927810308,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_hv_nmos.mdl_sg13_hv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T4_2a": {
+      "route": "B",
+      "case": "T4_2a",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 2.1733013739727482e-05,
+       "l": 1.3e-07,
+       "ng": 5,
+       "m": 2,
+       "vgs": 0.7753841400146483,
+       "vds": 0.55
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.003960904939938848,
+        "ng": 0.003960904939938849,
+        "abs": 1.734723475976807e-18,
+        "rel": 4.379614008114996e-16
+       },
+       "gm": {
+        "ads": 0.022665594303831173,
+        "ng": 0.02266559430383116,
+        "abs": 1.3877787807814457e-17,
+        "rel": 6.122843117097838e-16
+       },
+       "gds": {
+        "ads": 0.001436205627819762,
+        "ng": 0.001436205627857853,
+        "abs": 3.809105808549873e-14,
+        "rel": 2.652200865019083e-11
+       },
+       "gmb": {
+        "ads": 0.002876085869272863,
+        "ng": 0.002876085869272882,
+        "abs": 1.9081958235744878e-17,
+        "rel": 6.634696981620054e-15
+       },
+       "vth": {
+        "ads": 0.43750611792202354,
+        "ng": 0.4375061179220235,
+        "abs": 5.551115123125783e-17,
+        "rel": 1.2688085710644064e-16
+       },
+       "vdss": {
+        "ads": 0.28929155922701444,
+        "ng": 0.2892915592270145,
+        "abs": 5.551115123125783e-17,
+        "rel": 1.9188652230152628e-16
+       },
+       "cgg": {
+        "ads": 2.0886765832890847e-14,
+        "ng": 2.088676583289085e-14,
+        "abs": 3.1554436208840472e-30,
+        "rel": 1.510738257004395e-16
+       },
+       "cgs": {
+        "ads": 1.926140409780387e-14,
+        "ng": 1.926140409780389e-14,
+        "abs": 2.208810534618833e-29,
+        "rel": 1.1467546827859101e-15
+       },
+       "cgd": {
+        "ads": 6.3855367708731365e-16,
+        "ng": 6.385536770873137e-16,
+        "abs": 9.860761315262648e-32,
+        "rel": 1.5442337377558188e-16
+       },
+       "cgb": {
+        "ads": 9.868080579996632e-16,
+        "ng": 9.868080579996396e-16,
+        "abs": 2.3665827156630354e-29,
+        "rel": 2.3982198934008905e-14
+       },
+       "cgsol": {
+        "ads": 2.072800329625153e-14,
+        "ng": 2.072800329625153e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 1.988384434508526e-14,
+        "ng": 1.988384434508526e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 5.415073256920529e-16,
+        "ng": 5.415073256920533e-16,
+        "abs": 3.944304526105059e-31,
+        "rel": 7.283935671718176e-16
+       },
+       "ide": {
+        "ads": 0.003960904920619679,
+        "ng": 0.003960904920619681,
+        "abs": 1.734723475976807e-18,
+        "rel": 4.3796140294764027e-16
+       },
+       "ige": {
+        "ads": 5.177114217521292e-11,
+        "ng": 5.177114217521311e-11,
+        "abs": 1.9387045606711586e-25,
+        "rel": 3.744759105584052e-15
+       },
+       "ise": {
+        "ads": -0.003960904972367497,
+        "ng": -0.0039609049723675,
+        "abs": 3.469446951953614e-18,
+        "rel": 8.759227944516596e-16
+       },
+       "ibe": {
+        "ads": -2.332389507796581e-14,
+        "ng": -2.33238950779607e-14,
+        "abs": 5.1086632222112725e-27,
+        "rel": 2.1903130695518215e-13
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 5.1491623413772145e-09,
+       "worst5": [
+        [
+         "igb",
+         5.1491623413772145e-09
+        ],
+        [
+         "u",
+         2.652247172978436e-11
+        ],
+        [
+         "rout",
+         2.652200932528676e-11
+        ],
+        [
+         "gds",
+         2.652200865019083e-11
+        ],
+        [
+         "vearly",
+         2.6521407859500676e-11
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 6.005824438743756e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.022665594283954957,
+        "ng": 0.02266559428395585,
+        "abs": 8.916478666520788e-16,
+        "rel": 3.933926706184995e-14
+       },
+       "cgg_ac": {
+        "ads": 6.149607985057099e-14,
+        "ng": 6.149861287943428e-14,
+        "abs": 2.5330288632892126e-18,
+        "rel": 4.118839018784246e-05
+       },
+       "ft": {
+        "ads": 66025853252.71718,
+        "ng": 66025853246.74242,
+        "abs": 5.974761962890625,
+        "rel": 9.049124954981794e-11
+       },
+       "ft_lin": {
+        "ads": 66058090451.09455,
+        "ng": 66058090445.29166,
+        "abs": 5.802894592285156,
+        "rel": 8.784532754683589e-11
+       },
+       "ft_formula": {
+        "ads": 58659696311.89988,
+        "ng": 58657280213.44219,
+        "abs": 2416098.457687378,
+        "rel": 4.1190086701866766e-05
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 2.9864951622330385e-09,
+       "deg": 9.166097702269035e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 2.9864951622330385e-09,
+       "deg": 0.0009166154974143185,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T4_2b": {
+      "route": "B",
+      "case": "T4_2b",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 8.777369796769911e-05,
+       "l": 1.3e-07,
+       "ng": 18,
+       "m": 2,
+       "vgs": 0.5184597015380858,
+       "vds": 0.55
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0017434895553347747,
+        "ng": 0.001743489555334779,
+        "abs": 4.336808689942018e-18,
+        "rel": 2.487430266887534e-15
+       },
+       "gm": {
+        "ads": 0.02266486414997467,
+        "ng": 0.02266486414997462,
+        "abs": 5.204170427930421e-17,
+        "rel": 2.2961401372159776e-15
+       },
+       "gds": {
+        "ads": 0.0013798613860923322,
+        "ng": 0.001379861386243819,
+        "abs": 1.5148689594401965e-13,
+        "rel": 1.0978414024352746e-10
+       },
+       "gmb": {
+        "ads": 0.0025411747235359935,
+        "ng": 0.002541174723536007,
+        "abs": 1.3444106938820255e-17,
+        "rel": 5.290508682580071e-15
+       },
+       "vth": {
+        "ads": 0.43512016021319766,
+        "ng": 0.4351201602131977,
+        "abs": 5.551115123125783e-17,
+        "rel": 1.275766013784762e-16
+       },
+       "vdss": {
+        "ads": 0.15649764829407767,
+        "ng": 0.1564976482940774,
+        "abs": 2.7755575615628914e-16,
+        "rel": 1.7735458595181533e-15
+       },
+       "cgg": {
+        "ads": 5.3602997204189555e-14,
+        "ng": 5.360299720418952e-14,
+        "abs": 3.7865323450608567e-29,
+        "rel": 7.0640310104989945e-16
+       },
+       "cgs": {
+        "ads": 4.5958454231438936e-14,
+        "ng": 4.595845423143887e-14,
+        "abs": 6.310887241768094e-29,
+        "rel": 1.3731722154943574e-15
+       },
+       "cgd": {
+        "ads": 1.5437130980986504e-16,
+        "ng": 1.543713098098665e-16,
+        "abs": 1.4544622940012405e-30,
+        "rel": 9.421843319154632e-15
+       },
+       "cgb": {
+        "ads": 7.490171662940751e-15,
+        "ng": 7.490171662940781e-15,
+        "abs": 2.997671439839845e-29,
+        "rel": 4.002139837023312e-15
+       },
+       "cgsol": {
+        "ads": 7.733935324794308e-14,
+        "ng": 7.733935324794308e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 7.278750829737404e-14,
+        "ng": 7.278750829737404e-14,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 1.9330717634925544e-16,
+        "ng": 1.933071763492565e-16,
+        "abs": 1.0600318413907346e-30,
+        "rel": 5.483665228628289e-15
+       },
+       "ide": {
+        "ads": 0.0017434895478405901,
+        "ng": 0.001743489547840595,
+        "abs": 4.7704895589362195e-18,
+        "rel": 2.7361733053374055e-15
+       },
+       "ige": {
+        "ads": 2.0644291532566532e-11,
+        "ng": 2.064429153256667e-11,
+        "abs": 1.3894049351476637e-25,
+        "rel": 6.730213691062525e-15
+       },
+       "ise": {
+        "ads": -0.0017434895683925689,
+        "ng": -0.00174348956839257,
+        "abs": 1.0842021724855044e-18,
+        "rel": 6.218575620645077e-16
+       },
+       "ibe": {
+        "ads": -9.231289973793018e-14,
+        "ng": -9.23128997379303e-14,
+        "abs": 1.262177448353619e-28,
+        "rel": 1.367281768785132e-15
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 1.097862387359884e-10,
+       "worst5": [
+        [
+         "u",
+         1.097862387359884e-10
+        ],
+        [
+         "gds",
+         1.0978414024352746e-10
+        ],
+        [
+         "rout",
+         1.0978394286626076e-10
+        ],
+        [
+         "vearly",
+         1.0978151891451935e-10
+        ],
+        [
+         "csd",
+         3.0606483358085173e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 6.008958062824084e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.022664864146276116,
+        "ng": 0.02266486414628183,
+        "abs": 5.7141791298676026e-15,
+        "rel": 2.5211618710739164e-13
+       },
+       "cgg_ac": {
+        "ads": 2.0372732457608122e-13,
+        "ng": 2.0372985760329502e-13,
+        "abs": 2.5330272137999925e-18,
+        "rel": 1.2433264537652259e-05
+       },
+       "ft": {
+        "ads": 19716007550.793877,
+        "ng": 19716007543.519386,
+        "abs": 7.2744903564453125,
+        "rel": 3.68963662667923e-10
+       },
+       "ft_lin": {
+        "ads": 19725579599.14381,
+        "ng": 19725579592.084324,
+        "abs": 7.059486389160156,
+        "rel": 3.5788486498987626e-10
+       },
+       "ft_formula": {
+        "ads": 17706143105.212227,
+        "ng": 17705922960.055523,
+        "abs": 220145.15670394897,
+        "rel": 1.2433418873480665e-05
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 9.809287490670894e-09,
+       "deg": 9.161846820510323e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 9.809287490670894e-09,
+       "deg": 0.0009162503019818325,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T3_vg0.4": {
+      "route": "B",
+      "case": "T3_vg0.4",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.4,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 1.4136873737066268e-05,
+        "ng": 1.413687373706627e-05,
+        "abs": 1.6940658945086007e-21,
+        "rel": 1.1983313468145601e-16
+       },
+       "gm": {
+        "ads": 0.000313128770696104,
+        "ng": 0.0003131287706960984,
+        "abs": 5.637851296924623e-18,
+        "rel": 1.8004897104764418e-14
+       },
+       "gds": {
+        "ads": 1.700157409651381e-05,
+        "ng": 1.700157410508334e-05,
+        "abs": 8.569530583193638e-15,
+        "rel": 5.040433627043636e-10
+       },
+       "gmb": {
+        "ads": 3.3900062582411906e-05,
+        "ng": 3.390006258241431e-05,
+        "abs": 2.405573570202213e-18,
+        "rel": 7.096074127751335e-14
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.12853051145623512,
+        "ng": 0.128530511456235,
+        "abs": 1.1102230246251565e-16,
+        "rel": 8.637816904690297e-16
+       },
+       "cgg": {
+        "ads": 1.370158584001749e-15,
+        "ng": 1.370158584001778e-15,
+        "abs": 2.8990638266872184e-29,
+        "rel": 2.1158600621396802e-14
+       },
+       "cgs": {
+        "ads": 7.222789391847406e-16,
+        "ng": 7.222789391847349e-16,
+        "abs": 5.7192415628523356e-30,
+        "rel": 7.918328020622991e-15
+       },
+       "cgd": {
+        "ads": -2.2069134785287567e-18,
+        "ng": -2.20691347852885e-18,
+        "abs": 9.321500930834222e-32,
+        "rel": 4.223772713123319e-14
+       },
+       "cgb": {
+        "ads": 6.500865582955371e-16,
+        "ng": 6.500865582955715e-16,
+        "abs": 3.4315449377114014e-29,
+        "rel": 5.278596971314701e-14
+       },
+       "cgsol": {
+        "ads": 5.248856815779208e-15,
+        "ng": 5.248856815779208e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 4.927728122835083e-15,
+        "ng": 4.927728122835083e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 7.664864806441699e-19,
+        "ng": 7.664864806441754e-19,
+        "abs": 5.488900341503622e-33,
+        "rel": 7.161118271636841e-15
+       },
+       "ide": {
+        "ads": 1.413687375032334e-05,
+        "ng": 1.413687375032334e-05,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ige": {
+        "ads": 1.648646801436583e-13,
+        "ng": 1.648646801436592e-13,
+        "abs": 9.087677628146056e-28,
+        "rel": 5.51220408169128e-15
+       },
+       "ise": {
+        "ads": -1.413687390949185e-05,
+        "ng": -1.41368739094919e-05,
+        "abs": 4.912791094074942e-20,
+        "rel": 3.4751608633761347e-15
+       },
+       "ibe": {
+        "ads": -5.6961699878583464e-15,
+        "ng": -5.69616998785835e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 6.924485284871285e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 5.040609604512205e-10,
+       "worst5": [
+        [
+         "u",
+         5.040609604512205e-10
+        ],
+        [
+         "gds",
+         5.040433627043636e-10
+        ],
+        [
+         "rout",
+         5.040431125885802e-10
+        ],
+        [
+         "vearly",
+         5.040430789719864e-10
+        ],
+        [
+         "igd",
+         1.5287048608848603e-12
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 7.27060017138555e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.00031312877066011166,
+        "ng": 0.0003131287706600958,
+        "abs": 1.5829351718288365e-17,
+        "rel": 5.055221110765089e-14
+       },
+       "cgg_ac": {
+        "ads": 1.1544210431248248e-14,
+        "ng": 1.1546743460701982e-14,
+        "abs": 2.5330294537342452e-18,
+        "rel": 0.00021937176160145245
+       },
+       "ft": {
+        "ads": 4826388157.568003,
+        "ng": 4826387586.504324,
+        "abs": 571.0636787414551,
+        "rel": 1.1832113946635344e-07
+       },
+       "ft_lin": {
+        "ads": 4829662234.869406,
+        "ng": 4829661654.200867,
+        "abs": 580.6685390472412,
+        "rel": 1.2022965181053056e-07
+       },
+       "ft_formula": {
+        "ads": 4316968403.481933,
+        "ng": 4316021382.518265,
+        "abs": 947020.9636678696,
+        "rel": 0.00021941989618117047
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.181994803063831e-10,
+       "deg": 9.118912152429084e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.181994803063831e-10,
+       "deg": 0.0009118913114704356,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T3_vg0.5": {
+      "route": "B",
+      "case": "T3_vg0.5",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.5,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 8.137137877435443e-05,
+        "ng": 8.137137877435418e-05,
+        "abs": 2.439454888092385e-19,
+        "rel": 2.9979274344817025e-15
+       },
+       "gm": {
+        "ads": 0.0011180980889314341,
+        "ng": 0.001118098088931432,
+        "abs": 2.168404344971009e-18,
+        "rel": 1.939368617509539e-15
+       },
+       "gds": {
+        "ads": 6.61405273197724e-05,
+        "ng": 6.614052732834175e-05,
+        "abs": 8.569344235945242e-15,
+        "rel": 1.2956268391094621e-10
+       },
+       "gmb": {
+        "ads": 0.00012256736453182372,
+        "ng": 0.0001225673645318247,
+        "abs": 9.75781955236954e-19,
+        "rel": 7.96118900789118e-15
+       },
+       "vth": {
+        "ads": 0.4344267771814661,
+        "ng": 0.4344267771814663,
+        "abs": 1.6653345369377348e-16,
+        "rel": 3.833406742886157e-16
+       },
+       "vdss": {
+        "ads": 0.1500042255922411,
+        "ng": 0.1500042255922414,
+        "abs": 3.0531133177191805e-16,
+        "rel": 2.0353515413749084e-15
+       },
+       "cgg": {
+        "ads": 2.821614573770292e-15,
+        "ng": 2.821614573770293e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 2.795778390692537e-16
+       },
+       "cgs": {
+        "ads": 2.362211261821873e-15,
+        "ng": 2.362211261821874e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 3.3395019233487046e-16
+       },
+       "cgd": {
+        "ads": 4.369570616539792e-18,
+        "ng": 4.369570616539751e-18,
+        "abs": 4.08297148210094e-32,
+        "rel": 9.344102293818132e-15
+       },
+       "cgb": {
+        "ads": 4.550337413318792e-16,
+        "ng": 4.550337413318794e-16,
+        "abs": 1.9721522630525295e-31,
+        "rel": 4.334079176810183e-16
+       },
+       "cgsol": {
+        "ads": 5.286134231983051e-15,
+        "ng": 5.286134231983051e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 4.99150671445269e-15,
+        "ng": 4.99150671445269e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 7.315224431416886e-18,
+        "ng": 7.315224431416862e-18,
+        "abs": 2.465190328815662e-32,
+        "rel": 3.369944903164355e-15
+       },
+       "ide": {
+        "ads": 8.137137845718919e-05,
+        "ng": 8.137137845718895e-05,
+        "abs": 2.439454888092385e-19,
+        "rel": 2.9979274461668723e-15
+       },
+       "ige": {
+        "ads": 9.245678429577911e-13,
+        "ng": 9.245678429577845e-13,
+        "abs": 6.664296927307108e-27,
+        "rel": 7.208012887391107e-15
+       },
+       "ise": {
+        "ads": -8.137137937602844e-05,
+        "ng": -8.13713793760282e-05,
+        "abs": 2.439454888092385e-19,
+        "rel": 2.99792741231451e-15
+       },
+       "ibe": {
+        "ads": -5.7285912200178165e-15,
+        "ng": -5.72859122001782e-15,
+        "abs": 3.1554436208840472e-30,
+        "rel": 5.508236667084497e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 1.2956564892296386e-10,
+       "worst5": [
+        [
+         "vearly",
+         1.2956564892296386e-10
+        ],
+        [
+         "u",
+         1.295640632070094e-10
+        ],
+        [
+         "gds",
+         1.2956268391094621e-10
+        ],
+        [
+         "rout",
+         1.2956235850155972e-10
+        ],
+        [
+         "igd",
+         1.461949194193141e-13
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 7.27060017138555e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.001118098088762543,
+        "ng": 0.001118098088762506,
+        "abs": 3.707971429900425e-17,
+        "rel": 3.3163203364423526e-14
+       },
+       "cgg_ac": {
+        "ads": 1.3096722398461785e-14,
+        "ng": 1.3099255427897052e-14,
+        "abs": 2.5330294352670114e-18,
+        "rel": 0.0001933720163874736
+       },
+       "ft": {
+        "ads": 15177495568.758484,
+        "ng": 15177495409.00268,
+        "abs": 159.75580406188965,
+        "rel": 1.0525834451389715e-08
+       },
+       "ft_lin": {
+        "ads": 15186036743.026804,
+        "ng": 15186036578.966293,
+        "abs": 164.06051063537598,
+        "rel": 1.0803379129391212e-08
+       },
+       "ft_formula": {
+        "ads": 13587432967.889729,
+        "ng": 13584805538.578745,
+        "abs": 2627429.310983658,
+        "rel": 0.000193409416389669
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.589423157652642e-10,
+       "deg": 9.119005110679944e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.589423157652642e-10,
+       "deg": 0.0009119006217126006,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T3_vg0.8": {
+      "route": "B",
+      "case": "T3_vg0.8",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 0.8,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0010845815366121035,
+        "ng": 0.001084581536612108,
+        "abs": 4.553649124439119e-18,
+        "rel": 4.198530927110641e-15
+       },
+       "gm": {
+        "ads": 0.00572110413628798,
+        "ng": 0.005721104136287999,
+        "abs": 1.9081958235744878e-17,
+        "rel": 3.335362856744948e-15
+       },
+       "gds": {
+        "ads": 0.0003475414605219118,
+        "ng": 0.0003475414605304818,
+        "abs": 8.569967652194421e-15,
+        "rel": 2.4658835349064132e-11
+       },
+       "gmb": {
+        "ads": 0.0007248791915911594,
+        "ng": 0.0007248791915911604,
+        "abs": 9.75781955236954e-19,
+        "rel": 1.3461304539519815e-15
+       },
+       "vth": {
+        "ads": 0.43442677718146616,
+        "ng": 0.4344267771814663,
+        "abs": 1.1102230246251565e-16,
+        "rel": 2.555604495257438e-16
+       },
+       "vdss": {
+        "ads": 0.3047651347425183,
+        "ng": 0.3047651347425186,
+        "abs": 2.7755575615628914e-16,
+        "rel": 9.107201727349247e-16
+       },
+       "cgg": {
+        "ads": 4.887184215636839e-15,
+        "ng": 4.887184215636852e-15,
+        "abs": 1.34106353887572e-29,
+        "rel": 2.7440413123468995e-15
+       },
+       "cgs": {
+        "ads": 4.52885500683181e-15,
+        "ng": 4.528855006831824e-15,
+        "abs": 1.4199496293978212e-29,
+        "rel": 3.135339124913058e-15
+       },
+       "cgd": {
+        "ads": 1.4283358675428472e-16,
+        "ng": 1.428335867542857e-16,
+        "abs": 9.860761315262648e-31,
+        "rel": 6.903671285820158e-15
+       },
+       "cgb": {
+        "ads": 2.1549562205074362e-16,
+        "ng": 2.154956220507426e-16,
+        "abs": 1.0107280348144214e-30,
+        "rel": 4.690248577655215e-15
+       },
+       "cgsol": {
+        "ads": 5.37215152760742e-15,
+        "ng": 5.37215152760742e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 5.15986343190985e-15,
+        "ng": 5.15986343190985e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 1.2160862810489028e-16,
+        "ng": 1.216086281048909e-16,
+        "abs": 6.162975822039155e-31,
+        "rel": 5.067877105498972e-15
+       },
+       "ide": {
+        "ads": 0.0010845815313429027,
+        "ng": 0.001084581531342907,
+        "abs": 4.336808689942018e-18,
+        "rel": 3.99860090238884e-15
+       },
+       "ige": {
+        "ads": 1.4274130582182912e-11,
+        "ng": 1.427413058218301e-11,
+        "abs": 9.855081516745056e-26,
+        "rel": 6.904155359939177e-15
+       },
+       "ise": {
+        "ads": -0.0010845815456112951,
+        "ng": -0.0010845815456113,
+        "abs": 4.9873299934333204e-18,
+        "rel": 4.598390977252267e-15
+       },
+       "ibe": {
+        "ads": -5.738080416371815e-15,
+        "ng": -5.73808041637324e-15,
+        "abs": 1.4246827948291473e-27,
+        "rel": 2.4828560972479707e-13
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 1.42829265315685e-09,
+       "worst5": [
+        [
+         "igb",
+         1.42829265315685e-09
+        ],
+        [
+         "rout",
+         2.465890425843507e-11
+        ],
+        [
+         "gds",
+         2.4658835349064132e-11
+        ],
+        [
+         "u",
+         2.4655225165605777e-11
+        ],
+        [
+         "vearly",
+         2.465502392911812e-11
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 7.27060017138555e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.005721104130461931,
+        "ng": 0.005721104130461788,
+        "abs": 1.4224732503009818e-16,
+        "rel": 2.4863614048328194e-14
+       },
+       "cgg_ac": {
+        "ads": 1.5416665969322133e-14,
+        "ng": 1.5419198998729878e-14,
+        "abs": 2.533029407745232e-18,
+        "rel": 0.0001642776260915943
+       },
+       "ft": {
+        "ads": 66593135109.52096,
+        "ng": 66593135080.35861,
+        "abs": 29.16234588623047,
+        "rel": 4.379182005928985e-10
+       },
+       "ft_lin": {
+        "ads": 66604524522.76372,
+        "ng": 66604524494.88302,
+        "abs": 27.880699157714844,
+        "rel": 4.186006786949859e-10
+       },
+       "ft_formula": {
+        "ads": 59062186604.96231,
+        "ng": 59052484009.153595,
+        "abs": 9702595.80871582,
+        "rel": 0.0001643046176891025
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 7.617319090717059e-10,
+       "deg": 9.121657909976288e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 7.617319090717059e-10,
+       "deg": 0.0009121659826821359,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T3_vg1.0": {
+      "route": "B",
+      "case": "T3_vg1.0",
+      "geom": {
+       "dev": "sg13_lv_nmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": 1.0,
+       "vds": 0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.0024535000551653514,
+        "ng": 0.00245350005516536,
+        "abs": 8.673617379884035e-18,
+        "rel": 3.535201624154622e-15
+       },
+       "gm": {
+        "ads": 0.0076741921100388875,
+        "ng": 0.007674192110038912,
+        "abs": 2.42861286636753e-17,
+        "rel": 3.164649557300717e-15
+       },
+       "gds": {
+        "ads": 0.0007576726821123996,
+        "ng": 0.0007576726821209712,
+        "abs": 8.57159395545315e-15,
+        "rel": 1.1313056624212032e-11
+       },
+       "gmb": {
+        "ads": 0.0010264551869082477,
+        "ng": 0.001026455186908241,
+        "abs": 6.7220534694101275e-18,
+        "rel": 6.54880364495741e-15
+       },
+       "vth": {
+        "ads": 0.43442677718146616,
+        "ng": 0.4344267771814663,
+        "abs": 1.1102230246251565e-16,
+        "rel": 2.555604495257438e-16
+       },
+       "vdss": {
+        "ads": 0.4132346869342364,
+        "ng": 0.4132346869342368,
+        "abs": 4.440892098500626e-16,
+        "rel": 1.0746658591144262e-15
+       },
+       "cgg": {
+        "ads": 5.610305574969617e-15,
+        "ng": 5.610305574969628e-15,
+        "abs": 1.1044052673094165e-29,
+        "rel": 1.968529614922794e-15
+       },
+       "cgs": {
+        "ads": 5.134876049023314e-15,
+        "ng": 5.134876049023318e-15,
+        "abs": 3.944304526105059e-30,
+        "rel": 7.681401631603723e-16
+       },
+       "cgd": {
+        "ads": 3.3435981402410255e-16,
+        "ng": 3.343598140241042e-16,
+        "abs": 1.67632942359465e-30,
+        "rel": 5.0135493360269735e-15
+       },
+       "cgb": {
+        "ads": 1.4106971192220087e-16,
+        "ng": 1.410697119222058e-16,
+        "abs": 4.930380657631324e-30,
+        "rel": 3.494995906952889e-14
+       },
+       "cgsol": {
+        "ads": 5.41189501790931e-15,
+        "ng": 5.411895017909308e-15,
+        "abs": 1.5777218104420236e-30,
+        "rel": 2.915285320984515e-16
+       },
+       "cgdol": {
+        "ads": 5.248856815571322e-15,
+        "ng": 5.248856815571322e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cdd": {
+        "ads": 2.7637586764775244e-16,
+        "ng": 2.763758676477535e-16,
+        "abs": 1.0846837446788912e-30,
+        "rel": 3.924668799453004e-15
+       },
+       "ide": {
+        "ads": 0.002453500036685223,
+        "ng": 0.002453500036685232,
+        "abs": 9.107298248878237e-18,
+        "rel": 3.711961733321402e-15
+       },
+       "ige": {
+        "ads": 5.251106270096095e-11,
+        "ng": 5.251106270096146e-11,
+        "abs": 5.105255343100718e-25,
+        "rel": 9.722247238022936e-15
+       },
+       "ise": {
+        "ads": -0.002453500089190571,
+        "ng": -0.00245350008919058,
+        "abs": 8.673617379884035e-18,
+        "rel": 3.53520157512833e-15
+       },
+       "ibe": {
+        "ads": -5.714984686988311e-15,
+        "ng": -5.71498468698831e-15,
+        "abs": 7.888609052210118e-31,
+        "rel": 1.3803377409165495e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 1.1313287594676738e-11,
+       "worst5": [
+        [
+         "rout",
+         1.1313287594676738e-11
+        ],
+        [
+         "gds",
+         1.1313056624212032e-11
+        ],
+        [
+         "u",
+         1.1310057615412558e-11
+        ],
+        [
+         "vearly",
+         1.1309566989811482e-11
+        ],
+        [
+         "cgb",
+         3.494995906952889e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 7.27060017138555e-16,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.007674192085506327,
+        "ng": 0.00767419208550614,
+        "abs": 1.8648277366750676e-16,
+        "rel": 2.4299987749812436e-14
+       },
+       "cgg_ac": {
+        "ads": 1.6268524104549945e-14,
+        "ng": 1.6271057133947574e-14,
+        "abs": 2.53302939762888e-18,
+        "rel": 0.00015567700222403027
+       },
+       "ft": {
+        "ads": 85200059969.4478,
+        "ng": 85200059948.23125,
+        "abs": 21.216552734375,
+        "rel": 2.4902039678453835e-10
+       },
+       "ft_lin": {
+        "ads": 85243261330.707,
+        "ng": 85243261308.8597,
+        "abs": 21.847305297851562,
+        "rel": 2.562936349735938e-10
+       },
+       "ft_formula": {
+        "ads": 75076607859.18733,
+        "ng": 75064920157.93684,
+        "abs": 11687701.250488281,
+        "rel": 0.00015570124135078433
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 8.029356930588837e-10,
+       "deg": 9.132004896427888e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 8.029356930588837e-10,
+       "deg": 0.0009132007271746683,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_nmos.mdl_sg13_lv_nmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     },
+     "T5_pmos": {
+      "route": "B",
+      "case": "T5_pmos",
+      "geom": {
+       "dev": "sg13_lv_pmos",
+       "w": 1e-05,
+       "l": 1.3e-07,
+       "ng": 2,
+       "m": 1,
+       "vgs": -0.6,
+       "vds": -0.6
+      },
+      "headline": {
+       "ids": {
+        "ads": 0.00013155665715115713,
+        "ng": 0.0001315566571511571,
+        "abs": 2.710505431213761e-20,
+        "rel": 2.0603331598030962e-16
+       },
+       "gm": {
+        "ads": 0.0011861065342851226,
+        "ng": 0.001186106534285123,
+        "abs": 4.336808689942018e-19,
+        "rel": 3.6563399362400876e-16
+       },
+       "gds": {
+        "ads": 7.429989026000435e-05,
+        "ng": 7.429989045911527e-05,
+        "abs": 1.9911092360384158e-13,
+        "rel": 2.6798279563198766e-09
+       },
+       "gmb": {
+        "ads": 0.0001835586844127052,
+        "ng": 0.0001835586844127051,
+        "abs": 1.0842021724855044e-19,
+        "rel": 5.906569748821217e-16
+       },
+       "vth": {
+        "ads": 0.41263979044294347,
+        "ng": 0.4126397904429433,
+        "abs": 1.6653345369377348e-16,
+        "rel": 4.0358069568378297e-16
+       },
+       "vdss": {
+        "ads": 0.21329604354410872,
+        "ng": 0.2132960435441095,
+        "abs": 7.771561172376096e-16,
+        "rel": 3.643556178185247e-15
+       },
+       "cgg": {
+        "ads": 3.934816562999062e-15,
+        "ng": 3.934816562999062e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgs": {
+        "ads": 3.4922930701761444e-15,
+        "ng": 3.492293070176143e-15,
+        "abs": 1.5777218104420236e-30,
+        "rel": 4.517724540118414e-16
+       },
+       "cgd": {
+        "ads": -1.0530318587432049e-16,
+        "ng": -1.05303185874321e-16,
+        "abs": 5.17689969051289e-31,
+        "rel": 4.916185248840906e-15
+       },
+       "cgb": {
+        "ads": 5.478266786972382e-16,
+        "ng": 5.478266786972389e-16,
+        "abs": 6.902532920683853e-31,
+        "rel": 1.2599848070740997e-15
+       },
+       "cgsol": {
+        "ads": 4.680729848661089e-15,
+        "ng": 4.680729848661089e-15,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "cgdol": {
+        "ads": 4.341976617831937e-15,
+        "ng": 4.341976617831938e-15,
+        "abs": 1.5777218104420236e-30,
+        "rel": 3.633648794796645e-16
+       },
+       "cdd": {
+        "ads": -1.922284118818172e-17,
+        "ng": -1.92228411881818e-17,
+        "abs": 8.011868568650901e-32,
+        "rel": 4.167889902548119e-15
+       },
+       "ide": {
+        "ads": 0.0001315566553417727,
+        "ng": 0.0001315566553417727,
+        "abs": 0.0,
+        "rel": 0.0
+       },
+       "ige": {
+        "ads": 8.848102003149101e-12,
+        "ng": 8.848102003149151e-12,
+        "abs": 5.00832011506716e-26,
+        "rel": 5.660332705573054e-15
+       },
+       "ise": {
+        "ads": -0.00013155666406624816,
+        "ng": -0.000131556664066248,
+        "abs": 1.6263032587282567e-19,
+        "rel": 1.23619983090275e-15
+       },
+       "ibe": {
+        "ads": -1.2362654324974208e-13,
+        "ng": -1.23626543249742e-13,
+        "abs": 7.573064690121713e-29,
+        "rel": 6.125759477738627e-16
+       }
+      },
+      "opvars": {
+       "n_ng": 236,
+       "n_ads": 237,
+       "n_common": 236,
+       "max_rel_all": 2.6798281733919494e-09,
+       "worst5": [
+        [
+         "vearly",
+         2.6798281733919494e-09
+        ],
+        [
+         "rout",
+         2.6798280825003908e-09
+        ],
+        [
+         "gds",
+         2.6798279563198766e-09
+        ],
+        [
+         "u",
+         2.6798276271889564e-09
+        ],
+        [
+         "igcs",
+         4.51680001675995e-14
+        ]
+       ],
+       "n_lp": 129,
+       "max_rel_lp": 1.146210448880122e-15,
+       "n_rel_gt_1e-6": 0,
+       "only_in_ng": [],
+       "only_in_ads": [
+        "von"
+       ]
+      },
+      "small_signal": {
+       "gm_ac": {
+        "ads": 0.0011861065342524384,
+        "ng": 0.0011861065342524,
+        "abs": 3.838075690598686e-17,
+        "rel": 3.23586084366175e-14
+       },
+       "cgg_ac": {
+        "ads": 1.295959758236154e-14,
+        "ng": 1.2962130611798427e-14,
+        "abs": 2.5330294368873317e-18,
+        "rel": 0.00019541767574704968
+       },
+       "ft": {
+        "ads": 16198224724.484165,
+        "ng": 16198224575.04085,
+        "abs": 149.44331550598145,
+        "rel": 9.225907124182749e-09
+       },
+       "ft_lin": {
+        "ads": 16209706590.575277,
+        "ng": 16209706439.133986,
+        "abs": 151.44129180908203,
+        "rel": 9.342630131997188e-09
+       },
+       "ft_formula": {
+        "ads": 14566402757.505447,
+        "ng": 14563556224.934109,
+        "abs": 2846532.5713386536,
+        "rel": 0.00019545587131150947
+       }
+      },
+      "S_err_0p1_100GHz": {
+       "db": 6.381186284540673e-10,
+       "deg": 9.119031451067477e-06,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "S_err_full_band": {
+       "db": 6.381186284540673e-10,
+       "deg": 0.00091190323307375,
+       "db_where": "S12",
+       "deg_where": "S22"
+      },
+      "ads_warnings": [
+       "Warning detected by hpeesofsim during circuit set up. | Capacitor `CD' C=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LD' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist flattening. | Inductor `LG' L=1 is unusually large.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `swsoa' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vdb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vds_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vgb_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vgd_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vgs_max' is not a valid parameter for psp103 models.  Ignoring it.",
+       "Warning detected by hpeesofsim during netlist parsing. | Model `sg13_lv_pmos.mdl_sg13_lv_pmos': `vsb_max' is not a valid parameter for psp103 models.  Ignoring it."
+      ]
+     }
+    },
+    "sweeps": {
+     "idvg_lv": {
+      "route": "B",
+      "sweep": "idvg_lv",
+      "n_points": 121,
+      "n_points_gt_1nA": 116,
+      "ids": {
+       "max_rel_gt_1nA": 1.0624462424417681e-10,
+       "max_abs": 1.7171160326956425e-14,
+       "max_abs_gt_1nA": 1.7171160326956425e-14,
+       "at_x": 0.07
+      },
+      "gm": {
+       "max_rel_gt_1nA": 4.45747796375448e-09,
+       "max_abs": 4.961309141293668e-15,
+       "max_abs_gt_1nA": 4.961309141293668e-15,
+       "at_x": 0.05
+      },
+      "gds": {
+       "max_rel_gt_1nA": 6.818794601323653e-06,
+       "max_abs": 1.823129321121275e-14,
+       "max_abs_gt_1nA": 1.823129321121275e-14,
+       "at_x": 0.05
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0009780215579387865
+      },
+      "vth_cc": {
+       "ads": 0.3739770441464279,
+       "ng": 0.37397704414642724,
+       "abs": 6.661338147750939e-16,
+       "rel": 1.781215786373977e-15
+      }
+     },
+     "idvg_hv": {
+      "route": "B",
+      "sweep": "idvg_hv",
+      "n_points": 181,
+      "n_points_gt_1nA": 160,
+      "ids": {
+       "max_rel_gt_1nA": 4.2391018175282024e-15,
+       "max_abs": 4.85722573273506e-17,
+       "max_abs_gt_1nA": 4.85722573273506e-17,
+       "at_x": 0.6400000000000003
+      },
+      "gm": {
+       "max_rel_gt_1nA": 5.241372659068844e-07,
+       "max_abs": 2.165350022170025e-12,
+       "max_abs_gt_1nA": 1.5151490358472898e-14,
+       "at_x": 0.21
+      },
+      "gds": {
+       "max_rel_gt_1nA": 6.30550569411518e-05,
+       "max_abs": 3.7247115114436014e-14,
+       "max_abs_gt_1nA": 3.7247115114436014e-14,
+       "at_x": 0.21
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0010003707920358794
+      },
+      "vth_cc": {
+       "ads": 0.5986583193928597,
+       "ng": 0.5986583193928597,
+       "abs": 0.0,
+       "rel": 0.0
+      }
+     },
+     "idvd_lv_vg0.4": {
+      "route": "B",
+      "sweep": "idvd_lv_vg0.4",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 3.8292874687849386e-13,
+       "max_abs": 9.076805062777082e-18,
+       "max_abs_gt_1nA": 9.076805062777082e-18,
+       "at_x": 1.200000000000001
+      },
+      "gm": {
+       "max_rel_gt_1nA": 3.0806497652536255e-13,
+       "max_abs": 1.5406512871019018e-16,
+       "max_abs_gt_1nA": 1.5406512871019018e-16,
+       "at_x": 1.200000000000001
+      },
+      "gds": {
+       "max_rel_gt_1nA": 5.779090940399563e-10,
+       "max_abs": 1.6525490828186995e-14,
+       "max_abs_gt_1nA": 1.4781429660999656e-14,
+       "at_x": 0.15
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0009862650316954677
+      }
+     },
+     "idvd_lv_vg0.6": {
+      "route": "B",
+      "sweep": "idvd_lv_vg0.6",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 3.0478838076331875e-13,
+       "max_abs": 5.583641188300348e-17,
+       "max_abs_gt_1nA": 5.583641188300348e-17,
+       "at_x": 0.17
+      },
+      "gm": {
+       "max_rel_gt_1nA": 1.7832598191882794e-13,
+       "max_abs": 3.389215991189687e-16,
+       "max_abs_gt_1nA": 3.389215991189687e-16,
+       "at_x": 0.17
+      },
+      "gds": {
+       "max_rel_gt_1nA": 7.962900332208268e-11,
+       "max_abs": 1.6534083130403943e-14,
+       "max_abs_gt_1nA": 1.478851763270228e-14,
+       "at_x": 1.200000000000001
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0008230867489258908
+      }
+     },
+     "idvd_lv_vg0.8": {
+      "route": "B",
+      "sweep": "idvd_lv_vg0.8",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 5.437914078855883e-13,
+       "max_abs": 4.451734120225481e-16,
+       "max_abs_gt_1nA": 4.451734120225481e-16,
+       "at_x": 0.2
+      },
+      "gm": {
+       "max_rel_gt_1nA": 1.5832076348856382e-13,
+       "max_abs": 6.375108774214766e-16,
+       "max_abs_gt_1nA": 6.375108774214766e-16,
+       "at_x": 0.2
+      },
+      "gds": {
+       "max_rel_gt_1nA": 3.6144141024717026e-11,
+       "max_abs": 1.6544925152128798e-14,
+       "max_abs_gt_1nA": 1.4776374568370443e-14,
+       "at_x": 1.200000000000001
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.000893221953910357
+      }
+     },
+     "idvd_lv_vg1.0": {
+      "route": "B",
+      "sweep": "idvd_lv_vg1.0",
+      "n_points": 121,
+      "n_points_gt_1nA": 120,
+      "ids": {
+       "max_rel_gt_1nA": 1.0204843256626442e-12,
+       "max_abs": 1.6662018986757232e-15,
+       "max_abs_gt_1nA": 1.6662018986757232e-15,
+       "at_x": 0.19
+      },
+      "gm": {
+       "max_rel_gt_1nA": 1.2585541673563377e-13,
+       "max_abs": 5.282232984349378e-16,
+       "max_abs_gt_1nA": 5.282232984349378e-16,
+       "at_x": 0.19
+      },
+      "gds": {
+       "max_rel_gt_1nA": 2.2403562234368023e-11,
+       "max_abs": 1.6779980183123655e-14,
+       "max_abs_gt_1nA": 1.6779980183123655e-14,
+       "at_x": 1.200000000000001
+      },
+      "ide_vs_i(vd)": {
+       "max_rel_gt_1nA": 0.0009700579327897981
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -143,3 +143,46 @@ GF180 版的做法是「中文配音 + 字幕燒在畫面上」，一旦燒進�
 | 9 | should | 影片：YouTube 忽略 MP4 第二音軌、內嵌無法指定音軌、靜音空白、錄影時間固定、字幕 zh-Hant | 第 6 節改為兩支影片為主、語速調整、靜態畫面為主 |
 | 10 | should | 驗收條件 | 第 5 節新增驗收條件 |
 | 11 | nit | hv case 的 VDD、`rfmode=1`、INSTALL 設 PDK_ROOT | 已寫入 |
+
+## 9. 追加：第一章的 ADS 交叉驗證（2026-12-08）
+
+目標：把 ch1 用的同一套 IHP PSP 模型搬進 Keysight ADS 2025（`C:\Program Files\Keysight\ADS2025_Update1`，hpeesofsim），對同樣的偏壓與尺寸，比較 ngspice（OSDI）與 ADS 的數值差多少；抽取流程寫成可重用的 MD（`docs/MODEL_EXTRACTION_ngspice_to_ADS.md`），之後其他專案（含 HBT、被動元件）可照做。
+
+已知事實：IHP 的 Verilog-A 原始碼是 PSP **103.8.2**（`releasenotesPSP103.8.2.txt`），模型卡註記 PSP 103.6；ADS 內建 `psp103` 模擬 **103.11**（文件另列 103.82）。所以版本差異要分開量。
+
+### 兩條路線（都做，用來歸因）
+
+| 路線 | 做法 | 意義 |
+|---|---|---|
+| A：同一份 Verilog-A | ADS 編譯 PDK 的 `psp103.va`（ADS 的 Verilog-A 載入機制），模型卡參數照搬 | 模型程式碼相同，差異只來自模擬器（收斂、數值、op 定義） |
+| B：ADS 內建 PSP103 | 用 ADS 內建 `psp103`（version 參數盡量設成 103.8x），參數照搬 | 實務上商用 PDK 的做法；差異 = 模擬器 + 模型版本 |
+
+### 抽取步驟（寫進 MD）
+
+1. 在 ngspice 端把 `cornerMOSlv.lib mos_tt` → `sg13g2_moslv_mod.lib` 的子電路與 `.model`（含 corner 參數運算式）**攤平成數值**：所有 `.param` 求值、子電路內的幾何運算（w、l、ng、m → PSP 實例參數）寫成 ADS 參數運算式或數值。
+2. 產生 ADS 網表：`.model`（PSP103 或 VA 模組）+ 子電路 `sg13_lv_nmos(d g s b)`，參數 w、l、ng、m；hv 同理。
+3. **正確性檢查（先做）**：同一顆、同一偏壓，比 ADS 與 ngspice 的 op 輸出（ids、gm、gds、cgg…），以及兩邊攤平後的模型參數清單逐項比對（參數數量、數值）。
+4. 測試矩陣（全部在 typical、27 °C）：
+   - T1 單點：ch1 例子 `sg13_lv_nmos w=10u l=0.13u ng=2`，VGS=VDS=0.6 V。
+   - T2 DC 掃描：Id–VGS（VDS 0.6 V）、Id–VDS 曲線族；比較 Id 與 gm 的最大相對誤差（只計 Id > 1 nA 的點）。
+   - T3 小訊號：2-port S/Y 參數 0.1–100 GHz（理想 bias tee），求 gm、Cgg、fT（|h21|=1），與 ngspice AC 比。
+   - T4 移植案例：case 1、2a、2b 三組（hv 與 lv）單點全部參數。
+5. 允收（沿用 GF180 第 0 章的標準）：Id、gm 差 < 0.1 %（路線 A）、< 1 %（路線 B）；S 參數 ≤ 0.05 dB／0.5°；fT 差 < 1 %。不合格時要指出是哪個參數或哪個版本差異造成，不准調參數湊數字。
+6. 產出：`chapters/01-pdk-xschem/ads/`（腳本、網表、結果 json、比較圖）；教材新增一節「ADS 交叉驗證」與對照表（中英文）；`docs/MODEL_EXTRACTION_ngspice_to_ADS.md`（中英並列，通用步驟 + IHP 實例 + 常見陷阱）。
+
+ADS 授權與安裝都只在 Windows；ngspice 參考值沿用 WSL 的 ch1 流程（`mos_quick.py`），ADS 端用 ADS 內建 Python（`ADS2025_Update1\tools\python\python.exe`）驅動 hpeesofsim。ADS 的 dataset 不進 git，只留 json 與圖。
+
+### 9.1 Fable 審核後的修訂（2026-12-08）
+
+| # | 等級 | 意見 | 處理 |
+|---|---|---|---|
+| 1 | must-fix | `.model` 不是靜態的：`sg13g2_moslv_parm.lib` 在子電路**裡面** include，卡片用到子電路參數 w、l、ng、pre_layout（如 `iginvlw`、`cfrw='2e-16/ng'`、dlq/lov） | 第 1 步改為：只把 corner 純量求值；ADS 的 model 放在子電路內，保留這些運算式；`a ? b : c`、`floor()` 奇偶判斷翻成 ADS 語法 |
+| 2 | must-fix | 包裝範圍：沒有外加 R/C；包裝是依 ng 奇偶算 as/ad/ps/pd（z1、z2、wmin）、`nf=ng`、`mult=m`、`ngcon=2`、`dta=trise`、`delvto=0`、`factuo=1`；`rfmode=1` 會換成 `PSPNQS103VA` | 本輪只做 **rfmode=0、pre_layout=1**，寫進 MD 的限制 |
+| 3 | must-fix | 路線 B 前提錯：ADS 內建 psp103 只跑 103.11，其他 version 只警告；卡片是 level 103.60，含 swedge 等 ADS 文件沒列的參數 | 路線 B 先過「hpeesofsim 是否接受卡片、哪些參數被丟掉」的關卡；結果**只報告、不設允收** |
+| 4 | must-fix | 環境要釘住：ngspice temp = tnom = 27 °C、gmin 1e-12；卡片 `tr=27`、`trj=21`；VA 用 `$simparam("gmin")` | ADS 網表明寫 `Options Temp=27 Tnom=27` 與 gmin；記錄 ADS 的 `$simparam` 回傳值 |
+| 5 | should | 路線 A 做法：模組名 `PSP103VA` 不會撞內建 psp103；.va 與所有 include 要放在 `<wrk>/veriloga`（或 `USER_VERILOGA_PATH`），不要用 `$HPEESOF_DIR/veriloga`（裡面有 2005 年的舊 PSP.va） | 照做，並記錄編譯警告 |
+| 6 | should | `m=2` 在 ngspice 是 2 倍 ids／cgg；ADS 只傳 `mult=m` | 加一個 m=2 測試 |
+| 7 | should | fT／Cgg 方法要和 `mos_quick.py` 一樣（gm@1 MHz、Cgg@100 MHz、\|h21\| 每十倍頻 40 點到 1 THz） | ADS 用同頻點與內插；另算 gm/(2πCgg) |
+| 8 | should | op 變數定義：PSP `cgg` 不含重疊電容、`ids` 不含接面／閘極電流 | 同定義相比；端點電流另外比 |
+| 9 | should | 路線 A 可以更嚴 | 允收改為：路線 A Id/gm < 0.01 %、S ≤ 0.05 dB／0.5°、fT < 0.5 %；用絕對＋相對誤差 |
+| 10 | nit | MD 要有參數差異表、運算式翻譯表、單位規則、pmos 符號、版本歸因方法、雜訊不在範圍 | 寫進 MD |
