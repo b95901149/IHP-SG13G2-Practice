@@ -27,6 +27,11 @@ window.SITE = {
  ],
  "updates": [
   {
+   "date": "2026-12-08 14:10",
+   "zh": "第 1 章影片上線：中文版與英文版（各自配音、內嵌字幕）。網站切到英文時自動播放英文版",
+   "en": "Chapter 1 videos are live: a Chinese and an English version, each with its own narration and burned-in subtitles. Switching the site to English plays the English version"
+  },
+  {
    "date": "2026-12-08 13:30",
    "zh": "影片改成中、英文各一支（各自內嵌字幕與配音），由每章的雙語腳本自動產生；第 1 章兩個版本已做好（約 11–12 分鐘），等上傳。新增 YouTube 上傳輔助頁 youtube/uploader.html",
    "en": "Videos are now two separate versions per chapter, Chinese and English, each with its own narration and burned-in subtitles, rendered from one bilingual script; both chapter 1 videos (about 11-12 minutes) are rendered and await upload. New YouTube upload helper: youtube/uploader.html"
@@ -57,7 +62,7 @@ window.SITE = {
    "en": "Site skeleton online; chapter 1 in progress"
   }
  ],
- "last_update": "2026-12-08 13:30",
+ "last_update": "2026-12-08 14:10",
  "chapters": [
   {
    "n": "01",
@@ -83,7 +88,8 @@ window.SITE = {
    "md": "chapters/01-pdk-xschem/GUIDE_PDK_Xschem_IHP.md",
    "md_en": "chapters/01-pdk-xschem/GUIDE_PDK_Xschem_IHP.en.md",
    "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/01-pdk-xschem",
-   "yt": null,
+   "yt": "hjQPt_4SmOo",
+   "yt_en": "50gOQQKjeV0",
    "yt_up": {
     "zh": {
      "title": "[IHP SG13G2 實作練習] ch1：PDK 元件導覽、電晶體移植與 Xschem（含 ADS 交叉驗證）",

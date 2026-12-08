@@ -37,7 +37,7 @@
 | 5.2 | 章節依 ch1、ch2、ch3… 排列 | Opus | ✅ | 原 ch0 併入 ch3 |
 | 5.3 | IHP 文件 RAG（`rag/`） | Sonnet | ✅ | 111 份文件、395 段；BM25 + 向量混合檢索；索引不進 git |
 | 5.4 | ch1 ADS 交叉驗證（ngspice vs ADS） | Sonnet／Opus | ✅ | 路線 A、B 皆通過，差 ~1e-15；教材第 7 節；抽取流程 docs/MODEL_EXTRACTION_ngspice_to_ADS.md |
-| 5.5 | ch1 影片：中、英文各一支（內嵌字幕＋配音）＋上傳輔助頁 | Opus | ✅ 待上傳 | 雙語腳本 `chapters/01-pdk-xschem/tools/video_script.py`；產生器 `tools/make_video.py`；`youtube/uploader.html` |
+| 5.5 | ch1 影片：中、英文各一支（內嵌字幕＋配音）＋上傳輔助頁 | Opus | ✅ | 雙語腳本 `chapters/01-pdk-xschem/tools/video_script.py`；產生器 `tools/make_video.py`；`youtube/uploader.html` |
 
 ## 暫緩 / Deferred
 
@@ -59,3 +59,4 @@
 - 2026-12-08　ADS 交叉驗證完成：路線 A（ADS 編譯 PDK Verilog-A）與 B（內建 psp103）皆與 ngspice 一致到 ~1e-15；Opus 另以手寫網表在 VGS=0.61 V 複驗（282.98507 vs 282.9851 µA）。發現：內建 psp103 寫 version=103.11 會差 12.9 %、pmos 要用 Gender=-1。ch1 教材加第 7 節（中英、PDF）。
 - 2026-12-08　ch1 第 7 節補充：路線 A／B 為何一致（IHP = 標準 PSP 103 + 參數卡 + 小修改）；新增 7.4 SOA 參數（IHP 擴充，ADS 內建 psp103 沒有）。實測 VDS=1.8 V：ngspice 與路線 A 在 swsoa=1 時警告、路線 B 不會，三邊端點電流皆 380.6264 µA。新增 ads/soa_check.py、data/soa_check.json；抽取指南 §7 補 SOA 通則。
 - 2026-12-08　影片方案改為中、英文各一支（PLAN §6）。ch1 兩版完成：中文 11:47、英文 11:26，各約 26 MB、22 個場景、64 句字幕；音量平均 −22／−24 dB、無超過 2.5 s 的空白。上傳資料在 youtube/upload/ch01/{zh,en}/，上傳輔助頁 youtube/uploader.html（測過 ID 擷取與雙語互連）。
+- 2026-12-08　ch1 影片上線：中文 https://youtu.be/hjQPt_4SmOo 、英文 https://youtu.be/50gOQQKjeV0 ；網站已填 YT_IDS／YT_IDS_EN。
