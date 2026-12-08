@@ -27,7 +27,7 @@
 | 3.7 | ch1 英文翻譯 + html/pdf + 網站資料 | Sonnet | ✅ | 中文 PDF 2.0 MB、英文 1.7 MB |
 | 3.8 | 數字與圖抽查 | Opus | ✅ | 數字對 json；修正 3 處元件名稱 |
 | 4.1 | 網站本機驗證（中英切換、ch1 分頁） | Opus | ✅ | 首頁、ch1 分頁、中英切換、PDF/Markdown 按鈕正常 |
-| 4.2 | 建 GitHub repo、push、開 Pages | Opus | ✅ | https://b95901149.github.io/IHP-SG13G2-Practice/（GitHub Actions 部署） |
+| 4.2 | 建 GitHub repo、push、開 Pages | Opus | ✅ | [https://b95901149.github.io/IHP-SG13G2-Practice/](https://b95901149.github.io/IHP-SG13G2-Practice/)（GitHub Actions 部署） |
 
 ## 其他 / Extras
 

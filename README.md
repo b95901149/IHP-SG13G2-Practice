@@ -2,11 +2,11 @@
 
 > 用開源工具鏈（**Xschem · ngspice · KLayout**）和 IHP **SG13G2（130 nm SiGe BiCMOS）開源 PDK**，從電路圖、模擬一路做到（之後）DRC／LVS 都通過的 GDS。本課程把 GF180 版的 RX-5G LNA 電晶體架構原封不動搬到 IHP，再針對 IHP 重新調參數。
 > 姊妹專案：[GF180PDK 實作練習](https://b95901149.github.io/GF180PDK-Practice/)。
-> 🌐 課程網頁：**https://b95901149.github.io/IHP-SG13G2-Practice/**（右上角可切換 English）
+> 🌐 課程網頁：**[https://b95901149.github.io/IHP-SG13G2-Practice/](https://b95901149.github.io/IHP-SG13G2-Practice/)**（右上角可切換 English）
 >
 > From schematic and simulation, eventually all the way to a DRC/LVS-clean GDS, with open-source tools (**Xschem · ngspice · KLayout**) and the IHP **SG13G2 (130 nm SiGe BiCMOS) open PDK**. This course re-runs the exact transistor architecture of the GF180 RX-5G LNA on IHP and re-tunes it there.
 > Sister project: [GF180PDK Practice](https://b95901149.github.io/GF180PDK-Practice/).
-> 🌐 Course site: **https://b95901149.github.io/IHP-SG13G2-Practice/?lang=en** (switch language at the top right)
+> 🌐 Course site: **[https://b95901149.github.io/IHP-SG13G2-Practice/?lang=en](https://b95901149.github.io/IHP-SG13G2-Practice/?lang=en)** (switch language at the top right)
 
 ## ⚠️ 先說清楚：這是怎麼做出來的 · How this was made
 
