@@ -8,7 +8,7 @@ ffmpeg joins the clips. Each language keeps its own pace (no cross-language timi
 
 usage:   /root/.venvs/tts/bin/python tools/make_video.py --chapter 01 --lang zh      (or --lang en)
          --frames-only   render preview frames only (no TTS / ffmpeg), into youtube/videos/_preview/
-outputs: youtube/videos/<slug>_<lang>.mp4                                 (git-ignored)
+outputs: youtube/upload/chNN/<lang>/<slug>_<lang>.mp4   (git-ignored; previews in youtube/videos/_preview/)
          youtube/upload/chNN/<lang>/{subtitles.srt, thumbnail.png, title.txt, description.txt, tags.txt}
 needs:   ffmpeg (apt), edge-tts + pillow (python3 -m venv /root/.venvs/tts; pip install edge-tts pillow).
          edge-tts sends the narration text to Microsoft's online TTS service.
@@ -254,7 +254,7 @@ def description(meta, lang, chapters):
         tail = ["",
                 "⚠️ 關於這支影片：本系列由作者在 Claude Code（Claude Opus 5.5）協助下完成，作者的角色是審核 AI 產出的內容。"
                 "目標是熟悉整套開源工具鏈（IHP SG13G2 PDK、OpenVAF、ngspice、Xschem），不是做出高性能的晶片，數據請當作學習範例。",
-                "🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕為內嵌字幕，另附 .srt。本片另有英文配音版。", "",
+                "🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕直接內嵌在畫面上。本片另有英文配音版。", "",
                 meta["hashtags"]["zh"]]
     else:
         head = [meta["summary"]["en"], "",
@@ -266,8 +266,8 @@ def description(meta, lang, chapters):
                 "⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is "
                 "to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, "
                 "ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.",
-                "🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned in, and an .srt "
-                "is attached. A Chinese-narrated version of this video is also available.", "",
+                "🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture."
+                " A Chinese-narrated version of this video is also available.", "",
                 meta["hashtags"]["en"]]
     return "\n".join(head + [f"{ts_yt(t)} {name}" for t, name in chapters] + tail) + "\n"
 
@@ -334,7 +334,7 @@ def main():
             shutil.copy(png, pv / f"{lang}_{i}.png")
         t0 += dur
     (work / "list.txt").write_text("\n".join(seg_list), encoding="utf-8")
-    mp4 = vids / f"{meta['slug']}_{lang}.mp4"
+    mp4 = up / f"{meta['slug']}_{lang}.mp4"
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt"),
                     "-c", "copy", "-movflags", "+faststart", str(mp4)], check=True)
     (up / "subtitles.srt").write_text("\n".join(srt), encoding="utf-8")

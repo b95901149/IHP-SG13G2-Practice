@@ -108,9 +108,9 @@ README.md                                 中英並列
 
 1. **一份雙語腳本當唯一來源**：每章 `tools/video_script.py`，每個場景一筆 `{img, title: {zh, en}, zh: [句…], en: [句…], boxes}`。兩種語言的句數可以不同，但**場景一一對應**，內容只改一處。
 2. **各走各的節奏**：中文、英文分別 TTS（`zh-TW-HsiaoChenNeural`、`en-US-AndrewNeural`），每一句一個字幕＋一段語音，畫面長度跟著該語言的語音走。不需要調語速、補靜音或對齊時間軸。
-3. **字幕燒進畫面**：畫面最下方保留固定的字幕帶（150 px），截圖放在字幕帶以上，不會被蓋住。另外產生同時間軸的 `.srt`，上傳到 YouTube 當 CC（預設不顯示，供搜尋與自動翻譯）。
+3. **字幕燒進畫面**：畫面最下方保留固定的字幕帶（150 px），截圖放在字幕帶以上，不會被蓋住。另外產生同時間軸的 `.srt`，**上傳到 YouTube 是選用的**（畫面已有字幕；上傳的好處只有搜尋索引與自動翻譯，觀眾開 CC 時會看到兩層字幕）。
 4. **共用產生器** `tools/make_video.py --chapter 01 --lang zh|en`：沿用 GF180 的方法（一個場景 = 一張圖 + 標題；一句 = 一個字幕 + 一段 TTS；ffmpeg 串接），配色改成本站的橘紅 RF 主題。
-5. **輸出**：影片放 `youtube/videos/`（不進 git）；上傳用的 `title.txt`、`description.txt`、`tags.txt`、`subtitles.srt`、`thumbnail.png` 放 `youtube/upload/chNN/{zh,en}/`。
+5. **輸出**：每個版本一個資料夾 `youtube/upload/chNN/{zh,en}/`，放影片（mp4 不進 git）、`thumbnail.png`、`title.txt`、`description.txt`、`tags.txt`、`subtitles.srt`；預覽影格放 `youtube/videos/_preview/`。
 6. **上傳輔助頁** `youtube/uploader.html`：每章兩張卡（中文版、英文版），可一鍵複製標題／說明／標籤、勾選上傳步驟、貼上影片連結後自動產生 `YT_IDS` 與 `YT_IDS_EN` 兩行，貼回 `tools/build_site_data.py`。
 7. **網站**：中文介面播 `yt`，英文介面播 `yt_en`；`yt_en` 還沒上傳時退回 `yt` 並打開英文 CC。
 8. **注意**：燒進去的字幕改不了，錯字要重新輸出、重新上傳（網址會換）。上傳前先看過一次，或先設「不公開」確認。旁白是 AI 合成語音，YouTube 的「變更或合成的內容」要如實勾選。
