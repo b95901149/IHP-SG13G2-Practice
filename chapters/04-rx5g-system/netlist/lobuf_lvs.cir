@@ -1,0 +1,13 @@
+* ch4 lobuf LVS-style netlist (rx.py)
+.subckt lobuf tp tn out vdd vcm vbt gnd
+Ccbip tp gp cmim w=14.09u l=14.09u m=1
+Ccbin tn gn cmim w=14.09u l=14.09u m=1
+Rrbbp vcm gp gnd rhigh w=1u l=6.94845u m=1 b=0
+Rrbbn vcm gn gnd rhigh w=1u l=6.94845u m=1 b=0
+Mbp dp gp bs gnd sg13_hv_nmos w=40u l=0.45u ng=4 m=1
+Mbn dn gn bs gnd sg13_hv_nmos w=40u l=0.45u ng=4 m=1
+Mtb bs vbt gnd gnd sg13_hv_nmos w=40u l=1u ng=4 m=4
+Rrdp vdd dp gnd rsil w=1u l=5.92486u m=1 b=0
+Rrdn vdd dn gnd rsil w=1u l=5.92486u m=1 b=0
+Ccbo dp out cmim w=36.46u l=36.46u m=1
+.ends lobuf

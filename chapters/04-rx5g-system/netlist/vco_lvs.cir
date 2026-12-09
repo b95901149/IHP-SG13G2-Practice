@@ -1,0 +1,23 @@
+* ch4 vco LVS-style netlist (rx.py)
+.subckt vco tp tn vdd vtune vbp gnd
+Mx1 tp tn gnd gnd sg13_hv_nmos w=60u l=0.45u ng=6 m=1
+Mx2 tn tp gnd gnd sg13_hv_nmos w=60u l=0.45u ng=6 m=1
+Mpt tc vbp vdd vdd sg13_hv_pmos w=40u l=1u ng=4 m=10
+Ltank tp tc tn gnd inductor3 w=6u s=2.1u d=97.82u nr_r=4 m=1
+C1 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C2 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C3 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C4 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C5 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C6 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C7 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C8 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C9 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C10 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C11 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C12 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C13 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C14 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C15 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+C16 tp vtune tn gnd sg13_hv_svaricap l=0.3u w=3.74u Nx=10
+.ends vco

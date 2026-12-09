@@ -1,0 +1,11 @@
+* ch4 iqnet LVS-style netlist (rx.py)
+.subckt iqnet inp inn xip xin yqp yqn vcm gnd
+Rrip inp xip gnd rppd w=1u l=1.37718u m=1 b=0
+Rrin inn xin gnd rppd w=1u l=1.37718u m=1 b=0
+Ccip xip gnd cmim w=8.11u l=8.11u m=1
+Ccin xin gnd cmim w=8.11u l=8.11u m=1
+Ccqp inp yqp cmim w=8.11u l=8.11u m=1
+Ccqn inn yqn cmim w=8.11u l=8.11u m=1
+Rrqp yqp vcm gnd rppd w=1u l=1.32689u m=1 b=0
+Rrqn yqn vcm gnd rppd w=1u l=1.32689u m=1 b=0
+.ends iqnet
