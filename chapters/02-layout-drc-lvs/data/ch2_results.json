@@ -1,0 +1,580 @@
+{
+ "tool_versions": {
+  "klayout": "0.30.0",
+  "klayout_pip_wheel_for_run_scripts": "0.30.14",
+  "python": "Python 3.14.4",
+  "pdk_commit": "e73adb4045731ddec21634146d536380057f6a26"
+ },
+ "devices": {
+  "zoo": [
+   {
+    "name": "MN1",
+    "model": "sg13_lv_nmos",
+    "kind": "mos",
+    "nets": [
+     "nl_d",
+     "nl_g",
+     "nl_s",
+     "sub!"
+    ],
+    "params": {
+     "w": "4u",
+     "l": "0.13u",
+     "ng": 2,
+     "m": 1
+    }
+   },
+   {
+    "name": "MP1",
+    "model": "sg13_lv_pmos",
+    "kind": "mos",
+    "nets": [
+     "pl_d",
+     "pl_g",
+     "pl_s",
+     "pl_b"
+    ],
+    "params": {
+     "w": "4u",
+     "l": "0.13u",
+     "ng": 2,
+     "m": 1
+    }
+   },
+   {
+    "name": "MN2",
+    "model": "sg13_hv_nmos",
+    "kind": "mos",
+    "nets": [
+     "nh_d",
+     "nh_g",
+     "nh_s",
+     "sub!"
+    ],
+    "params": {
+     "w": "4u",
+     "l": "0.45u",
+     "ng": 2,
+     "m": 1
+    }
+   },
+   {
+    "name": "MP2",
+    "model": "sg13_hv_pmos",
+    "kind": "mos",
+    "nets": [
+     "ph_d",
+     "ph_g",
+     "ph_s",
+     "ph_b"
+    ],
+    "params": {
+     "w": "4u",
+     "l": "0.4u",
+     "ng": 2,
+     "m": 1
+    }
+   },
+   {
+    "name": "C1",
+    "model": "cap_cmim",
+    "kind": "cmim",
+    "nets": [
+     "cm_t",
+     "cm_b"
+    ],
+    "params": {
+     "w": "10u",
+     "l": "10u",
+     "m": 1
+    }
+   },
+   {
+    "name": "C2",
+    "model": "rfcmim",
+    "kind": "rfcmim",
+    "nets": [
+     "rf_p",
+     "rf_n",
+     "sub!"
+    ],
+    "params": {
+     "w": "7u",
+     "l": "7u",
+     "wfeed": "3u"
+    }
+   },
+   {
+    "name": "Rsil",
+    "model": "rsil",
+    "kind": "res",
+    "nets": [
+     "rsil_a",
+     "rsil_b",
+     "sub!"
+    ],
+    "params": {
+     "w": "1u",
+     "l": "5u",
+     "m": 1
+    }
+   },
+   {
+    "name": "Rppd",
+    "model": "rppd",
+    "kind": "res",
+    "nets": [
+     "rppd_a",
+     "rppd_b",
+     "sub!"
+    ],
+    "params": {
+     "w": "1u",
+     "l": "4u",
+     "m": 1,
+     "b": 0
+    }
+   },
+   {
+    "name": "Rhigh",
+    "model": "rhigh",
+    "kind": "res",
+    "nets": [
+     "rhigh_a",
+     "rhigh_b",
+     "sub!"
+    ],
+    "params": {
+     "w": "1u",
+     "l": "6u",
+     "m": 1,
+     "b": 0
+    }
+   },
+   {
+    "name": "C3",
+    "model": "sg13_hv_svaricap",
+    "kind": "varicap",
+    "nets": [
+     "vc_g1",
+     "vc_w",
+     "vc_g2",
+     "sub!"
+    ],
+    "params": {
+     "l": "0.3u",
+     "w": "3.74u",
+     "Nx": 1
+    }
+   },
+   {
+    "name": "D_diodevdd2kv",
+    "model": "diodevdd_2kv",
+    "kind": "esd",
+    "nets": [
+     "dvdd_vdd",
+     "dvdd_pad",
+     "sub!"
+    ],
+    "params": {
+     "m": 1
+    }
+   },
+   {
+    "name": "D_diodevss2kv",
+    "model": "diodevss_2kv",
+    "kind": "esd",
+    "nets": [
+     "dvss_vdd",
+     "dvss_pad",
+     "sub!"
+    ],
+    "params": {
+     "m": 1
+    }
+   },
+   {
+    "name": "D_nmoscl2",
+    "model": "nmoscl_2",
+    "kind": "esd",
+    "nets": [
+     "nc_pad",
+     "nc_vss"
+    ],
+    "params": {
+     "m": 1
+    }
+   },
+   {
+    "name": "L1",
+    "model": "inductor",
+    "kind": "ind2",
+    "nets": [
+     "l2_a",
+     "l2_b",
+     "sub!"
+    ],
+    "params": {
+     "w": "2u",
+     "s": "2.1u",
+     "d": "15.48u",
+     "nr_r": 1
+    }
+   },
+   {
+    "name": "L2",
+    "model": "inductor3",
+    "kind": "ind3",
+    "nets": [
+     "l3_a",
+     "l3_c",
+     "l3_b",
+     "sub!"
+    ],
+    "params": {
+     "w": "2u",
+     "s": "2.1u",
+     "d": "25.84u",
+     "nr_r": 2
+    }
+   },
+   {
+    "name": "BP1",
+    "model": "bondpad",
+    "kind": "bondpad",
+    "nets": [
+     "PAD_zoo"
+    ],
+    "params": {}
+   }
+  ],
+  "lna_in": [
+   {
+    "name": "BP1",
+    "model": "bondpad",
+    "kind": "bondpad",
+    "nets": [
+     "RFIN"
+    ],
+    "params": {}
+   },
+   {
+    "name": "C1",
+    "model": "cap_cmim",
+    "kind": "cmim",
+    "nets": [
+     "RFIN",
+     "G"
+    ],
+    "params": {
+     "w": "10u",
+     "l": "10u",
+     "m": 1
+    }
+   },
+   {
+    "name": "MN1",
+    "model": "sg13_lv_nmos",
+    "kind": "mos",
+    "nets": [
+     "OUT",
+     "G",
+     "S",
+     "VSS"
+    ],
+    "params": {
+     "w": "48u",
+     "l": "0.13u",
+     "ng": 8,
+     "m": 1
+    }
+   },
+   {
+    "name": "L1",
+    "model": "inductor",
+    "kind": "ind2",
+    "nets": [
+     "S",
+     "VSS",
+     "VSS"
+    ],
+    "params": {
+     "w": "2u",
+     "s": "2.1u",
+     "d": "15.48u",
+     "nr_r": 1
+    }
+   },
+   {
+    "name": "D1",
+    "model": "diodevdd_2kv",
+    "kind": "esd",
+    "nets": [
+     "VDD",
+     "RFIN",
+     "VSS"
+    ],
+    "params": {
+     "m": 1
+    }
+   },
+   {
+    "name": "D2",
+    "model": "diodevss_2kv",
+    "kind": "esd",
+    "nets": [
+     "VDD",
+     "RFIN",
+     "VSS"
+    ],
+    "params": {
+     "m": 1
+    }
+   }
+  ]
+ },
+ "drc": {
+  "zoo": {
+   "layout": "zoo",
+   "reports": [
+    "zoo_zoo_full.lyrdb"
+   ],
+   "total": 0,
+   "rules_with_violations": 0,
+   "seconds": 15.6,
+   "run_rc": 0,
+   "violations": {}
+  },
+  "lna_in": {
+   "layout": "lna_in",
+   "reports": [
+    "lna_in_lna_in_full.lyrdb"
+   ],
+   "total": 0,
+   "rules_with_violations": 0,
+   "seconds": 14.2,
+   "run_rc": 0,
+   "violations": {}
+  },
+  "lna_in_bad": {
+   "layout": "lna_in_bad",
+   "reports": [
+    "lna_in_bad_lna_in_bad_full.lyrdb"
+   ],
+   "total": 1,
+   "rules_with_violations": 1,
+   "seconds": 14.3,
+   "run_rc": 1,
+   "violations": {
+    "M1.b": {
+     "count": 1,
+     "description": "5.16. M1.b: Min. Metal1 (drawing + filler) space or notch: 0.18 \u03bcm."
+    }
+   }
+  }
+ },
+ "drc_skip_option": "--no_density",
+ "drc_deck": "run_drc.py --run_mode=deep --mp=4 --no_density (all tables + sg13g2_maximal extra rules; antenna off; density/filler skipped)",
+ "lvs": {
+  "zoo": {
+   "layout": "zoo",
+   "match": true,
+   "top_status": "match",
+   "layout_devices": {
+    "sg13_lv_nmos": 1,
+    "sg13_hv_nmos": 1,
+    "sg13_lv_pmos": 1,
+    "sg13_hv_pmos": 1,
+    "rsil": 1,
+    "rppd": 1,
+    "rhigh": 1,
+    "cap_cmim": 1,
+    "rfcmim": 1,
+    "sg13_hv_svaricap": 1,
+    "diodevdd_2kv": 1,
+    "diodevss_2kv": 1,
+    "nmoscl_2": 1,
+    "inductor": 1,
+    "inductor3": 1
+   },
+   "schematic_devices": {
+    "sg13_lv_nmos": 1,
+    "sg13_lv_pmos": 1,
+    "sg13_hv_nmos": 1,
+    "sg13_hv_pmos": 1,
+    "cap_cmim": 1,
+    "rfcmim": 1,
+    "rsil": 1,
+    "rppd": 1,
+    "rhigh": 1,
+    "sg13_hv_svaricap": 1,
+    "diodevdd_2kv": 1,
+    "diodevss_2kv": 1,
+    "nmoscl_2": 1,
+    "inductor": 1,
+    "inductor3": 1
+   },
+   "total_layout": 15,
+   "total_schematic": 15,
+   "unmatched_devices": [],
+   "unmatched_nets": [],
+   "n_nets": 39,
+   "seconds": 2.1,
+   "run_rc": 0,
+   "log_says_match": true,
+   "lvsdb": "zoo.lvsdb"
+  },
+  "lna_in": {
+   "layout": "lna_in",
+   "match": true,
+   "top_status": "match",
+   "layout_devices": {
+    "sg13_lv_nmos": 1,
+    "cap_cmim": 1,
+    "diodevdd_2kv": 1,
+    "diodevss_2kv": 1,
+    "inductor": 1
+   },
+   "schematic_devices": {
+    "cap_cmim": 1,
+    "sg13_lv_nmos": 1,
+    "inductor": 1,
+    "diodevdd_2kv": 1,
+    "diodevss_2kv": 1
+   },
+   "total_layout": 5,
+   "total_schematic": 5,
+   "unmatched_devices": [],
+   "unmatched_nets": [],
+   "n_nets": 6,
+   "seconds": 2.0,
+   "run_rc": 0,
+   "log_says_match": true,
+   "lvsdb": "lna_in.lvsdb"
+  }
+ },
+ "lvs_options": "run_lvs.py --run_mode=flat --top_lvl_pins --ignore_top_ports_mismatch; deck copy lvs/deck patched (lowercase model names, KLayout 0.30.0)",
+ "bad_layout": {
+  "file": "layout/lna_in_bad.gds",
+  "deliberate": "two Metal1 stripes 0.10 um apart",
+  "rule": [
+   "M1.b"
+  ]
+ },
+ "mim_facts": {
+  "paths_relative_to": "ihp-sg13g2/libs.tech (PDK commit e73adb4)",
+  "terminals": {
+   "cmim": "2 terminals PLUS(TopMetal1 plate) MINUS(Metal5 plate); netlist 'C PLUS MINUS cap_cmim w= l= m='  (ngspice/models/capacitors_mod.lib:64 .subckt cap_cmim PLUS MINUS; klayout/tech/lvs/rule_decks/custom_reader.lvs:33-35, :526 terms mim_top mim_btm)",
+   "rfcmim": "3 terminals PLUS MINUS bn(substrate); netlist 'C PLUS MINUS sub! rfcmim w= l= wfeed='  (capacitors_mod.lib:88 .subckt cap_rfcmim PLUS MINUS bn; custom_reader.lvs:36-37, :528 and :635 extra substrate terminal)"
+  },
+  "lvs_extraction": {
+   "cmim": "cap_derivations.lvs:42-45 (cmim_top=mim_top minus mimcap_exclude, cmim_btm, cmim_dev); cap_extraction.lvs:26-35 MIMCAPExtractor 'cap_cmim'; cap_connections.lvs:27-28 connect to Metal5 / mim_via",
+   "rfcmim": "cap_derivations.lvs:47-50 rfmim_* only inside rfmim_area (PWell.block + text 'rfcmim', see drc/sg13g2_maximal.drc:1785); cap_extraction.lvs:36-45 MIMCAPExtractor 'rfcmim' with sub_mk=rfmim_sub; cap_connections.lvs:31-34 connect(rfmim_sub, ptap)",
+   "note": "rfcmim is only recognised if the PWell.block region carries the 'rfcmim' text (pcell puts it on layer Text at rfcmim_code.py:224); the substrate pin is the ptap ring (Activ+pSD), whose metal must be tied to sub!"
+  },
+  "model_differences": {
+   "cmim": "capacitors_mod.lib:58-76 single ideal C (CJ=cap_carea, CJSW=40e-18) + R1=55m series; no substrate, no inductance",
+   "rfcmim": "capacitors_mod.lib:88-146 distributed model: Lskin, Lmim, Lfeed, Rskin, Rmim, Cmim + Cox/Csub/Rsub to bn, parameters lplate/lfeed/cox/csub/rsub fitted vs w,l,wfeed; valid w,l 7u..75u (line ~87), wfeed 1u..30u and <= w-1.2u",
+   "pcell_limits": "sg13g2_tech_mod.json:900-917 cmim minLW 1.14u defLW 6.99u; rfcmim minLW 7u defLW 7u, minC 50.5f"
+  },
+  "guard_ring_overhead": "see mim_overhead.json: rfcmim bbox is 18.26x18.26 um for 7x7 (4.96x the area of cmim 8.2x8.2) and 41.3 um for 30x30 (1.75x). Extra layers in rfcmim: Activ, pSD, Cont, Metal1 ring (TIE), PWell.block, noqrc markers",
+  "rule_differences": {
+   "shared": "MIM.a width 1.14, MIM.b space 0.60, MIM.c M5 encl 0.60, MIM.d, MIM.e TM1 space 0.60, MIM.f area >=1.3, MIM.g area <=5625 um2, MIM.gR total <=174800 um2 (docs/main_rules.md:182-184; SG13G2_os_layout_rules.pdf p.64-65)",
+   "rfcmim_only": "needs PWell.block ring, ptap ring and the 'rfcmim' text; ptap/PWell rules from the maximal deck apply (sg13g2_maximal.drc:1785,1841,1937)",
+   "slits": "TopMetal1/Metal5 plates wider than 30 um need slits (Slt.c, extra_rules.md); neither pcell is wider here"
+  },
+  "this_ch2_choice": "none made: lna_in uses cmim 10x10 as DC block; zoo contains both and both are LVS clean"
+ },
+ "mim_overhead": {
+  "rows": [
+   {
+    "mim_wl_um": 7.0,
+    "c_fF": 73.5,
+    "cmim_bbox_um": [
+     8.2,
+     8.2
+    ],
+    "cmim_area_um2": 67.2,
+    "rfcmim_bbox_um": [
+     18.26,
+     18.26
+    ],
+    "rfcmim_area_um2": 333.4,
+    "area_ratio": 4.96
+   },
+   {
+    "mim_wl_um": 10.0,
+    "c_fF": 150.0,
+    "cmim_bbox_um": [
+     11.2,
+     11.2
+    ],
+    "cmim_area_um2": 125.4,
+    "rfcmim_bbox_um": [
+     21.26,
+     21.26
+    ],
+    "rfcmim_area_um2": 452.0,
+    "area_ratio": 3.6
+   },
+   {
+    "mim_wl_um": 15.0,
+    "c_fF": 337.5,
+    "cmim_bbox_um": [
+     16.2,
+     16.2
+    ],
+    "cmim_area_um2": 262.4,
+    "rfcmim_bbox_um": [
+     26.26,
+     26.26
+    ],
+    "rfcmim_area_um2": 689.6,
+    "area_ratio": 2.63
+   },
+   {
+    "mim_wl_um": 30.0,
+    "c_fF": 1350.0,
+    "cmim_bbox_um": [
+     31.2,
+     31.2
+    ],
+    "cmim_area_um2": 973.4,
+    "rfcmim_bbox_um": [
+     41.26,
+     41.26
+    ],
+    "rfcmim_area_um2": 1702.4,
+    "area_ratio": 1.75
+   }
+  ],
+  "layers_only_in_rfcmim": [
+   "Activ.drawing (1/0)",
+   "Activ.noqrc (1/28)",
+   "Cont.drawing (6/0)",
+   "Metal1.drawing (8/0)",
+   "Metal1.noqrc (8/28)",
+   "Metal1.pin (8/2)",
+   "Metal2.noqrc (10/28)",
+   "Metal3.noqrc (30/28)",
+   "Metal4.noqrc (50/28)",
+   "Metal5.noqrc (67/28)",
+   "PWell.block (46/21)",
+   "TopMetal1.noqrc (126/28)",
+   "pSD.drawing (14/0)"
+  ],
+  "layers_only_in_cmim": []
+ },
+ "known_limits": [
+  "KLayout in WSL is 0.30.0, PDK pins >= 0.30.5: version guard waived by tools/pdk_run.py (in-memory patch), LVS deck copy lvs/deck patched (lowercase model names for the 0.30.0 SPICE reader). Re-verify on 0.30.5.",
+  "Pcells come from the ciel copy of the same PDK commit because the /root/IHP-Open-PDK submodule is empty; decks/run scripts come from /root/IHP-Open-PDK.",
+  "Density/filler rules skipped (--no_density); antenna rules not run (not in the default maximal run).",
+  "nmoscl_2 is left unlabeled in the zoo; its second terminal is a separate net (nc_vss) instead of the substrate. Pcell has no metal pin labels, only text on 63/0.",
+  "bondpad has no LVS device and is dropped from the reference netlist.",
+  "Different labels on one net make KLayout 0.30.0 Netlist::write crash (name 'a,b'); generators use one label per net.",
+  "lna_in has no bypass MIM; only the DC-block cmim. Top-level pins from labels; RFIN/OUT/VDD/VSS have no real pads except RFIN.",
+  "Rails are physical wiring in lna_in; the zoo has no inter-device wiring, nets joined only by same-name labels (sub!).",
+  "Zoo uses sealring l=w=250u (300 um outer box); devices must stay >=45 um inside.",
+  "l03_mos_pcell.png zoom frame is not centred on the device (KLayout batch view aspect), content is complete."
+ ]
+}

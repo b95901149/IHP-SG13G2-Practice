@@ -1,0 +1,12 @@
+[
+ "KLayout in WSL is 0.30.0, PDK pins >= 0.30.5: version guard waived by tools/pdk_run.py (in-memory patch), LVS deck copy lvs/deck patched (lowercase model names for the 0.30.0 SPICE reader). Re-verify on 0.30.5.",
+ "Pcells come from the ciel copy of the same PDK commit because the /root/IHP-Open-PDK submodule is empty; decks/run scripts come from /root/IHP-Open-PDK.",
+ "Density/filler rules skipped (--no_density); antenna rules not run (not in the default maximal run).",
+ "nmoscl_2 is left unlabeled in the zoo; its second terminal is a separate net (nc_vss) instead of the substrate. Pcell has no metal pin labels, only text on 63/0.",
+ "bondpad has no LVS device and is dropped from the reference netlist.",
+ "Different labels on one net make KLayout 0.30.0 Netlist::write crash (name 'a,b'); generators use one label per net.",
+ "lna_in has no bypass MIM; only the DC-block cmim. Top-level pins from labels; RFIN/OUT/VDD/VSS have no real pads except RFIN.",
+ "Rails are physical wiring in lna_in; the zoo has no inter-device wiring, nets joined only by same-name labels (sub!).",
+ "Zoo uses sealring l=w=250u (300 um outer box); devices must stay >=45 um inside.",
+ "l03_mos_pcell.png zoom frame is not centred on the device (KLayout batch view aspect), content is complete."
+]

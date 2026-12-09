@@ -1,0 +1,26 @@
+LVS zoo: NETLISTS MATCH  [2.1 s]
+  nets compared: 39
+  device class                 layout  schematic
+  cap_cmim                          1          1
+  diodevdd_2kv                      1          1
+  diodevss_2kv                      1          1
+  inductor                          1          1
+  inductor3                         1          1
+  nmoscl_2                          1          1
+  rfcmim                            1          1
+  rhigh                             1          1
+  rppd                              1          1
+  rsil                              1          1
+  sg13_hv_nmos                      1          1
+  sg13_hv_pmos                      1          1
+  sg13_hv_svaricap                  1          1
+  sg13_lv_nmos                      1          1
+  sg13_lv_pmos                      1          1
+LVS lna_in: NETLISTS MATCH  [2.0 s]
+  nets compared: 6
+  device class                 layout  schematic
+  cap_cmim                          1          1
+  diodevdd_2kv                      1          1
+  diodevss_2kv                      1          1
+  inductor                          1          1
+  sg13_lv_nmos                      1          1

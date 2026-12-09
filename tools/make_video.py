@@ -289,6 +289,15 @@ def main():
     lang = a.lang
     chdir, S = load_script(a.chapter)
     meta, scenes = S.META, S.SCENES
+    # a chapter script may define its own YouTube chapter names; otherwise use the chapter-1 dict above
+    section_name = getattr(S, "SECTION_NAME", None) or SECTION_NAME
+    spoken_rules = getattr(S, "SPOKEN", {}).get(lang, [])
+    # a script may be single-language (e.g. ch2 is Chinese-only): fail early with a clear message
+    missing = [t["zh"] if "zh" in t else str(t) for _, t, _ in scenes if lang not in t]
+    missing += [str(i) for i, (_, _, tx) in enumerate(scenes) if lang not in tx]
+    if missing or lang not in meta.get("yt_title", {}):
+        raise SystemExit(f"chapter {a.chapter} has no '{lang}' version in its video_script.py "
+                         f"({len(missing)} scene title/narration entries missing); add '{lang}' text or render another --lang")
     ctx = Ctx(lang)
     up = ROOT / "youtube" / "upload" / f"ch{a.chapter}" / lang
     vids = ROOT / "youtube" / "videos"
@@ -310,14 +319,14 @@ def main():
                 frame(ctx, chdir, meta, pic, title, s, pv / f"{lang}_{i}.png")
         print("frames ->", pv)
         return
-    tts([(it[0], spoken(it[4], S.SPOKEN[lang])) for it in items], work / "wav", VOICES[lang])
+    tts([(it[0], spoken(it[4], spoken_rules)) for it in items], work / "wav", VOICES[lang])
     seg_list, srt, chapters, t0, seen = [], [], [], 0.0, set()
     last = len(scenes) - 1
     for n, (i, si, pic, title, s, end_of_scene) in enumerate(items):
         sec = section_of(title, si, last)
         if sec is not None and sec not in seen:
             seen.add(sec)
-            chapters.append((t0, SECTION_NAME[lang].get(sec, title)))
+            chapters.append((t0, section_name[lang].get(sec, title)))
         png = work / f"{i}.png"
         frame(ctx, chdir, meta, pic, title, s, png)
         dur = wav_seconds(work / "wav" / f"{i}.wav") + (0.8 if end_of_scene else 0.4)

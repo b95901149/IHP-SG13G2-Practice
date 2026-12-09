@@ -23,3 +23,10 @@ chapters/01-pdk-xschem/ads/**/*.raw
 # rendered videos (large) and their work files
 youtube/videos/
 youtube/upload/**/*.mp4
+
+# chapter 2: regenerable run directories and the patched copy of the PDK LVS deck (keep drc/*.json, lvs/*.json, layout/*.gds, lvs/*.cir)
+chapters/02-layout-drc-lvs/drc/*/
+chapters/02-layout-drc-lvs/lvs/*/
+chapters/02-layout-drc-lvs/lvs/deck/
+chapters/02-layout-drc-lvs/drc/*.log
+chapters/02-layout-drc-lvs/lvs/*.log

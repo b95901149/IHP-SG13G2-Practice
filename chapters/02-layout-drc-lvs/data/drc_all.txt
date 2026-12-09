@@ -1,0 +1,7 @@
+ln: No such file or directory
+DRC zoo: 0 violation(s) in 0 rule(s)  [15.6 s]
+  DRC CLEAN
+DRC lna_in: 0 violation(s) in 0 rule(s)  [14.2 s]
+  DRC CLEAN
+DRC lna_in_bad: 1 violation(s) in 1 rule(s)  [14.3 s]
+  M1.b               1  5.16. M1.b: Min. Metal1 (drawing + filler) space or notch: 0.18 μm.

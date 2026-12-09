@@ -1,0 +1,1 @@
+IHP, SG13G2, 開源 PDK, KLayout, DRC, LVS, pcell, 佈局, RFIC, LNA, 電感, MIM, 類比 IC, 教學

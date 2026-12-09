@@ -1,0 +1,57 @@
+{
+ "start": "2026-12-09T14:50:00Z",
+ "end": "9999",
+ "rows": [
+  {
+   "model": "opus",
+   "who": "main",
+   "calls": 30,
+   "in": 66,
+   "out": 34139,
+   "cache_write": 117397,
+   "cache_read": 3657485,
+   "usd": 2.35
+  },
+  {
+   "model": "sonnet",
+   "who": "subagent",
+   "calls": 196,
+   "in": 392,
+   "out": 196904,
+   "cache_write": 647743,
+   "cache_read": 36118994,
+   "usd": 8.17
+  }
+ ],
+ "total_usd": 10.52,
+ "price": {
+  "opus": {
+   "inp": 4.0,
+   "out": 20.0,
+   "cw": 8.0,
+   "cw5": 5.0,
+   "cr": 0.2
+  },
+  "fable": {
+   "inp": 8.0,
+   "out": 40.0,
+   "cw": 16.0,
+   "cw5": 10.0,
+   "cr": 0.2
+  },
+  "sonnet": {
+   "inp": 2.0,
+   "out": 10.0,
+   "cw": 4.0,
+   "cw5": 2.5,
+   "cr": 0.1
+  },
+  "haiku": {
+   "inp": 0.1,
+   "out": 0.5,
+   "cw": 0.2,
+   "cw5": 0.125,
+   "cr": 0.01
+  }
+ }
+}

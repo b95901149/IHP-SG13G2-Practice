@@ -1,0 +1,84 @@
+[
+ {
+  "name": "BP1",
+  "model": "bondpad",
+  "kind": "bondpad",
+  "nets": [
+   "RFIN"
+  ],
+  "params": {}
+ },
+ {
+  "name": "C1",
+  "model": "cap_cmim",
+  "kind": "cmim",
+  "nets": [
+   "RFIN",
+   "G"
+  ],
+  "params": {
+   "w": "10u",
+   "l": "10u",
+   "m": 1
+  }
+ },
+ {
+  "name": "MN1",
+  "model": "sg13_lv_nmos",
+  "kind": "mos",
+  "nets": [
+   "OUT",
+   "G",
+   "S",
+   "VSS"
+  ],
+  "params": {
+   "w": "48u",
+   "l": "0.13u",
+   "ng": 8,
+   "m": 1
+  }
+ },
+ {
+  "name": "L1",
+  "model": "inductor",
+  "kind": "ind2",
+  "nets": [
+   "S",
+   "VSS",
+   "VSS"
+  ],
+  "params": {
+   "w": "2u",
+   "s": "2.1u",
+   "d": "15.48u",
+   "nr_r": 1
+  }
+ },
+ {
+  "name": "D1",
+  "model": "diodevdd_2kv",
+  "kind": "esd",
+  "nets": [
+   "VDD",
+   "RFIN",
+   "VSS"
+  ],
+  "params": {
+   "m": 1
+  }
+ },
+ {
+  "name": "D2",
+  "model": "diodevss_2kv",
+  "kind": "esd",
+  "nets": [
+   "VDD",
+   "RFIN",
+   "VSS"
+  ],
+  "params": {
+   "m": 1
+  }
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "layout": "lna_in",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_lv_nmos": 1,
+  "cap_cmim": 1,
+  "diodevdd_2kv": 1,
+  "diodevss_2kv": 1,
+  "inductor": 1
+ },
+ "schematic_devices": {
+  "cap_cmim": 1,
+  "sg13_lv_nmos": 1,
+  "inductor": 1,
+  "diodevdd_2kv": 1,
+  "diodevss_2kv": 1
+ },
+ "total_layout": 5,
+ "total_schematic": 5,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 6,
+ "seconds": 2.0,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "lna_in.lvsdb"
+}

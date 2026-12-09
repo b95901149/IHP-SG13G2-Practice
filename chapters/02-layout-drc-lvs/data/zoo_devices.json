@@ -1,0 +1,242 @@
+[
+ {
+  "name": "MN1",
+  "model": "sg13_lv_nmos",
+  "kind": "mos",
+  "nets": [
+   "nl_d",
+   "nl_g",
+   "nl_s",
+   "sub!"
+  ],
+  "params": {
+   "w": "4u",
+   "l": "0.13u",
+   "ng": 2,
+   "m": 1
+  }
+ },
+ {
+  "name": "MP1",
+  "model": "sg13_lv_pmos",
+  "kind": "mos",
+  "nets": [
+   "pl_d",
+   "pl_g",
+   "pl_s",
+   "pl_b"
+  ],
+  "params": {
+   "w": "4u",
+   "l": "0.13u",
+   "ng": 2,
+   "m": 1
+  }
+ },
+ {
+  "name": "MN2",
+  "model": "sg13_hv_nmos",
+  "kind": "mos",
+  "nets": [
+   "nh_d",
+   "nh_g",
+   "nh_s",
+   "sub!"
+  ],
+  "params": {
+   "w": "4u",
+   "l": "0.45u",
+   "ng": 2,
+   "m": 1
+  }
+ },
+ {
+  "name": "MP2",
+  "model": "sg13_hv_pmos",
+  "kind": "mos",
+  "nets": [
+   "ph_d",
+   "ph_g",
+   "ph_s",
+   "ph_b"
+  ],
+  "params": {
+   "w": "4u",
+   "l": "0.4u",
+   "ng": 2,
+   "m": 1
+  }
+ },
+ {
+  "name": "C1",
+  "model": "cap_cmim",
+  "kind": "cmim",
+  "nets": [
+   "cm_t",
+   "cm_b"
+  ],
+  "params": {
+   "w": "10u",
+   "l": "10u",
+   "m": 1
+  }
+ },
+ {
+  "name": "C2",
+  "model": "rfcmim",
+  "kind": "rfcmim",
+  "nets": [
+   "rf_p",
+   "rf_n",
+   "sub!"
+  ],
+  "params": {
+   "w": "7u",
+   "l": "7u",
+   "wfeed": "3u"
+  }
+ },
+ {
+  "name": "Rsil",
+  "model": "rsil",
+  "kind": "res",
+  "nets": [
+   "rsil_a",
+   "rsil_b",
+   "sub!"
+  ],
+  "params": {
+   "w": "1u",
+   "l": "5u",
+   "m": 1
+  }
+ },
+ {
+  "name": "Rppd",
+  "model": "rppd",
+  "kind": "res",
+  "nets": [
+   "rppd_a",
+   "rppd_b",
+   "sub!"
+  ],
+  "params": {
+   "w": "1u",
+   "l": "4u",
+   "m": 1,
+   "b": 0
+  }
+ },
+ {
+  "name": "Rhigh",
+  "model": "rhigh",
+  "kind": "res",
+  "nets": [
+   "rhigh_a",
+   "rhigh_b",
+   "sub!"
+  ],
+  "params": {
+   "w": "1u",
+   "l": "6u",
+   "m": 1,
+   "b": 0
+  }
+ },
+ {
+  "name": "C3",
+  "model": "sg13_hv_svaricap",
+  "kind": "varicap",
+  "nets": [
+   "vc_g1",
+   "vc_w",
+   "vc_g2",
+   "sub!"
+  ],
+  "params": {
+   "l": "0.3u",
+   "w": "3.74u",
+   "Nx": 1
+  }
+ },
+ {
+  "name": "D_diodevdd2kv",
+  "model": "diodevdd_2kv",
+  "kind": "esd",
+  "nets": [
+   "dvdd_vdd",
+   "dvdd_pad",
+   "sub!"
+  ],
+  "params": {
+   "m": 1
+  }
+ },
+ {
+  "name": "D_diodevss2kv",
+  "model": "diodevss_2kv",
+  "kind": "esd",
+  "nets": [
+   "dvss_vdd",
+   "dvss_pad",
+   "sub!"
+  ],
+  "params": {
+   "m": 1
+  }
+ },
+ {
+  "name": "D_nmoscl2",
+  "model": "nmoscl_2",
+  "kind": "esd",
+  "nets": [
+   "nc_pad",
+   "nc_vss"
+  ],
+  "params": {
+   "m": 1
+  }
+ },
+ {
+  "name": "L1",
+  "model": "inductor",
+  "kind": "ind2",
+  "nets": [
+   "l2_a",
+   "l2_b",
+   "sub!"
+  ],
+  "params": {
+   "w": "2u",
+   "s": "2.1u",
+   "d": "15.48u",
+   "nr_r": 1
+  }
+ },
+ {
+  "name": "L2",
+  "model": "inductor3",
+  "kind": "ind3",
+  "nets": [
+   "l3_a",
+   "l3_c",
+   "l3_b",
+   "sub!"
+  ],
+  "params": {
+   "w": "2u",
+   "s": "2.1u",
+   "d": "25.84u",
+   "nr_r": 2
+  }
+ },
+ {
+  "name": "BP1",
+  "model": "bondpad",
+  "kind": "bondpad",
+  "nets": [
+   "PAD_zoo"
+  ],
+  "params": {}
+ }
+]

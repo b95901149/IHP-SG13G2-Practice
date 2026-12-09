@@ -26,20 +26,29 @@ CH = [
   label_en="PDK + Xschem", title_en="ch1: IHP SG13G2 PDK device tour, transistor transplant and Xschem schematics",
   short_en="A catalog of the PDK devices, one-line transistor lookups (PSP103 loaded into ngspice via OSDI), re-tuning the GF180 LNA transistor (nfet_03v3 100u/0.28u nf=10 m=2) on sg13_lv_nmos / sg13_hv_nmos, an Xschem testbench, and an ADS cross-check of the same model (the two agree to the 15th digit).",
   tags=["Xschem","PDK","IHP SG13G2","ngspice","PSP103"]),
+ dict(n="02", label="佈局＋DRC＋LVS", dir="02-layout-drc-lvs", guide="GUIDE_Layout_DRC_IHP",
+  title="ch2：IHP SG13G2 佈局、DRC 與 LVS——從元件到乾淨的 GDS",
+  short="用 Python 呼叫 PDK 的 KLayout pcell 產生佈局，跑 PDK 自帶的 run_drc.py 與 run_lvs.py：RX-5G 接收器會用到的 16 種元件各放一顆（全元件 LVS 動物園）、再做 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符；並決定 RF 路徑用 rfcmim、旁路用 cmim。",
+  label_en="Layout + DRC + LVS", title_en="ch2: IHP SG13G2 layout, DRC and LVS — from devices to a clean GDS",
+  short_en="Generate layout from the PDK's KLayout pcells in Python and check it with the PDK's own run_drc.py and run_lvs.py: one of each of the 16 device types the RX-5G receiver needs (an all-device LVS zoo), then an LNA input stage with its pad, with zero DRC violations and an LVS match; the RF path uses rfcmim, bypass uses cmim.",
+  tags=["KLayout","DRC","LVS","pcell","IHP SG13G2"]),
 ]
 APPX = []   # appendices (same fields as CH); an appendix is shown only once its folder exists in chapters/
 APPX = [a for a in APPX if (R/"chapters"/a["dir"]).exists()]
 
 # Planned chapters (title only): they get a tab, a card and a "planned" page.
 PLANNED = [
- dict(n="02", title="ch2：（規劃中）佈局、DRC 與 LVS", title_en="ch2: (planned) Layout, DRC and LVS"),
- dict(n="03", title="ch3：（規劃中）LNA 設計——從 ngspice 網表起步，含 SiGe HBT 選項", title_en="ch3: (planned) LNA design — starting from an ngspice netlist, with a SiGe HBT option"),
- dict(n="04", title="ch4：（規劃中）接收前端系統", title_en="ch4: (planned) Receiver front-end system"),
- dict(n="05", title="ch5：（規劃中）改善與迭代（v2 以後）", title_en="ch5+: (planned) Improvements and iterations (v2 onward)"),
+ dict(n="03", title="ch3：（規劃中）LNA 設計——從 ngspice 網表起步，含 SiGe HBT 側欄", title_en="ch3: (planned) LNA design — starting from an ngspice netlist, with a SiGe HBT side note"),
+ dict(n="04", title="ch4：（規劃中）RX-5G 接收前端系統（電路層級）", title_en="ch4: (planned) RX-5G receiver front-end system (circuit level)"),
+ dict(n="05", title="ch5：（規劃中）全晶片佈局與驗證", title_en="ch5: (planned) Full-chip layout and verification"),
+ dict(n="06", title="ch6：（規劃中，選做）延伸——電感 EM 驗證、Monte Carlo、送廠檢查清單", title_en="ch6: (planned, optional) Extensions — inductor EM verification, Monte Carlo, tape-out checklist"),
 ]
 
 # ---- update log (newest first; Taiwan time UTC+8). Add one line per site update: (time, 中文, English).
 UPDATES = [
+ ("2026-12-09 23:50",
+  "第 2 章上線：IHP 佈局、DRC 與 LVS——用 Python 呼叫 PDK 的 KLayout pcell，16 種元件的全元件 LVS 動物園與 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符（中英文、PDF）；影片製作中",
+  "Chapter 2 is online: IHP layout, DRC and LVS — PDK KLayout pcells driven from Python, an all-device LVS zoo of 16 device types and an LNA input-stage + pad block, with zero DRC violations and an LVS match (Chinese and English, PDF); video in preparation"),
  ("2026-12-08 14:10",
   "第 1 章影片上線：中文版與英文版（各自配音、內嵌字幕）。網站切到英文時自動播放英文版",
   "Chapter 1 videos are live: a Chinese and an English version, each with its own narration and burned-in subtitles. Switching the site to English plays the English version"),

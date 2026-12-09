@@ -5,27 +5,32 @@ window.SITE = {
  "follow_it": "",
  "planned": [
   {
-   "n": "02",
-   "title": "ch2：（規劃中）佈局、DRC 與 LVS",
-   "title_en": "ch2: (planned) Layout, DRC and LVS"
-  },
-  {
    "n": "03",
-   "title": "ch3：（規劃中）LNA 設計——從 ngspice 網表起步，含 SiGe HBT 選項",
-   "title_en": "ch3: (planned) LNA design — starting from an ngspice netlist, with a SiGe HBT option"
+   "title": "ch3：（規劃中）LNA 設計——從 ngspice 網表起步，含 SiGe HBT 側欄",
+   "title_en": "ch3: (planned) LNA design — starting from an ngspice netlist, with a SiGe HBT side note"
   },
   {
    "n": "04",
-   "title": "ch4：（規劃中）接收前端系統",
-   "title_en": "ch4: (planned) Receiver front-end system"
+   "title": "ch4：（規劃中）RX-5G 接收前端系統（電路層級）",
+   "title_en": "ch4: (planned) RX-5G receiver front-end system (circuit level)"
   },
   {
    "n": "05",
-   "title": "ch5：（規劃中）改善與迭代（v2 以後）",
-   "title_en": "ch5+: (planned) Improvements and iterations (v2 onward)"
+   "title": "ch5：（規劃中）全晶片佈局與驗證",
+   "title_en": "ch5: (planned) Full-chip layout and verification"
+  },
+  {
+   "n": "06",
+   "title": "ch6：（規劃中，選做）延伸——電感 EM 驗證、Monte Carlo、送廠檢查清單",
+   "title_en": "ch6: (planned, optional) Extensions — inductor EM verification, Monte Carlo, tape-out checklist"
   }
  ],
  "updates": [
+  {
+   "date": "2026-12-09 23:50",
+   "zh": "第 2 章上線：IHP 佈局、DRC 與 LVS——用 Python 呼叫 PDK 的 KLayout pcell，16 種元件的全元件 LVS 動物園與 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符（中英文、PDF）；影片製作中",
+   "en": "Chapter 2 is online: IHP layout, DRC and LVS — PDK KLayout pcells driven from Python, an all-device LVS zoo of 16 device types and an LNA input-stage + pad block, with zero DRC violations and an LVS match (Chinese and English, PDF); video in preparation"
+  },
   {
    "date": "2026-12-08 14:10",
    "zh": "第 1 章影片上線：中文版與英文版（各自配音、內嵌字幕）。網站切到英文時自動播放英文版",
@@ -62,7 +67,7 @@ window.SITE = {
    "en": "Site skeleton online; chapter 1 in progress"
   }
  ],
- "last_update": "2026-12-08 14:10",
+ "last_update": "2026-12-09 23:50",
  "chapters": [
   {
    "n": "01",
@@ -108,6 +113,43 @@ window.SITE = {
      "seconds": "686.0",
      "srt": "youtube/upload/ch01/en/subtitles.srt",
      "thumb": "youtube/upload/ch01/en/thumbnail.png"
+    }
+   }
+  },
+  {
+   "n": "02",
+   "label": "佈局＋DRC＋LVS",
+   "dir": "02-layout-drc-lvs",
+   "guide": "GUIDE_Layout_DRC_IHP",
+   "title": "ch2：IHP SG13G2 佈局、DRC 與 LVS——從元件到乾淨的 GDS",
+   "short": "用 Python 呼叫 PDK 的 KLayout pcell 產生佈局，跑 PDK 自帶的 run_drc.py 與 run_lvs.py：RX-5G 接收器會用到的 16 種元件各放一顆（全元件 LVS 動物園）、再做 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符；並決定 RF 路徑用 rfcmim、旁路用 cmim。",
+   "label_en": "Layout + DRC + LVS",
+   "title_en": "ch2: IHP SG13G2 layout, DRC and LVS — from devices to a clean GDS",
+   "short_en": "Generate layout from the PDK's KLayout pcells in Python and check it with the PDK's own run_drc.py and run_lvs.py: one of each of the 16 device types the RX-5G receiver needs (an all-device LVS zoo), then an LNA input stage with its pad, with zero DRC violations and an LVS match; the RF path uses rfcmim, bypass uses cmim.",
+   "tags": [
+    "KLayout",
+    "DRC",
+    "LVS",
+    "pcell",
+    "IHP SG13G2"
+   ],
+   "html": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.html",
+   "html_en": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.en.html",
+   "pdf": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.pdf",
+   "pdf_en": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.en.pdf",
+   "md": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.md",
+   "md_en": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.en.md",
+   "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/02-layout-drc-lvs",
+   "yt": null,
+   "yt_up": {
+    "zh": {
+     "title": "[IHP SG13G2 實作練習] ch2：佈局、DRC 與 LVS（16 種元件全部驗過）",
+     "desc": "IHP SG13G2 開源 PDK 第二章：用 Python 呼叫 PDK 的 KLayout pcell 產生佈局，跑 PDK 自帶的 run_drc.py 與 run_lvs.py。RX-5G 接收器會用到的 16 種元件各放一顆（全元件 LVS 動物園），再做一個 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符；最後決定 RF 路徑用 rfcmim、旁路用 cmim。\n\n📄 PDF 教材：https://b95901149.github.io/IHP-SG13G2-Practice/chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.pdf\n📄 English PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.en.pdf\n教材本文與程式：https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/02-layout-drc-lvs\n\n📚 完整課程與原始碼：https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 課程網頁（可切換中英文，英文介面播放英文版影片）：https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ 章節\n00:00 開場\n00:24 整體流程\n00:58 用 Python 呼叫 pcell\n01:24 全元件 LVS 動物園\n02:19 參考網表\n02:46 LNA 輸入級＋焊墊\n03:14 DRC\n04:01 LVS\n04:47 cmim 還是 rfcmim\n05:14 總結\n\n⚠️ 關於這支影片：本系列由作者在 Claude Code（Claude Opus 5.5）協助下完成，作者的角色是審核 AI 產出的內容。目標是熟悉整套開源工具鏈（IHP SG13G2 PDK、OpenVAF、ngspice、Xschem），不是做出高性能的晶片，數據請當作學習範例。\n🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕直接內嵌在畫面上。本片另有英文配音版。\n\n#IHP #SG13G2 #開源EDA #KLayout #RFIC #AI輔助設計",
+     "tags": "IHP, SG13G2, 開源 PDK, KLayout, DRC, LVS, pcell, 佈局, RFIC, LNA, 電感, MIM, 類比 IC, 教學",
+     "video": "ch02_IHP_Layout_DRC_LVS_zh.mp4",
+     "seconds": "343.8",
+     "srt": "youtube/upload/ch02/zh/subtitles.srt",
+     "thumb": "youtube/upload/ch02/zh/thumbnail.png"
     }
    }
   }

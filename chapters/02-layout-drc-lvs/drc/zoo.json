@@ -1,0 +1,11 @@
+{
+ "layout": "zoo",
+ "reports": [
+  "zoo_zoo_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 15.6,
+ "run_rc": 0,
+ "violations": {}
+}

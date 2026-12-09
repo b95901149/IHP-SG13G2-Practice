@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "mim_wl_um": 7.0,
+   "c_fF": 73.5,
+   "cmim_bbox_um": [
+    8.2,
+    8.2
+   ],
+   "cmim_area_um2": 67.2,
+   "rfcmim_bbox_um": [
+    18.26,
+    18.26
+   ],
+   "rfcmim_area_um2": 333.4,
+   "area_ratio": 4.96
+  },
+  {
+   "mim_wl_um": 10.0,
+   "c_fF": 150.0,
+   "cmim_bbox_um": [
+    11.2,
+    11.2
+   ],
+   "cmim_area_um2": 125.4,
+   "rfcmim_bbox_um": [
+    21.26,
+    21.26
+   ],
+   "rfcmim_area_um2": 452.0,
+   "area_ratio": 3.6
+  },
+  {
+   "mim_wl_um": 15.0,
+   "c_fF": 337.5,
+   "cmim_bbox_um": [
+    16.2,
+    16.2
+   ],
+   "cmim_area_um2": 262.4,
+   "rfcmim_bbox_um": [
+    26.26,
+    26.26
+   ],
+   "rfcmim_area_um2": 689.6,
+   "area_ratio": 2.63
+  },
+  {
+   "mim_wl_um": 30.0,
+   "c_fF": 1350.0,
+   "cmim_bbox_um": [
+    31.2,
+    31.2
+   ],
+   "cmim_area_um2": 973.4,
+   "rfcmim_bbox_um": [
+    41.26,
+    41.26
+   ],
+   "rfcmim_area_um2": 1702.4,
+   "area_ratio": 1.75
+  }
+ ],
+ "layers_only_in_rfcmim": [
+  "Activ.drawing (1/0)",
+  "Activ.noqrc (1/28)",
+  "Cont.drawing (6/0)",
+  "Metal1.drawing (8/0)",
+  "Metal1.noqrc (8/28)",
+  "Metal1.pin (8/2)",
+  "Metal2.noqrc (10/28)",
+  "Metal3.noqrc (30/28)",
+  "Metal4.noqrc (50/28)",
+  "Metal5.noqrc (67/28)",
+  "PWell.block (46/21)",
+  "TopMetal1.noqrc (126/28)",
+  "pSD.drawing (14/0)"
+ ],
+ "layers_only_in_cmim": []
+}

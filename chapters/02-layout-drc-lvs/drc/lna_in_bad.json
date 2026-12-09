@@ -1,0 +1,16 @@
+{
+ "layout": "lna_in_bad",
+ "reports": [
+  "lna_in_bad_lna_in_bad_full.lyrdb"
+ ],
+ "total": 1,
+ "rules_with_violations": 1,
+ "seconds": 14.3,
+ "run_rc": 1,
+ "violations": {
+  "M1.b": {
+   "count": 1,
+   "description": "5.16. M1.b: Min. Metal1 (drawing + filler) space or notch: 0.18 μm."
+  }
+ }
+}

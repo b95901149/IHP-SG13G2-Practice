@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>從元件到乾淨的 GDS：IHP SG13G2 佈局、DRC 與 LVS（WSL 版）</title><style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222; }
+h1 { font-size: 19pt; border-bottom: 3px solid #e8461d; padding-bottom: 4px; color: #c2410c; }
+h2 { font-size: 15pt; color: #c2410c; border-bottom: 1px solid #ccd; padding-bottom: 2px; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #333; margin-top: 14px; page-break-after: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f2f4f7; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f5f7fa; border: 1px solid #dde3ea; border-left: 4px solid #c2410c; padding: 8px 10px; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d0da; padding: 3px 8px; vertical-align: top; }
+th { background: #e8eef5; }
+img { max-width: 100%; max-height: 105mm; display: block; margin: 8px auto 2px auto; border: 1px solid #ccc; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-bottom: 10px; }
+.fig { page-break-inside: avoid; }
+blockquote { border-left: 4px solid #e0a800; background: #fff8e1; margin: 8px 0; padding: 6px 10px; }
+hr { border: none; border-top: 1px solid #ccd; margin: 18px 0; }
+</style></head><body><h1>從元件到乾淨的 GDS：IHP SG13G2 佈局、DRC 與 LVS（WSL 版）</h1>
+<blockquote><p>本章是 [GF180PDK 實作練習](https://b95901149.github.io/GF180PDK-Practice/) 第二章的 IHP 版。GF180 版用 gLayout 產生電晶體、Magic／Netgen 做 LVS；IHP 版全部改用 <b>KLayout</b>：PDK 自帶的 pcell（參數化元件）、<code>run_drc.py</code> 和 <code>run_lvs.py</code>。 這一章也是 RX-5G 接收器移植（ch2–ch5）的第一步。我們先把整個接收器會用到的<b>每一種元件各放一顆</b>，確認它們都能通過 DRC 和 LVS，再做一個小區塊「LNA 輸入級＋焊墊」。等到 ch5 畫全晶片時，元件與網表的對應問題已經在這裡解決過一次。</p>
+<p>對象：修過「微波系統導論」、量測與 EDA 經驗不多的同學。 本章所有數字都出自 <code>data/ch2_results.json</code>，在 WSL 裡執行 <code>bash tools/flow.sh</code> 約 1 分鐘可全部重產。 環境：IHP-Open-PDK commit <code>e73adb40</code>、KLayout 0.30.0（PDK 要求 ≥ 0.30.5，差異見 8.3 節）、Python 3。</p></blockquote>
+<table><tr><th>你會學到</th><th>對應小節</th></tr><tr><td>IHP 的佈局流程：pcell → GDS → DRC → LVS</td><td>1</td></tr><tr><td>用 Python 呼叫 PDK pcell 產生佈局</td><td>3</td></tr><tr><td>接收器會用到的 16 種元件，各自在 LVS 裡叫什麼名字</td><td>4</td></tr><tr><td>怎麼寫 LVS 用的參考網表（電感參數、焊墊要拿掉）</td><td>5</td></tr><tr><td>第一個小區塊：LNA 輸入級＋焊墊</td><td>6</td></tr><tr><td>跑 DRC、故意畫錯一次看報告</td><td>7</td></tr><tr><td>跑 LVS、版本差異造成的坑</td><td>8</td></tr><tr><td>RF 路徑該用 <code>cmim</code> 還是 <code>rfcmim</code></td><td>9</td></tr></table>
+<hr>
+<h2>1. 從元件到 GDS：整體流程</h2>
+<p>晶圓廠收的是一個 <b>GDS</b> 檔：一層一層的多邊形。送出去之前要過兩道檢查：</p>
+<ul><li><b>DRC（Design Rule Check）</b>：圖形本身合不合製程規則，例如 Metal1 兩條線之間至少要隔 0.18 µm。</li><li><b>LVS（Layout Versus Schematic）</b>：從佈局「認出」電晶體、電阻、電容，接成網表，再和你的電路圖比對，確認畫出來的就是你要的電路。</li></ul>
+<p>IHP 版的流程：</p>
+<pre><code>Python 產生器 ──呼叫 PDK pcell──▶ layout/*.gds ──run_drc.py──▶ DRC 報告（.lyrdb）
+       │                                    │
+       └──同一份元件清單──▶ lvs/*.cir ──run_lvs.py（與 GDS 比對）──▶ LVS 報告（.lvsdb）</code></pre>
+<p>重點是「<b>同一份元件清單</b>」：產生器把每顆元件的名稱、參數、接點寫成 <code>data/*_devices.json</code>，佈局和參考網表都從這份清單出來。手寫兩份很容易不一致，LVS 不過時也很難判斷是誰寫錯。</p>
+<p>和 GF180 版的差別：</p>
+<table><tr><th>項目</th><th>GF180 第二章</th><th>IHP 第二章</th></tr><tr><td>產生電晶體</td><td>gLayout</td><td>PDK 的 KLayout pcell（<code>sg13g2_pycell_lib</code>）</td></tr><tr><td>DRC</td><td>KLayout（GF180 deck）</td><td>KLayout <code>run_drc.py</code>（PDK 自帶）</td></tr><tr><td>LVS</td><td>Magic 萃取＋Netgen 比對</td><td>KLayout <code>run_lvs.py</code>（萃取與比對都在 KLayout）</td></tr><tr><td>參考網表</td><td>Xschem 輸出</td><td>Python 產生（<code>tools/lvs_netlist.py</code>）</td></tr><tr><td>元件</td><td>電晶體＋MIM</td><td>接收器會用到的全部 16 種（第 4 節）</td></tr><tr><td>Seal ring、填充</td><td>本章</td><td>Seal ring 本章；填充放 ch5（小區塊不可能達到全域密度）</td></tr></table>
+<hr>
+<h2>2. 準備環境</h2>
+<table><tr><th>軟體／檔案</th><th>位置</th><th>用途</th></tr><tr><td>KLayout 0.30.0</td><td>WSL <code>/usr/bin/klayout</code></td><td>產生佈局（<code>klayout -zz -r</code>）、看佈局、DRC、LVS</td></tr><tr><td>IHP PDK</td><td><code>/root/IHP-Open-PDK/ihp-sg13g2</code>（commit <code>e73adb40</code>）</td><td>DRC／LVS deck、圖層定義</td></tr><tr><td>Pcell 程式庫</td><td><code>libs.tech/klayout/python/sg13g2_pycell_lib</code></td><td>電晶體、電阻、電容、電感等元件</td></tr><tr><td>DRC 入口</td><td><code>libs.tech/klayout/tech/drc/run_drc.py</code></td><td></td></tr><tr><td>LVS 入口</td><td><code>libs.tech/klayout/tech/lvs/run_lvs.py</code></td><td></td></tr><tr><td>本章路徑設定</td><td><code>tools/env.sh</code></td><td>其他腳本都先 <code>source</code> 它</td></tr></table>
+<blockquote><p>小提醒：<code>/root/IHP-Open-PDK</code> 裡的 pcell 是 git 子模組，我們這份 clone 的子模組是空的，所以 pcell 改從 ciel 安裝的同一個 commit（<code>/root/.ciel/ihp-sg13g2</code>）載入；DRC／LVS deck 仍用 git 版。兩邊是同一個 commit，內容相同。</p></blockquote>
+<hr>
+<h2>3. 用 Python 呼叫 pcell</h2>
+<p>Pcell 是「給參數就長出佈局」的元件。在 KLayout 裡可以用滑鼠放，但我們要能重產，所以全部用 Python 寫。核心只有一個函式（<code>tools/zoo_lib.py</code>）：</p>
+<pre><code>pc = pcell(ly, &quot;cmim&quot;, dict(w=&quot;10u&quot;, l=&quot;10u&quot;, Calculate=&quot;C&quot;))
+top.insert(pya.CellInstArray(pc.cell_index(), pya.Trans(x, y)))</code></pre>
+<p>在 WSL 裡這樣跑：</p>
+<pre><code>klayout -zz -r tools/gen_zoo.py      # -zz：不開視窗；-r：執行腳本</code></pre>
+<p>兩個第一次會踩的坑：</p>
+<table><tr><th>坑</th><th>結果</th><th>正解</th></tr><tr><td><code>cmim</code> 沒給 <code>Calculate="C"</code></td><td>pcell 依「電容值」重算 w、l，畫出來不是你給的尺寸</td><td>指定 <code>Calculate="C"</code>，固定以 w、l 為準</td></tr><tr><td><code>rsil</code>／<code>rppd</code>／<code>rhigh</code> 沒給 <code>Calculate="R"</code></td><td>同上，長度被改掉</td><td>指定 <code>Calculate="R"</code></td></tr><tr><td>MOS 用 <code>rfnmos</code> pcell</td><td>LVS 會把它當成另一類元件，和網表的 <code>sg13_lv_nmos</code> 對不上</td><td>全案用一般 MOS pcell（<code>rfmode=0</code>）</td></tr></table>
+<hr>
+<h2>4. 全元件 LVS 動物園</h2>
+<p>接收器（ch3–ch5）會用到的每一種元件，我們各放一顆在 <code>layout/zoo.gds</code>，外面圍一圈 seal ring：</p>
+<div class="fig"><img src="img/l01_zoo.png"><div class="cap">全元件動物園：兩顆電感（右上中心抽頭的是 inductor3）、焊墊、ESD 二極體、箝位、MIM、電阻、四種 MOS，外圈是 seal ring</div></div>
+<table><tr><th>元件</th><th>pcell 參數（本章用的值）</th><th>網表裡的 model 名稱</th><th>端點數</th><th>用在接收器哪裡</th></tr><tr><td><code>sg13_lv_nmos</code></td><td>w=4u、l=0.13u、ng=2</td><td><code>sg13_lv_nmos</code></td><td>4</td><td>LNA</td></tr><tr><td><code>sg13_lv_pmos</code></td><td>w=4u、l=0.13u、ng=2</td><td><code>sg13_lv_pmos</code></td><td>4</td><td>偏壓</td></tr><tr><td><code>sg13_hv_nmos</code></td><td>w=4u、l=0.45u、ng=2</td><td><code>sg13_hv_nmos</code></td><td>4</td><td>混頻器、VCO、緩衝器</td></tr><tr><td><code>sg13_hv_pmos</code></td><td>w=4u、l=0.4u、ng=2</td><td><code>sg13_hv_pmos</code></td><td>4</td><td>緩衝器、偏壓</td></tr><tr><td><code>cmim</code></td><td>10 × 10 µm</td><td><code>cap_cmim</code></td><td>2</td><td>旁路電容</td></tr><tr><td><code>rfcmim</code></td><td>7 × 7 µm、wfeed=3u</td><td><code>rfcmim</code></td><td>3（多一個基板端）</td><td>RF 路徑串聯電容（第 9 節）</td></tr><tr><td><code>rsil</code></td><td>w=1u、l=5u</td><td><code>rsil</code></td><td>3</td><td>低阻值</td></tr><tr><td><code>rppd</code></td><td>w=1u、l=4u</td><td><code>rppd</code></td><td>3</td><td>中阻值</td></tr><tr><td><code>rhigh</code></td><td>w=1u、l=6u</td><td><code>rhigh</code></td><td>3</td><td>偏壓用高阻值</td></tr><tr><td><code>SVaricap</code></td><td>l=0.3u、w=3.74u、Nx=1</td><td><code>sg13_hv_svaricap</code></td><td>4</td><td>VCO 變容</td></tr><tr><td><code>inductor2</code></td><td>w=2u、s=2.1u、d=15.48u、1 圈</td><td><code>inductor</code></td><td>3</td><td>LNA 電感</td></tr><tr><td><code>inductor3</code></td><td>w=2u、s=2.1u、d=25.84u、2 圈</td><td><code>inductor3</code></td><td>4（多中心抽頭）</td><td>VCO 槽電感</td></tr><tr><td><code>diodevdd_2kv</code></td><td>固定尺寸</td><td><code>diodevdd_2kv</code></td><td>3</td><td>焊墊 ESD（到 VDD）</td></tr><tr><td><code>diodevss_2kv</code></td><td>固定尺寸</td><td><code>diodevss_2kv</code></td><td>3</td><td>焊墊 ESD（到 VSS）</td></tr><tr><td><code>nmoscl_2</code></td><td>固定尺寸</td><td><code>nmoscl_2</code></td><td>2</td><td>電源箝位</td></tr><tr><td><code>bondpad</code></td><td>八角形</td><td>（無，LVS 不萃取）</td><td>—</td><td>焊墊</td></tr><tr><td><code>sealring</code></td><td>250 × 250 µm</td><td>（無）</td><td>—</td><td>晶片外框</td></tr></table>
+<p>結果：<b>DRC 0 個違規，LVS 相符（15 顆元件、39 個網路，2.1 秒）</b>。沒有任何一種元件被剔除。</p>
+<p>幾個值得注意的地方：</p>
+<ul><li><b>電阻是 3 端元件</b>，第 3 端是基板（<code>sub!</code>）。<code>rsil</code>、<code>rppd</code>、<code>rhigh</code> 都一樣。</li><li><b>電感的 LVS 參數</b>是幾何尺寸，不是電感值：線寬 <code>w</code>、間距 <code>s</code>、內徑 <code>d</code>、圈數 <code>nr_r</code>。LVS 比對 <code>w</code>、<code>s</code>、<code>d</code> 時容許 5 % 誤差。<code>inductor2</code> 在網表裡的 model 名稱是 <code>inductor</code>（不是 <code>inductor2</code>）。</li><li><b><code>bondpad</code> 在 LVS 裡不存在</b>：deck 不萃取它，ngspice 模型也是空殼（電容 0）。所以參考網表要把它拿掉，焊墊電容在 ch3 自己算。</li><li><b><code>nmoscl_2</code> 沒有金屬接腳標籤</b>，只有文字層上的字。本章它的第二端接到一個獨立網路 <code>nc_vss</code>，ch5 正式接電源時再處理。</li></ul>
+<div class="fig"><img src="img/l04_inductor2.png"><div class="cap">inductor2 近看：外面的大八角形是禁止填充區，中間的小八角形才是線圈，下方兩條是引線</div></div>
+<div class="fig"><img src="img/l03_mos_pcell.png"><div class="cap">一顆 MOS pcell 近看（ng=2）</div></div>
+<hr>
+<h2>5. LVS 參考網表輸出器</h2>
+<p><code>tools/lvs_netlist.py</code> 讀 <code>data/*_devices.json</code>，輸出 KLayout LVS 看得懂的 SPICE 網表。規則只有幾條：</p>
+<table><tr><th>元件</th><th>輸出格式</th></tr><tr><td>MOS</td><td><code>M&lt;n&gt; D G S B sg13_lv_nmos w= l= ng= m=</code></td></tr><tr><td><code>cmim</code></td><td><code>C&lt;n&gt; PLUS MINUS cap_cmim w= l= m=</code></td></tr><tr><td><code>rfcmim</code></td><td><code>C&lt;n&gt; PLUS MINUS sub! rfcmim w= l= wfeed=</code></td></tr><tr><td>電阻</td><td><code>R&lt;n&gt; A B sub! rsil w= l= m=</code></td></tr><tr><td><code>inductor2</code></td><td><code>L&lt;n&gt; A B sub! inductor w= s= d= nr_r=</code></td></tr><tr><td><code>inductor3</code></td><td><code>L&lt;n&gt; A C B sub! inductor3 w= s= d= nr_r=</code>（中心抽頭 C 是第 2 端）</td></tr><tr><td><code>bondpad</code></td><td><b>不輸出</b></td></tr><tr><td>MOS 的 <code>rfmode</code></td><td>只接受 0（一般 pcell）</td></tr></table>
+<p>第 6 節小區塊的輸出長這樣：</p>
+<pre><code>.subckt lna_in
+C1 RFIN G cap_cmim w=10u l=10u m=1
+MN1 OUT G S VSS sg13_lv_nmos w=48u l=0.13u ng=8 m=1
+L1 S VSS VSS inductor w=2u s=2.1u d=15.48u nr_r=1
+D1 VDD RFIN VSS diodevdd_2kv m=1
+D2 VDD RFIN VSS diodevss_2kv m=1
+.ends</code></pre>
+<p>注意這是 <b>LVS 用</b>的網表。模擬用的網表在 ch3：電感那時會換成 π 模型子電路（IHP 的 ngspice 模型裡沒有電感），所以接收器一共會有兩套網表，從同一份元件清單產生。</p>
+<hr>
+<h2>6. 第一個小區塊：LNA 輸入級＋焊墊</h2>
+<p><code>tools/gen_lna_in.py</code> 畫的是 LNA 最前面那一段：</p>
+<p>焊墊 → RF 輸入（兩顆 ESD 二極體分別到 VDD、VSS）→ MIM 隔直流電容 → <code>sg13_lv_nmos</code> 共源極電晶體（W=48 µm、L=0.13 µm、ng=8）→ 源極接 <code>inductor2</code> 退化電感到 VSS。</p>
+<div class="fig"><img src="img/l02_lna_in.png"><div class="cap">LNA 輸入級＋焊墊：左邊是焊墊，中間上方兩顆 ESD 二極體，中間是 MIM 和電晶體，右邊是源極電感</div></div>
+<p>尺寸現在不重要，ch3 會重新設計；這裡要驗證的是「焊墊、ESD、電感、MIM、電晶體接在一起時，DRC 和 LVS 都過」。結果：<b>DRC 0、LVS 相符（5 顆元件、6 個網路）</b>。</p>
+<p>這一版還少一顆旁路電容，輸出端也還沒有焊墊，列在第 10 節。</p>
+<hr>
+<h2>7. DRC</h2>
+<h3>7.1 跑 DRC</h3>
+<pre><code>bash tools/run_drc.sh layout/lna_in.gds</code></pre>
+<p>它實際呼叫的是：</p>
+<pre><code>python3 run_drc.py --path=lna_in.gds --topcell=lna_in --run_dir=drc/lna_in \
+        --run_mode=deep --mp=4 --no_density</code></pre>
+<table><tr><th>選項</th><th>意思</th></tr><tr><td><code>--run_mode=deep</code></td><td>階層式檢查，比 flat 快</td></tr><tr><td><code>--mp=4</code></td><td>4 個行程平行</td></tr><tr><td><code>--no_density</code></td><td><b>跳過密度與填充類規則</b></td></tr></table>
+<p>為什麼要 <code>--no_density</code>？密度規則要求每一層金屬在整顆晶片上佔一定比例。一個 100 µm 的小區塊不可能達到，硬跑只會得到一堆「密度不足」的違規。密度要等全晶片加上填充（ch5）再檢查。本章的驗收標準就是：<b><code>sg13g2_maximal</code> 規則（含額外規則）扣掉密度與填充類，違規 0 個</b>。天線規則（antenna）在這個模式下也不跑，同樣放到 ch5。</p>
+<table><tr><th>佈局</th><th>違規數</th><th>時間</th></tr><tr><td><code>zoo</code></td><td>0</td><td>15.6 s</td></tr><tr><td><code>lna_in</code></td><td>0</td><td>14.2 s</td></tr></table>
+<div class="fig"><img src="img/t01_drc_clean.png"><div class="cap">DRC 乾淨</div></div>
+<h3>7.2 故意畫錯一次</h3>
+<p><code>tools/make_bad.py</code> 把 <code>lna_in</code> 複製一份，加兩條間距只有 0.10 µm 的 Metal1 線。DRC 剛好抓到一條：</p>
+<table><tr><th>規則</th><th>數量</th><th>規則內容</th></tr><tr><td><code>M1.b</code></td><td>1</td><td>Metal1 最小間距 0.18 µm</td></tr></table>
+<div class="fig"><img src="img/t03_drc_bad.png"><div class="cap">DRC 報告：M1.b 違規</div></div>
+<p>在 KLayout 打開 <code>layout/lna_in_bad.gds</code>，再用 Tools → Marker Browser 載入 <code>drc/lna_in_bad/*.lyrdb</code>，點規則就會跳到違規位置：</p>
+<div class="fig"><img src="img/l05_drc_bad.png"><div class="cap">KLayout 裡的 DRC 標記</div></div>
+<hr>
+<h2>8. LVS</h2>
+<h3>8.1 跑 LVS</h3>
+<pre><code>bash tools/run_lvs.sh layout/lna_in.gds lvs/lna_in.cir</code></pre>
+<p>實際呼叫：</p>
+<pre><code>python3 run_lvs.py --layout=lna_in.gds --netlist=lna_in.cir --topcell=lna_in --run_mode=flat \
+        --top_lvl_pins --ignore_top_ports_mismatch</code></pre>
+<table><tr><th>選項</th><th>意思</th></tr><tr><td><code>--run_mode=flat</code></td><td>攤平後比對</td></tr><tr><td><code>--top_lvl_pins</code></td><td>頂層的文字標籤當作接腳</td></tr><tr><td><code>--ignore_top_ports_mismatch</code></td><td>頂層接腳名稱和順序不一致時不判失敗（我們的 <code>.subckt</code> 沒列接腳）</td></tr></table>
+<div class="fig"><img src="img/t02_lvs_match.png"><div class="cap">LVS 相符</div></div>
+<p><code>tools/lvs_report.py</code> 把 <code>.lvsdb</code> 整理成 JSON：每種元件在佈局和網表各幾顆、哪些網路沒對上。</p>
+<table><tr><th>佈局</th><th>結果</th><th>元件數</th><th>網路數</th><th>時間</th></tr><tr><td><code>zoo</code></td><td>相符</td><td>15／15</td><td>39</td><td>2.1 s</td></tr><tr><td><code>lna_in</code></td><td>相符</td><td>5／5</td><td>6</td><td>2.0 s</td></tr></table>
+<h3>8.2 動物園怎麼接線</h3>
+<p>動物園裡的元件彼此沒有金屬連線，每個接點只放一個文字標籤（例如 <code>nl_d</code>）。LVS 看到標籤就把它當成一個網路，所以 39 個網路幾乎都只連一顆元件。基板（<code>sub!</code>）是所有元件共用的那一個網路。這樣做的目的是一次驗證「每種元件都被正確認出、參數正確」，不是驗證繞線。繞線由第 6 節的小區塊驗證。</p>
+<h3>8.3 KLayout 0.30.0 的三個坑</h3>
+<p>我們 WSL 裡的 KLayout 是 0.30.0，PDK 要求 0.30.5 以上。差這幾版遇到三個問題：</p>
+<table><tr><th>問題</th><th>現象</th><th>本章的處理</th></tr><tr><td>版本檢查</td><td><code>run_drc.py</code>／<code>run_lvs.py</code> 一開始就拒絕執行</td><td><code>tools/pdk_run.py</code> 在記憶體裡略過版本檢查（不改 PDK 檔案）</td></tr><tr><td>SPICE 讀取器把 model 名稱轉大寫（<code>CAP_CMIM</code>），萃取器用小寫（<code>cap_cmim</code>）</td><td>除了 MOS 以外的元件全部「不符」</td><td><code>tools/make_deck.sh</code> 複製一份 LVS deck 到 <code>lvs/deck/</code>，在 <code>custom_reader.lvs</code> 加一行轉小寫</td></tr><tr><td>同一個網路上有兩個不同的標籤</td><td><code>Netlist::write</code> 當掉</td><td>產生器每個網路只放一個標籤</td></tr></table>
+<p>如果你的 KLayout 是 0.30.5 以上，前兩項應該都不需要（PDK 是照那個版本寫的），可以直接呼叫 PDK 原本的 <code>run_lvs.py</code> 與 deck，不需要 <code>pdk_run.py</code> 和 <code>lvs/deck/</code>。本章沒有在 0.30.5 上驗證過，列在第 10 節。</p>
+<hr>
+<h2>9. RF 路徑用 <code>cmim</code> 還是 <code>rfcmim</code>？</h2>
+<p>兩個都是 MIM 電容（TopMetal1 和 Metal5 之間），差在模型和外框：</p>
+<table><tr><th>項目</th><th><code>cmim</code></th><th><code>rfcmim</code></th></tr><tr><td>端點</td><td>2（PLUS、MINUS）</td><td>3（多一個基板端 <code>bn</code>）</td></tr><tr><td>模型（<code>capacitors_mod.lib</code>）</td><td>理想電容＋55 mΩ 串聯（第 58–76 行）</td><td>分散式：串聯 L、R，加上 Cox／Csub／Rsub 到基板（第 88–146 行）</td></tr><tr><td>模型有效範圍</td><td>—</td><td>w、l 7–75 µm</td></tr><tr><td>佈局</td><td>只有電容本體</td><td>外加 ptap 保護環、PWell.block、<code>rfcmim</code> 文字</td></tr><tr><td>LVS 怎麼認</td><td>MIM 區域</td><td>只在有 <code>rfcmim</code> 文字的 PWell.block 範圍內才認</td></tr><tr><td>共用規則</td><td>MIM.a–g（單顆面積 ≤ 5625 µm²）</td><td>同左，另加 ptap／PWell 規則</td></tr></table>
+<p>外框代價（實際量 pcell 的外框）：</p>
+<table><tr><th>MIM 邊長</th><th>電容</th><th><code>cmim</code> 外框</th><th><code>rfcmim</code> 外框</th><th>面積比</th></tr><tr><td>7 µm</td><td>73.5 fF</td><td>8.2 µm</td><td>18.26 µm</td><td>4.96×</td></tr><tr><td>10 µm</td><td>150 fF</td><td>11.2 µm</td><td>21.26 µm</td><td>3.6×</td></tr><tr><td>15 µm</td><td>337.5 fF</td><td>16.2 µm</td><td>26.26 µm</td><td>2.63×</td></tr><tr><td>30 µm</td><td>1350 fF</td><td>31.2 µm</td><td>41.26 µm</td><td>1.75×</td></tr></table>
+<p><b>決定：RF 訊號路徑上的串聯電容用 <code>rfcmim</code>，電源旁路與去耦用 <code>cmim</code>。</b></p>
+<p>理由：</p>
+<ul><li>RF 路徑上的電容（LNA 隔直流、混頻器耦合）在 3.5 GHz 時，對基板的寄生電容與損耗會直接影響匹配與增益。只有 <code>rfcmim</code> 的模型有這一項；用 <code>cmim</code> 等於在模擬時假設它不存在。</li><li>接收器 RF 路徑上的串聯電容只有幾顆，大小在 1 pF 左右（邊長約 25–30 µm），面積代價不到 2 倍，可以接受。</li><li>旁路電容要的是單位面積的電容量，基板損耗不重要，用 <code>cmim</code> 比較省面積。</li><li>例外：<code>rfcmim</code> 的模型只在 w、l 7–75 µm 內有效。比 7 µm 小的 RF 電容改用 <code>cmim</code>，並在教材註明。</li></ul>
+<p>本章 <code>lna_in</code> 仍用 <code>cmim</code> 當隔直流電容（只為了驗 LVS）；ch3 設計 LNA 時改成 <code>rfcmim</code>。</p>
+<hr>
+<h2>10. 已知限制</h2>
+<table><tr><th>項目</th><th>說明</th><th>何時處理</th></tr><tr><td>KLayout 0.30.0</td><td>版本檢查被略過、LVS deck 加一行補丁（8.3 節）；沒在 0.30.5 上驗證</td><td>升級 KLayout 後重跑 <code>flow.sh</code></td></tr><tr><td>密度、填充、天線</td><td>本章不檢查</td><td>ch5 全晶片</td></tr><tr><td><code>nmoscl_2</code></td><td>沒有接腳標籤，第二端接獨立網路</td><td>ch5 接電源時</td></tr><tr><td><code>lna_in</code></td><td>沒有旁路電容；只有 RFIN 有焊墊</td><td>ch3／ch5</td></tr><tr><td>動物園的網路</td><td>用同名標籤連，沒有實際繞線</td><td>由 <code>lna_in</code> 與 ch5 驗證</td></tr><tr><td>焊墊電容</td><td>LVS 與模型都沒有，要自己算</td><td>ch3</td></tr></table>
+<hr>
+<h2>11. 一鍵重跑</h2>
+<p>在 WSL 裡：</p>
+<pre><code>cd &quot;/mnt/d/clin/IHP-SG13G2 PDK-practice/chapters/02-layout-drc-lvs&quot;
+bash tools/flow.sh</code></pre>
+<p>依序：產生 <code>zoo</code>、<code>lna_in</code> → 輸出兩份參考網表 → 產生壞掉的版本 → 收集 MIM 資料 → DRC（三份，背景）與 LVS（兩份）→ 截圖 → 寫 <code>data/ch2_results.json</code>。全部約 1 分鐘。</p>
+<h2>12. 練習</h2>
+<ol><li>把 <code>lna_in</code> 的電晶體改成 W=64 µm、ng=8，只改產生器，不改網表，看 LVS 怎麼報錯；再改網表讓它重新相符。</li><li>把 <code>inductor2</code> 的線寬從 2 µm 改成 2.05 µm（只改網表），LVS 會過嗎？改成 2.2 µm 呢？（提示：5 % 容差）</li><li>把隔直流電容換成 <code>rfcmim</code>，更新網表（多一個基板端），重跑 DRC 和 LVS。</li><li>在網表裡把 <code>bondpad</code> 加回去，看 LVS 會怎樣。</li></ol>
+<h2>附錄：本章的檔案</h2>
+<table><tr><th>檔案</th><th>用途</th></tr><tr><td><code>tools/env.sh</code></td><td>路徑設定</td></tr><tr><td><code>tools/zoo_lib.py</code></td><td>pcell 呼叫、標籤、元件清單的共用函式</td></tr><tr><td><code>tools/gen_zoo.py</code>、<code>gen_lna_in.py</code>、<code>make_bad.py</code></td><td>產生三份佈局</td></tr><tr><td><code>tools/lvs_netlist.py</code></td><td>參考網表輸出器</td></tr><tr><td><code>tools/pdk_run.py</code></td><td>呼叫 PDK 的 <code>run_drc.py</code>／<code>run_lvs.py</code>（略過版本檢查）</td></tr><tr><td><code>tools/make_deck.sh</code></td><td>複製並補丁 LVS deck（KLayout 0.30.0 用）</td></tr><tr><td><code>tools/run_drc.sh</code>、<code>run_lvs.sh</code></td><td>DRC／LVS 包裝</td></tr><tr><td><code>tools/drc_summary.py</code>、<code>lvs_report.py</code></td><td>報告轉 JSON</td></tr><tr><td><code>tools/mim_facts.py</code></td><td>量 <code>cmim</code>／<code>rfcmim</code> 外框</td></tr><tr><td><code>tools/render.sh</code>、<code>shoot.py</code>、<code>term.py</code></td><td>截圖</td></tr><tr><td><code>tools/build_results.py</code></td><td>寫 <code>data/ch2_results.json</code></td></tr><tr><td><code>tools/flow.sh</code></td><td>一鍵重跑</td></tr><tr><td><code>layout/*.gds</code>、<code>lvs/*.cir</code></td><td>佈局與參考網表</td></tr><tr><td><code>data/ch2_results.json</code></td><td>本章所有數字</td></tr></table></body></html>
