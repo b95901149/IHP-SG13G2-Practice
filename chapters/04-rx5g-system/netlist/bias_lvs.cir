@@ -1,10 +1,10 @@
 * ch4 bias LVS-style netlist (rx.py)
 .subckt bias ibias iref vbt vbp vcmlo vcmrf vcmiq vdd gnd
 Rrdiv1 vdd vcmlo gnd rhigh w=1u l=21.0727u m=1 b=0
-Rrdiv2 vcmlo vcmrf gnd rhigh w=1u l=16.8355u m=1 b=0
-Rrdiv3 vcmrf gnd gnd rhigh w=1u l=31.666u m=1 b=0
-Rrvq1 vdd vcmiq gnd rhigh w=1u l=19.6603u m=1 b=0
-Rrvq2 vcmiq gnd gnd rhigh w=1u l=18.7422u m=1 b=0
+Rrdiv2 vcmlo vcmrf gnd rhigh w=1u l=15.7761u m=1 b=0
+Rrdiv3 vcmrf gnd gnd rhigh w=1u l=32.7253u m=1 b=0
+Rrvq1 vdd vcmiq gnd rhigh w=1u l=16.3411u m=1 b=0
+Rrvq2 vcmiq gnd gnd rhigh w=1u l=22.2733u m=1 b=0
 Ccml_0 vcmlo gnd cmim w=57.68u l=57.68u m=1
 Ccml_1 vcmlo gnd cmim w=57.68u l=57.68u m=1
 Ccmr_0 vcmrf gnd cmim w=57.68u l=57.68u m=1
@@ -16,7 +16,7 @@ Mc vbp ibias gnd gnd sg13_hv_nmos w=8u l=1u ng=2 m=1
 Mp1 vbp vbp vdd vdd sg13_hv_pmos w=10u l=1u ng=2 m=1
 Mp2 vbt vbp vdd vdd sg13_hv_pmos w=10u l=1u ng=2 m=1
 Mpl iref vbp vdd vdd sg13_hv_pmos w=10.26u l=1u ng=2 m=4
-Mr2 vbt vbt gnd gnd sg13_hv_nmos w=4u l=1u ng=1 m=1
+Mr2 vbt vbt gnd gnd sg13_hv_nmos w=36u l=1u ng=6 m=1
 Ccvbt_0 vbt gnd cmim w=57.68u l=57.68u m=1
 Ccvbt_1 vbt gnd cmim w=57.68u l=57.68u m=1
 Ccpg_0 vbp vdd cmim w=57.68u l=57.68u m=1

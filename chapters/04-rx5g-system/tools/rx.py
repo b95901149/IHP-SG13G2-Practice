@@ -40,25 +40,25 @@ D = {
         mp1=dict(w=10.0, l=1.0, ng=2),                                                    # PMOS diode (pg)
         mp2=dict(w=10.0, l=1.0, ng=2),                                                    # -> vbt
         mpl=dict(w=10.26, l=1.0, ng=2, m=4),                                               # -> LNA IREF (x4 = 0.40 mA)
-        mr2=dict(w=4.0, l=1.0, ng=1),                                                     # vbt diode
-        rdiv1=30e3, rdiv2=24e3, rdiv3=45e3, rvq1=28e3, rvq2=26.7e3, cdec=10.0),
+        mr2=dict(w=36.0, l=1.0, ng=6),                                                     # vbt diode
+        rdiv1=30e3, rdiv2=22.5e3, rdiv3=46.5e3, rvq1=23.3e3, rvq2=31.7e3, cdec=10.0),
     "biasq": dict(mc=dict(w=8.0, l=1.0, ng=2), mp1=dict(w=10.0, l=1.0, ng=2), mpq=dict(w=10.0, l=1.0, ng=2, m=2),
-                  mq1=dict(w=8.0, l=0.5, ng=2), cdec=10.0),
+                  mq1=dict(w=24.0, l=0.5, ng=6), cdec=10.0),
     # ------------------------------------------------ mixer (each of I and Q)
     "mixer": dict(
-        mrf=dict(w=60.0, l=0.45, ng=12), mtm=dict(w=60.0, l=1.0, ng=6), mlo=dict(w=20.0, l=0.45, ng=4),
-        rdeg=80.0, rl=820.0, cl=0.2, rbm=10e3, rbl=10e3, crfn=4.0, clo=1.0),
+        mrf=dict(w=60.0, l=0.45, ng=12), mtm=dict(w=540.0, l=1.0, ng=54), mlo=dict(w=20.0, l=0.45, ng=4),
+        rdeg=80.0, rl=705.0, cl=0.2, rbm=10e3, rbl=10e3, crfn=4.0, clo=1.0),
     # ------------------------------------------------ VCO
     "vco": dict(
         mx=dict(w=60.0, l=0.45, ng=6), mp=dict(w=40.0, l=1.0, ng=4, m=10),             # PMOS top current source (40 x mp1 -> 4 mA)
         tank=dict(w=6, s=2.1, d=97.82, nr=4, k=0.85),                                      # inductor3
         var=dict(w=3.74, l=0.3, nx=10, inst=16), ct=0.0, ikick=1e-3),
     # ------------------------------------------------ buffers
-    "lobuf": dict(mb=dict(w=40.0, l=0.45, ng=4), mtb=dict(w=40.0, l=1.0, ng=4, m=4), rd=50.0, rdum=50.0, cbi=0.3, cbo=2.0, rbb=10e3),
-    "isobuf": dict(mb=dict(w=70.0, l=0.45, ng=7), mt=dict(w=170.0, l=0.5, ng=17), rd=500.0, cbi=0.3, rbb=10e3),
+    "lobuf": dict(mb=dict(w=40.0, l=0.45, ng=4), mtb=dict(w=240.0, l=0.5, ng=24), rd=50.0, rdum=50.0, cbi=0.3, cbo=2.0, rbb=10e3),
+    "isobuf": dict(mb=dict(w=70.0, l=0.45, ng=7), mt=dict(w=510.0, l=0.5, ng=51), rd=700.0, cbi=0.3, rbb=10e3),
     "iqnet": dict(rphi=426.0, cphi=0.10, rphq=413.0, cphq=0.10),
-    "iqbuf": dict(mqp=dict(w=40.0, l=0.45, ng=4), mtp=dict(w=120.0, l=0.5, ng=12), rdp=1000.0, rdpq=1000.0,
-                  mq=dict(w=60.0, l=0.45, ng=6), mt=dict(w=240.0, l=0.5, ng=24), rd=700.0, cdc=1.0, rbb=10e3),
+    "iqbuf": dict(mqp=dict(w=40.0, l=0.45, ng=4), mtp=dict(w=360.0, l=0.5, ng=36), rdp=1000.0, rdpq=1000.0,
+                  mq=dict(w=40.0, l=0.45, ng=4), mt=dict(w=720.0, l=0.5, ng=72), rd=700.0, cdc=1.0, rbb=10e3),
     "v": dict(vtune=1.0),
 }
 
@@ -136,25 +136,35 @@ class Ck:
             self.add(f"C{name} {a} {b} cmim w={g(side)}u l={g(side)}u m=1" if self.lvs else
                      f"X{name} {a} {b} cap_cmim w={g(side)}u l={g(side)}u")
 
-    def res(self, name, a, b, R, extra=""):
+    def res(self, name, a, b, R, extra="", hot=False):
+        """poly resistor; hot=True (DC mA through it): w = 5 um, parallel branches (<= 3) until >= 3 squares each; PDK gives no explicit
+        mA/um limit (current density 'limited by contacts', process spec 2.7/2.8), so a wide strip is used."""
         if R < 350:
             mdl, rs, r0, w = "rsil", 6.92, 9.0, 1.0
         elif R < 1500:
             mdl, rs, r0, w = "rppd", 258.5, 70.0, 1.0
         else:
             mdl, rs, r0, w = "rhigh", 1416.0, 161.0, 1.0
-        l = max((R * w - r0) / rs, 0.5)
+        npar = 1
+        if hot:
+            w = 5.0
+            while npar < 3 and ((R * npar * w - r0) / rs) / w < 3.0:
+                npar += 1
+        Re = R * npar
+        l = max((Re * w - r0) / rs, 0.5)
         if mdl == "rhigh":
             l = max(l, 0.96)
         nseg = max(1, math.ceil(l / 60.0))
         l = l / nseg
-        nodes = [a] + [f"{name}_k{i}" for i in range(1, nseg)] + [b]
-        for i in range(nseg):
-            nm = name if nseg == 1 else f"{name}_{i}"
-            if self.lvs:
-                self.add(f"R{nm} {nodes[i]} {nodes[i + 1]} gnd {mdl} w={g(w)}u l={g(l)}u m=1 b=0")
-            else:
-                self.add(f"X{nm} {nodes[i]} {nodes[i + 1]} gnd {mdl} w={g(w)}u l={g(l)}u{extra}")
+        for p in range(npar):
+            pn = name if npar == 1 else f"{name}p{p}"
+            nodes = [a] + [f"{pn}_k{i}" for i in range(1, nseg)] + [b]
+            for i in range(nseg):
+                nm = pn if nseg == 1 else f"{pn}_{i}"
+                if self.lvs:
+                    self.add(f"R{nm} {nodes[i]} {nodes[i + 1]} gnd {mdl} w={g(w)}u l={g(l)}u m=1 b=0")
+                else:
+                    self.add(f"X{nm} {nodes[i]} {nodes[i + 1]} gnd {mdl} w={g(w)}u l={g(l)}u{extra}")
 
     def ind(self, name, a, b, key, geo):
         s = sp.Spiral(f"ind_{key}", geo["w"], geo["s"], geo["d"], geo["nr"])
@@ -311,8 +321,8 @@ def mixer(P, mode="sim"):
     c.fet("lo2", "ifn", "loni", "n1", "gnd", a["mlo"])
     c.fet("lo3", "ifn", "lopi", "n2", "gnd", a["mlo"])
     c.fet("lo4", "ifp", "loni", "n2", "gnd", a["mlo"])
-    c.res("rlp1", "vdd", "ifp", a["rl"])
-    c.res("rln1", "vdd", "ifn", a["rl"])
+    c.res("rlp1", "vdd", "ifp", a["rl"], hot=True)
+    c.res("rln1", "vdd", "ifn", a["rl"], hot=True)
     c.cap("clp", "ifp", "gnd", c_pF=a["cl"])
     c.cap("cln", "ifn", "gnd", c_pF=a["cl"])
     return c.end()
@@ -356,8 +366,8 @@ def lobuf(P, mode="sim"):
     c.fet("bp", "dp", "gp", "bs", "gnd", a["mb"])
     c.fet("bn", "dn", "gn", "bs", "gnd", a["mb"])
     c.fet("tb", "bs", "vbt", "gnd", "gnd", a["mtb"], rg=False)
-    c.res("rdp", "vdd", "dp", a["rd"])
-    c.res("rdn", "vdd", "dn", a["rdum"])
+    c.res("rdp", "vdd", "dp", a["rd"], hot=True)
+    c.res("rdn", "vdd", "dn", a["rdum"], hot=True)
     c.cap("cbo", "dp", "out", c_pF=a["cbo"])
     return c.end()
 
@@ -372,8 +382,8 @@ def isobuf(P, mode="sim"):
     c.fet("bp", "op", "gp", "bs", "gnd", a["mb"])
     c.fet("bn", "on", "gn", "bs", "gnd", a["mb"])
     c.fet("tb", "bs", "vbq", "gnd", "gnd", a["mt"], rg=False)
-    c.res("rdp", "vdd", "op", a["rd"])
-    c.res("rdn", "vdd", "on", a["rd"])
+    c.res("rdp", "vdd", "op", a["rd"], hot=True)
+    c.res("rdn", "vdd", "on", a["rd"], hot=True)
     return c.end()
 
 
@@ -401,8 +411,8 @@ def _iqbuf(P, mode, name, rdp):
     c.fet("pp", "pn", "gp", "ps", "gnd", a["mqp"])
     c.fet("pn", "pp", "gn", "ps", "gnd", a["mqp"])
     c.fet("tp", "ps", "vbq", "gnd", "gnd", a["mtp"], rg=False)
-    c.res("rpp", "vdd", "pp", rdp)
-    c.res("rpn", "vdd", "pn", rdp)
+    c.res("rpp", "vdd", "pp", rdp, hot=True)
+    c.res("rpn", "vdd", "pn", rdp, hot=True)
     c.cap("cd2p", "pp", "mp", c_pF=a["cdc"])
     c.cap("cd2n", "pn", "mn", c_pF=a["cdc"])
     c.res("rb2p", "vcm", "mp", a["rbb"])
@@ -410,8 +420,8 @@ def _iqbuf(P, mode, name, rdp):
     c.fet("bp", "op", "mp", "bs", "gnd", a["mq"])
     c.fet("bn", "on", "mn", "bs", "gnd", a["mq"])
     c.fet("tb", "bs", "vbq", "gnd", "gnd", a["mt"], rg=False)
-    c.res("rdp", "vdd", "op", a["rd"])
-    c.res("rdn", "vdd", "on", a["rd"])
+    c.res("rdp", "vdd", "op", a["rd"], hot=True)
+    c.res("rdn", "vdd", "on", a["rd"], hot=True)
     return c.end()
 
 
@@ -452,7 +462,7 @@ def top(P, vtune=None, rf=None, kick=True, ifload=True):
         L.append(f"Vrf{i} s{i} s{i + 1} dc 0 sin(0 {2 * v:.6e} {f})")
     L += [f"Vrfg s{len(tones)} 0 0", "Rs s0 rfin 50"]
     L += ["Xvco tp tn v_vco vtune vbp 0 vco",
-          "Xbuf tp tn lobo v_lobuf vcmrf vbt 0 lobuf", "Rlo lobo 0 50",
+          "Xbuf tp tn lobo v_lobuf vcmiq vbq 0 lobuf", "Rlo lobo 0 50",
           "Xiso tp tn iso_p iso_n v_iso vcmiq vbq 0 isobuf",
           "Xph iso_p iso_n i_xp i_xn q_yp q_yn vcmiq 0 iqnet",
           "Xib i_xp i_xn i_op i_on v_ib vcmiq vbq 0 iqbuf",

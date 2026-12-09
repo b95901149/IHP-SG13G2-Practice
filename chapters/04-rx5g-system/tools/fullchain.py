@@ -6,13 +6,13 @@ F_RF = 3.5e9
 SAVE = "v(ifpi) v(ifni) v(ifpq) v(ifnq) v(tp) v(tn) v(rfin) v(lnaout) v(xmi.lopi) v(xmi.loni) v(xmq.lopi) v(xmq.loni) v(xlna.d2) v(xlna.d1) v(xlna.g) i12 i33"
 NSAVE = len(SAVE.split())
 
-def deck(P, vtune, tones, tstop, tstep=4e-12, corner="mos_tt@27", save=SAVE):
+def deck(P, vtune, tones, tstop, tstep=4e-12, corner="mos_tt@27", save=SAVE, extra=""):
     net = rx.top(P, vtune=vtune, rf=tones, kick=True)
     ns = rxsim.nodesets(rx.top(P, vtune=vtune, rf=None, kick=False), corner)
-    return net + "\n" + ns + f"\n.control\ntran {tstep} {tstop} 0 {tstep}\nlet i12 = -i(vdd12)\nlet i33 = -i(vdd33)\nwrdata w.txt {save}\n.endc\n"
+    return net + "\n" + extra + "\n" + ns + f"\n.control\ntran {tstep} {tstop} 0 {tstep}\nlet i12 = -i(vdd12)\nlet i33 = -i(vdd33)\nwrdata w.txt {save}\n.endc\n"
 
-def simulate(P, vtune, tones, tstop=300e-9, corner="mos_tt@27", swsoa=True, tstep=4e-12, name="fc"):
-    return rxsim.run(deck(P, vtune, tones, tstop, tstep, corner), corner, swsoa=swsoa, name=name)
+def simulate(P, vtune, tones, tstop=300e-9, corner="mos_tt@27", swsoa=True, tstep=4e-12, name="fc", extra=""):
+    return rxsim.run(deck(P, vtune, tones, tstop, tstep, corner, extra=extra), corner, swsoa=swsoa, name=name)
 
 def cols(r):
     a = rxsim.load(r, "w.txt")
@@ -27,9 +27,9 @@ def lo_freq(t, vd, t0, t1):
     p = a[w] ** 2
     return float((f[w] * p).sum() / p.sum()), float(a[k])
 
-def measure_cg(P, vtune, pin=-40.0, tstop=300e-9, twin=200e-9, corner="mos_tt@27", swsoa=True, r=None):
+def measure_cg(P, vtune, pin=-40.0, tstop=300e-9, twin=200e-9, corner="mos_tt@27", swsoa=True, r=None, extra=""):
     """GF180 definition: CG = 20log10(Vif,diff,pk / Vin,pk matched); LO from the tank spectrum"""
-    r = r or simulate(P, vtune, [(F_RF, pin)], tstop, corner, swsoa)
+    r = r or simulate(P, vtune, [(F_RF, pin)], tstop, corner, swsoa, extra=extra)
     t, c = cols(r)
     t0, t1 = tstop - twin, tstop
     flo, _ = lo_freq(t, c[4] - c[5], t0, t1)

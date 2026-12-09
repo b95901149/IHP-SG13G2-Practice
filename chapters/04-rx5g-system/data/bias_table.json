@@ -7,9 +7,9 @@
    "what": "LNA out DC = VCM_RF (mixer RF gates); M2 drain at VDD12",
    "target": "lnaout 1.5 V; d2 1.2 V",
    "sim": {
-    "lnaout": 1.499965,
+    "lnaout": 1.549966,
     "lna_d2": 1.189108,
-    "vcmrf": 1.499973
+    "vcmrf": 1.549974
    }
   },
   {
@@ -17,7 +17,7 @@
    "what": "mixer RF- DC = VCM_RF",
    "target": "1.5 V",
    "sim": {
-    "rfn": 1.499973
+    "rfn": 1.549974
    }
   },
   {
@@ -25,11 +25,11 @@
    "what": "mixer n1/n2 (RF drain -> LO sources) RF Vds >= 0.5 V",
    "target": "n1 ~1.4 V (Vds ~0.9)",
    "sim": {
-    "n1": 1.030373,
-    "tail": 0.4090955,
-    "vds_rf": 0.6212774999999999,
-    "vgs_rf": 1.0908695,
-    "vth_rf": 0.7078157
+    "n1": 1.013013,
+    "tail": 0.4333901,
+    "vds_rf": 0.5796228999999999,
+    "vgs_rf": 1.1165759,
+    "vth_rf": 0.7131758
    }
   },
   {
@@ -37,10 +37,10 @@
    "what": "iqbuf out DC / mixer LO gate DC",
    "target": "iqbuf 1.2-2.0 V; LO gate = VCM_LO 2.4 V",
    "sim": {
-    "iqbuf_i_out": 1.569427,
-    "iqbuf_q_out": 1.569427,
-    "lo_gate": 2.299982,
-    "vcmlo": 2.299982
+    "iqbuf_i_out": 1.536845,
+    "iqbuf_q_out": 1.536845,
+    "lo_gate": 2.299979,
+    "vcmlo": 2.299979
    }
   },
   {
@@ -48,9 +48,9 @@
    "what": "mixer IF DC >= 2.0 V (LO pair headroom)",
    "target": ">= 2.0 V",
    "sim": {
-    "ifp": 2.038609,
-    "ifn": 2.038609,
-    "margin_to_vcmlo_minus_vth": -0.5379491000000001
+    "ifp": 2.113742,
+    "ifn": 2.113742,
+    "margin_to_vcmlo_minus_vth": -0.6083461999999997
    }
   },
   {
@@ -60,7 +60,7 @@
    "sim": {
     "tank": 1.103569,
     "tc": 1.106568,
-    "vcmiq": 1.610779,
+    "vcmiq": 1.902006,
     "vth_x": 0.6179485
    }
   },
@@ -69,9 +69,9 @@
    "what": "LO test buffer gate vcm; drain DC",
    "target": "gate 1.5 V",
    "sim": {
-    "gate": 1.499973,
-    "drain": 3.217558,
-    "tail_node": 0.326341
+    "gate": 1.902006,
+    "drain": 3.255471,
+    "tail_node": 0.7838944
    }
   },
   {
@@ -79,13 +79,13 @@
    "what": "isobuf out / RC-CR nodes / iqbuf preamp",
    "target": "iso 3.3-I*RDI; RC nodes = vcmiq",
    "sim": {
-    "iso_out": 2.387319,
-    "rcnet_i": 2.387319,
-    "rcnet_q": 1.610779,
-    "pre_out": 2.029587,
-    "iso_tail": 0.4920135,
-    "ib_tail": 0.3817656,
-    "ib_pre_tail": 0.4474159
+    "iso_out": 1.99629,
+    "rcnet_i": 1.99629,
+    "rcnet_q": 1.902006,
+    "pre_out": 1.994854,
+    "iso_tail": 0.7233979,
+    "ib_tail": 0.5106841,
+    "ib_pre_tail": 0.6843669
    }
   },
   {
@@ -113,42 +113,42 @@
    "what": "bias -> tails (vbt for mixer/LO buffer, vbq for iso/iqbufs)",
    "target": "100 uA ibias; diodes",
    "sim": {
-    "vbt": 1.305474,
-    "vbq": 1.065092,
+    "vbt": 0.8507423,
+    "vbq": 0.8761026,
     "vbp": 1.824342,
     "ibias_ua": 100.0
    }
   }
  ],
  "branch_currents_ma": {
-  "bias": 0.7266429,
-  "biasq": 0.3105723,
+  "bias": 0.7265603,
+  "biasq": 0.3107662,
   "vco": 4.093193,
-  "lobuf": 3.293491,
-  "iso": 3.65063,
-  "ib": 7.484746,
-  "qb": 7.484746,
-  "mi": 3.076634,
-  "mq": 3.076634,
+  "lobuf": 1.764897,
+  "iso": 3.70797,
+  "ib": 7.613173,
+  "qb": 7.613173,
+  "mi": 3.34999,
+  "mq": 3.34999,
   "lna_vdd12": 4.289851
  },
  "rails": {
-  "vdd33_ma_total": 33.29729,
+  "vdd33_ma_total": 32.62971,
   "vdd12_ma": 4.289851,
-  "p_vdd33_mw": 109.88105699999998,
+  "p_vdd33_mw": 107.678043,
   "p_vdd12_mw": 5.147821199999999,
-  "p_total_mw": 115.02887819999998
+  "p_total_mw": 112.8258642
  },
  "soa": {
   "lv": {},
   "hv": {
-   "vdb": 212,
+   "vdb": 216,
    "vgs": 6,
    "vsb": 6,
    "vgd": 2
   },
   "lv_total": 0,
-  "hv_total": 226,
+  "hv_total": 230,
   "note": "hv vdb/vsb limits in the PDK model card are 1.6 V (VDB_MAX/VSB_MAX) although hv devices are rated 3.3 V; counted as reported"
  },
  "issues": [],

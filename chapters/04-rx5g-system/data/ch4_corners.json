@@ -1,0 +1,1156 @@
+{
+ "corners": {
+  "mos_ss@-40": {
+   "vtune": 1.2798050154356653,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.03989597292607881,
+     "f2": 0.04157777279056022,
+     "im3_lo": 1.3195803001396359e-05,
+     "im3_hi": 1.295573682151967e-05,
+     "flo": 3599919047.034623
+    },
+    {
+     "p": -40.0,
+     "f1": 0.07078766519446394,
+     "f2": 0.07377313904970981,
+     "im3_lo": 8.698915083683391e-05,
+     "im3_hi": 9.164471004846038e-05,
+     "flo": 3599919108.965842
+    }
+   ],
+   "flo_ghz": 3.59992016013569,
+   "fif_mhz": 99.92016013569021,
+   "cg_i_db": 27.20205571533927,
+   "cg_q_db": 27.323010546257812,
+   "vif_i_mv": 72.46074347796137,
+   "vif_q_mv": 73.47684962184753,
+   "amp_ratio_db": 0.12095483091854765,
+   "phase_deg": 91.2936531263196,
+   "phase_err_deg": 1.2936531263195974,
+   "irr_db": 37.546453697480345,
+   "lo_leak_rfpad_dbm": -154.9375958042587,
+   "lo_leak_vpk_uv": 0.00566396041952191,
+   "i_vdd12_ma": 3.9601406451750965,
+   "i_vdd33_ma": 30.19492884701706,
+   "tank_amp_se": 0.651574275,
+   "time_s": 319.6823432445526,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24796263,
+    "m1_drain_pk": 0.45761223,
+    "m1_gate_pk": 0.666481854
+   },
+   "lo_gate_pk_v": 3.16044185,
+   "lo_gate_min_v": 1.60436457,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 6180631,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 233693
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 19903,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 19952,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 20090,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 20062,
+     "n.xmq.xlo1.nsg13_hv_nmos:vgb": 38468,
+     "n.xmq.xlo2.nsg13_hv_nmos:vgb": 38435,
+     "n.xmq.xlo3.nsg13_hv_nmos:vgb": 38397,
+     "n.xmq.xlo4.nsg13_hv_nmos:vgb": 38386,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -10.491964057562559,
+   "f_lo_err_mhz": -0.07983986431003842
+  },
+  "mos_ss@27": {
+   "vtune": 1.360696312290255,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.03506430099305696,
+     "f2": 0.036538967497946814,
+     "im3_lo": 1.8234813844725507e-05,
+     "im3_hi": 1.9570499343508857e-05,
+     "flo": 3599943580.704743
+    },
+    {
+     "p": -40.0,
+     "f1": 0.062150409685379326,
+     "f2": 0.06476198421755575,
+     "im3_lo": 0.00010895662397328963,
+     "im3_hi": 0.00012587589333436388,
+     "flo": 3599943668.8545513
+    }
+   ],
+   "flo_ghz": 3.599943845246683,
+   "fif_mhz": 99.94384524668313,
+   "cg_i_db": 26.081188949561763,
+   "cg_q_db": 26.35770437882843,
+   "vif_i_mv": 63.688269327685674,
+   "vif_q_mv": 65.74840458580063,
+   "amp_ratio_db": 0.2765154292666664,
+   "phase_deg": 91.20931398748348,
+   "phase_err_deg": 1.2093139874834833,
+   "irr_db": 34.38059809938678,
+   "lo_leak_rfpad_dbm": -148.98117296374767,
+   "lo_leak_vpk_uv": 0.01124453114818902,
+   "i_vdd12_ma": 4.036029412865743,
+   "i_vdd33_ma": 31.896982066394678,
+   "tank_amp_se": 0.610769657,
+   "time_s": 385.57412338256836,
+   "lv_peaks": {
+    "m2_drain_pk": 1.25426927,
+    "m1_drain_pk": 0.481271421,
+    "m1_gate_pk": 0.635837286
+   },
+   "lo_gate_pk_v": 3.05069927,
+   "lo_gate_min_v": 1.72272413,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5702225,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 61902
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmq.xlo1.nsg13_hv_nmos:vgb": 15510,
+     "n.xmq.xlo2.nsg13_hv_nmos:vgb": 15559,
+     "n.xmq.xlo3.nsg13_hv_nmos:vgb": 15381,
+     "n.xmq.xlo4.nsg13_hv_nmos:vgb": 15452,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -12.449370952850366,
+   "f_lo_err_mhz": -0.05615475331710584
+  },
+  "mos_ss@85": {
+   "vtune": 1.4393891840955984,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.024445649101416868,
+     "f2": 0.025439071364834292,
+     "im3_lo": 1.816317365502005e-05,
+     "im3_hi": 2.3741380581822484e-05,
+     "flo": 3599997651.6040845
+    },
+    {
+     "p": -40.0,
+     "f1": 0.04326820000641946,
+     "f2": 0.04502410490308456,
+     "im3_lo": 0.00010828623763138289,
+     "im3_hi": 0.00012978363280287245,
+     "flo": 3599997684.866133
+    }
+   ],
+   "flo_ghz": 3.599998091501813,
+   "fif_mhz": 99.99809150181294,
+   "cg_i_db": 22.942009501695708,
+   "cg_q_db": 24.090768176781324,
+   "vif_i_mv": 44.37112857430179,
+   "vif_q_mv": 50.645213797805404,
+   "amp_ratio_db": 1.148758675085616,
+   "phase_deg": 90.48357674078726,
+   "phase_err_deg": 0.48357674078725665,
+   "irr_db": 23.58725610737936,
+   "lo_leak_rfpad_dbm": -146.05461571644236,
+   "lo_leak_vpk_uv": 0.015749588608994863,
+   "i_vdd12_ma": 4.13133057600588,
+   "i_vdd33_ma": 32.79944557753445,
+   "tank_amp_se": 0.566522835,
+   "time_s": 177.17653727531433,
+   "lv_peaks": {
+    "m2_drain_pk": 1.25618349,
+    "m1_drain_pk": 0.50021837,
+    "m1_gate_pk": 0.608171859
+   },
+   "lo_gate_pk_v": 2.90334534,
+   "lo_gate_min_v": 1.84080177,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5062951,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -14.275376316974647,
+   "f_lo_err_mhz": -0.0019084981870420847
+  },
+  "mos_ff@-40": {
+   "vtune": 1.2878983715708108,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.030424228091870578,
+     "f2": 0.03132408430215634,
+     "im3_lo": 6.353209215396532e-06,
+     "im3_hi": 8.132933170786096e-06,
+     "flo": 3600158525.2596817
+    },
+    {
+     "p": -40.0,
+     "f1": 0.054036861420957594,
+     "f2": 0.05563121304258066,
+     "im3_lo": 3.723806213598613e-05,
+     "im3_hi": 4.125709002580141e-05,
+     "flo": 3600158635.6349955
+    }
+   ],
+   "flo_ghz": 3.6001604664574725,
+   "fif_mhz": 100.16046645747232,
+   "cg_i_db": 24.789865139022304,
+   "cg_q_db": 24.47360555572665,
+   "vif_i_mv": 54.89000330753434,
+   "vif_q_mv": 52.927365572666695,
+   "amp_ratio_db": -0.31625958329565385,
+   "phase_deg": 88.31948515131322,
+   "phase_err_deg": 1.6805148486867836,
+   "irr_db": 32.624394690168835,
+   "lo_leak_rfpad_dbm": -160.50877911353984,
+   "lo_leak_vpk_uv": 0.002982366719180595,
+   "i_vdd12_ma": 4.4485112281054375,
+   "i_vdd33_ma": 31.874343994852104,
+   "tank_amp_se": 0.618170984,
+   "time_s": 513.2453458309174,
+   "lv_peaks": {
+    "m2_drain_pk": 1.23677774,
+    "m1_drain_pk": 0.538866529,
+    "m1_gate_pk": 0.564188734
+   },
+   "lo_gate_pk_v": 3.16140917,
+   "lo_gate_min_v": 1.58266668,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 6365393,
+     "vgs": 6,
+     "vsb": 163578,
+     "vgd": 2,
+     "vgb": 219107
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 40180,
+     "n.xmi.xlo1.nsg13_hv_nmos:vsb": 39061,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 40197,
+     "n.xmi.xlo2.nsg13_hv_nmos:vsb": 39026,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 40139,
+     "n.xmi.xlo3.nsg13_hv_nmos:vsb": 42749,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 40114,
+     "n.xmi.xlo4.nsg13_hv_nmos:vsb": 42736,
+     "n.xmq.xlo1.nsg13_hv_nmos:vgb": 14513,
+     "n.xmq.xlo2.nsg13_hv_nmos:vgb": 14528,
+     "n.xmq.xlo3.nsg13_hv_nmos:vgb": 14680,
+     "n.xmq.xlo4.nsg13_hv_nmos:vgb": 14756,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -8.625451371921006,
+   "f_lo_err_mhz": 0.16046645747236354
+  },
+  "mos_ff@27": {
+   "vtune": 1.3541495448052951,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.028331595207370018,
+     "f2": 0.029196483590857636,
+     "im3_lo": 7.803015548789356e-06,
+     "im3_hi": 8.790418395177701e-06,
+     "flo": 3600175168.6515026
+    },
+    {
+     "p": -40.0,
+     "f1": 0.05030038595418845,
+     "f2": 0.05183366176476531,
+     "im3_lo": 4.5020661104770306e-05,
+     "im3_hi": 4.9866229659013364e-05,
+     "flo": 3600175180.373524
+    }
+   ],
+   "flo_ghz": 3.600176506745822,
+   "fif_mhz": 100.17650674582195,
+   "cg_i_db": 24.17389741751198,
+   "cg_q_db": 23.57752882850372,
+   "vif_i_mv": 51.13224614225637,
+   "vif_q_mv": 47.73934339303539,
+   "amp_ratio_db": -0.5963685890082662,
+   "phase_deg": 88.16539965480297,
+   "phase_err_deg": 1.8346003451970319,
+   "irr_db": 28.43461163896693,
+   "lo_leak_rfpad_dbm": -154.3967334967513,
+   "lo_leak_vpk_uv": 0.006027862333236635,
+   "i_vdd12_ma": 4.595249474868903,
+   "i_vdd33_ma": 33.61521428621827,
+   "tank_amp_se": 0.5860373404999999,
+   "time_s": 354.04482102394104,
+   "lv_peaks": {
+    "m2_drain_pk": 1.2423011,
+    "m1_drain_pk": 0.564733348,
+    "m1_gate_pk": 0.529603764
+   },
+   "lo_gate_pk_v": 3.06010473,
+   "lo_gate_min_v": 1.68913227,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 6065927,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 82756
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 20699,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 20703,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 20655,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 20699,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -9.640460361099601,
+   "f_lo_err_mhz": 0.17650674582192494
+  },
+  "mos_ff@85": {
+   "vtune": 1.4176014008967692,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.02340456498138338,
+     "f2": 0.02412477748853225,
+     "im3_lo": 9.315857165136397e-06,
+     "im3_hi": 1.1016157303094037e-05,
+     "flo": 3600205279.164078
+    },
+    {
+     "p": -40.0,
+     "f1": 0.04152160881755465,
+     "f2": 0.04279828333326167,
+     "im3_lo": 5.4225369224810153e-05,
+     "im3_hi": 6.149413533544572e-05,
+     "flo": 3600205302.3538556
+    }
+   ],
+   "flo_ghz": 3.600206607736861,
+   "fif_mhz": 100.20660773686075,
+   "cg_i_db": 22.51269606055007,
+   "cg_q_db": 20.875087385687372,
+   "vif_i_mv": 42.23133428458334,
+   "vif_q_mv": 34.97472990335512,
+   "amp_ratio_db": -1.6376086748626941,
+   "phase_deg": 89.06395931350426,
+   "phase_err_deg": 0.936040686495744,
+   "irr_db": 20.50568139625501,
+   "lo_leak_rfpad_dbm": -150.43398518807203,
+   "lo_leak_vpk_uv": 0.009512632972119305,
+   "i_vdd12_ma": 4.739898630298994,
+   "i_vdd33_ma": 34.59863746399871,
+   "tank_amp_se": 0.549291902,
+   "time_s": 319.31055450439453,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24467278,
+    "m1_drain_pk": 0.584127434,
+    "m1_gate_pk": 0.499834051
+   },
+   "lo_gate_pk_v": 2.91606045,
+   "lo_gate_min_v": 1.80458021,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5704073,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -11.34347563532035,
+   "f_lo_err_mhz": 0.2066077368607644
+  },
+  "mos_tt@-40": {
+   "vtune": 1.2792888267551488,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.03526481804576208,
+     "f2": 0.03653337978420663,
+     "im3_lo": 1.0053263037689835e-05,
+     "im3_hi": 2.686289187433666e-06,
+     "flo": 3600028141.8433642
+    },
+    {
+     "p": -40.0,
+     "f1": 0.06260763634608135,
+     "f2": 0.06486024214698144,
+     "im3_lo": 5.664923018638879e-05,
+     "im3_hi": 5.453999331245125e-05,
+     "flo": 3600028139.8731565
+    }
+   ],
+   "flo_ghz": 3.600030061736043,
+   "fif_mhz": 100.03006173604298,
+   "cg_i_db": 26.10514241525195,
+   "cg_q_db": 26.006408477765184,
+   "vif_i_mv": 63.86414771414211,
+   "vif_q_mv": 63.142303864547664,
+   "amp_ratio_db": -0.09873393748676648,
+   "phase_deg": 89.85844656929935,
+   "phase_err_deg": 0.14155343070065385,
+   "irr_db": 44.70719221733102,
+   "lo_leak_rfpad_dbm": -159.3866120257647,
+   "lo_leak_vpk_uv": 0.003393668354421941,
+   "i_vdd12_ma": 4.174734850195996,
+   "i_vdd33_ma": 31.004823229719403,
+   "tank_amp_se": 0.637139627,
+   "time_s": 512.8069062232971,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24176119,
+    "m1_drain_pk": 0.495583292,
+    "m1_gate_pk": 0.617563208
+   },
+   "lo_gate_pk_v": 3.11745902,
+   "lo_gate_min_v": 1.61743509,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 6219568,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 271792
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 34235,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 34108,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 34251,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 34147,
+     "n.xmq.xlo1.nsg13_hv_nmos:vgb": 33728,
+     "n.xmq.xlo2.nsg13_hv_nmos:vgb": 33789,
+     "n.xmq.xlo3.nsg13_hv_nmos:vgb": 33724,
+     "n.xmq.xlo4.nsg13_hv_nmos:vgb": 33810,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -8.448512798670286,
+   "f_lo_err_mhz": 0.030061736042696907
+  },
+  "mos_tt@27": {
+   "vtune": 1.3528700061986654,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.0320817648545001,
+     "f2": 0.03325475300005942,
+     "im3_lo": 1.1268652942513425e-05,
+     "im3_hi": 1.2049299214557564e-05,
+     "flo": 3600051098.3796935
+    },
+    {
+     "p": -40.0,
+     "f1": 0.056923463806478815,
+     "f2": 0.059004063447952365,
+     "im3_lo": 6.811849495185266e-05,
+     "im3_hi": 7.714279283152176e-05,
+     "flo": 3600051095.4790015
+    }
+   ],
+   "flo_ghz": 3.600052152263244,
+   "fif_mhz": 100.05215226324415,
+   "cg_i_db": 25.2857286988512,
+   "cg_q_db": 25.11668038356664,
+   "vif_i_mv": 58.114758170893474,
+   "vif_q_mv": 56.99464057032221,
+   "amp_ratio_db": -0.16904831528455888,
+   "phase_deg": 89.75703582319488,
+   "phase_err_deg": 0.24296417680511695,
+   "irr_db": 40.035502134938554,
+   "lo_leak_rfpad_dbm": -151.25838040989086,
+   "lo_leak_vpk_uv": 0.008651292176361796,
+   "i_vdd12_ma": 4.293487920338394,
+   "i_vdd33_ma": 32.7381157449171,
+   "tank_amp_se": 0.600849916,
+   "time_s": 246.74184012413025,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24681227,
+    "m1_drain_pk": 0.521925708,
+    "m1_gate_pk": 0.583188945
+   },
+   "lo_gate_pk_v": 3.01216785,
+   "lo_gate_min_v": 1.72957382,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5956616,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 21
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 9,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 12,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -10.752488698354973,
+   "f_lo_err_mhz": 0.05215226324395417
+  },
+  "mos_tt@85": {
+   "vtune": 1.424680456077466,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.025105564896540335,
+     "f2": 0.026014266070084953,
+     "im3_lo": 1.556516645148069e-05,
+     "im3_hi": 1.879546130106397e-05,
+     "flo": 3600096706.795126
+    },
+    {
+     "p": -40.0,
+     "f1": 0.0444724234678553,
+     "f2": 0.04608034385583747,
+     "im3_lo": 9.153404612879696e-05,
+     "im3_hi": 0.00010558857806241561,
+     "flo": 3600096735.2737327
+    }
+   ],
+   "flo_ghz": 3.600097713809785,
+   "fif_mhz": 100.09771380978489,
+   "cg_i_db": 23.152459555660514,
+   "cg_q_db": 22.81048354746561,
+   "vif_i_mv": 45.45932447047377,
+   "vif_q_mv": 43.70430087784182,
+   "amp_ratio_db": -0.34197600819490426,
+   "phase_deg": 89.93058967440147,
+   "phase_err_deg": 0.06941032559852545,
+   "irr_db": 34.11398434065718,
+   "lo_leak_rfpad_dbm": -145.00989301203012,
+   "lo_leak_vpk_uv": 0.017762551470791817,
+   "i_vdd12_ma": 4.420737480090795,
+   "i_vdd33_ma": 33.69945352621443,
+   "tank_amp_se": 0.5604719855,
+   "time_s": 177.53702330589294,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24881055,
+    "m1_drain_pk": 0.541970673,
+    "m1_gate_pk": 0.553451942
+   },
+   "lo_gate_pk_v": 2.87019069,
+   "lo_gate_min_v": 1.84703891,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5414568,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -13.326532127482503,
+   "f_lo_err_mhz": 0.09771380978484956
+  },
+  "mos_sf@-40": {
+   "vtune": 1.2686338172042577,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.0345032395665407,
+     "f2": 0.035760315823694155,
+     "im3_lo": 9.475403852950354e-06,
+     "im3_hi": 8.270634940904775e-06,
+     "flo": 3599963770.447306
+    },
+    {
+     "p": -40.0,
+     "f1": 0.06125555636808153,
+     "f2": 0.06348769984416354,
+     "im3_lo": 5.527844733964949e-05,
+     "im3_hi": 5.684260156690962e-05,
+     "flo": 3599963786.339439
+    }
+   ],
+   "flo_ghz": 3.5999652634528942,
+   "fif_mhz": 99.9652634528942,
+   "cg_i_db": 25.917881141270843,
+   "cg_q_db": 25.809634861847464,
+   "vif_i_mv": 62.502020510706174,
+   "vif_q_mv": 61.727934210281724,
+   "amp_ratio_db": -0.10824627942338022,
+   "phase_deg": 89.85005065814113,
+   "phase_err_deg": 0.14994934185887132,
+   "irr_db": 43.921309643588685,
+   "lo_leak_rfpad_dbm": -157.93141644374683,
+   "lo_leak_vpk_uv": 0.004012630573099425,
+   "i_vdd12_ma": 4.076314589691006,
+   "i_vdd33_ma": 30.736243114693707,
+   "tank_amp_se": 0.647038402,
+   "time_s": 512.5764346122742,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24193215,
+    "m1_drain_pk": 0.476103633,
+    "m1_gate_pk": 0.642606459
+   },
+   "lo_gate_pk_v": 3.10049628,
+   "lo_gate_min_v": 1.61418879,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 6312329,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 242121
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 31128,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 31116,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 31144,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 31127,
+     "n.xmq.xlo1.nsg13_hv_nmos:vgb": 29370,
+     "n.xmq.xlo2.nsg13_hv_nmos:vgb": 29407,
+     "n.xmq.xlo3.nsg13_hv_nmos:vgb": 29392,
+     "n.xmq.xlo4.nsg13_hv_nmos:vgb": 29437,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -9.280206902635328,
+   "f_lo_err_mhz": -0.03473654710584029
+  },
+  "mos_sf@27": {
+   "vtune": 1.3447432399296846,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.031320367670992014,
+     "f2": 0.032483439950440667,
+     "im3_lo": 1.1041173181154597e-05,
+     "im3_hi": 1.1549745021701535e-05,
+     "flo": 3599987384.005944
+    },
+    {
+     "p": -40.0,
+     "f1": 0.05557182703549939,
+     "f2": 0.05763364127237877,
+     "im3_lo": 6.661051193934862e-05,
+     "im3_hi": 7.571457869832499e-05,
+     "flo": 3599987325.6702843
+    }
+   ],
+   "flo_ghz": 3.5999880647217046,
+   "fif_mhz": 99.98806472170449,
+   "cg_i_db": 25.080203376171607,
+   "cg_q_db": 24.9001235343526,
+   "vif_i_mv": 56.75578943639905,
+   "vif_q_mv": 55.59121636293078,
+   "amp_ratio_db": -0.18007984181900652,
+   "phase_deg": 89.77060198336414,
+   "phase_err_deg": 0.22939801663585513,
+   "irr_db": 39.52886723726823,
+   "lo_leak_rfpad_dbm": -152.50551376289656,
+   "lo_leak_vpk_uv": 0.0074941833098711545,
+   "i_vdd12_ma": 4.172039053693526,
+   "i_vdd33_ma": 32.46464027379053,
+   "tank_amp_se": 0.608723346,
+   "time_s": 212.91613054275513,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24698451,
+    "m1_drain_pk": 0.501198618,
+    "m1_gate_pk": 0.609991118
+   },
+   "lo_gate_pk_v": 3.00290555,
+   "lo_gate_min_v": 1.72027139,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5998307,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -10.742506748021313,
+   "f_lo_err_mhz": -0.011935278295460705
+  },
+  "mos_sf@85": {
+   "vtune": 1.419037708540956,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.02442824190974534,
+     "f2": 0.025329673973384134,
+     "im3_lo": 1.542520652960765e-05,
+     "im3_hi": 1.8330504665314318e-05,
+     "flo": 3600038244.7739387
+    },
+    {
+     "p": -40.0,
+     "f1": 0.04326952439549722,
+     "f2": 0.04486474969812014,
+     "im3_lo": 9.017324286072299e-05,
+     "im3_hi": 0.00010360180102860419,
+     "flo": 3600038271.354923
+    }
+   ],
+   "flo_ghz": 3.600039019047016,
+   "fif_mhz": 100.03901904701614,
+   "cg_i_db": 22.91975753258925,
+   "cg_q_db": 22.55386533512375,
+   "vif_i_mv": 44.257601763981405,
+   "vif_q_mv": 42.431976977938255,
+   "amp_ratio_db": -0.3658921974655037,
+   "phase_deg": 89.99919047084096,
+   "phase_err_deg": 0.0008095291590421994,
+   "irr_db": 33.53110689393483,
+   "lo_leak_rfpad_dbm": -147.92522425077183,
+   "lo_leak_vpk_uv": 0.012698101302758705,
+   "i_vdd12_ma": 4.282583263687526,
+   "i_vdd33_ma": 33.40771621790363,
+   "tank_amp_se": 0.5667013544999999,
+   "time_s": 477.66306257247925,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24894522,
+    "m1_drain_pk": 0.520742794,
+    "m1_gate_pk": 0.581245489
+   },
+   "lo_gate_pk_v": 2.86669421,
+   "lo_gate_min_v": 1.83747874,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5473482,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -13.368190465055669,
+   "f_lo_err_mhz": 0.039019047016086716
+  },
+  "mos_fs@-40": {
+   "vtune": 1.2919422386957082,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.03629202973669975,
+     "f2": 0.03757849510360278,
+     "im3_lo": 9.76517712188166e-06,
+     "im3_hi": 1.0127129927074077e-05,
+     "flo": 3600094833.9523325
+    },
+    {
+     "p": -40.0,
+     "f1": 0.06442643229395921,
+     "f2": 0.06671544951261091,
+     "im3_lo": 6.0108084340410864e-05,
+     "im3_hi": 6.501155375489658e-05,
+     "flo": 3600094828.41848
+    }
+   ],
+   "flo_ghz": 3.6000970160638652,
+   "fif_mhz": 100.09701606386518,
+   "cg_i_db": 26.35082957683852,
+   "cg_q_db": 26.257311675084736,
+   "vif_i_mv": 65.69638591541793,
+   "vif_q_mv": 64.99285031906689,
+   "amp_ratio_db": -0.0935179017537796,
+   "phase_deg": 89.81171149102552,
+   "phase_err_deg": 0.18828850897448035,
+   "irr_db": 44.99221951919179,
+   "lo_leak_rfpad_dbm": -156.5819650553229,
+   "lo_leak_vpk_uv": 0.004687073319800812,
+   "i_vdd12_ma": 4.295004581658566,
+   "i_vdd33_ma": 31.285157200017995,
+   "tank_amp_se": 0.6261034609999999,
+   "time_s": 572.262838602066,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24217236,
+    "m1_drain_pk": 0.517609175,
+    "m1_gate_pk": 0.590555062
+   },
+   "lo_gate_pk_v": 3.12660734,
+   "lo_gate_min_v": 1.62816641,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 6188758,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 289436
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 36095,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 36092,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 36078,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 36074,
+     "n.xmq.xlo1.nsg13_hv_nmos:vgb": 36267,
+     "n.xmq.xlo2.nsg13_hv_nmos:vgb": 36294,
+     "n.xmq.xlo3.nsg13_hv_nmos:vgb": 36273,
+     "n.xmq.xlo4.nsg13_hv_nmos:vgb": 36263,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -9.548990189256081,
+   "f_lo_err_mhz": 0.09701606386514072
+  },
+  "mos_fs@27": {
+   "vtune": 1.3630406836697897,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.03301423373858775,
+     "f2": 0.034202286746396034,
+     "im3_lo": 1.2083567919888577e-05,
+     "im3_hi": 1.3687201093294763e-05,
+     "flo": 3600117900.9990263
+    },
+    {
+     "p": -40.0,
+     "f1": 0.05857491482321859,
+     "f2": 0.060681487487209314,
+     "im3_lo": 7.276066447973054e-05,
+     "im3_hi": 8.277814026782176e-05,
+     "flo": 3600117881.1876073
+    }
+   ],
+   "flo_ghz": 3.600119102843454,
+   "fif_mhz": 100.11910284345389,
+   "cg_i_db": 25.529627796130356,
+   "cg_q_db": 25.366402702954332,
+   "vif_i_mv": 59.76974318760974,
+   "vif_q_mv": 58.65703887588382,
+   "amp_ratio_db": -0.16322509317601888,
+   "phase_deg": 89.68800878462224,
+   "phase_err_deg": 0.3119912153777591,
+   "irr_db": 40.19123224498685,
+   "lo_leak_rfpad_dbm": -150.78722719485265,
+   "lo_leak_vpk_uv": 0.00913352959328284,
+   "i_vdd12_ma": 4.428660533598128,
+   "i_vdd33_ma": 33.018358978418426,
+   "tank_amp_se": 0.59171617,
+   "time_s": 538.3114042282104,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24720614,
+    "m1_drain_pk": 0.543720338,
+    "m1_gate_pk": 0.556049898
+   },
+   "lo_gate_pk_v": 3.01447154,
+   "lo_gate_min_v": 1.74436866,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5915468,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2,
+     "vgb": 1060
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xmi.xlo1.nsg13_hv_nmos:vgb": 72,
+     "n.xmi.xlo2.nsg13_hv_nmos:vgb": 69,
+     "n.xmi.xlo3.nsg13_hv_nmos:vgb": 460,
+     "n.xmi.xlo4.nsg13_hv_nmos:vgb": 459,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -10.995042024493785,
+   "f_lo_err_mhz": 0.11910284345395539
+  },
+  "mos_fs@85": {
+   "vtune": 1.4317043471677393,
+   "two": [
+    {
+     "p": -45.0,
+     "f1": 0.02574269291252405,
+     "f2": 0.02665564708111799,
+     "im3_lo": 1.655594592864261e-05,
+     "im3_hi": 2.0170325093739517e-05,
+     "flo": 3600157716.8248596
+    },
+    {
+     "p": -40.0,
+     "f1": 0.04559434505530733,
+     "f2": 0.047209267452412315,
+     "im3_lo": 9.773236020576928e-05,
+     "im3_hi": 0.00011299504957436402,
+     "flo": 3600157735.1470985
+    }
+   ],
+   "flo_ghz": 3.6001588882041187,
+   "fif_mhz": 100.15888820411872,
+   "cg_i_db": 23.363373198406148,
+   "cg_q_db": 23.030511211637208,
+   "vif_i_mv": 46.57669407742063,
+   "vif_q_mv": 44.82554314796043,
+   "amp_ratio_db": -0.33286198676893797,
+   "phase_deg": 89.84523886760081,
+   "phase_err_deg": 0.15476113239918732,
+   "irr_db": 34.33113746929911,
+   "lo_leak_rfpad_dbm": -147.36609062291515,
+   "lo_leak_vpk_uv": 0.013542394745969721,
+   "i_vdd12_ma": 4.565280777114458,
+   "i_vdd33_ma": 33.99022157556249,
+   "tank_amp_se": 0.5529804685,
+   "time_s": 500.1403696537018,
+   "lv_peaks": {
+    "m2_drain_pk": 1.24926079,
+    "m1_drain_pk": 0.563448505,
+    "m1_gate_pk": 0.526271598
+   },
+   "lo_gate_pk_v": 2.86763863,
+   "lo_gate_min_v": 1.86140734,
+   "soa": {
+    "lv": {},
+    "hv": {
+     "vdb": 5347351,
+     "vgs": 6,
+     "vsb": 6,
+     "vgd": 2
+    },
+    "hv_nonvdb_by_device": {
+     "n.xbias.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xp2.nsg13_hv_pmos:vsb": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vgs": 1,
+     "n.xbias.xpl.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xp1.nsg13_hv_pmos:vsb": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vgs": 1,
+     "n.xbq.xpq.nsg13_hv_pmos:vsb": 1,
+     "n.xbuf.xbn.nsg13_hv_nmos:vgd": 1,
+     "n.xbuf.xbp.nsg13_hv_nmos:vgd": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vgs": 1,
+     "n.xvco.xpt.nsg13_hv_pmos:vsb": 1
+    },
+    "lv_total": 0
+   },
+   "iip3_dbm": -13.509077265611584,
+   "f_lo_err_mhz": 0.15888820411857907
+  }
+ },
+ "elapsed_s": 853.9364960193634,
+ "pins_dbm": [
+  -45.0,
+  -40.0
+ ]
+}

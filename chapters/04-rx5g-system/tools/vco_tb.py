@@ -22,7 +22,7 @@ def bench(P, vtune, tstop=60e-9, tstep=4e-12, tstart=0.0, full=True):
     L += [f"Vdd33 vdd33 0 {P['vdd33']}", f"Ib vdd33 ibias {P['ibias']}", f"Vtune vtune 0 {vtune}"]
     L += [f"Vs_{b} vdd33 v_{b} 0" for b in ("bias", "biasq", "vco", "lobuf", "iso")]
     L += ["Xbias ibias iref vbt vbp vcmlo vcmrf vcmiq v_bias 0 bias", "Rir vdd33 iref 5k", "Xbq ibias vbq v_biasq 0 biasq",
-          "Xvco tp tn v_vco vtune vbp 0 vco", "Xbuf tp tn lobo v_lobuf vcmrf vbt 0 lobuf", "Rlo lobo 0 50",
+          "Xvco tp tn v_vco vtune vbp 0 vco", "Xbuf tp tn lobo v_lobuf vcmiq vbq 0 lobuf", "Rlo lobo 0 50",
           "Xiso tp tn iso_p iso_n v_iso vcmiq vbq 0 isobuf", "Rip iso_p 0 100k", "Rin iso_n 0 100k",
           f"Ikick 0 tp pulse(0 {P['vco']['ikick']} 0.1n 20p 20p 0.2n 1)"]
     L.append(CTL % (tstep, tstop, tstep))

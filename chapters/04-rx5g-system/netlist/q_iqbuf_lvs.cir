@@ -6,16 +6,18 @@ Rrbbp vcm gp gnd rhigh w=1u l=6.94845u m=1 b=0
 Rrbbn vcm gn gnd rhigh w=1u l=6.94845u m=1 b=0
 Mpp pn gp ps gnd sg13_hv_nmos w=40u l=0.45u ng=4 m=1
 Mpn pp gn ps gnd sg13_hv_nmos w=40u l=0.45u ng=4 m=1
-Mtp ps vbq gnd gnd sg13_hv_nmos w=120u l=0.5u ng=12 m=1
-Rrpp vdd pp gnd rppd w=1u l=3.59768u m=1 b=0
-Rrpn vdd pn gnd rppd w=1u l=3.59768u m=1 b=0
+Mtp ps vbq gnd gnd sg13_hv_nmos w=360u l=0.5u ng=36 m=1
+Rrpp vdd pp gnd rppd w=5u l=19.0716u m=1 b=0
+Rrpn vdd pn gnd rppd w=5u l=19.0716u m=1 b=0
 Ccd2p pp mp cmim w=25.77u l=25.77u m=1
 Ccd2n pn mn cmim w=25.77u l=25.77u m=1
 Rrb2p vcm mp gnd rhigh w=1u l=6.94845u m=1 b=0
 Rrb2n vcm mn gnd rhigh w=1u l=6.94845u m=1 b=0
-Mbp op mp bs gnd sg13_hv_nmos w=60u l=0.45u ng=6 m=1
-Mbn on mn bs gnd sg13_hv_nmos w=60u l=0.45u ng=6 m=1
-Mtb bs vbq gnd gnd sg13_hv_nmos w=240u l=0.5u ng=24 m=1
-Rrdp vdd op gnd rppd w=1u l=2.43714u m=1 b=0
-Rrdn vdd on gnd rppd w=1u l=2.43714u m=1 b=0
+Mbp op mp bs gnd sg13_hv_nmos w=40u l=0.45u ng=4 m=1
+Mbn on mn bs gnd sg13_hv_nmos w=40u l=0.45u ng=4 m=1
+Mtb bs vbq gnd gnd sg13_hv_nmos w=720u l=0.5u ng=72 m=1
+Rrdpp0 vdd op gnd rppd w=5u l=26.8085u m=1 b=0
+Rrdpp1 vdd op gnd rppd w=5u l=26.8085u m=1 b=0
+Rrdnp0 vdd on gnd rppd w=5u l=26.8085u m=1 b=0
+Rrdnp1 vdd on gnd rppd w=5u l=26.8085u m=1 b=0
 .ends q_iqbuf

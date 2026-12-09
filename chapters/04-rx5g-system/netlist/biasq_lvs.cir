@@ -3,7 +3,7 @@
 Mc pg ibias gnd gnd sg13_hv_nmos w=8u l=1u ng=2 m=1
 Mp1 pg pg vdd vdd sg13_hv_pmos w=10u l=1u ng=2 m=1
 Mpq vbq pg vdd vdd sg13_hv_pmos w=10u l=1u ng=2 m=2
-Mq1 vbq vbq gnd gnd sg13_hv_nmos w=8u l=0.5u ng=2 m=1
+Mq1 vbq vbq gnd gnd sg13_hv_nmos w=24u l=0.5u ng=6 m=1
 Ccvq_0 vbq gnd cmim w=57.68u l=57.68u m=1
 Ccvq_1 vbq gnd cmim w=57.68u l=57.68u m=1
 .ends biasq
