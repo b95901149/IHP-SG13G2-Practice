@@ -70,6 +70,9 @@
 | 01:10 | W3a＋W3b 交給同一個 Sonnet 子代理，W3c 另一個並行 | W3b 直接用 W3a 的 `spiral.py` 與輸入負載，同一代理省重讀；HBT 表與 LNA 無相依 |
 | 01:10 | LNA 電流目標 ≤ 6 mA（1.2 V，約 7 mW） | GF180 版 3.56 mA＠1.8 V；IHP 1.2 V 同功耗可多給電流換 NF／增益 |
 | 01:10 | Lg 放晶片上（`inductor2`），不用片外電感 | 與 GF180 一致、ch5 全晶片可佈；NF 不達標時列已知限制，不改架構 |
+| 01:20 | ch3 影片中、英文都算（都不上傳） | 使用者經主 session 轉達：「英文版也要順便一起做」；約 +$1，從保留款出 |
+| 01:25 | **發現**：ngspice 45.2 + 我們的 `psp103.osdi`（OpenVAF 23.5，OSDI 0.3）MOS 雜訊**恆為 0**（負載電阻設 noisy=0 → onoise 全 0）；HBT（ngspice 內建模型）雜訊正常 | 推測原因：OSDI 0.3 不支援雜訊，0.4（OpenVAF-reloaded）才有 |
+| 01:25 | 不下載新的 OpenVAF（下載執行檔需要你同意）；NF 改用外加雜訊模型：通道熱雜訊 4kTγgm（γ = 1，另報 2/3、1.5）＋閘極電阻 Rg，忽略感應閘極雜訊 | 列為已知限制；之後你若同意換 OpenVAF-reloaded，可重算 NF 對照 |
 
 ## 暫緩 / Deferred
 
