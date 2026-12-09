@@ -34,3 +34,7 @@ Targets set by Opus first; Sonnet verifies with a tt27 `.op` and writes the simu
 - D1 VCO 用 3.3 V 頂端偏壓（hv PMOS 電流源→中心抽頭；hv NMOS 交錯對源極接地）。理由：hv Vth 0.70 V（製程規格 VTNHV10x045），1.2 V 尾端偏壓只剩約 0.3 V 給尾端；3.3 V 尾端偏壓會讓交錯對 VSB ≈ 2.5 V（基體效應、VSB 門檻 1.6 V）。頂端偏壓兩者都避開，也不用新電源。
 - D2 LNA 輸出不再匹配 50 Ω：混頻器閘極是電容性高阻抗，Cm 拿掉，Cout／Cd 重調讓 3.5 GHz 汲極槽在兩顆混頻器負載下共振（電壓增益最大）。
 - D3 系統 NF：PSP103 在 OSDI 0.3 下沒有雜訊；先試「理想 LO 混頻器＋每顆 MOS 外加 4kTγgm、每顆電阻 4kT/R 的 trnoise」量混頻器 SSB NF，再用 Friis 加 LNA（typical）。全鏈帶雜訊暫態不做（成本）。
+
+## 模擬後修正 / As simulated（2026-12-10，最終設計，tt27）
+
+上表是設計目標。模擬後改動：VCM_RF 1.5 → 1.55 V；VCM_LO 2.4 → 2.3 V（LO 閘 Vgb）；vcmiq 1.6 → 1.90 V（iqbuf 輸出尾端 headroom）；I3 的 n1 實際 1.03 V（RF 對 Vds 0.62 V，仍飽和）；LO 測試緩衝改用 vcmiq／vbq（不共用 vcmrf／vbt）。實測值見 `data/bias_table.json`，尾端 15 角落 headroom 見 `data/tail_headroom.json`（最差 0.107 V）。
