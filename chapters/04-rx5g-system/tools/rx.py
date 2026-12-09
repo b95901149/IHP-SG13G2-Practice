@@ -235,7 +235,7 @@ def lna(P, mode="sim"):
     c.add("* ---- pad + ESD (input load)")
     if c.lvs:
         c.add("Desd1 vdd rfin gnd diodevdd_2kv m=1")
-        c.add("Desd2 gnd rfin gnd diodevss_2kv m=1")
+        c.add("Desd2 vdd rfin gnd diodevss_2kv m=1")  # ch5: was "gnd rfin gnd" (terminal-order bug, LVS text only; sim text unchanged)
     else:
         pd = a["pad"]
         c.add(f"Cpox rfin pxs {pd['cox_fF']:.5g}f")

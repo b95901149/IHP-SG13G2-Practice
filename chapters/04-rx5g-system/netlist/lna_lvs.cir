@@ -2,7 +2,7 @@
 .subckt lna rfin out vdd gnd iref
 * ---- pad + ESD (input load)
 Desd1 vdd rfin gnd diodevdd_2kv m=1
-Desd2 gnd rfin gnd diodevss_2kv m=1
+Desd2 vdd rfin gnd diodevss_2kv m=1
 Ccin rfin g0 gnd rfcmim w=60u l=60u wfeed=2u
 Llg g0 g gnd inductor w=10u s=2.1u d=226.39u nr_r=3
 Rb iref g 20000

@@ -2,19 +2,38 @@
  "name": "ind_ls",
  "bbox_um": [
   5.0,
-  7.97,
+  6.0,
   221.12,
   236.12
  ],
  "size_um": [
   216.12,
-  228.15
+  230.12
  ],
- "ports": [],
+ "ports": [
+  {
+   "net": "a",
+   "layer": "Metal3",
+   "x": 106.01,
+   "y": 6.0,
+   "w": 3.0,
+   "side": "B"
+  },
+  {
+   "net": "b",
+   "layer": "Metal3",
+   "x": 120.11,
+   "y": 6.0,
+   "w": 3.0,
+   "side": "B"
+  }
+ ],
  "n_devices": 1,
  "n_ref_devices": 1,
  "ref_netlist": "lvs/ind_ls.cir (Lls of ch4 netlist)",
  "ports_list": [
+  "a",
+  "b",
   "gnd"
  ],
  "note": "ports are Metal3 pads at the bottom edge (y), connected through M3->TM1 (TM2 for tap c) via stacks"

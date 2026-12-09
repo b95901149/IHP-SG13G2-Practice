@@ -215,17 +215,25 @@ def build_inductor(name):
     # TM1 feet: derive the two terminal stubs from the TopMetal1 polygons that start at y=-1 (pcell frame)
     tm1 = [p.bbox() for p in LL.region(pc, "TopMetal1").each() if p.bbox().bottom <= -900]
     tm1.sort(key=lambda b: b.left)
-    pts = [(sn((b.left + b.right) / 2000.0), sn(3.0)) for b in tm1]
+    pts = [(sn((b.left + b.right) / 2000.0), sn(0.0)) for b in tm1]
+    top_t = "TopMetal1"
+    if not pts:      # nr=1: single TM2 turn, the two feet are the TM2 polygon parts that start at y=-1 (x = +-7.05)
+        xs = sorted({round(pp.x / 1000.0, 3) for q in LL.region(pc, "TopMetal2").each() for pp in q.each_point_hull() if pp.y == -1000})
+        pts = [(sn((xs[0] + xs[1]) / 2.0), sn(0.0)), (sn((xs[2] + xs[3]) / 2.0), sn(0.0))]
+        top_t = "TopMetal2"
     names = ["a", "b"] if kind == "inductor2" else ["a", "b"]
     for (x, y), nme in zip(pts, names):
-        put_via(top, "Metal3", "TopMetal1", OX + x, OY + y, (4, 4), (2, 2))
+        if top_t == "TopMetal1":
+            put_via(top, "Metal3", "TopMetal1", OX + x, OY + y, (4, 4), (2, 2))
+        else:
+            put_via(top, "Metal3", "TopMetal2", OX + x, OY + y, (4, 4), (2, 2), (1, 1))
         top.shapes(M3).insert(pya.Box(LL.u(OX + x - 1.5), LL.u(OY - 14.0), LL.u(OX + x + 1.5), LL.u(OY + y + 1.0)))
         top.shapes(ly.layer(*L["Metal3T"])).insert(pya.Text(nme, LL.u(OX + x), LL.u(OY - 13.0)))
     ports = [dict(net=n, layer="Metal3", x=round(OX + x, 3), y=round(OY - 14.0, 3), w=3.0, side="B") for (x, y), n in zip(pts, names)]
     nets_l = "a b gnd"
     if kind == "inductor3":
-        put_via(top, "Metal3", "TopMetal2", OX, OY + 2.0, (4, 4), (2, 2), (1, 1))
-        top.shapes(M3).insert(pya.Box(LL.u(OX - 1.5), LL.u(OY - 14.0), LL.u(OX + 1.5), LL.u(OY + 3.0)))
+        put_via(top, "Metal3", "TopMetal2", OX, OY + 0.0, (4, 4), (2, 2), (1, 1))
+        top.shapes(M3).insert(pya.Box(LL.u(OX - 1.5), LL.u(OY - 14.0), LL.u(OX + 1.5), LL.u(OY + 1.0)))
         top.shapes(ly.layer(*L["Metal3T"])).insert(pya.Text("c", LL.u(OX), LL.u(OY - 13.0)))
         ports.append(dict(net="c", layer="Metal3", x=round(OX, 3), y=round(OY - 14.0, 3), w=3.0, side="B"))
         nets_l = "a c b gnd"

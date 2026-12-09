@@ -13,7 +13,7 @@
  "unmatched_devices": [],
  "unmatched_nets": [],
  "n_nets": 3,
- "seconds": 1.8,
+ "seconds": 1.7,
  "run_rc": 0,
  "log_says_match": true,
  "lvsdb": "ind_ls.lvsdb"

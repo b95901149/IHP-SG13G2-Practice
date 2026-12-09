@@ -276,7 +276,7 @@
    ],
    "ref_netlist": "lvs/ind_ld.cir (Lld of ch4 netlist)",
    "seconds": {
-    "drc": 15.8,
+    "drc": 13.6,
     "lvs": 1.8
    }
   },
@@ -316,31 +316,48 @@
    ],
    "ref_netlist": "lvs/ind_lg.cir (Llg of ch4 netlist)",
    "seconds": {
-    "drc": 15.7,
-    "lvs": 1.9
+    "drc": 13.4,
+    "lvs": 1.8
    }
   },
   "ind_ls": {
    "bbox_um": [
     5.0,
-    7.97,
+    6.0,
     221.12,
     236.12
    ],
    "size_um": [
     216.12,
-    228.15
+    230.12
    ],
    "devices": 1,
    "layout_devices": 1,
    "drc_violations": 0,
    "drc_rules": [],
    "lvs": "match",
-   "ports": [],
+   "ports": [
+    {
+     "net": "a",
+     "layer": "Metal3",
+     "x": 106.01,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    },
+    {
+     "net": "b",
+     "layer": "Metal3",
+     "x": 120.11,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    }
+   ],
    "ref_netlist": "lvs/ind_ls.cir (Lls of ch4 netlist)",
    "seconds": {
-    "drc": 15.5,
-    "lvs": 1.8
+    "drc": 13.6,
+    "lvs": 1.7
    }
   },
   "ind_lt": {
@@ -387,8 +404,8 @@
    ],
    "ref_netlist": "lvs/ind_lt.cir (Ltank of ch4 netlist)",
    "seconds": {
-    "drc": 15.7,
-    "lvs": 1.9
+    "drc": 13.8,
+    "lvs": 1.8
    }
   },
   "iqbuf": {
