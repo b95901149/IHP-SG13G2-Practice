@@ -5,7 +5,8 @@
 
 ## 目前狀態（工作中每 30–60 分鐘更新）
 
-- **現在**：ch2 已完成並 commit（`0e259ba`），尚未 push；中文影片已算好，等你看過再上傳。
+- **更新時間**：2026-12-10（ch2 session）
+- **現在**：ch2 已完成並 commit（`0e259ba`），尚未 push；中文影片 `youtube/upload/ch02/zh/ch02_IHP_Layout_DRC_LVS_zh.mp4`（5:44）已算好，等你看過再上傳。ch2 session 目前沒有在跑的工作。
 - **等你**：回報這次的每週用量增加了幾 %（ch2 session 在等）。
 - **下一步**：push ch2 → 開新 session 做 ch3（LNA）。
 - **累計用量**：計畫＋審核約 $8、W0＋ch2 $10.52，合計約 $18.5／上限 $85。
