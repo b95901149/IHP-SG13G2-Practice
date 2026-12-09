@@ -33,5 +33,8 @@ Read first: `docs/PLAN_RX5G.md` §1.2, §3 (ch3 row), §4, §5; then this page. 
 2. A `spiral.py` that uses the pcell `lEstim`/`rEstim` (`inductors_code.py:72-73`).
 3. A Vdsat/headroom budget for a 1.2 V cascode. Then the LNA with sim.py over 15 corners and SOA.
 
+## 進度回報
+每 30–60 分鐘更新 `Progress.md` 頂端的「目前狀態」，以中文為主（`docs/PLAN_RX5G.md` §5.1）。
+
 ## Budget
 W0+ch2 actual: $10.52 API-equivalent (Opus 2.35, Sonnet 8.17; limit $12); per-model JSON in `docs/handoff/ch2_usage.json`. Cumulative cap check at the end of ch3: $31.

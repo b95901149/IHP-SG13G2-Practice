@@ -1,7 +1,14 @@
 # Progress · IHP SG13G2 PDK 實作練習
 
-最後更新 / Last update：2026-12-09（台灣時間）
-計畫書 / Plan：[docs/PLAN.md](docs/PLAN.md)　參考專案 / Reference：`D:\clin\openPDK\openPDK`（GF180PDK-Practice）
+最後更新：2026-12-10（台灣時間）
+計畫書：[docs/PLAN.md](docs/PLAN.md)、[docs/PLAN_RX5G.md](docs/PLAN_RX5G.md)　參考專案 / Reference：`D:\clin\openPDK\openPDK`（GF180PDK-Practice）
+
+## 目前狀態（工作中每 30–60 分鐘更新）
+
+- **現在**：ch2 已完成並 commit（`0e259ba`），尚未 push；中文影片已算好，等你看過再上傳。
+- **等你**：回報這次的每週用量增加了幾 %（ch2 session 在等）。
+- **下一步**：push ch2 → 開新 session 做 ch3（LNA）。
+- **累計用量**：計畫＋審核約 $8、W0＋ch2 $10.52，合計約 $18.5／上限 $85。
 
 圖例：✅ 完成　🔄 進行中　⏳ 待辦　⏸ 暫緩　❌ 卡住
 
