@@ -31,7 +31,7 @@
 | GF180 學到的事（章節） | IHP 版一開始就照做 |
 |---|---|
 | 走線寄生讓增益掉 2 dB，原因是 LNA 汲極槽失諧（ch8 §5） | 平面規劃前先用估計長度算走線 RC，佈局前模擬就帶入 |
-| LS–LT1 互耦讓 RF 焊墊 LO 洩漏 −85 → −25 dBm（ch8 §2） | 平面規劃階段只用電感外框跑互感估算（`kextract` 的 Neumann 積分版），**LNA 電感與 VCO 電感 k ≤ 0.01 才開始繞線**；不用固定距離，因為 IHP 電感尺寸不同。**ch4 更新（2026-12-10）：槽↔Lg k = 0.01 時 RF 焊墊洩漏 −31 dBm，門檻改為 k ≤ 0.001**（`chapters/04-rx5g-system/data/lo_leak_k.json`） |
+| LS–LT1 互耦讓 RF 焊墊 LO 洩漏 −85 → −25 dBm（ch8 §2） | 平面規劃階段只用電感外框跑互感估算（`kextract` 的 Neumann 積分版），**LNA 電感與 VCO 電感 k ≤ 0.001 才開始繞線**（原 0.01，ch4 後收緊）；不用固定距離，因為 IHP 電感尺寸不同。**ch4 更新（2026-12-10）：槽↔Lg k = 0.01 時 RF 焊墊洩漏 −31 dBm，門檻改為 k ≤ 0.001**（`chapters/04-rx5g-system/data/lo_leak_k.json`） |
 | iqbuf 離混頻器太遠，ss/85 °C LO 擺幅不足（ch8 §9） | I/Q 緩衝器緊貼混頻器（≤ 0.3× 原距離），isobuf 緊貼 RC-CR |
 | 焊墊到箝位的電阻 LVS 看不到（ch8 §4.4） | 一開始就有 `rcheck.py`（焊墊→箝位電阻自動檢查） |
 | 同一規格兩種量法差 3 dB（IIP3） | 規格表每一列寫明量法 |
@@ -181,7 +181,7 @@ Fable 的獨立估計：不砍範圍約 $109（±30%），進 $85 的機率約 2
 | W4a | ch4 | Sonnet | 系統預算 → 各方塊（照 ch8 `blocks.py` 拓樸改 IHP 元件）→ typical 全鏈 | CG、VCO 涵蓋、相位 |
 | W4b | ch4 | Fable | 方塊設計審核（只看網表、偏壓表、typical 結果） | 必修項清單 |
 | W4c | ch4 | Haiku | 15 角落全鏈、IRR、IIP3（兩種量法）、系統 NF | 規格表 |
-| W5a | ch5 | Opus＋Sonnet | 平面規劃（第 1 節規則、走線長度估計）；Sonnet 先寫 `kextract` 的 Neumann 積分版（八角形中心線折線，numpy）並用外框估 k → 佈局前帶 RC 模擬 | LNA–VCO 電感 k ≤ 0.01 |
+| W5a | ch5 | Opus＋Sonnet | 平面規劃（第 1 節規則、走線長度估計）；Sonnet 先寫 `kextract` 的 Neumann 積分版（八角形中心線折線，numpy）並用外框估 k → 佈局前帶 RC 模擬 | LNA–VCO 電感 k ≤ 0.001（ch4 後收緊） |
 | W5b | ch5 | Sonnet | 全晶片 KLayout 產生器（移植 ch8 `lay_lib.py` 的走線函式）、`rcheck.py`、`keepout_check.py` | DRC 0、LVS 相符 |
 | W5c | ch5 | Fable | 初版平面圖＋佈局審核 | 必修項 |
 | W5d | ch5 | Sonnet／Haiku | 佈局後走線 RC 與 k（W5a 的工具）帶回關鍵角落（tt27、ss85、ff−40）；HBM 表格估算 | 規格表 |
