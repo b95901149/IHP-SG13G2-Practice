@@ -1,0 +1,120 @@
+* ch3 LNA - final sim netlist body for tools/sim.py (tt27 spec run: op, S-parameters in 3.3-3.8 GHz with NF, mu 0.1-20 GHz).
+* Run: sim.run_corners(body, swsoa=True).  Noise model for the transistors is external (PSP via OSDI 0.3 has no noise): see lna.py.
+.include /root/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models/sg13g2_esd.lib
+.subckt ind_lg p1 p2 sub
+* pcell: w=10.0u s=2.1u d=226.39u nr_r=3  L=4.514n Rdc=2.651
+R0 p1 a1 2.6508
+L0 a1 a2 4.0728e-09
+R1 a2 a3 2.9153
+L1 a2 a3 3.0933e-10
+R2 a3 p2 6.6062
+L2 a3 p2 1.3143e-10
+Cs p1 p2 32.967f
+Cox1 p1 sx1 144.05f
+Rsi1 sx1 sub 1167.8
+Csi1 sx1 sub 45.112f
+Cox2 p2 sx2 144.05f
+Rsi2 sx2 sub 1167.8
+Csi2 sx2 sub 45.112f
+.ends ind_lg
+.subckt ind_ls p1 p2 sub
+* pcell: w=12.0u s=2.1u d=132.1u nr_r=1  L=0.321n Rdc=0.448
+R0 p1 a1 0.44796
+L0 a1 a2 2.4672e-10
+R1 a2 a3 0.49266
+L1 a2 a3 5.2273e-11
+R2 a3 p2 1.1164
+L2 a3 p2 2.221e-11
+Cs p1 p2 1.8764f
+Cox1 p1 sx1 31.158f
+Rsi1 sx1 sub 2205.3
+Csi1 sx1 sub 23.888f
+Cox2 p2 sx2 31.158f
+Rsi2 sx2 sub 2205.3
+Csi2 sx2 sub 23.888f
+.ends ind_ls
+.subckt ind_ld p1 p2 sub
+* pcell: w=10.0u s=2.1u d=217.33u nr_r=3  L=4.303n Rdc=2.561
+R0 p1 a1 2.5607
+L0 a1 a2 3.8774e-09
+R1 a2 a3 2.8163
+L1 a2 a3 2.9881e-10
+R2 a3 p2 6.3817
+L2 a3 p2 1.2696e-10
+Cs p1 p2 31.98f
+Cox1 p1 sx1 139.16f
+Rsi1 sx1 sub 1204.8
+Csi1 sx1 sub 43.726f
+Cox2 p2 sx2 139.16f
+Rsi2 sx2 sub 1204.8
+Csi2 sx2 sub 43.726f
+.ends ind_ld
+* ports: rfin out vdd gnd iref(bias reference current input, diode-connected replica)
+.subckt lna rfin out vdd gnd iref
+* ---- pad + ESD (input load)
+Cpox rfin pxs 79.847f
+Rpsi pxs gnd 3042.8
+Cpsi pxs gnd 17.314f
+Xesd1 vdd rfin gnd diodevdd_2kv
+Xesd2 vdd rfin gnd diodevss_2kv
+* ---- input: DC block, Lg, bias
+Xcin rfin g0 gnd cap_rfcmim w=60u l=60u
+Xlg g0 g gnd ind_lg
+Rb iref g 20000
+Xcbb iref gnd cap_cmim w=20u l=20u
+Xmr iref iref gnd gnd sg13_lv_nmos w=24u l=0.13u ng=8 m=1
+* ---- core
+Rg g gi 0.62612
+Xm1 d1 gi s1 gnd sg13_lv_nmos w=258u l=0.13u ng=86 m=1
+Xcex g s1 cap_cmim w=3.6u l=3.6u
+Xls s1 gnd gnd ind_ls
+Xm2 d2 vdd d1 gnd sg13_lv_nmos w=132u l=0.13u ng=44 m=1
+Xcg2 vdd gnd cap_cmim w=20u l=20u
+Xld d2 vdd gnd ind_ld
+Xcd d2 vdd cap_cmim w=8.44u l=8.44u
+Xcout d2 out gnd cap_rfcmim w=14.89u l=14.89u
+Xcm out gnd cap_cmim w=8.8u l=8.8u
+* ---- sim-only noise model: i_n^2 = 4kT*gam*gm  (Rn = 1/(gam*gm), set after .op by alter)
+Vsn1 nn1 gnd 0
+Rn1 nn1 gnd 1k
+F1 d1 s1 Vsn1 1
+Vsn2 nn2 gnd 0
+Rn2 nn2 gnd 1k
+F2 d2 d1 Vsn2 1
+.ends lna
+Vdd vdd 0 1.2
+Iref 0 iref dc 0.000428467
+Xlna rfin out vdd 0 iref lna
+Vp1 rfin 0 dc 0 ac 1 portnum 1 z0 50
+Vp2 out 0 dc 0 portnum 2 z0 50
+.control
+op
+let id_ma = -i(vdd)*1e3
+let gm1 = @n.xlna.xm1.nsg13_lv_nmos[gm]
+let gm2 = @n.xlna.xm2.nsg13_lv_nmos[gm]
+let cgg1_ff = @n.xlna.xm1.nsg13_lv_nmos[cgg]*1e15
+let rn1v = 1/(1.0*gm1)
+let rn2v = 1/(1.0*gm2)
+alter r.xlna.rn1 = $&rn1v
+alter r.xlna.rn2 = $&rn2v
+print id_ma gm1 gm2 cgg1_ff
+
+sp lin 51 3.3G 3.8G 1
+let s11w = vecmax(db(s_1_1))
+let s21c = db(s_2_1)[20]
+let s21min = vecmin(db(s_2_1))
+let s11c = db(s_1_1)[20]
+let nf35 = real(nf[20])
+let nfmax = vecmax(real(nf))
+print s11w s11c s21c s21min nf35 nfmax
+sp dec 25 0.1G 20G 0
+let s11 = s_1_1
+let s12 = s_1_2
+let s21 = s_2_1
+let s22 = s_2_2
+let delta = s11*s22 - s12*s21
+let mu = real((1 - abs(s11)*abs(s11)) / (abs(s22 - delta*conj(s11)) + abs(s12*s21)))
+let mumin = vecmin(mu)
+let s21wide_max = vecmax(db(s21))
+print mumin s21wide_max
+.endc

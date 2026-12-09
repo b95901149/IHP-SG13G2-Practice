@@ -1,0 +1,1755 @@
+{
+ "input_load": {
+  "c_esd_vdd_fF": 21.6996,
+  "c_esd_vss_fF": 32.96943,
+  "esd_conditions": "pad DC = 0 V (DC-blocked), VDD = 1.2 V: diodevdd reverse biased 1.2 V, diodevss zero biased; 3.5 GHz small signal",
+  "esd_g_shunt_uS": 4.888166,
+  "esd_series_r_ohm_model": {
+   "vdd": 8.274285714285716,
+   "vss": 5.714285714285714,
+   "note": "ngspice divides rs by area (=35)"
+  },
+  "pad": {
+   "shape": "octagon, d = 80 um (bondpad pcell default), TM2..M3 stacked",
+   "area_um2": 5301.933598375617,
+   "perimeter_um": 265.09667991878086,
+   "h_metal3_over_substrate_um": 2.9232594594594596,
+   "h_tm2_tm1_um": 2.6561999999999997,
+   "stack_height_um": 11.0562,
+   "formula": "C_ox = eps_ox*A/h_M3 + eps_ox*1.40*(t/h)^0.222*P ; Zsub = Rsi || Csi with Rsi = rho/(4a), Csi = 4*eps_si*a (a = sqrt(A/pi))",
+   "c_area_fF": 62.62836085919045,
+   "c_fringe_fF": 17.21846376476684,
+   "c_ox_fF": 79.84682462395729,
+   "rsi_ohm": 3042.7607622573946,
+   "csi_fF": 17.31365168548981,
+   "c_eq_3p5GHz_fF": 15.74498120663946,
+   "g_eq_3p5GHz_uS": 216.8268580160732,
+   "r_shunt_eq_3p5GHz_ohm": 4611.974776325315
+  },
+  "c_pad_fF": 15.74498120663946,
+  "c_pad_plate_fF": 79.84682462395729,
+  "c_total_shunt_fF": 70.41401120663947,
+  "g_total_shunt_uS": 221.71502401607322,
+  "r_shunt_equiv_ohm": 4510.2942592086365,
+  "shift_on_50ohm_match_3p5GHz": {
+   "b_shunt_mS": 1.5484849822159759,
+   "s11_of_ideal_50ohm_core_dB": -28.209369289445682,
+   "zin_ohm": [
+    49.16350554532902,
+    -3.76471283071788
+   ],
+   "series_equiv_r_ohm": 49.70206028637035,
+   "series_equiv_x_ohm": -3.848144696931877,
+   "note": "the LNA core must present Y = 1/50 - j*B (B above) behind the pad node; equivalently its series input impedance is the conjugate of r_ser + j x_ser; the Lg+Ls+1/Cgs resonance is re-tuned by the optimiser"
+  },
+  "sources": {
+   "bondpad_pcell": "libs.tech/klayout/python/sg13g2_pycell_lib/sg13g2_tech.json bondpad_diameter=80u, topMetal=TM2, bottomMetal=3",
+   "layer_data": "SG13G2_os_process_spec.pdf Rev 1.2 sec 2.16 (TMET*, TTM*, TILD*) and 2.17 (CAMET1SUB, CATOPMET2), RSBLK=50 ohm cm",
+   "esd_model": "ihp-sg13g2/libs.tech/ngspice/models/sg13g2_esd.lib (diodevdd_2kv/diodevss_2kv, area 35)"
+  }
+ },
+ "design_opt": {
+  "hand_calc_table": [
+   {
+    "ng": 40,
+    "W_um": 120.0,
+    "id_mA": 5.0,
+    "gm_mS": 40.08961,
+    "cgg_fF": 49.45489,
+    "vgs_V": 0.6634126,
+    "fT_GHz": 129.01574744431295,
+    "ls_hand_nH": 0.06168043291017299,
+    "lg_plus_ls_hand_nH": 41.81142164115407,
+    "lg_hand_nH": 41.74974120824389
+   },
+   {
+    "ng": 60,
+    "W_um": 180.0,
+    "id_mA": 5.0,
+    "gm_mS": 46.44544,
+    "cgg_fF": 69.4881,
+    "vgs_V": 0.6187737,
+    "fT_GHz": 106.37823397211952,
+    "ls_hand_nH": 0.07480615965743892,
+    "lg_plus_ls_hand_nH": 29.757314677000718,
+    "lg_hand_nH": 29.68250851734328
+   },
+   {
+    "ng": 80,
+    "W_um": 240.0,
+    "id_mA": 5.0,
+    "gm_mS": 51.164500000000004,
+    "cgg_fF": 87.97802999999999,
+    "vgs_V": 0.5907989,
+    "fT_GHz": 92.55814304804598,
+    "ls_hand_nH": 0.0859756569496428,
+    "lg_plus_ls_hand_nH": 23.50335939560017,
+    "lg_hand_nH": 23.41738373865053
+   },
+   {
+    "ng": 100,
+    "W_um": 300.0,
+    "id_mA": 5.0,
+    "gm_mS": 54.96015,
+    "cgg_fF": 105.1882,
+    "vgs_V": 0.5708913,
+    "fT_GHz": 83.15742208319975,
+    "ls_hand_nH": 0.09569497172041924,
+    "lg_plus_ls_hand_nH": 19.657901342611563,
+    "lg_hand_nH": 19.562206370891143
+   },
+   {
+    "ng": 140,
+    "W_um": 420.0,
+    "id_mA": 5.0,
+    "gm_mS": 60.95243,
+    "cgg_fF": 136.4693,
+    "vgs_V": 0.5434559,
+    "fT_GHz": 71.08470936659552,
+    "ls_hand_nH": 0.11194738257359059,
+    "lg_plus_ls_hand_nH": 15.15197379928595,
+    "lg_hand_nH": 15.040026416712356
+   },
+   {
+    "ng": 180,
+    "W_um": 540.0,
+    "id_mA": 5.0,
+    "gm_mS": 65.68602,
+    "cgg_fF": 164.3894,
+    "vgs_V": 0.5247603,
+    "fT_GHz": 63.594457884955474,
+    "ls_hand_nH": 0.1251327146933244,
+    "lg_plus_ls_hand_nH": 12.5785437382635,
+    "lg_hand_nH": 12.453411023570176
+   }
+  ],
+  "hand_calc_pick": {
+   "ng": 180,
+   "W_um": 540.0,
+   "id_mA": 5.0,
+   "gm_mS": 65.68602,
+   "cgg_fF": 164.3894,
+   "vgs_V": 0.5247603,
+   "fT_GHz": 63.594457884955474,
+   "ls_hand_nH": 0.1251327146933244,
+   "lg_plus_ls_hand_nH": 12.5785437382635,
+   "lg_hand_nH": 12.453411023570176
+  },
+  "start_vector": {
+   "ng": 180,
+   "id_mA": 5.0,
+   "lg_nH": 12.453411023570176,
+   "ls_nH": 0.1251327146933244,
+   "ld_nH": 2.0,
+   "cd_fF": 300,
+   "cout_fF": 500,
+   "cm_fF": 200,
+   "cex_fF": 50
+  },
+  "rounds": [
+   {
+    "round": 0,
+    "start_cost": 130.29122646599598,
+    "end_cost": 0.9559640004239988,
+    "iterations": 150,
+    "evals": 265
+   },
+   {
+    "round": 1,
+    "start_cost": 0.9559640004239988,
+    "end_cost": 0.4043349174760005,
+    "iterations": 150,
+    "evals": 256
+   },
+   {
+    "round": 2,
+    "start_cost": 0.4043349174760005,
+    "end_cost": 0.400572065976,
+    "iterations": 100,
+    "evals": 208
+   },
+   {
+    "round": 3,
+    "start_cost": 0.400572065976,
+    "end_cost": 0.3894289016160001,
+    "iterations": 150,
+    "evals": 252
+   },
+   {
+    "round": 4,
+    "start_cost": 0.3894289016160001,
+    "end_cost": 0.38610509449999997,
+    "iterations": 92,
+    "evals": 178
+   },
+   {
+    "round": 5,
+    "start_cost": 0.38610509449999997,
+    "end_cost": 0.38580839963600055,
+    "iterations": 75,
+    "evals": 149
+   }
+  ],
+  "total_evals": 1308,
+  "cost_final": 0.38610509449999997,
+  "final_params_raw": {
+   "ng": 86,
+   "id_mA": 4.6060197998102925,
+   "lg_nH": 4.513654036900281,
+   "ls_nH": 0.3212087289757565,
+   "ld_nH": 4.303135226130444,
+   "cd_fF": 108.19419818919813,
+   "cout_fF": 335.1370215513192,
+   "cm_fF": 117.56518736948118,
+   "cex_fF": 9.535106028280591
+  },
+  "final_meas_tt27_gamma1": {
+   "id_ma": 4.30926,
+   "gm1": 0.04748449,
+   "gm2": 0.03668619,
+   "cgg1_ff": 91.85061,
+   "s11w": -13.4967,
+   "s11c": -17.8969,
+   "s21c": 17.50158,
+   "s21min": 15.46131,
+   "nf35": 1.99938,
+   "nfmax": 2.10518,
+   "mumin": 1.000015,
+   "s21wide_max": 18.23746
+  },
+  "optimiser": "bounded Nelder-Mead (own implementation, tools/lab.py), scipy not available; cost = squared violations of S11<=-13.5 dB, S21>=17.5, NF<=2.0, Id<=5.8 mA, mu>=1.1 + 0.05 NF + 0.02 Id"
+ },
+ "lna": {
+  "corners": {
+   "per_corner": {
+    "mos_ss@-40": {
+     "s11w": -14.4467,
+     "s11c": -18.2557,
+     "s21c": 17.48083,
+     "s21min": 15.34367,
+     "nf35": 1.983914,
+     "nfmax": 2.101281,
+     "mumin": 1.000018,
+     "id_ma": 3.98522
+    },
+    "mos_ss@27": {
+     "s11w": -13.942,
+     "s11c": -18.4195,
+     "s21c": 17.10184,
+     "s21min": 15.02701,
+     "nf35": 2.009574,
+     "nfmax": 2.114939,
+     "mumin": 1.000018,
+     "id_ma": 4.076942
+    },
+    "mos_ss@85": {
+     "s11w": -13.4669,
+     "s11c": -18.1804,
+     "s21c": 16.60517,
+     "s21min": 14.57992,
+     "nf35": 2.047998,
+     "nfmax": 2.14459,
+     "mumin": 1.000018,
+     "id_ma": 4.182803
+    },
+    "mos_ff@-40": {
+     "s11w": -12.9027,
+     "s11c": -15.879,
+     "s21c": 18.31286,
+     "s21min": 16.39489,
+     "nf35": 1.95987,
+     "nfmax": 2.081095,
+     "mumin": 1.000012,
+     "id_ma": 4.414856
+    },
+    "mos_ff@27": {
+     "s11w": -12.499,
+     "s11c": -16.3219,
+     "s21c": 18.01629,
+     "s21min": 16.12421,
+     "nf35": 1.97336,
+     "nfmax": 2.081193,
+     "mumin": 1.000012,
+     "id_ma": 4.582807
+    },
+    "mos_ff@85": {
+     "s11w": -12.135,
+     "s11c": -16.47,
+     "s21c": 17.58604,
+     "s21min": 15.71238,
+     "nf35": 2.00135,
+     "nfmax": 2.099949,
+     "mumin": 1.000012,
+     "id_ma": 4.741484
+    },
+    "mos_tt@-40": {
+     "s11w": -13.8898,
+     "s11c": -17.4126,
+     "s21c": 17.83288,
+     "s21min": 15.73873,
+     "nf35": 1.981441,
+     "nfmax": 2.100292,
+     "mumin": 1.000015,
+     "id_ma": 4.172177
+    },
+    "mos_tt@27": {
+     "s11w": -13.496,
+     "s11c": -17.8968,
+     "s21c": 17.50162,
+     "s21min": 15.4614,
+     "nf35": 1.999354,
+     "nfmax": 2.105137,
+     "mumin": 1.000015,
+     "id_ma": 4.309263
+    },
+    "mos_tt@85": {
+     "s11w": -13.1169,
+     "s11c": -17.9755,
+     "s21c": 17.04946,
+     "s21min": 15.0501,
+     "nf35": 2.030911,
+     "nfmax": 2.127503,
+     "mumin": 1.000015,
+     "id_ma": 4.448712
+    },
+    "mos_sf@-40": {
+     "s11w": -13.7526,
+     "s11c": -17.6185,
+     "s21c": 17.91525,
+     "s21min": 15.83022,
+     "nf35": 1.983321,
+     "nfmax": 2.099186,
+     "mumin": 1.000015,
+     "id_ma": 4.074584
+    },
+    "mos_sf@27": {
+     "s11w": -13.3037,
+     "s11c": -17.938,
+     "s21c": 17.55442,
+     "s21min": 15.52232,
+     "nf35": 2.005542,
+     "nfmax": 2.108881,
+     "mumin": 1.000015,
+     "id_ma": 4.188238
+    },
+    "mos_sf@85": {
+     "s11w": -12.8898,
+     "s11c": -17.8825,
+     "s21c": 17.07533,
+     "s21min": 15.08429,
+     "nf35": 2.040849,
+     "nfmax": 2.135156,
+     "mumin": 1.000015,
+     "id_ma": 4.310705
+    },
+    "mos_fs@-40": {
+     "s11w": -13.8137,
+     "s11c": -17.2581,
+     "s21c": 17.87516,
+     "s21min": 15.76706,
+     "nf35": 1.970051,
+     "nfmax": 2.092573,
+     "mumin": 1.000015,
+     "id_ma": 4.29136
+    },
+    "mos_fs@27": {
+     "s11w": -13.7797,
+     "s11c": -17.8662,
+     "s21c": 17.56355,
+     "s21min": 15.50916,
+     "nf35": 1.985203,
+     "nfmax": 2.094458,
+     "mumin": 1.000015,
+     "id_ma": 4.443867
+    },
+    "mos_fs@85": {
+     "s11w": -13.4201,
+     "s11c": -18.0497,
+     "s21c": 17.12486,
+     "s21min": 15.11058,
+     "nf35": 2.014507,
+     "nfmax": 2.114579,
+     "mumin": 1.000015,
+     "id_ma": 4.593034
+    }
+   },
+   "all_ok": true,
+   "s11_band_worst_db": -12.135,
+   "s11_band_worst_db_corner": "mos_ff@85",
+   "s21_min_db": 16.60517,
+   "s21_min_db_corner": "mos_ss@85",
+   "nf_max_db": 2.047998,
+   "nf_max_db_corner": "mos_ss@85",
+   "mu_min": 1.000012,
+   "mu_min_corner": "mos_ff@-40",
+   "id_max_mA": 4.741484,
+   "id_max_mA_corner": "mos_ff@85",
+   "id_min_mA": 3.98522,
+   "s21_max_db": 18.31286,
+   "s11_corners_failing": []
+  },
+  "typ_tt27": {
+   "id_ma": 4.309263,
+   "gm1": 0.04748451,
+   "gm2": 0.0366862,
+   "cgg1_ff": 91.85062,
+   "s11w": -13.496,
+   "s11c": -17.8968,
+   "s21c": 17.50162,
+   "s21min": 15.4614,
+   "nf35": 1.999354,
+   "nfmax": 2.105137,
+   "mumin": 1.000015,
+   "s21wide_max": 18.23747
+  },
+  "nf_gamma_sensitivity_tt27": {
+   "0.6666666666666666": 1.808132,
+   "1.0": 1.999354,
+   "1.5": 2.271269
+  },
+  "nf_method_check": {
+   "attenuator": "matched 6.0 dB T pad, 50 ohm ports",
+   "s21_db": -6.00005,
+   "nf_sp_db": 6.000055,
+   "expected_nf_db": 6.00005,
+   "error_db": 4.999999999810711e-06,
+   "note": "ngspice `sp ... 1` NF uses T0 = 290 K for the source; for a passive matched network NF = loss"
+  },
+  "noise_budget_tt27": {
+   "nf_noise_analysis_T0_290K_db": 2.2285314149320268,
+   "nf_noise_analysis_Tsim_300K_db": 2.0791279170026606,
+   "onoise_nV_rtHz": 4.337438,
+   "fraction_of_output_noise": {
+    "source 50 ohm": 0.619565474140845,
+    "M1 channel (4kT*gamma*gm)": 0.09350414994268476,
+    "M2 channel": 0.03336900731608107,
+    "M1 gate resistance Rg": 0.007449925809902326,
+    "Lg (R + substrate loss)": 0.18391196536437582,
+    "Ls (R + substrate loss)": 0.010003357989021688,
+    "Ld (R + substrate loss)": 0.006726269047181585,
+    "bias resistor Rb": 0.00718989919568894,
+    "other (pad/ESD substrate, MIMs, Rsi of others)": 0.03827995119421886
+   },
+   "note": "contributions by ablation (noisy=0) of one group at a time; powers add because sources are uncorrelated"
+  },
+  "soa": {
+   "pin_dbm": -20.0,
+   "tone_hz": 3500000000.0,
+   "window": "30 ns transient, step 10 ps, 15 corners",
+   "peak_abs_terminal_voltage_worst_V": {
+    "vg1pk": {
+     "corner": "mos_ss@-40",
+     "V": 0.7262006
+    },
+    "vs1pk": {
+     "corner": "mos_ff@-40",
+     "V": 0.01928625
+    },
+    "vd1pk": {
+     "corner": "mos_ff@85",
+     "V": 0.6740562
+    },
+    "vd2pk": {
+     "corner": "mos_ff@-40",
+     "V": 1.962984
+    },
+    "vgs1pk": {
+     "corner": "mos_ss@-40",
+     "V": 0.7179554
+    },
+    "vds1pk": {
+     "corner": "mos_ff@85",
+     "V": 0.6687514
+    },
+    "vgd1pk": {
+     "corner": "mos_ss@-40",
+     "V": 0.3621984
+    },
+    "vgs2pk": {
+     "corner": "mos_ss@-40",
+     "V": 0.85158
+    },
+    "vds2pk": {
+     "corner": "mos_sf@-40",
+     "V": 1.354644
+    },
+    "vgd2pk": {
+     "corner": "mos_ff@-40",
+     "V": 0.7629836
+    },
+    "vpad": {
+     "corner": "mos_sf@85",
+     "V": 0.04746401
+    },
+    "vout": {
+     "corner": "mos_sf@-40",
+     "V": 0.2410052
+    }
+   },
+   "max_terminal_or_pair_V": 1.962984,
+   "limit_design_V": 1.5,
+   "pass_1p5V": false,
+   "swsoa_transient_warnings_per_corner": {
+    "mos_ss@-40": 2482,
+    "mos_ss@27": 2368,
+    "mos_ss@85": 2200,
+    "mos_ff@-40": 2885,
+    "mos_ff@27": 2791,
+    "mos_ff@85": 2612,
+    "mos_tt@-40": 2783,
+    "mos_tt@27": 2487,
+    "mos_tt@85": 2448,
+    "mos_sf@-40": 2678,
+    "mos_sf@27": 2599,
+    "mos_sf@85": 2469,
+    "mos_fs@-40": 2706,
+    "mos_fs@27": 2629,
+    "mos_fs@85": 2455
+   },
+   "swsoa_total": 38592,
+   "swsoa_dc_op_newton_warnings_per_corner": {
+    "mos_ss@-40": 0,
+    "mos_ss@27": 0,
+    "mos_ss@85": 0,
+    "mos_ff@-40": 0,
+    "mos_ff@27": 0,
+    "mos_ff@85": 0,
+    "mos_tt@-40": 0,
+    "mos_tt@27": 0,
+    "mos_tt@85": 0,
+    "mos_sf@-40": 0,
+    "mos_sf@27": 0,
+    "mos_sf@85": 0,
+    "mos_fs@-40": 0,
+    "mos_fs@27": 0,
+    "mos_fs@85": 0
+   },
+   "swsoa_op_total": 0,
+   "swsoa_items_sample_transient": {
+    "mos_ss@-40": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2482,
+      "max_value": 1.84969,
+      "limit": 1.6
+     }
+    ],
+    "mos_ss@27": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2368,
+      "max_value": 1.82299,
+      "limit": 1.6
+     }
+    ],
+    "mos_ss@85": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2200,
+      "max_value": 1.79077,
+      "limit": 1.6
+     }
+    ],
+    "mos_ff@-40": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2885,
+      "max_value": 1.96299,
+      "limit": 1.6
+     }
+    ],
+    "mos_ff@27": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2791,
+      "max_value": 1.93777,
+      "limit": 1.6
+     }
+    ],
+    "mos_ff@85": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2612,
+      "max_value": 1.90445,
+      "limit": 1.6
+     }
+    ],
+    "mos_tt@-40": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2783,
+      "max_value": 1.90261,
+      "limit": 1.6
+     }
+    ],
+    "mos_tt@27": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2487,
+      "max_value": 1.87595,
+      "limit": 1.6
+     }
+    ],
+    "mos_tt@85": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2448,
+      "max_value": 1.84214,
+      "limit": 1.6
+     }
+    ],
+    "mos_sf@-40": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2678,
+      "max_value": 1.91037,
+      "limit": 1.6
+     }
+    ],
+    "mos_sf@27": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2599,
+      "max_value": 1.88259,
+      "limit": 1.6
+     }
+    ],
+    "mos_sf@85": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2469,
+      "max_value": 1.84723,
+      "limit": 1.6
+     }
+    ],
+    "mos_fs@-40": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2706,
+      "max_value": 1.90066,
+      "limit": 1.6
+     }
+    ],
+    "mos_fs@27": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2629,
+      "max_value": 1.8775,
+      "limit": 1.6
+     }
+    ],
+    "mos_fs@85": [
+     {
+      "device": "n.xlna.xm2.nsg13_lv_nmos",
+      "type": "vdb",
+      "count": 2455,
+      "max_value": 1.84609,
+      "limit": 1.6
+     }
+    ]
+   }
+  },
+  "soa_sweep": {
+   "levels_dbm": {
+    "-40.0": {
+     "max_V": 1.274309,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 0
+    },
+    "-35.0": {
+     "max_V": 1.340846,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 0
+    },
+    "-32.0": {
+     "max_V": 1.403565,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 0
+    },
+    "-30.0": {
+     "max_V": 1.459126,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 0
+    },
+    "-27.0": {
+     "max_V": 1.568433,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 0
+    },
+    "-25.0": {
+     "max_V": 1.663067,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 3866
+    },
+    "-22.0": {
+     "max_V": 1.834716,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 30131
+    },
+    "-20.0": {
+     "max_V": 1.962984,
+     "worst_quantity": "vd2pk",
+     "worst_corner": "mos_ff@-40",
+     "swsoa_total": 38592
+    }
+   },
+   "max_safe_input_dbm_for_1p5V_and_zero_warnings": -30.0
+  },
+  "iip3": {
+   "method": "two-tone transient 3.45/3.55 GHz (tt27, 50 ohm source/load, 100 ns FFT window = integer cycles, reltol 1e-4), IIP3 = Pin + (P_fund - P_IM3)/2 per level; IM3 at 3.35 / 3.65 GHz",
+   "levels": [
+    {
+     "pin_per_tone_dbm": -35.0,
+     "p_fund_dbm": -17.540442503641508,
+     "p_im3_dbm": -79.75786269438943,
+     "gain_db": 17.459557496358492,
+     "iip3_dbm": -3.8912899046260385,
+     "oip3_dbm": 13.568267591732454
+    },
+    {
+     "pin_per_tone_dbm": -30.0,
+     "p_fund_dbm": -12.60077172967048,
+     "p_im3_dbm": -60.59841778215602,
+     "gain_db": 17.39922827032952,
+     "iip3_dbm": -6.001176973757232,
+     "oip3_dbm": 11.398051296572287
+    },
+    {
+     "pin_per_tone_dbm": -25.0,
+     "p_fund_dbm": -8.082219954162307,
+     "p_im3_dbm": -37.28584378585375,
+     "gain_db": 16.917780045837695,
+     "iip3_dbm": -10.398188084154278,
+     "oip3_dbm": 6.519591961683416
+    },
+    {
+     "pin_per_tone_dbm": -20.0,
+     "p_fund_dbm": -4.670385412287075,
+     "p_im3_dbm": -25.191438166299946,
+     "gain_db": 15.329614587712925,
+     "iip3_dbm": -9.739473622993565,
+     "oip3_dbm": 5.59014096471936
+    }
+   ],
+   "iip3_dbm": -3.8912899046260385,
+   "iip3_spread_dbm": 6.506898179528239
+  },
+  "inductor_sensitivity_tt27": {
+   "nominal": {
+    "s11w": -13.496,
+    "s11c": -17.8968,
+    "s21c": 17.50162,
+    "nf35": 1.999354,
+    "mumin": 1.000015,
+    "id_ma": 4.309263
+   },
+   "lg_-10pct": {
+    "s11w": -10.4832,
+    "s11c": -14.6738,
+    "s21c": 17.56081,
+    "nf35": 1.921554,
+    "mumin": 1.000015,
+    "id_ma": 4.309263
+   },
+   "lg_+10pct": {
+    "s11w": -10.9183,
+    "s11c": -15.1841,
+    "s21c": 17.27105,
+    "nf35": 2.121437,
+    "mumin": 1.000015,
+    "id_ma": 4.309263
+   },
+   "ls_-10pct": {
+    "s11w": -12.6968,
+    "s11c": -16.4822,
+    "s21c": 17.69086,
+    "nf35": 1.996716,
+    "mumin": 1.000015,
+    "id_ma": 4.316091
+   },
+   "ls_+10pct": {
+    "s11w": -14.2936,
+    "s11c": -19.507,
+    "s21c": 17.31583,
+    "nf35": 2.00202,
+    "mumin": 1.000015,
+    "id_ma": 4.30258
+   },
+   "ld_-10pct": {
+    "s11w": -11.4651,
+    "s11c": -15.0687,
+    "s21c": 17.7679,
+    "nf35": 2.001541,
+    "mumin": 1.000014,
+    "id_ma": 4.309369
+   },
+   "ld_+10pct": {
+    "s11w": -15.3756,
+    "s11c": -20.0286,
+    "s21c": 16.64269,
+    "nf35": 1.997818,
+    "mumin": 1.000015,
+    "id_ma": 4.309158
+   },
+   "all_-10pct": {
+    "s11w": -8.55702,
+    "s11c": -12.1079,
+    "s21c": 18.02743,
+    "nf35": 1.921671,
+    "mumin": 1.000014,
+    "id_ma": 4.316198
+   },
+   "all_+10pct": {
+    "s11w": -11.8414,
+    "s11c": -18.0138,
+    "s21c": 16.26584,
+    "nf35": 2.122954,
+    "mumin": 1.000015,
+    "id_ma": 4.302476
+   }
+  },
+  "device_info": {
+   "ng": 86,
+   "W1_um": 258.0,
+   "ng2": 44,
+   "W2_um": 132.0,
+   "rg_ohm": 0.6261180679785331,
+   "cex_wl_um": 3.6,
+   "cd_wl_um": 8.44,
+   "cm_wl_um": 8.8,
+   "cout_wl_um": 14.89,
+   "ng_ref": 8,
+   "k_eff": 10.75,
+   "inductors": {
+    "lg": {
+     "name": "ind_lg",
+     "w_um": 10.0,
+     "s_um": 2.1,
+     "d_um": 226.39,
+     "nr_r": 3,
+     "L_dc_nH": 4.513542641546566,
+     "R_dc_ohm": 2.6507857800000005,
+     "L_3p5GHz_nH": 4.902227779480849,
+     "R_3p5GHz_ohm": 14.023172640990108,
+     "Q_3p5GHz": 7.687676833740688,
+     "srf_GHz": 9.494945964021902,
+     "c_sub_total_fF": 288.1080852425413,
+     "cs_fF": 32.967290704450456,
+     "rsi_ohm": 1167.7773430689251,
+     "csi_fF": 45.112452568700526,
+     "length_um": 2650.78578,
+     "outer_diameter_um": 294.78999999999996,
+     "skin_ratio_3p5GHz": 2.266546381182242,
+     "ladder_R_ohm": [
+      2.9153213818962342,
+      6.606196047316189
+     ],
+     "ladder_L_nH": [
+      0.30932520575352057,
+      0.131426094495564
+     ]
+    },
+    "ls": {
+     "name": "ind_ls",
+     "w_um": 12.0,
+     "s_um": 2.1,
+     "d_um": 132.1,
+     "nr_r": 1,
+     "L_dc_nH": 0.3211987025033764,
+     "R_dc_ohm": 0.4479561666666667,
+     "L_3p5GHz_nH": 0.27401327414506116,
+     "R_3p5GHz_ohm": 1.0528745699641429,
+     "Q_3p5GHz": 5.7232521282062025,
+     "srf_GHz": 81.62138025998516,
+     "c_sub_total_fF": 62.3155070408378,
+     "cs_fF": 1.8763797735849053,
+     "rsi_ohm": 2205.3112297456014,
+     "csi_fF": 23.888374252770284,
+     "length_um": 537.5473999999999,
+     "outer_diameter_um": 156.1,
+     "skin_ratio_3p5GHz": 2.266546381182242,
+     "ladder_R_ohm": [
+      0.49266002582660856,
+      1.1163807652552913
+     ],
+     "ladder_L_nH": [
+      0.052272852249390385,
+      0.022209689645386558
+     ]
+    },
+    "ld": {
+     "name": "ind_ld",
+     "w_um": 10.0,
+     "s_um": 2.1,
+     "d_um": 217.33,
+     "nr_r": 3,
+     "L_dc_nH": 4.303129065442618,
+     "R_dc_ohm": 2.5607112600000006,
+     "L_3p5GHz_nH": 4.614443337688121,
+     "R_3p5GHz_ohm": 12.728107567295018,
+     "Q_3p5GHz": 7.972662746138109,
+     "srf_GHz": 9.89688444460606,
+     "c_sub_total_fF": 278.3180834694289,
+     "cs_fF": 31.97988523768474,
+     "rsi_ohm": 1204.8055260675756,
+     "csi_fF": 43.72597806050003,
+     "length_um": 2560.71126,
+     "outer_diameter_um": 285.73,
+     "skin_ratio_3p5GHz": 2.266546381182242,
+     "ladder_R_ohm": [
+      2.81625786039204,
+      6.381715464057627
+     ],
+     "ladder_L_nH": [
+      0.2988142396685321,
+      0.12696019518884502
+     ]
+    }
+   }
+  },
+  "final_params": {
+   "ng": 86,
+   "id_mA": 4.6060197998102925,
+   "lg_nH": 4.513654036900281,
+   "ls_nH": 0.3212087289757565,
+   "ld_nH": 4.303135226130444,
+   "cd_fF": 108.19419818919813,
+   "cout_fF": 335.1370215513192,
+   "cm_fF": 117.56518736948118,
+   "cex_fF": 9.535106028280591
+  }
+ },
+ "headroom": {
+  "supply_V": 1.2,
+  "stack": "VDD -> Ld (dc R ~ 2.56 ohm) -> M2 drain / M2 source = M1 drain / M1 source -> Ls (dc R ~ 0.45 ohm) -> gnd",
+  "vdsat_definition": "Vdsat ~ 2 Id / gm (square-law-equivalent; PSP does not export Vdsat); additionally the Vds knee of M1 at the design Vgs (first Vds where gds <= 2x resp. 1.2x its Vds = 1.0 V value)",
+  "tt27": {
+   "id_ma": 4.309263,
+   "vg": 0.5768572,
+   "vs1": 0.001930377,
+   "vd1": 0.5121497,
+   "vd2": 1.188965,
+   "vgs1": 0.5749268,
+   "vds1": 0.5102193,
+   "vgs2": 0.6878503,
+   "vds2": 0.6768155,
+   "vth1": 0.4446341,
+   "vth2": 0.4929697,
+   "vdsat1": 0.1815018,
+   "vdsat2": 0.2349255,
+   "gmid1": 11.01917,
+   "gm1": 0.04748451,
+   "gm2": 0.0366862,
+   "gds1": 0.002907709,
+   "gds2": 0.002104522,
+   "margin_m1_V": 0.32871750000000005,
+   "margin_m2_V": 0.44189,
+   "m1_gain_gm_over_gds": 16.33055783780289
+  },
+  "m1_vds_knee_gds2x_V": 0.195,
+  "m1_vds_knee_gds1p2x_V": 0.61,
+  "dc_node_voltages_tt27_V": {
+   "gate_M1": 0.5768572,
+   "source_M1": 0.001930377,
+   "drain_M1_source_M2": 0.5121497,
+   "drain_M2": 1.188965,
+   "gate_M2": 1.2
+  },
+  "worst_margin_m1_V": 0.28380609999999995,
+  "worst_margin_m2_V": 0.35512049999999995,
+  "worst_margin_m1_corner": "mos_ss@-40",
+  "worst_margin_m2_corner": "mos_ff@85",
+  "per_corner": {
+   "mos_ss@-40": {
+    "id_ma": 3.98522,
+    "vg": 0.660415,
+    "vs1": 0.001785219,
+    "vd1": 0.4481166,
+    "vd2": 1.189795,
+    "vgs1": 0.6586298,
+    "vds1": 0.4463314,
+    "vgs2": 0.7518834,
+    "vds2": 0.7416784,
+    "vth1": 0.5136066,
+    "vth2": 0.5535278,
+    "vdsat1": 0.1625253,
+    "vdsat2": 0.2125637,
+    "gmid1": 12.30578,
+    "gm1": 0.04904122,
+    "gm2": 0.03749671,
+    "gds1": 0.002567808,
+    "gds2": 0.001615171,
+    "margin_m1_V": 0.28380609999999995,
+    "margin_m2_V": 0.5291146999999999,
+    "m1_gain_gm_over_gds": 19.09847621005932
+   },
+   "mos_ss@27": {
+    "id_ma": 4.076942,
+    "vg": 0.6301044,
+    "vs1": 0.001826307,
+    "vd1": 0.4707042,
+    "vd2": 1.18956,
+    "vgs1": 0.6282781,
+    "vds1": 0.4688779,
+    "vgs2": 0.7292958,
+    "vds2": 0.7188559,
+    "vth1": 0.4931966,
+    "vth2": 0.5360525,
+    "vdsat1": 0.1746801,
+    "vdsat2": 0.228834,
+    "gmid1": 11.4495,
+    "gm1": 0.04667896,
+    "gm2": 0.03563231,
+    "gds1": 0.002778651,
+    "gds2": 0.001831118,
+    "margin_m1_V": 0.2941978,
+    "margin_m2_V": 0.4900219,
+    "m1_gain_gm_over_gds": 16.799144620896975
+   },
+   "mos_ss@85": {
+    "id_ma": 4.182803,
+    "vg": 0.6027193,
+    "vs1": 0.001873728,
+    "vd1": 0.4888152,
+    "vd2": 1.189289,
+    "vgs1": 0.6008456,
+    "vds1": 0.4869415,
+    "vgs2": 0.7111848,
+    "vds2": 0.7004739,
+    "vth1": 0.4699723,
+    "vth2": 0.5157238,
+    "vdsat1": 0.1906467,
+    "vdsat2": 0.249922,
+    "gmid1": 10.49061,
+    "gm1": 0.04388015,
+    "gm2": 0.03347286,
+    "gds1": 0.002914421,
+    "gds2": 0.002004861,
+    "margin_m1_V": 0.2962948,
+    "margin_m2_V": 0.4505519,
+    "m1_gain_gm_over_gds": 15.056215282555266
+   },
+   "mos_ff@-40": {
+    "id_ma": 4.414856,
+    "vg": 0.5568989,
+    "vs1": 0.001977679,
+    "vd1": 0.5310388,
+    "vd2": 1.188695,
+    "vgs1": 0.5549212,
+    "vds1": 0.5290612,
+    "vgs2": 0.6689612,
+    "vds2": 0.657656,
+    "vth1": 0.4147416,
+    "vth2": 0.4644902,
+    "vdsat1": 0.1711435,
+    "vdsat2": 0.2213125,
+    "gmid1": 11.6861,
+    "gm1": 0.05159244,
+    "gm2": 0.03989703,
+    "gds1": 0.002686416,
+    "gds2": 0.002019641,
+    "margin_m1_V": 0.3579177,
+    "margin_m2_V": 0.4363435,
+    "m1_gain_gm_over_gds": 19.204933264245003
+   },
+   "mos_ff@27": {
+    "id_ma": 4.582807,
+    "vg": 0.5226463,
+    "vs1": 0.002052914,
+    "vd1": 0.5557973,
+    "vd2": 1.188265,
+    "vgs1": 0.5205934,
+    "vds1": 0.5537444,
+    "vgs2": 0.6442027,
+    "vds2": 0.6324675,
+    "vth1": 0.3913037,
+    "vth2": 0.4438336,
+    "vdsat1": 0.1842706,
+    "vdsat2": 0.2374507,
+    "gmid1": 10.8536,
+    "gm1": 0.04973996,
+    "gm2": 0.03860007,
+    "gds1": 0.002915654,
+    "gds2": 0.002329418,
+    "margin_m1_V": 0.3694738,
+    "margin_m2_V": 0.39501679999999995,
+    "m1_gain_gm_over_gds": 17.059623672767756
+   },
+   "mos_ff@85": {
+    "id_ma": 4.741484,
+    "vg": 0.4931113,
+    "vs1": 0.002123995,
+    "vd1": 0.5743341,
+    "vd2": 1.187858,
+    "vgs1": 0.4909873,
+    "vds1": 0.5722101,
+    "vgs2": 0.6256659,
+    "vds2": 0.6135244,
+    "vth1": 0.3662622,
+    "vth2": 0.4216746,
+    "vdsat1": 0.2008412,
+    "vdsat2": 0.2584039,
+    "gmid1": 9.958116,
+    "gm1": 0.04721625,
+    "gm2": 0.03669823,
+    "gds1": 0.003041741,
+    "gds2": 0.002567338,
+    "margin_m1_V": 0.37136890000000006,
+    "margin_m2_V": 0.35512049999999995,
+    "m1_gain_gm_over_gds": 15.52277133391699
+   },
+   "mos_tt@-40": {
+    "id_ma": 4.172177,
+    "vg": 0.6108847,
+    "vs1": 0.001868968,
+    "vd1": 0.4868819,
+    "vd2": 1.189316,
+    "vgs1": 0.6090157,
+    "vds1": 0.4850129,
+    "vgs2": 0.7131181,
+    "vds2": 0.7024344,
+    "vth1": 0.4676302,
+    "vth2": 0.5130658,
+    "vdsat1": 0.1687868,
+    "vdsat2": 0.2187756,
+    "gmid1": 11.84927,
+    "gm1": 0.04943725,
+    "gm2": 0.03814114,
+    "gds1": 0.002675387,
+    "gds2": 0.001827885,
+    "margin_m1_V": 0.31622610000000007,
+    "margin_m2_V": 0.48365880000000006,
+    "m1_gain_gm_over_gds": 18.478541609120477
+   },
+   "mos_tt@27": {
+    "id_ma": 4.309263,
+    "vg": 0.5768572,
+    "vs1": 0.001930377,
+    "vd1": 0.5121497,
+    "vd2": 1.188965,
+    "vgs1": 0.5749268,
+    "vds1": 0.5102193,
+    "vgs2": 0.6878503,
+    "vds2": 0.6768155,
+    "vth1": 0.4446341,
+    "vth2": 0.4929697,
+    "vdsat1": 0.1815018,
+    "vdsat2": 0.2349255,
+    "gmid1": 11.01917,
+    "gm1": 0.04748451,
+    "gm2": 0.0366862,
+    "gds1": 0.002907709,
+    "gds2": 0.002104522,
+    "margin_m1_V": 0.32871750000000005,
+    "margin_m2_V": 0.44189,
+    "m1_gain_gm_over_gds": 16.33055783780289
+   },
+   "mos_tt@85": {
+    "id_ma": 4.448712,
+    "vg": 0.5473839,
+    "vs1": 0.001992845,
+    "vd1": 0.5313495,
+    "vd2": 1.188608,
+    "vgs1": 0.545391,
+    "vds1": 0.5293567,
+    "vgs2": 0.6686505,
+    "vds2": 0.6572587,
+    "vth1": 0.4198678,
+    "vth2": 0.4711132,
+    "vdsat1": 0.1978172,
+    "vdsat2": 0.2558546,
+    "gmid1": 10.11034,
+    "gm1": 0.04497801,
+    "gm2": 0.03477531,
+    "gds1": 0.003043302,
+    "gds2": 0.002318818,
+    "margin_m1_V": 0.3315395,
+    "margin_m2_V": 0.4014041,
+    "m1_gain_gm_over_gds": 14.779344935205248
+   },
+   "mos_sf@-40": {
+    "id_ma": 4.074584,
+    "vg": 0.6359021,
+    "vs1": 0.001825251,
+    "vd1": 0.4673759,
+    "vd2": 1.189566,
+    "vgs1": 0.6340768,
+    "vds1": 0.4655506,
+    "vgs2": 0.7326241,
+    "vds2": 0.7221903,
+    "vth1": 0.4908024,
+    "vth2": 0.5334623,
+    "vdsat1": 0.1655417,
+    "vdsat2": 0.2155213,
+    "gmid1": 12.08155,
+    "gm1": 0.04922729,
+    "gm2": 0.03781142,
+    "gds1": 0.002618776,
+    "gds2": 0.001716514,
+    "margin_m1_V": 0.30000889999999997,
+    "margin_m2_V": 0.5066689999999999,
+    "m1_gain_gm_over_gds": 18.79782386886087
+   },
+   "mos_sf@27": {
+    "id_ma": 4.188238,
+    "vg": 0.6036237,
+    "vs1": 0.001876163,
+    "vd1": 0.49142,
+    "vd2": 1.189275,
+    "vgs1": 0.6017475,
+    "vds1": 0.4895438,
+    "vgs2": 0.70858,
+    "vds2": 0.6978552,
+    "vth1": 0.4690357,
+    "vth2": 0.5146236,
+    "vdsat1": 0.1779727,
+    "vdsat2": 0.2317115,
+    "gmid1": 11.23768,
+    "gm1": 0.04706607,
+    "gm2": 0.03615046,
+    "gds1": 0.002841268,
+    "gds2": 0.001962107,
+    "margin_m1_V": 0.3115711,
+    "margin_m2_V": 0.46614370000000005,
+    "m1_gain_gm_over_gds": 16.565163863458146
+   },
+   "mos_sf@85": {
+    "id_ma": 4.310705,
+    "vg": 0.5751334,
+    "vs1": 0.001931023,
+    "vd1": 0.5101369,
+    "vd2": 1.188962,
+    "vgs1": 0.5732023,
+    "vds1": 0.5082058,
+    "vgs2": 0.6898631,
+    "vds2": 0.6788247,
+    "vth1": 0.4450068,
+    "vth2": 0.4935031,
+    "vdsat1": 0.1941229,
+    "vdsat2": 0.2527084,
+    "gmid1": 10.30275,
+    "gm1": 0.04441211,
+    "gm2": 0.03411604,
+    "gds1": 0.002977727,
+    "gds2": 0.002155678,
+    "margin_m1_V": 0.31408290000000005,
+    "margin_m2_V": 0.42611629999999995,
+    "m1_gain_gm_over_gds": 14.914768882439525
+   },
+   "mos_fs@-40": {
+    "id_ma": 4.29136,
+    "vg": 0.5839238,
+    "vs1": 0.001922358,
+    "vd1": 0.5089494,
+    "vd2": 1.189011,
+    "vgs1": 0.5820014,
+    "vds1": 0.507027,
+    "vgs2": 0.6910506,
+    "vds2": 0.6800617,
+    "vth1": 0.4412306,
+    "vth2": 0.4888302,
+    "vdsat1": 0.1699504,
+    "vdsat2": 0.2199831,
+    "gmid1": 11.76814,
+    "gm1": 0.05050133,
+    "gm2": 0.03901537,
+    "gds1": 0.002680472,
+    "gds2": 0.00192094,
+    "margin_m1_V": 0.3370766,
+    "margin_m2_V": 0.4600786,
+    "m1_gain_gm_over_gds": 18.84046167988324
+   },
+   "mos_fs@27": {
+    "id_ma": 4.443867,
+    "vg": 0.5497693,
+    "vs1": 0.001990675,
+    "vd1": 0.5339743,
+    "vd2": 1.188621,
+    "vgs1": 0.5477786,
+    "vds1": 0.5319837,
+    "vgs2": 0.6660257,
+    "vds2": 0.6546463,
+    "vth1": 0.4180028,
+    "vth2": 0.4684442,
+    "vdsat1": 0.1828739,
+    "vdsat2": 0.2361053,
+    "gmid1": 10.9365,
+    "gm1": 0.04860035,
+    "gm2": 0.03764309,
+    "gds1": 0.002911582,
+    "gds2": 0.002213648,
+    "margin_m1_V": 0.3491097999999999,
+    "margin_m2_V": 0.41854100000000005,
+    "m1_gain_gm_over_gds": 16.692076678589167
+   },
+   "mos_fs@85": {
+    "id_ma": 4.593034,
+    "vg": 0.5202593,
+    "vs1": 0.002057496,
+    "vd1": 0.5528469,
+    "vd2": 1.188239,
+    "vgs1": 0.5182018,
+    "vds1": 0.5507894,
+    "vgs2": 0.6471531,
+    "vds2": 0.6353917,
+    "vth1": 0.3930931,
+    "vth2": 0.4464304,
+    "vdsat1": 0.1993172,
+    "vdsat2": 0.2570237,
+    "gmid1": 10.03426,
+    "gm1": 0.04608769,
+    "gm2": 0.03574016,
+    "gds1": 0.003042602,
+    "gds2": 0.002439242,
+    "margin_m1_V": 0.3514722,
+    "margin_m2_V": 0.378368,
+    "m1_gain_gm_over_gds": 15.14745931278557
+   }
+  },
+  "decision": "cascode fits at VDD = 1.2 V (M2 gate tied to VDD; the M2 source settles at VDD - Vgs2, leaving Vds1 well above Vdsat1 and Vds2 = VDD - IdR - Vds1 above Vdsat2): no resistive-feedback fallback and no 1.5 V supply needed. The limit is the large-signal drain swing of M2 (see soa_sweep), not DC headroom."
+ },
+ "inductors": {
+  "final": {
+   "lg": {
+    "name": "ind_lg",
+    "w_um": 10.0,
+    "s_um": 2.1,
+    "d_um": 226.39,
+    "nr_r": 3,
+    "L_dc_nH": 4.513542641546566,
+    "R_dc_ohm": 2.6507857800000005,
+    "L_3p5GHz_nH": 4.902227779480849,
+    "R_3p5GHz_ohm": 14.023172640990108,
+    "Q_3p5GHz": 7.687676833740688,
+    "srf_GHz": 9.494945964021902,
+    "c_sub_total_fF": 288.1080852425413,
+    "cs_fF": 32.967290704450456,
+    "rsi_ohm": 1167.7773430689251,
+    "csi_fF": 45.112452568700526,
+    "length_um": 2650.78578,
+    "outer_diameter_um": 294.78999999999996,
+    "skin_ratio_3p5GHz": 2.266546381182242,
+    "ladder_R_ohm": [
+     2.9153213818962342,
+     6.606196047316189
+    ],
+    "ladder_L_nH": [
+     0.30932520575352057,
+     0.131426094495564
+    ],
+    "lvs_line": "L1 G0 G VSS inductor w=10u s=2.1u d=226.39u nr_r=3",
+    "pcell_params": "inductor2 w=10u s=2.1u d=226.39u nr_r=3"
+   },
+   "ls": {
+    "name": "ind_ls",
+    "w_um": 12.0,
+    "s_um": 2.1,
+    "d_um": 132.1,
+    "nr_r": 1,
+    "L_dc_nH": 0.3211987025033764,
+    "R_dc_ohm": 0.4479561666666667,
+    "L_3p5GHz_nH": 0.27401327414506116,
+    "R_3p5GHz_ohm": 1.0528745699641429,
+    "Q_3p5GHz": 5.7232521282062025,
+    "srf_GHz": 81.62138025998516,
+    "c_sub_total_fF": 62.3155070408378,
+    "cs_fF": 1.8763797735849053,
+    "rsi_ohm": 2205.3112297456014,
+    "csi_fF": 23.888374252770284,
+    "length_um": 537.5473999999999,
+    "outer_diameter_um": 156.1,
+    "skin_ratio_3p5GHz": 2.266546381182242,
+    "ladder_R_ohm": [
+     0.49266002582660856,
+     1.1163807652552913
+    ],
+    "ladder_L_nH": [
+     0.052272852249390385,
+     0.022209689645386558
+    ],
+    "lvs_line": "L2 S1 VSS VSS inductor w=12u s=2.1u d=132.1u nr_r=1",
+    "pcell_params": "inductor2 w=12u s=2.1u d=132.1u nr_r=1"
+   },
+   "ld": {
+    "name": "ind_ld",
+    "w_um": 10.0,
+    "s_um": 2.1,
+    "d_um": 217.33,
+    "nr_r": 3,
+    "L_dc_nH": 4.303129065442618,
+    "R_dc_ohm": 2.5607112600000006,
+    "L_3p5GHz_nH": 4.614443337688121,
+    "R_3p5GHz_ohm": 12.728107567295018,
+    "Q_3p5GHz": 7.972662746138109,
+    "srf_GHz": 9.89688444460606,
+    "c_sub_total_fF": 278.3180834694289,
+    "cs_fF": 31.97988523768474,
+    "rsi_ohm": 1204.8055260675756,
+    "csi_fF": 43.72597806050003,
+    "length_um": 2560.71126,
+    "outer_diameter_um": 285.73,
+    "skin_ratio_3p5GHz": 2.266546381182242,
+    "ladder_R_ohm": [
+     2.81625786039204,
+     6.381715464057627
+    ],
+    "ladder_L_nH": [
+     0.2988142396685321,
+     0.12696019518884502
+    ],
+    "lvs_line": "L3 D2 VDD VSS inductor w=10u s=2.1u d=217.33u nr_r=3",
+    "pcell_params": "inductor2 w=10u s=2.1u d=217.33u nr_r=3"
+   }
+  },
+  "verify_vs_pcell_tcl": [
+   {
+    "w_s_d_nr": [
+     2,
+     2.1,
+     15.48,
+     1
+    ],
+    "L_py_nH": 0.03524319044916032,
+    "L_tcl_nH": 0.03524319044916032,
+    "R_py": 0.5896436,
+    "R_tcl": 0.5896436,
+    "rel_err": 0.0
+   },
+   {
+    "w_s_d_nr": [
+     6,
+     2.1,
+     40,
+     2
+    ],
+    "L_py_nH": 0.3180499954700848,
+    "L_tcl_nH": 0.3180499954700849,
+    "R_py": 0.6976246666666666,
+    "R_tcl": 0.6976246666666669,
+    "rel_err": 4.440892098500626e-16
+   },
+   {
+    "w_s_d_nr": [
+     10,
+     3,
+     60,
+     3
+    ],
+    "L_py_nH": 1.0665339690361602,
+    "L_tcl_nH": 1.0665339690361602,
+    "R_py": 1.014432,
+    "R_tcl": 1.014432,
+    "rel_err": 0.0
+   },
+   {
+    "w_s_d_nr": [
+     8,
+     2.1,
+     80,
+     2
+    ],
+    "L_py_nH": 0.6661490786003552,
+    "L_tcl_nH": 0.6661490786003553,
+    "R_py": 0.8877585000000001,
+    "R_tcl": 0.8877585000000002,
+    "rel_err": 1.1102230246251565e-16
+   },
+   {
+    "w_s_d_nr": [
+     12,
+     2.1,
+     120,
+     1
+    ],
+    "L_py_nH": 0.28646690209891085,
+    "L_tcl_nH": 0.28646690209891096,
+    "R_py": 0.41453999999999996,
+    "R_tcl": 0.41454,
+    "rel_err": 3.3306690738754696e-16
+   }
+  ],
+  "note_default_estimate": "pcell default fields (33.303 pH / 577.7 mohm) are stale constants; the callback formula gives 35.24 pH / 589.6 mohm for w=2u s=2.1u d=15.48u nr=1",
+  "sources": {
+   "L_R": "callbacks/inductor_cb.tcl proc inductor_L (= lEstim/rEstim, inductors_code.py:72-73); Mohan et al. JSSC 1999",
+   "stack": "see input_load.py sources",
+   "skin": "R_sheet 11 mohm (SNAKETM2), t = 3 um (TTM2)",
+   "substrate": "RSBLK 50 ohm cm; Rsi = rho/(4a), Csi = 4 eps_si a (estimates, not extracted)"
+  }
+ },
+ "design": {
+  "supply_V": 1.2,
+  "devices": "sg13_lv_nmos L = 0.13 um, rfmode = 0 (regular model, not rfnmos pcell)",
+  "M1": {
+   "W_um": 258.0,
+   "ng": 86,
+   "finger_um": 3.0
+  },
+  "M2": {
+   "W_um": 132.0,
+   "ng": 44
+  },
+  "id_target_mA": 4.6060197998102925,
+  "bias": "ideal Iref = Id/10 into a diode-connected replica (W/10); Rb = 20 k to the gate; ch4 builds the real bias",
+  "inductors": {
+   "lg": {
+    "name": "ind_lg",
+    "w_um": 10.0,
+    "s_um": 2.1,
+    "d_um": 226.39,
+    "nr_r": 3,
+    "L_dc_nH": 4.513542641546566,
+    "R_dc_ohm": 2.6507857800000005,
+    "L_3p5GHz_nH": 4.902227779480849,
+    "R_3p5GHz_ohm": 14.023172640990108,
+    "Q_3p5GHz": 7.687676833740688,
+    "srf_GHz": 9.494945964021902,
+    "c_sub_total_fF": 288.1080852425413,
+    "cs_fF": 32.967290704450456,
+    "rsi_ohm": 1167.7773430689251,
+    "csi_fF": 45.112452568700526,
+    "length_um": 2650.78578,
+    "outer_diameter_um": 294.78999999999996,
+    "skin_ratio_3p5GHz": 2.266546381182242,
+    "ladder_R_ohm": [
+     2.9153213818962342,
+     6.606196047316189
+    ],
+    "ladder_L_nH": [
+     0.30932520575352057,
+     0.131426094495564
+    ],
+    "lvs_line": "L1 G0 G VSS inductor w=10u s=2.1u d=226.39u nr_r=3",
+    "pcell_params": "inductor2 w=10u s=2.1u d=226.39u nr_r=3"
+   },
+   "ls": {
+    "name": "ind_ls",
+    "w_um": 12.0,
+    "s_um": 2.1,
+    "d_um": 132.1,
+    "nr_r": 1,
+    "L_dc_nH": 0.3211987025033764,
+    "R_dc_ohm": 0.4479561666666667,
+    "L_3p5GHz_nH": 0.27401327414506116,
+    "R_3p5GHz_ohm": 1.0528745699641429,
+    "Q_3p5GHz": 5.7232521282062025,
+    "srf_GHz": 81.62138025998516,
+    "c_sub_total_fF": 62.3155070408378,
+    "cs_fF": 1.8763797735849053,
+    "rsi_ohm": 2205.3112297456014,
+    "csi_fF": 23.888374252770284,
+    "length_um": 537.5473999999999,
+    "outer_diameter_um": 156.1,
+    "skin_ratio_3p5GHz": 2.266546381182242,
+    "ladder_R_ohm": [
+     0.49266002582660856,
+     1.1163807652552913
+    ],
+    "ladder_L_nH": [
+     0.052272852249390385,
+     0.022209689645386558
+    ],
+    "lvs_line": "L2 S1 VSS VSS inductor w=12u s=2.1u d=132.1u nr_r=1",
+    "pcell_params": "inductor2 w=12u s=2.1u d=132.1u nr_r=1"
+   },
+   "ld": {
+    "name": "ind_ld",
+    "w_um": 10.0,
+    "s_um": 2.1,
+    "d_um": 217.33,
+    "nr_r": 3,
+    "L_dc_nH": 4.303129065442618,
+    "R_dc_ohm": 2.5607112600000006,
+    "L_3p5GHz_nH": 4.614443337688121,
+    "R_3p5GHz_ohm": 12.728107567295018,
+    "Q_3p5GHz": 7.972662746138109,
+    "srf_GHz": 9.89688444460606,
+    "c_sub_total_fF": 278.3180834694289,
+    "cs_fF": 31.97988523768474,
+    "rsi_ohm": 1204.8055260675756,
+    "csi_fF": 43.72597806050003,
+    "length_um": 2560.71126,
+    "outer_diameter_um": 285.73,
+    "skin_ratio_3p5GHz": 2.266546381182242,
+    "ladder_R_ohm": [
+     2.81625786039204,
+     6.381715464057627
+    ],
+    "ladder_L_nH": [
+     0.2988142396685321,
+     0.12696019518884502
+    ],
+    "lvs_line": "L3 D2 VDD VSS inductor w=10u s=2.1u d=217.33u nr_r=3",
+    "pcell_params": "inductor2 w=10u s=2.1u d=217.33u nr_r=3"
+   }
+  },
+  "caps": {
+   "cin_rfcmim_wl_um": 60.0,
+   "cex_cmim_wl_um": 3.6,
+   "cd_cmim_wl_um": 8.44,
+   "cout_rfcmim_wl_um": 14.89,
+   "cm_cmim_wl_um": 8.8,
+   "cex_fF": 9.535106028280591,
+   "cd_fF": 108.19419818919813,
+   "cout_fF": 335.1370215513192,
+   "cm_fF": 117.56518736948118,
+   "bypass_cmim_um": "20x20 (VDD, replica node)"
+  },
+  "rg_ohm": 0.6261180679785331,
+  "rg_formula": "Rg = Rsh*Wf/(3*L*ng), Rsh = 7 ohm/sq (resistors_mod.lib rshspec), Wf = 3 um finger",
+  "noise_model": "external 4kT*gamma*gm channel noise per transistor (Rn = 1/(gamma*gm) loop + CCCS), gamma = 1.0; subckt-internal elements Vsn/Rn/F in lna.build()",
+  "optimised_vector_raw": {
+   "ng": 86,
+   "id_mA": 4.6060197998102925,
+   "lg_nH": 4.513654036900281,
+   "ls_nH": 0.3212087289757565,
+   "ld_nH": 4.303135226130444,
+   "cd_fF": 108.19419818919813,
+   "cout_fF": 335.1370215513192,
+   "cm_fF": 117.56518736948118,
+   "cex_fF": 9.535106028280591
+  },
+  "mu_min_location_ghz_tt27": 0.1,
+  "mu_at_3p5GHz_tt27": 2.0515133503133036
+ },
+ "spec_check": {
+  "s11_typ_band_worst_db": {
+   "value": -13.496,
+   "limit": -10,
+   "pass": true
+  },
+  "s11_15corners_band_worst_db": {
+   "value": -12.135,
+   "corner": "mos_ff@85",
+   "limit": -10,
+   "pass": true
+  },
+  "nf_typ_db_gamma1": {
+   "value": 1.999354,
+   "limit": 2.5,
+   "pass": true
+  },
+  "nf_15corners_max_db_gamma1": {
+   "value": 2.047998,
+   "limit": 2.5,
+   "pass": true
+  },
+  "nf_typ_db_gamma1p5": {
+   "value": 2.271269,
+   "limit": 2.5,
+   "pass": true
+  },
+  "s21_typ_db": {
+   "value": 17.50162,
+   "limit": 15,
+   "pass": true
+  },
+  "s21_15corners_min_db": {
+   "value": 16.60517,
+   "limit": 15,
+   "pass": true
+  },
+  "mu_min_0p1_20GHz_15corners": {
+   "value": 1.000012,
+   "limit": 1,
+   "pass": true
+  },
+  "id_max_mA": {
+   "value": 4.741484,
+   "limit": 6,
+   "pass": true
+  },
+  "iip3_dbm_min_over_levels": {
+   "value": -10.398188084154278,
+   "limit": "report only (system target -11 dBm)",
+   "pass": null
+  },
+  "soa_1p5V_at_minus20dBm": {
+   "value": 1.962984,
+   "limit": 1.5,
+   "pass": false
+  },
+  "soa_swsoa_warnings_at_minus20dBm": {
+   "value": 38592,
+   "limit": 0,
+   "pass": false
+  },
+  "soa_max_input_dbm_1p5V_and_0_warnings": {
+   "value": -30.0,
+   "limit": "report",
+   "pass": null
+  }
+ },
+ "known_limits": [
+  {
+   "id": "SOA_minus20dBm",
+   "numbers": "at -20 dBm (3.5 GHz) peak M2 drain voltage 1.96 V (worst corner ff@-40) > 1.5 V target; 38592 swsoa warnings, all M2 vdb > 1.6 V. 1.5 V and 0 warnings hold up to -30.0 dBm (zero warnings alone up to -27 dBm).",
+   "cause": "the tuned cascode drain is a high-impedance node: V_d2 swing = sqrt(2 R_d P_out) with R_d ~ 0.8 kohm needed for the 15+ dB gain; 1.2 V + 0.8 V peak. Meeting 1.5 V at -20 dBm needs ~9 dB less gain (violates S21), so no fix was applied (one find-cause attempt = this analysis).",
+   "mitigation": "limit LNA input (AGC / front-end switch) or accept hv-rated M2 in a later chapter"
+  },
+  {
+   "id": "NF_noise_model",
+   "numbers": "NF uses an external 4kT*gamma*gm channel-noise + explicit Rg model (gamma = 1; 2/3 -> 1.81 dB, 1.5 -> 2.27 dB)",
+   "cause": "PSP noise unavailable in OSDI 0.3 (ngspice 45.2 + psp103.osdi): sg13_lv_nmos gives zero noise. Induced gate noise neglected; real NF likely slightly worse.",
+   "mitigation": "none within the toolchain"
+  },
+  {
+   "id": "NF_cross_check",
+   "numbers": "sp-noise NF 2.00 dB vs .noise with explicit 50 ohm source 2.08 dB (T = 300 K) / 2.23 dB (T0 = 290 K)",
+   "cause": "different normalisation of the source temperature and of the correlation matrix; the sp method is exact on a resistive attenuator (error 5e-6 dB). Both < 2.5 dB.",
+   "mitigation": "quote the sp value, mention the 0.1-0.2 dB spread"
+  },
+  {
+   "id": "mu_margin",
+   "numbers": "mu_min = 1.00001 (at 0.1 GHz edge, where S -> 0 and mu -> 1+); mu at 3.5 GHz = 2.05",
+   "cause": "mu tends to 1 from above wherever the transmission and reflections vanish (low frequency); not a stability margin",
+   "mitigation": "none needed"
+  },
+  {
+   "id": "IIP3_level_dependence",
+   "numbers": "IIP3 = -3.9, -6.0, -10.4, -9.7 dBm for -35/-30/-25/-20 dBm per tone (min -10.4)",
+   "cause": "IM3 slope is not 3:1 (MOS g3 sign change / drain-node compression), so a single intercept is level dependent; the guide quotes the minimum",
+   "mitigation": "none"
+  },
+  {
+   "id": "layout_parasitics",
+   "numbers": "no routing parasitics, no extracted inductor (spiral model is analytic); inductor substrate R/C are estimates",
+   "cause": "pre-layout; ch5 re-checks with the real layout (openEMS optional)",
+   "mitigation": "ch5"
+  },
+  {
+   "id": "bias",
+   "numbers": "ideal Iref into a diode replica; real bias block in ch4; replica mirror error from Vds mismatch is included (Id spread 3.99-4.74 mA over 15 corners)",
+   "cause": "scope",
+   "mitigation": "ch4"
+  }
+ ],
+ "decisions": [
+  "supply stays 1.2 V: cascode headroom has >0.28 V margin (headroom block); no resistive-feedback fallback",
+  "rfcmim for DC block and output coupling; cmim for tank, bypass and Cex",
+  "Nelder-Mead optimiser written in lab.py (no scipy in WSL); tt27 only, gamma = 1; inductor geometry classes fixed (nr, w), d solved per L then snapped to 0.01 um",
+  "pad network (79.8 fF oxide cap in series with Rsi||Csi) used in simulation; ESD diodes as PDK subckts",
+  "SOA warnings counted only in the transient (DC-op Newton excursions removed by .nodeset; op count reported separately = 0); AC/S-parameter runs are not counted (OSDI evaluates AC-perturbed values there)",
+  "IIP3: two-tone transient 3.45/3.55 GHz at four levels, minimum reported"
+ ]
+}
