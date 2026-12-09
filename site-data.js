@@ -5,11 +5,6 @@ window.SITE = {
  "follow_it": "",
  "planned": [
   {
-   "n": "04",
-   "title": "ch4：（規劃中）RX-5G 接收前端系統（電路層級）",
-   "title_en": "ch4: (planned) RX-5G receiver front-end system (circuit level)"
-  },
-  {
    "n": "05",
    "title": "ch5：（規劃中）全晶片佈局與驗證",
    "title_en": "ch5: (planned) Full-chip layout and verification"
@@ -21,6 +16,11 @@ window.SITE = {
   }
  ],
  "updates": [
+  {
+   "date": "2026-12-10 18:00",
+   "zh": "第 4 章上線：IHP RX-5G 接收前端系統（LNA＋I/Q 混頻器＋VCO＋正交 LO 鏈，電路層級），tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；記錄外部審核三項修正與 LO 洩漏對耦合係數 k 的要求（中英文、PDF）；影片製作中",
+   "en": "Chapter 4 is online: the IHP RX-5G receiver front-end system (LNA + I/Q mixers + VCO + quadrature LO chain, circuit level) with CG 25.3 dB, IIP3 -10.8 dBm and IRR 40 dB at tt27, a worst-case I/Q phase error of 1.83 deg and the VCO covering 3.6 GHz at 15/15 corners; documents the three fixes from the external review and the LO-leakage requirement on the coupling factor k (Chinese and English, PDF); video in preparation"
+  },
   {
    "date": "2026-12-10 12:00",
    "zh": "第 3 章上線：IHP 1.2 V 疊接 LNA（sg13_lv_nmos），S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 製程角落通過，附 SiGe HBT 對照側欄；記錄 PSP103 在 OSDI 下雜訊為 0 的發現，NF 改用外加雜訊模型（中英文、PDF）；影片製作中",
@@ -67,7 +67,7 @@ window.SITE = {
    "en": "Site skeleton online; chapter 1 in progress"
   }
  ],
- "last_update": "2026-12-10 12:00",
+ "last_update": "2026-12-10 18:00",
  "chapters": [
   {
    "n": "01",
@@ -186,7 +186,73 @@ window.SITE = {
    "md": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.md",
    "md_en": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.md",
    "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/03-lna-design",
-   "yt": null
+   "yt": null,
+   "yt_up": {
+    "zh": {
+     "title": "[IHP SG13G2 實作練習] ch3：3.5 GHz LNA 設計（1.2 V 疊接、NF 2.0 dB、15 角落全過）",
+     "desc": "IHP SG13G2 開源 PDK 第三章：用 ngspice 設計 5G n78 的電感源極退化疊接 LNA。1.2 V 的 sg13_lv_nmos、焊墊與 ESD 當固定輸入負載、用 pcell 公式自建電感模型、數值最佳化，S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB，15 個製程角落全部通過。也發現 PSP103 在 OSDI 0.3 下雜訊為 0，並附 SiGe HBT 對照表。\n\n📄 PDF 教材：https://b95901149.github.io/IHP-SG13G2-Practice/chapters/03-lna-design/GUIDE_LNA_Design_IHP.pdf\n📄 English PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.pdf\n教材本文與程式：https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/03-lna-design\n\n📚 完整課程與原始碼：https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 課程網頁（可切換中英文，英文介面播放英文版影片）：https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ 章節\n00:00 自建電感\n00:23 規格與架構\n00:48 焊墊與 ESD\n01:52 1.2 V headroom\n02:17 雜訊的坑\n02:54 手算與最佳化\n03:31 結果與角落\n04:27 線性度與 SOA\n05:19 總結\n\n⚠️ 關於這支影片：本系列由作者在 Claude Code（Claude Opus 5.5）協助下完成，作者的角色是審核 AI 產出的內容。目標是熟悉整套開源工具鏈（IHP SG13G2 PDK、OpenVAF、ngspice、Xschem），不是做出高性能的晶片，數據請當作學習範例。\n🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕直接內嵌在畫面上。本片另有英文配音版。\n\n#IHP #SG13G2 #開源EDA #LNA #RFIC #AI輔助設計",
+     "tags": "IHP, SG13G2, 開源 PDK, LNA, 低雜訊放大器, ngspice, PSP103, OSDI, 5G, n78, RFIC, 螺旋電感, SiGe HBT, 類比 IC, 教學",
+     "video": "ch03_IHP_LNA_Design_zh.mp4",
+     "seconds": "352.6",
+     "srt": "youtube/upload/ch03/zh/subtitles.srt",
+     "thumb": "youtube/upload/ch03/zh/thumbnail.png"
+    },
+    "en": {
+     "title": "[IHP SG13G2 Practice] ch3: a 3.5 GHz LNA (1.2 V cascode, 2.0 dB NF, all 15 corners pass)",
+     "desc": "Chapter 3 of the IHP SG13G2 open PDK course: an inductively degenerated cascode LNA for 5G n78 in ngspice. 1.2 V sg13_lv_nmos, pad and ESD as a fixed input load, inductor models from the pcell formulas, numerical optimisation: S11 −13.5 dB, S21 17.5 dB, NF 2.00 dB, all 15 process corners pass. Also: PSP103 has zero noise under OSDI 0.3, and a SiGe HBT comparison table.\n\n📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.pdf\n📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/03-lna-design/GUIDE_LNA_Design_IHP.pdf\nGuide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/03-lna-design\n\n📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ Chapters\n00:00 Intro\n00:25 Specs and topology\n00:50 Pad and ESD\n01:25 Inductor model\n01:53 1.2 V headroom\n02:17 The noise trap\n02:51 Hand calc and optimiser\n03:26 Results and corners\n04:24 Linearity and SOA\n05:14 Summary\n\n⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.\n🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.\n\n#IHP #SG13G2 #OpenSourceEDA #LNA #RFIC #AIassisted",
+     "tags": "IHP, SG13G2, open source PDK, LNA, low noise amplifier, ngspice, PSP103, OSDI, 5G, n78, RFIC, spiral inductor, SiGe HBT, analog IC, tutorial",
+     "video": "ch03_IHP_LNA_Design_en.mp4",
+     "seconds": "349.5",
+     "srt": "youtube/upload/ch03/en/subtitles.srt",
+     "thumb": "youtube/upload/ch03/en/thumbnail.png"
+    }
+   }
+  },
+  {
+   "n": "04",
+   "label": "RX-5G 系統",
+   "dir": "04-rx5g-system",
+   "guide": "GUIDE_RX5G_System_IHP",
+   "title": "ch4：IHP SG13G2 的 RX-5G 接收前端——LNA＋I/Q 混頻器＋VCO 的全鏈系統模擬（電路層級）",
+   "short": "把 ch3 的 LNA 接上兩顆 Gilbert 混頻器、頂端偏壓 LC VCO 與 RC-CR 正交 LO 鏈，只用 1.2 V 與 3.3 V 兩組電源，先做偏壓介面表再接全鏈；tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；並記錄外部審核的三項修正與 LO 洩漏對 k 的要求。",
+   "label_en": "RX-5G system",
+   "title_en": "ch4: The RX-5G receiver front end in IHP SG13G2 — full-chain system simulation of LNA + I/Q mixers + VCO (circuit level)",
+   "short_en": "The ch3 LNA connected to two Gilbert mixers, a top-biased LC VCO and an RC-CR quadrature LO chain on just two supplies (1.2 V and 3.3 V), with the bias-interface table made before the full chain; at tt27 CG 25.3 dB, IIP3 -10.8 dBm, IRR 40 dB, over 15 corners the phase error is at most 1.83 deg and the VCO covers 3.6 GHz in 15/15; plus the three fixes from the external review and the LO-leakage requirement on k.",
+   "tags": [
+    "RX-5G",
+    "Gilbert mixer",
+    "LC VCO",
+    "I/Q",
+    "IHP SG13G2"
+   ],
+   "html": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.html",
+   "html_en": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.html",
+   "pdf": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.pdf",
+   "pdf_en": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.pdf",
+   "md": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.md",
+   "md_en": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.md",
+   "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/04-rx5g-system",
+   "yt": null,
+   "yt_up": {
+    "zh": {
+     "title": "[IHP SG13G2 實作練習] ch4：RX-5G 接收前端系統（I/Q、CG 25 dB、IRR 40 dB、15 角落）",
+     "desc": "IHP SG13G2 開源 PDK 第四章：把 ch3 的 LNA 接上兩顆 Gilbert 混頻器、頂端偏壓的 LC VCO 與 RC-CR 正交 LO 鏈，在 ngspice 做全鏈暫態。typical CG 25.3／25.1 dB、IIP3 −10.8 dBm、IRR 40 dB；15 個角落 I/Q 相位誤差 ≤ 1.83°、VCO 15/15 涵蓋 3.6 GHz。也談沒有 MOS 雜訊模型時怎麼估系統 NF、Fable 審核抓到的三個問題，以及 LO 洩漏對電感互感 k 的要求。\n\n📄 PDF 教材：https://b95901149.github.io/IHP-SG13G2-Practice/chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.pdf\n📄 English PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.pdf\n教材本文與程式：https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/04-rx5g-system\n\n📚 完整課程與原始碼：https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 課程網頁（可切換中英文，英文介面播放英文版影片）：https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ 章節\n00:00 開場\n00:23 規格\n01:00 電源與偏壓\n01:29 方塊\n02:01 typical 結果\n02:35 雜訊\n03:02 審核\n03:27 角落\n03:59 LO 洩漏\n04:26 總結\n\n⚠️ 關於這支影片：本系列由作者在 Claude Code（Claude Opus 5.5）協助下完成，作者的角色是審核 AI 產出的內容。目標是熟悉整套開源工具鏈（IHP SG13G2 PDK、OpenVAF、ngspice、Xschem），不是做出高性能的晶片，數據請當作學習範例。\n🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕直接內嵌在畫面上。本片另有英文配音版。\n\n#IHP #SG13G2 #開源EDA #RFIC #接收機 #AI輔助設計",
+     "tags": "IHP, SG13G2, 開源 PDK, RF 接收機, Gilbert 混頻器, VCO, I/Q, IRR, IIP3, ngspice, 5G, n78, RFIC, 類比 IC, 教學",
+     "video": "ch04_IHP_RX5G_System_zh.mp4",
+     "seconds": "291.1",
+     "srt": "youtube/upload/ch04/zh/subtitles.srt",
+     "thumb": "youtube/upload/ch04/zh/thumbnail.png"
+    },
+    "en": {
+     "title": "[IHP SG13G2 Practice] ch4: the RX-5G receiver system (I/Q, 25 dB CG, 40 dB IRR, 15 corners)",
+     "desc": "Chapter 4 of the IHP SG13G2 open PDK course: the ch3 LNA connected to two Gilbert mixers, a top-biased LC VCO and an RC-CR quadrature LO chain, simulated as a full chain in ngspice. Typical CG 25.3/25.1 dB, IIP3 −10.8 dBm, IRR 40 dB; over 15 corners the I/Q phase error is ≤ 1.83° and the VCO covers 3.6 GHz in 15/15. Also: estimating system NF without a MOS noise model, three issues found by an outside review, and what LO leakage demands of the inductor coupling k.\n\n📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.pdf\n📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.pdf\nGuide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/04-rx5g-system\n\n📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ Chapters\n00:00 Intro\n00:24 Specs\n01:00 Rails and bias\n01:29 Blocks\n02:00 Typical results\n02:36 Noise\n03:02 Review\n03:26 Corners\n03:59 LO leakage\n04:29 Summary\n\n⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.\n🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.\n\n#IHP #SG13G2 #OpenSourceEDA #RFIC #Receiver #AIassisted",
+     "tags": "IHP, SG13G2, open source PDK, RF receiver, Gilbert mixer, VCO, I/Q, image rejection, IIP3, ngspice, 5G, n78, RFIC, analog IC, tutorial",
+     "video": "ch04_IHP_RX5G_System_en.mp4",
+     "seconds": "294.1",
+     "srt": "youtube/upload/ch04/en/subtitles.srt",
+     "thumb": "youtube/upload/ch04/en/thumbnail.png"
+    }
+   }
   }
  ],
  "usage": {}

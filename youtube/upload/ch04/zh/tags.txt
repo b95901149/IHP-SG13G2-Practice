@@ -1,0 +1,1 @@
+IHP, SG13G2, 開源 PDK, RF 接收機, Gilbert 混頻器, VCO, I/Q, IRR, IIP3, ngspice, 5G, n78, RFIC, 類比 IC, 教學

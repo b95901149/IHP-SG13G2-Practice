@@ -38,19 +38,27 @@ CH = [
   label_en="LNA design", title_en="ch3: A 3.5 GHz LNA in IHP SG13G2 — from an ngspice netlist to 15 process corners, with a SiGe HBT side note",
   short_en="A 1.2 V sg13_lv_nmos inductively degenerated cascode LNA for band n78: pad and ESD as a fixed input load, an inductor model built from the pcell formula, numerical optimisation, S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB, 15/15 corners pass; plus the finding that PSP103 noise is zero under OSDI and a SiGe HBT comparison table.",
   tags=["LNA","ngspice","SiGe HBT","IHP SG13G2","PSP103"]),
+ dict(n="04", label="RX-5G 系統", dir="04-rx5g-system", guide="GUIDE_RX5G_System_IHP",
+  title="ch4：IHP SG13G2 的 RX-5G 接收前端——LNA＋I/Q 混頻器＋VCO 的全鏈系統模擬（電路層級）",
+  short="把 ch3 的 LNA 接上兩顆 Gilbert 混頻器、頂端偏壓 LC VCO 與 RC-CR 正交 LO 鏈，只用 1.2 V 與 3.3 V 兩組電源，先做偏壓介面表再接全鏈；tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；並記錄外部審核的三項修正與 LO 洩漏對 k 的要求。",
+  label_en="RX-5G system", title_en="ch4: The RX-5G receiver front end in IHP SG13G2 — full-chain system simulation of LNA + I/Q mixers + VCO (circuit level)",
+  short_en="The ch3 LNA connected to two Gilbert mixers, a top-biased LC VCO and an RC-CR quadrature LO chain on just two supplies (1.2 V and 3.3 V), with the bias-interface table made before the full chain; at tt27 CG 25.3 dB, IIP3 -10.8 dBm, IRR 40 dB, over 15 corners the phase error is at most 1.83 deg and the VCO covers 3.6 GHz in 15/15; plus the three fixes from the external review and the LO-leakage requirement on k.",
+  tags=["RX-5G","Gilbert mixer","LC VCO","I/Q","IHP SG13G2"]),
 ]
 APPX = []   # appendices (same fields as CH); an appendix is shown only once its folder exists in chapters/
 APPX = [a for a in APPX if (R/"chapters"/a["dir"]).exists()]
 
 # Planned chapters (title only): they get a tab, a card and a "planned" page.
 PLANNED = [
- dict(n="04", title="ch4：（規劃中）RX-5G 接收前端系統（電路層級）", title_en="ch4: (planned) RX-5G receiver front-end system (circuit level)"),
  dict(n="05", title="ch5：（規劃中）全晶片佈局與驗證", title_en="ch5: (planned) Full-chip layout and verification"),
  dict(n="06", title="ch6：（規劃中，選做）延伸——電感 EM 驗證、Monte Carlo、送廠檢查清單", title_en="ch6: (planned, optional) Extensions — inductor EM verification, Monte Carlo, tape-out checklist"),
 ]
 
 # ---- update log (newest first; Taiwan time UTC+8). Add one line per site update: (time, 中文, English).
 UPDATES = [
+ ("2026-12-10 18:00",
+  "第 4 章上線：IHP RX-5G 接收前端系統（LNA＋I/Q 混頻器＋VCO＋正交 LO 鏈，電路層級），tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；記錄外部審核三項修正與 LO 洩漏對耦合係數 k 的要求（中英文、PDF）；影片製作中",
+  "Chapter 4 is online: the IHP RX-5G receiver front-end system (LNA + I/Q mixers + VCO + quadrature LO chain, circuit level) with CG 25.3 dB, IIP3 -10.8 dBm and IRR 40 dB at tt27, a worst-case I/Q phase error of 1.83 deg and the VCO covering 3.6 GHz at 15/15 corners; documents the three fixes from the external review and the LO-leakage requirement on the coupling factor k (Chinese and English, PDF); video in preparation"),
  ("2026-12-10 12:00",
   "第 3 章上線：IHP 1.2 V 疊接 LNA（sg13_lv_nmos），S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 製程角落通過，附 SiGe HBT 對照側欄；記錄 PSP103 在 OSDI 下雜訊為 0 的發現，NF 改用外加雜訊模型（中英文、PDF）；影片製作中",
   "Chapter 3 is online: an IHP 1.2 V lv cascode LNA (sg13_lv_nmos) with S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB and 15/15 process corners passing, plus a SiGe HBT side table; documents the finding that PSP103 noise is zero under OSDI, so NF uses an external noise model (Chinese and English, PDF); video in preparation"),

@@ -1,0 +1,1 @@
+IHP, SG13G2, open source PDK, RF receiver, Gilbert mixer, VCO, I/Q, image rejection, IIP3, ngspice, 5G, n78, RFIC, analog IC, tutorial

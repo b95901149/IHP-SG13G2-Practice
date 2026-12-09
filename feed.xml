@@ -6,7 +6,14 @@
   <atom:link href="https://b95901149.github.io/IHP-SG13G2-Practice/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New chapters and site changes of IHP SG13G2 PDK Practice, an RF chip flow with open-source tools. IHP SG13G2 PDK 實作練習的新章節與網站更新。</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 18:00:00 +0800</lastBuildDate>
+  <item>
+   <title>Chapter 4 is online: the IHP RX-5G receiver front-end system (LNA + I/Q mixers + VCO + quadrature LO chain, circuit level) with CG 25.3 dB, IIP3 -10.8 dBm and IRR 40 dB at tt27, a worst-case I/Q phase error of 1.83 deg and the VCO covering 3.6 GHz at 15/15 corners; documents the three fixes from the external review and the LO-leakage requirement on the coupling factor k (Chinese and English, PDF); video in preparation</title>
+   <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>
+   <guid isPermaLink="false">ihp-sg13g2-practice-2026-12-10T18:00</guid>
+   <pubDate>Thu, 10 Dec 2026 18:00:00 +0800</pubDate>
+   <description>Chapter 4 is online: the IHP RX-5G receiver front-end system (LNA + I/Q mixers + VCO + quadrature LO chain, circuit level) with CG 25.3 dB, IIP3 -10.8 dBm and IRR 40 dB at tt27, a worst-case I/Q phase error of 1.83 deg and the VCO covering 3.6 GHz at 15/15 corners; documents the three fixes from the external review and the LO-leakage requirement on the coupling factor k (Chinese and English, PDF); video in preparation / 第 4 章上線：IHP RX-5G 接收前端系統（LNA＋I/Q 混頻器＋VCO＋正交 LO 鏈，電路層級），tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；記錄外部審核三項修正與 LO 洩漏對耦合係數 k 的要求（中英文、PDF）；影片製作中</description>
+  </item>
   <item>
    <title>Chapter 3 is online: an IHP 1.2 V lv cascode LNA (sg13_lv_nmos) with S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB and 15/15 process corners passing, plus a SiGe HBT side table; documents the finding that PSP103 noise is zero under OSDI, so NF uses an external noise model (Chinese and English, PDF); video in preparation</title>
    <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>

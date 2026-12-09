@@ -1,0 +1,1 @@
+[IHP SG13G2 實作練習] ch4：RX-5G 接收前端系統（I/Q、CG 25 dB、IRR 40 dB、15 角落）

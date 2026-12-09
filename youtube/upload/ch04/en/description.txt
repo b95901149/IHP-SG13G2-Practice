@@ -1,0 +1,25 @@
+Chapter 4 of the IHP SG13G2 open PDK course: the ch3 LNA connected to two Gilbert mixers, a top-biased LC VCO and an RC-CR quadrature LO chain, simulated as a full chain in ngspice. Typical CG 25.3/25.1 dB, IIP3 −10.8 dBm, IRR 40 dB; over 15 corners the I/Q phase error is ≤ 1.83° and the VCO covers 3.6 GHz in 15/15. Also: estimating system NF without a MOS noise model, three issues found by an outside review, and what LO leakage demands of the inductor coupling k.
+
+📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.pdf
+📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.pdf
+Guide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/04-rx5g-system
+
+📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice
+🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/
+
+⏱ Chapters
+00:00 Intro
+00:24 Specs
+01:00 Rails and bias
+01:29 Blocks
+02:00 Typical results
+02:36 Noise
+03:02 Review
+03:26 Corners
+03:59 LO leakage
+04:29 Summary
+
+⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.
+🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.
+
+#IHP #SG13G2 #OpenSourceEDA #RFIC #Receiver #AIassisted
