@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>IHP SG13G2 的 3.5 GHz LNA：從 ngspice 網表到 15 個製程角落（WSL 版）</title><style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222; }
+h1 { font-size: 19pt; border-bottom: 3px solid #e8461d; padding-bottom: 4px; color: #c2410c; }
+h2 { font-size: 15pt; color: #c2410c; border-bottom: 1px solid #ccd; padding-bottom: 2px; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #333; margin-top: 14px; page-break-after: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f2f4f7; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f5f7fa; border: 1px solid #dde3ea; border-left: 4px solid #c2410c; padding: 8px 10px; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d0da; padding: 3px 8px; vertical-align: top; }
+th { background: #e8eef5; }
+img { max-width: 100%; max-height: 105mm; display: block; margin: 8px auto 2px auto; border: 1px solid #ccc; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-bottom: 10px; }
+.fig { page-break-inside: avoid; }
+blockquote { border-left: 4px solid #e0a800; background: #fff8e1; margin: 8px 0; padding: 6px 10px; }
+hr { border: none; border-top: 1px solid #ccd; margin: 18px 0; }
+</style></head><body><h1>IHP SG13G2 的 3.5 GHz LNA：從 ngspice 網表到 15 個製程角落（WSL 版）</h1>
+<blockquote><p>本章是 [GF180PDK 實作練習](https://b95901149.github.io/GF180PDK-Practice/) 第三章（LNA 設計實戰）的 IHP 版，也併入了原本「第 0 章：從 ngspice 網表起步」的內容。 GF180 版的 LNA 用 3.3 V 元件跑 1.8 V；IHP 版改用 <b>1.2 V 的 <code>sg13_lv_nmos</code></b>（閘長 0.13 µm），同樣是「電感源極退化＋疊接」架構，頻段同為 5G NR n78（3.3–3.8 GHz）。 這是 RX-5G 接收器移植（ch2–ch5）的第二步：ch4 會把這顆 LNA 接上混頻器，ch5 把它畫成全晶片佈局。</p>
+<p>對象：修過「微波系統導論」、量測與 EDA 經驗不多的同學。 本章所有數字都出自 <code>data/ch3_results.json</code> 與 <code>data/hbt_compare.json</code>；在 WSL 裡執行 <code>bash tools/run_all.sh</code> 可全部重產（含最佳化，子代理實測約 100 秒）。 環境：IHP-Open-PDK commit <code>e73adb40</code>、ngspice 45.2＋OSDI（PSP103）、Python 3（WSL 內沒有 scipy，最佳化器自己寫）。</p></blockquote>
+<table><tr><th>你會學到</th><th>對應小節</th></tr><tr><td>規格表與「每一列怎麼量」</td><td>1</td></tr><tr><td>焊墊與 ESD 是 LNA 的一部分：固定輸入負載</td><td>2</td></tr><tr><td>PDK 沒有電感模型時，怎麼用 pcell 公式自建 <code>spiral.py</code></td><td>3</td></tr><tr><td>1.2 V 疊得起兩顆電晶體嗎？headroom 預算</td><td>4</td></tr><tr><td><b>雜訊模擬的坑</b>：PSP103 在 OSDI 下雜訊是 0</td><td>5</td></tr><tr><td>手算起點、公式與模擬的落差、數值最佳化</td><td>6</td></tr><tr><td>typical 結果：S11、S21、NF、μ、雜訊預算</td><td>7</td></tr><tr><td>15 個製程角落與電感 ±10%</td><td>8</td></tr><tr><td>線性度（IIP3）與 SOA：大訊號下 1.2 V 夠不夠</td><td>9</td></tr><tr><td>側欄：SiGe HBT <code>npn13G2</code> vs MOS</td><td>10</td></tr></table>
+<hr>
+<h2>1. 規格與架構</h2>
+<h3>1.1 規格表（量法寫在每一列）</h3>
+<p>規格沿用 GF180 版，差別是<b>每一列都含焊墊與 ESD</b>（第 2 節），並寫明怎麼量。</p>
+<table><tr><th>項目</th><th>目標</th><th>量法</th></tr><tr><td>S11</td><td>≤ −10 dB（3.3–3.8 GHz，typical 與 15 角落）</td><td>ngspice <code>.sp</code>，50 Ω 埠</td></tr><tr><td>NF</td><td>≤ 2.5 dB @ 3.5 GHz（typical）</td><td><code>.sp</code> 的雜訊輸出（另用 <code>.noise</code> 交叉驗證，見 5.3）</td></tr><tr><td>S21</td><td>≥ 15 dB @ 3.5 GHz</td><td><code>.sp</code></td></tr><tr><td>穩定度</td><td>μ &gt; 1（0.1–20 GHz）</td><td>由 S 矩陣計算 μ</td></tr><tr><td>IIP3</td><td>報告值</td><td>雙音暫態（9.1）</td></tr><tr><td>SOA</td><td>各端電壓 ≤ 1.5 V；<code>SWSOA=1</code>（模型門檻 1.6 V）零警告</td><td><code>tools/sim.py --swsoa</code> 彙總</td></tr></table>
+<p>「15 角落」= <code>mos_{tt,ss,ff,sf,fs}</code> × {−40, 27, 85 °C}，電阻、電容、HBT 的角落跟著 MOS 一起換（ss 配 wcs、ff 配 bcs），由 ch2 做好的 <code>tools/sim.py</code> 處理。</p>
+<h3>1.2 架構：電感源極退化＋疊接</h3>
+<pre><code>RF 焊墊 ─┬─ ESD(diodevdd/diodevss) ─ Cin(rfcmim) ─ Lg ─┬─ M1 閘極          VDD
+         │                                            Cex                  │
+       (焊墊電容)                                       │             Ld ‖ Cd
+                                                  M1 源極 ─ Ls ─ GND       │
+                         M2（疊接，閘極接 VDD）的源極 = M1 汲極    M2 汲極 ─ Cout(rfcmim) ─┬─ OUT (50 Ω)
+                                                                                         Cm</code></pre>
+<p>選這個架構的理由與 GF180 第三章相同：<code>Ls</code> 產生一個<b>不耗雜訊的實部</b>來匹配 50 Ω，<code>Lg</code> 把輸入調到諧振；疊接管 <code>M2</code> 隔開輸出與輸入（減少 Cgd 回授，穩定度變好），也讓 <code>M1</code> 的汲極電壓固定。</p>
+<p>M1 用一般的 <code>sg13_lv_nmos</code> pcell（<code>rfmode=0</code>），<b>不用</b> <code>rfnmos</code> pcell：ch2 確認過 LVS 會把 rfnmos 當成另一類元件。偏壓用一顆同類型的二極體接法複製管（電流鏡，比例 86:8）＋ 20 kΩ 電阻送到閘極；參考電流先用理想電流源，真正的偏壓電路在 ch4 做。</p>
+<hr>
+<h2>2. 固定輸入負載：焊墊與 ESD 也是 LNA 的一部分</h2>
+<p>LNA 的輸入直接接焊墊，焊墊上一定有 ESD 二極體。這兩樣東西的電容在 3.5 GHz 不能忽略，而且<b>到 ch5 佈局時也不會改</b>，所以先算出來寫進 <code>ch3_results.json["input_load"]</code>，LNA 的最佳化從一開始就帶著它們（<code>tools/input_load.py</code>）。</p>
+<h3>2.1 ESD 二極體：直接模擬 PDK 模型</h3>
+<p>PDK 有固定尺寸的 <code>diodevdd_2kv</code>（焊墊→VDD）與 <code>diodevss_2kv</code>（VSS→焊墊），模型在 <code>sg13g2_esd.lib</code>。焊墊直流 0 V（後面有隔直電容），VDD = 1.2 V：</p>
+<table><tr><th>元件</th><th>偏壓</th><th>3.5 GHz 電容</th><th>模型串聯電阻</th></tr><tr><td><code>diodevdd_2kv</code></td><td>逆偏 1.2 V</td><td>21.7 fF</td><td>8.3 Ω</td></tr><tr><td><code>diodevss_2kv</code></td><td>零偏</td><td>33.0 fF</td><td>5.7 Ω</td></tr></table>
+<h3>2.2 焊墊電容：模型是空的，只好手算</h3>
+<p>ch2 已經發現：<code>bondpad</code> 的 ngspice 模型是空殼（電容 0）。所以用製程規格書的層厚自己算。PDK 預設焊墊是直徑 80 µm 的八角形，TopMetal2 一路疊到 Metal3：</p>
+<ul><li>面積項：C = ε_ox·A / h，A = 5302 µm²，h = Metal3 到基板 2.92 µm → <b>62.6 fF</b></li><li>邊緣項：用經驗式 ε_ox·1.40·(t/h)^0.222·周長 → <b>17.2 fF</b></li><li>合計氧化層電容 <b>79.8 fF</b></li></ul>
+<p>但焊墊下面不是理想地，而是有電阻的矽基板（50 Ω·cm）。把基板看成 Rsi ‖ Csi（Rsi ≈ 3.0 kΩ、Csi ≈ 17 fF，用圓盤近似估算），與氧化層電容串聯後，3.5 GHz 的<b>等效並聯電容只剩 15.7 fF、外加約 4.6 kΩ 的並聯損耗</b>。模擬時用的是完整的「氧化層電容＋基板網路」，不是等效值。</p>
+<h3>2.3 合起來對 50 Ω 匹配的影響</h3>
+<table><tr><th>項目</th><th>數值</th></tr><tr><td>總並聯電容（3.5 GHz 等效）</td><td>70.4 fF</td></tr><tr><td>並聯等效電阻</td><td>≈ 4.5 kΩ（主要來自焊墊下的基板損耗）</td></tr><tr><td>並聯電納</td><td>1.55 mS</td></tr><tr><td>一個理想 50 Ω 核心接在後面的 S11</td><td>−28.2 dB</td></tr></table>
+<p>只看 S11，−28 dB 好像沒什麼影響；但它代表 LNA 核心必須「看起來」是 49.7 − j3.8 Ω 而不是 50 Ω，<code>Lg</code> 要重新調。另外 4.5 kΩ 的並聯損耗就是一個雜訊源（第 7 節雜訊預算的「其他」）。</p>
+<h3>2.4 隔直電容用 <code>rfcmim</code></h3>
+<p>ch2 第 9 節的決定：RF 路徑上的串聯電容用 <code>rfcmim</code>（三端，模型含對基板的電容與電阻），旁路與去耦用 <code>cmim</code>。輸入隔直電容 <code>Cin</code> 是 60 × 60 µm 的 <code>rfcmim</code>，輸出的 <code>Cout</code> 也是 <code>rfcmim</code>。</p>
+<hr>
+<h2>3. <code>spiral.py</code>：PDK 沒給電感模型，自己建</h2>
+<p>IHP 的 ngspice 模型清單裡<b>沒有電感</b>。GF180 版自己寫了一個解析式的 <code>spiral.py</code>；IHP 版有一個更好的起點：<code>inductor2</code> pcell 自己就帶了 L 與 R 的估算公式。</p>
+<h3>3.1 L、R_dc：直接用 pcell 的公式</h3>
+<p><code>inductors_code.py:72-73</code> 的 <code>lEstim</code>／<code>rEstim</code> 呼叫 <code>callbacks/inductor_cb.tcl</code> 的 <code>inductor_L</code>（Mohan 等人 1999 年的修正 Wheeler 式）。<code>spiral.py</code> 照抄這個公式，並用 <code>tclsh</code> 直接跑 PDK 的 Tcl 程式對照 5 種幾何：<b>相對誤差 ≤ 4×10⁻¹⁶</b>，也就是完全相同。</p>
+<p>順帶發現一件事：pcell 參數表裡的預設值（33.303 pH／577.7 mΩ）是<b>舊的常數</b>；用同一組預設幾何代進公式，得到的是 35.24 pH／589.6 mΩ。在 KLayout 裡看到的預設值不要直接拿來用。</p>
+<h3>3.2 補上 pcell 公式沒有的兩件事</h3>
+<p>pcell 公式只給直流的 L 與 R。3.5 GHz 下還有：</p>
+<ol><li><b>集膚效應</b>：TopMetal2 厚 3 µm，3.5 GHz 的集膚深度約 1.3 µm，交流電阻是直流的 2.27 倍。用兩段 R-L 梯形網路擬合 R(f)，直流 L 不變（<code>img/inductor_skin_fit.png</code>）。</li><li><b>對基板的電容與損耗</b>：線圈金屬面積 × TopMetal2 到基板的單位面積電容，再串一個基板 Rsi ‖ Csi，分成兩半掛在兩端（π 模型）。</li></ol>
+<h3>3.3 兩套網表</h3>
+<table><tr><th>用途</th><th>形式</th></tr><tr><td>模擬</td><td>π 模型 <code>.subckt</code>（梯形網路＋兩端對基板網路）</td></tr><tr><td>LVS</td><td>一行 <code>L… inductor w= s= d= nr_r=</code>，與 ch2 的 <code>lvs_netlist.py</code> 相同</td></tr></table>
+<h3>3.4 本章用到的三顆電感</h3>
+<table><tr><th>電感</th><th>幾何（<code>inductor2</code>）</th><th>L_dc</th><th>R @ 3.5 GHz</th><th>Q @ 3.5 GHz</th><th>自振頻率</th><th>外徑</th></tr><tr><td>Lg</td><td>w=10 µm、s=2.1 µm、d=226.39 µm、3 圈</td><td>4.51 nH</td><td>14.0 Ω</td><td>7.7</td><td>9.5 GHz</td><td>≈ 295 µm</td></tr><tr><td>Ls</td><td>w=12 µm、s=2.1 µm、d=132.1 µm、1 圈</td><td>0.32 nH</td><td>1.05 Ω</td><td>5.7</td><td>82 GHz</td><td>≈ 156 µm</td></tr><tr><td>Ld</td><td>w=10 µm、s=2.1 µm、d=217.33 µm、3 圈</td><td>4.30 nH</td><td>12.7 Ω</td><td>8.0</td><td>9.9 GHz</td><td>≈ 280 µm</td></tr></table>
+<div class="fig"><img src="img/inductor_q_l.png"><div class="cap">電感的 Q 與 L 對頻率</div></div>
+<p>Q 只有 6–8，是後面雜訊預算的主角之一。這些基板參數是<b>估算值，不是萃取值</b>；真正的電磁場驗證（openEMS）列在 ch6。</p>
+<hr>
+<h2>4. 1.2 V 疊得起兩顆電晶體嗎？</h2>
+<p>計畫書最擔心的是：1.2 V 要疊兩顆 MOS，headroom 夠不夠（<code>tools/headroom.py</code>）。tt、27 °C 的工作點：</p>
+<table><tr><th></th><th>Vgs</th><th>Vds</th><th>Vdsat（≈ 2Id/gm）</th><th>餘裕 Vds − Vdsat</th></tr><tr><td>M1</td><td>0.575 V</td><td>0.51 V</td><td>≈ 0.18 V</td><td>0.33 V</td></tr><tr><td>M2</td><td>0.69 V</td><td>0.68 V</td><td>≈ 0.24 V</td><td>0.44 V</td></tr></table>
+<p>節點電壓：M1 源極 0.002 V、M1 汲極 0.51 V、M2 汲極 1.19 V（負載是電感，直流壓降幾乎為 0）。15 個角落中最差的餘裕是 M1 0.28 V、M2 0.36 V。另一種定義（gds 升到 Vds = 1 V 時的 2 倍）得到 M1 的膝點電壓 0.195 V，也遠低於 0.51 V。</p>
+<div class="fig"><img src="img/headroom.png"><div class="cap">headroom</div></div>
+<p>結論：<b>1.2 V 疊接放得下，不需要計畫書 §6 的備案</b>（單級＋電阻回授，或 1.5 V 供電）。真正的電壓限制不在直流，而在大訊號時 M2 汲極的擺幅（第 9 節）。</p>
+<hr>
+<h2>5. 雜訊模擬的坑：PSP103 在 OSDI 下雜訊是 0</h2>
+<h3>5.1 現象</h3>
+<p>做 HBT 對照表時（第 10 節），子代理發現 MOS 的 NFmin 好得不合理。我們用最簡單的電路驗證：一顆 <code>sg13_lv_nmos</code> 接 1 kΩ 負載，把負載電阻設成無雜訊（<code>noisy=0</code>），跑 <code>.noise</code>：</p>
+<pre><code>noise v(o) Vg lin 3 1e9 3e9
+onoise_spectrum = 0, 0, 0</code></pre>
+<p>輸出雜訊<b>完全是 0</b>。也就是說，在我們的環境（ngspice 45.2＋OpenVAF 23.5 編譯的 <code>psp103.osdi</code>）裡，MOS 不產生任何雜訊；HBT 用的是 ngspice 內建模型，雜訊正常。</p>
+<h3>5.2 原因（推測）與我們的處理</h3>
+<p>OpenVAF 23.5 產生的是 OSDI 0.3 介面，這一版<b>沒有雜訊介面</b>；雜訊是 OSDI 0.4（OpenVAF-reloaded）才加的。模型卡本身沒問題（熱雜訊係數 <code>fnt</code> 用預設 1）。</p>
+<p>換編譯器要下載新的執行檔，這一章先不做，改用<b>外加的雜訊模型</b>：</p>
+<ul><li>通道熱雜訊：i_n² = 4kTγ·gm。做法是一顆雜訊電阻 Rn = 1/(γ·gm) 串一個 0 V 的量測電壓源，再用電流控制電流源 <code>F… d s Vsn 1</code> 把這個雜訊電流複製到汲–源之間。gm 先跑一次 <code>.op</code> 取得（每個角落各自算）。</li><li>閘極電阻：一顆真的（有雜訊的）電阻 Rg = R□·W_f / (3·L·ng)，R□ = 7 Ω/□（矽化多晶），M1 得 0.63 Ω。</li><li><b>忽略</b>感應閘極雜訊與閃爍雜訊（3.5 GHz 下閃爍雜訊不重要）。</li></ul>
+<p>γ 取 1（短通道常見值），另報 γ = 2/3 與 1.5 當敏感度。這些元件只在模擬網表裡，LVS 網表沒有它們。</p>
+<blockquote><p>這是本章最重要的一課：<b>模擬器給你的數字再漂亮，也要用一個你知道答案的小電路驗一次</b>。如果沒有發現這件事，NF 會只剩被動元件的雜訊，看起來比實際好很多。</p></blockquote>
+<h3>5.3 NF 的量法驗證</h3>
+<table><tr><th>檢查</th><th>結果</th></tr><tr><td>匹配的 6 dB 衰減器（純電阻）</td><td><code>.sp</code> NF 6.00006 dB，理論 6.00005 dB</td></tr><tr><td>同一顆 LNA 用 <code>.noise</code> 從源雜訊算 NF</td><td>2.08 dB（T = 300 K）／2.23 dB（T₀ = 290 K），<code>.sp</code> 得 2.00 dB</td></tr></table>
+<p><code>.noise</code> 與 <code>.sp</code> 差的 0.1–0.2 dB 主要來自參考溫度（NF 定義用 290 K，模擬在 27 °C = 300 K）。本章規格表用 <code>.sp</code> 的數字。</p>
+<hr>
+<h2>6. 從手算到最佳化</h2>
+<h3>6.1 教科書公式</h3>
+<p>電感源極退化 LNA 的兩個公式：</p>
+<ul><li>輸入阻抗實部 Re(Zin) ≈ ω_T·Ls → 要等於 50 Ω</li><li>諧振 ω₀² = 1 / [(Lg + Ls)·Cgs]</li></ul>
+<p>先用 <code>.op</code> 取 M1 的參數（<code>tools/lab.py</code>），W = 540 µm、Id = 5 mA：</p>
+<table><tr><th>gm</th><th>Cgg</th><th>f_T</th><th>Ls（手算）</th><th>Lg（手算）</th></tr><tr><td>65.7 mS</td><td>164 fF</td><td>64 GHz</td><td>0.125 nH</td><td><b>12.5 nH</b></td></tr></table>
+<p>12.5 nH 的晶片電感 Q 若是 8，3.5 GHz 的串聯電阻約 34 Ω，光這一顆就讓 NF 增加 2 dB 以上。手算起點本身就說明了「照公式做會不及格」。</p>
+<h3>6.2 數值最佳化</h3>
+<p>WSL 的 Python 沒有 scipy，<code>tools/opt.py</code> 自己寫了一個有上下界的 Nelder–Mead：變數是 W1、Id、Lg、Ls、Ld、Cd、Cout、Cex、Cm，目標函數把 S11（整個頻帶）、S21、NF、μ 的違規量加權相加。6 輪重新起步、共 1308 次模擬，成本從 130 降到 0.386。</p>
+<p>電感不是自由的連續值：每顆電感先固定「圈數＋線寬」的類別，再對目標 L 解出外徑 d，取到 0.01 µm（pcell 的格點）。Ld 一開始是 2 圈、12 µm 寬，外徑要 520 µm，太大，改成 3 圈、10 µm 後重新最佳化。</p>
+<p>最後的元件值：</p>
+<table><tr><th>元件</th><th>值</th></tr><tr><td>M1</td><td>W = 258 µm（86 指 × 3 µm）、L = 0.13 µm</td></tr><tr><td>M2</td><td>W = 132 µm（44 指）</td></tr><tr><td>Id</td><td>4.31 mA（tt27），15 角落 3.99–4.74 mA</td></tr><tr><td>Lg／Ls／Ld</td><td>4.51／0.32／4.30 nH（表 3.4）</td></tr><tr><td>Cin</td><td><code>rfcmim</code> 60 × 60 µm</td></tr><tr><td>Cex</td><td>9.5 fF（<code>cmim</code> 3.6 µm）</td></tr><tr><td>Cd</td><td>108 fF（<code>cmim</code> 8.44 µm）</td></tr><tr><td>Cout</td><td>335 fF（<code>rfcmim</code> 14.89 µm）</td></tr><tr><td>Cm（輸出並聯）</td><td>118 fF（<code>cmim</code> 8.8 µm）</td></tr></table>
+<h3>6.3 公式與模擬的落差</h3>
+<p>最佳化器選了<b>比手算小一半的 M1</b>（258 vs 540 µm）、<b>大很多的 Ls</b>（0.32 vs 0.125 nH）和<b>小很多的 Lg</b>（4.5 vs 12.5 nH）。</p>
+<p>把最終值代回 6.1 的公式：gm/Cgg 對應 f_T 約 82 GHz，ω_T·Ls 大約 140 Ω，遠大於 50 Ω。但模擬的 S11 是 −13.5 dB。也就是說，<b>在這個設計點，教科書公式已經不能描述輸入阻抗</b>：Cgd 經過疊接節點的回授、Cex、焊墊與 ESD 的並聯網路、電感本身的寄生電容，都會改變實部與虛部。</p>
+<p>這正是 GF180 第三章「公式 vs. 模擬」那一節的結論：公式用來決定<b>從哪裡開始</b>與<b>每個旋鈕往哪個方向動</b>，最後的數字交給模擬。練習 2 請你自己把這個落差拆開來看。</p>
+<hr>
+<h2>7. typical 結果（tt、27 °C）</h2>
+<div class="fig"><img src="img/s11_s21_nf.png"><div class="cap">S11、S21、NF</div></div>
+<table><tr><th>項目</th><th>規格</th><th>結果</th><th></th></tr><tr><td>S11（3.3–3.8 GHz 最差）</td><td>≤ −10 dB</td><td><b>−13.5 dB</b>（中心 −17.9 dB）</td><td>✅</td></tr><tr><td>S21 @ 3.5 GHz</td><td>≥ 15 dB</td><td><b>17.5 dB</b>（頻帶內最低 15.5 dB）</td><td>✅</td></tr><tr><td>NF @ 3.5 GHz</td><td>≤ 2.5 dB</td><td><b>2.00 dB</b>（γ = 1）</td><td>✅</td></tr><tr><td>μ（0.1–20 GHz 最小）</td><td>&gt; 1</td><td>1.00001（在 0.1 GHz 端點）；3.5 GHz 為 2.05</td><td>✅</td></tr><tr><td>Id</td><td>≤ 6 mA</td><td>4.31 mA（5.2 mW）</td><td>✅</td></tr></table>
+<div class="fig"><img src="img/smith_s11.png"><div class="cap">S11 史密斯圖</div></div>
+<p><b>μ 的最小值要小心讀</b>：1.00001 出現在 0.1 GHz，那裡 S21、S12 都趨近於 0，μ 自然趨近 1⁺，不代表真的「差一點就振盪」；但也不能說有穩定餘裕。在頻帶內 μ = 2.05。</p>
+<div class="fig"><img src="img/mu_stability.png"><div class="cap">μ 對頻率</div></div>
+<p>NF 對 γ 的敏感度：γ = 2/3 時 1.81 dB、γ = 1 時 2.00 dB、γ = 1.5 時 2.27 dB，三種假設都在 2.5 dB 以內。</p>
+<h3>7.1 雜訊預算：錢花在哪裡</h3>
+<p>輸出雜訊功率的組成（tt27，γ = 1）：</p>
+<table><tr><th>來源</th><th>佔比</th></tr><tr><td>訊號源 50 Ω（不可避免）</td><td>62 %</td></tr><tr><td><b>Lg</b></td><td><b>18.4 %</b></td></tr><tr><td>M1 通道</td><td>9.4 %</td></tr><tr><td>焊墊／ESD／MIM 的損耗</td><td>3.8 %</td></tr><tr><td>M2 通道</td><td>3.3 %</td></tr><tr><td>Ls</td><td>1.0 %</td></tr><tr><td>Rg、偏壓電阻、Ld</td><td>各 0.7 %</td></tr></table>
+<div class="fig"><img src="img/noise_budget.png"><div class="cap">雜訊預算</div></div>
+<p>除了訊號源以外，<b>最大的雜訊源是 Lg</b>（Q = 7.7、14 Ω），比 M1 本身還多一倍。這跟 GF180 的結論一樣：晶片上的閘極電感是 LNA 雜訊的主角。這也是最佳化器把 Lg 從 12.5 nH 壓到 4.5 nH 的原因。</p>
+<hr>
+<h2>8. 15 個製程角落與電感 ±10%</h2>
+<h3>8.1 角落</h3>
+<div class="fig"><img src="img/corners.png"><div class="cap">15 角落</div></div>
+<table><tr><th>項目</th><th>規格</th><th>15 角落最差</th><th>發生在</th></tr><tr><td>S11（頻帶最差）</td><td>≤ −10 dB</td><td>−12.1 dB</td><td>ff、85 °C</td></tr><tr><td>S21 @ 3.5 GHz</td><td>≥ 15 dB</td><td>16.6 dB（最高 18.3）</td><td>ss、85 °C</td></tr><tr><td>NF</td><td>（typical 規格）</td><td>最高 2.05 dB</td><td>ss、85 °C</td></tr><tr><td>μ 最小</td><td>&gt; 1</td><td>1.00001</td><td>—</td></tr><tr><td>Id</td><td>—</td><td>3.99–4.74 mA</td><td>—</td></tr></table>
+<p><b>15/15 角落全部通過</b>，SOA 在直流工作點零警告。</p>
+<h3>8.2 電感 ±10%</h3>
+<p>自建的電感模型不一定準，所以每顆電感各偏 ±10%，再三顆一起偏（tt27）：</p>
+<table><tr><th>情況</th><th>S11 頻帶最差</th><th>S21</th><th>NF</th></tr><tr><td>標稱</td><td>−13.5</td><td>17.5</td><td>2.00</td></tr><tr><td>Lg −10% ／ +10%</td><td>−10.5 ／ −10.9</td><td>17.6 ／ 17.3</td><td>1.92 ／ 2.12</td></tr><tr><td>Ls −10% ／ +10%</td><td>−12.7 ／ −14.3</td><td>17.7 ／ 17.3</td><td>2.00</td></tr><tr><td>Ld −10% ／ +10%</td><td>−11.5 ／ −15.4</td><td>17.8 ／ 16.6</td><td>2.00</td></tr><tr><td><b>三顆一起 −10%</b></td><td><b>−8.6</b> ❌</td><td>18.0</td><td>1.92</td></tr><tr><td>三顆一起 +10%</td><td>−11.8</td><td>16.3</td><td>2.12</td></tr></table>
+<div class="fig"><img src="img/inductor_sensitivity.png"><div class="cap">電感敏感度</div></div>
+<p>單顆偏 10% 都還過得了；三顆<b>一起偏低</b> 10% 時 S11 跑出頻帶。因為三顆電感是同一層金屬、同一個公式，誤差很可能同方向，所以這一項列為已知限制：ch5 佈局後若能用 EM 模擬（ch6）確認 L，就能知道要不要把設計中心往上移。</p>
+<hr>
+<h2>9. 線性度與 SOA</h2>
+<h3>9.1 IIP3：雙音暫態</h3>
+<p>3.45 與 3.55 GHz 兩個音、50 Ω 源與負載，暫態模擬後取 100 ns 整數週期做 FFT，IM3 在 3.35／3.65 GHz。每個輸入功率各算一次 IIP3 = Pin + (P_fund − P_IM3)/2：</p>
+<table><tr><th>每音輸入功率</th><th>−35 dBm</th><th>−30 dBm</th><th>−25 dBm</th><th>−20 dBm</th></tr><tr><td>IIP3</td><td>−3.9 dBm</td><td>−6.0 dBm</td><td>−10.4 dBm</td><td>−9.7 dBm</td></tr></table>
+<div class="fig"><img src="img/iip3_two_tone.png"><div class="cap">雙音測試</div></div>
+<p>IM3 的斜率不是理想的 3:1，所以外插值跟著輸入功率變；本章報<b>最差的 −10.4 dBm</b>。這是 LNA 單獨的數字；系統的 IIP3 規格（≥ −11 dBm）在 ch4 用兩種量法一起報。</p>
+<h3>9.2 SOA：1.2 V 元件在大訊號下</h3>
+<p>直流沒有問題，但輸入一大，M2 汲極（一個高阻抗的諧振節點）會擺很大。最差角落（ff、−40 °C）、3.5 GHz：</p>
+<table><tr><th>輸入功率</th><th>M2 汲極峰值</th><th>SWSOA 警告</th></tr><tr><td>−30 dBm</td><td>1.46 V</td><td>0</td></tr><tr><td>−27 dBm</td><td>1.57 V</td><td>0</td></tr><tr><td>−25 dBm</td><td>1.66 V</td><td>3866</td></tr><tr><td>−20 dBm</td><td><b>1.96 V</b></td><td>38592（全部是 M2 的 Vdb &gt; 1.6 V）</td></tr></table>
+<p>結論：<b>輸入 ≤ −30 dBm 時同時滿足 1.5 V 設計目標與零警告</b>；−20 dBm 時不滿足。</p>
+<p>原因是增益本身：輸出擺幅 ≈ √(2·R_d·P_out)，汲極等效電阻約 0.8 kΩ 才有 15 dB 以上的增益。要在 −20 dBm 也守住 1.5 V，增益要少約 9 dB，S21 就不及格了。這裡我們選擇<b>保留增益、把安全輸入上限 −30 dBm 列為已知限制</b>。n78 的接收訊號遠小於 −30 dBm；真正會碰到的是強干擾（阻擋訊號），那要在 ch4 系統層面一起看。</p>
+<p>（計數方式：SOA 警告只算暫態；直流工作點用 <code>.nodeset</code> 避免牛頓迭代途中的假警告，結果為 0；AC／<code>.sp</code> 分析時 OSDI 會用擾動值評估，印出沒有意義的超大電壓，不計入。）</p>
+<hr>
+<h2>10. 側欄：SiGe HBT <code>npn13G2</code> vs MOS</h2>
+<p>IHP 的招牌是 SiGe HBT（f_T／f_max 約 350／450 GHz）。為了預算，本章只做一張單點對照表，系統仍用 MOS（與 GF180 可比）。HBT 取 <code>npn13G2</code>、Nx = 4、VCE = 0.7 V；MOS 取 <code>sg13_lv_nmos</code> W = 80 µm（40 指）、VDS = 0.6 V；3.5 GHz、tt27（<code>tools/hbt_compare.py</code>）。</p>
+<table><tr><th>電流</th><th>gm（HBT／MOS）</th><th>輸入電容（HBT／MOS）</th><th>f_T（HBT／MOS）</th><th>NFmin（HBT／MOS*）</th></tr><tr><td>1 mA</td><td>26.1／11.9 mS</td><td>25／107 fF</td><td>176／18.5 GHz</td><td>0.34／0.41 dB</td></tr><tr><td>2 mA</td><td>40.4／19.1 mS</td><td>29／111 fF</td><td>246／27.9 GHz</td><td>0.46／0.30 dB</td></tr><tr><td>4 mA</td><td>56.1／29.5 mS</td><td>34／115 fF</td><td>305／41.2 GHz</td><td>0.65／0.22 dB</td></tr><tr><td>6 mA</td><td>65.0／37.1 mS</td><td>37／118 fF</td><td>329／50.4 GHz</td><td>0.83／0.19 dB</td></tr></table>
+<div class="fig"><img src="img/hbt_vs_mos.png"><div class="cap">HBT vs MOS</div></div>
+<p>讀法：</p>
+<ul><li>同電流下 HBT 的 gm 約大 2 倍、輸入電容小約 4 倍，f_T 高 6–10 倍。</li><li>HBT 的最佳源阻抗是幾百歐姆的高阻抗（4 mA 時 550 + j88 Ω），要靠匹配網路轉到 50 Ω。</li><li>**MOS 的 NFmin（打 * 號）是用第 5 節的外加雜訊模型算的<b>，而且忽略了感應閘極雜訊，所以偏樂觀；表上 MOS 比 HBT 好，</b>不能**解讀成「MOS 的雜訊比較好」。真正的比較要等 OSDI 0.4 的 PSP 雜訊可用之後重算。</li><li>HBT 的 BVCEO 只有 1.4–1.6 V，跟 1.2 V MOS 一樣需要注意擺幅。</li></ul>
+<p>兩種元件的 SOA 警告都是 0。</p>
+<hr>
+<h2>11. 已知限制</h2>
+<table><tr><th>項目</th><th>現況</th><th>影響／處理</th></tr><tr><td>MOS 雜訊</td><td>OSDI 0.3 的 PSP103 雜訊為 0，NF 用外加 4kTγgm＋Rg 模型，忽略感應閘極雜訊</td><td>實際 NF 可能略差；換 OpenVAF-reloaded（OSDI 0.4）後重算</td></tr><tr><td>大訊號 SOA</td><td>−20 dBm 時 M2 汲極峰值 1.96 V、38592 個警告；≤ −30 dBm 才同時符合</td><td>保留增益；阻擋訊號在 ch4 系統層面處理</td></tr><tr><td>三顆電感一起 −10%</td><td>S11 頻帶最差 −8.6 dB</td><td>ch6 EM 驗證 L 之後再決定是否移動設計中心</td></tr><tr><td>μ 最小值</td><td>1.00001 在 0.1 GHz 端點（S → 0 造成）</td><td>不是穩定餘裕的證據，頻帶內 μ = 2.05</td></tr><tr><td>IIP3</td><td>隨輸入功率在 −3.9 到 −10.4 dBm 之間，報最差值</td><td>ch4 用兩種量法報系統 IIP3</td></tr><tr><td>佈局前</td><td>沒有走線寄生；電感的基板 R、C 是估算；偏壓是理想電流源</td><td>ch4 偏壓、ch5 佈局後帶回</td></tr><tr><td>電感很大</td><td>Lg、Ld 外徑約 290 µm、Ls 約 160 µm</td><td>ch5 平面規劃要先排它們</td></tr></table>
+<hr>
+<h2>12. 一鍵重跑</h2>
+<pre><code>cd &quot;/mnt/d/clin/IHP-SG13G2 PDK-practice/chapters/03-lna-design&quot;
+bash tools/run_all.sh          # 輸入負載 → 電感公式比對 → 最佳化（opt.py 6 輪）→ 終值、角落、IIP3、SOA → headroom → 出圖、json
+python3 tools/hbt_compare.py   # HBT 對照表（另外跑）</code></pre>
+<p>所有模擬都經過 <code>tools/sim.py</code>，每次都開 <code>--swsoa</code>。</p>
+<hr>
+<h2>13. 練習</h2>
+<ol><li>把 <code>Lg</code> 換成理想電感（Q 無限大），NF 會降到多少？跟 7.1 的雜訊預算對得起來嗎？</li><li>用最終元件值，在 <code>.sp</code> 裡把 M1 的 Cgd 設為 0（或把 M2 拿掉、汲極直接接交流地），看 Re(Zin) 是否接近 ω_T·Ls。6.3 節的落差主要來自哪裡？</li><li>把焊墊電容改成「理想 80 fF 對地」（不經過基板網路），S11 與 NF 各變多少？</li><li>想在 −20 dBm 也守住 1.5 V：試著降低 <code>Ld</code> 的 Q（並聯電阻）或改輸出匹配，看 S21 掉多少。</li><li>用第 10 節的 HBT 做一顆 3.5 GHz LNA 的輸入級：Nx 要多少才能讓最佳源阻抗接近 50 Ω？</li></ol>
+<hr>
+<h2>附錄 A：最終網表（LVS 版，<code>netlist/lna_lvs.cir</code>）</h2>
+<pre><code>.subckt lna_core RFIN OUT VDD VSS IREF
+D1 VDD RFIN VSS diodevdd_2kv m=1
+D2 VDD RFIN VSS diodevss_2kv m=1
+C1 RFIN G0 VSS rfcmim w=60u l=60u wfeed=2u
+L1 G0 G VSS inductor w=10u s=2.1u d=226.39u nr_r=3
+R1 IREF G VSS rhigh w=1u l=14u m=1 b=0
+C2 IREF VSS cmim w=20u l=20u m=1
+MR IREF IREF VSS VSS sg13_lv_nmos w=24u l=0.13u ng=8 m=1
+M1 D1 G S1 VSS sg13_lv_nmos w=258u l=0.13u ng=86 m=1
+C3 G S1 cmim w=3.6u l=3.6u m=1
+L2 S1 VSS VSS inductor w=12u s=2.1u d=132.1u nr_r=1
+M2 D2 VDD D1 VSS sg13_lv_nmos w=132u l=0.13u ng=44 m=1
+C4 VDD VSS cmim w=20u l=20u m=1
+L3 D2 VDD VSS inductor w=10u s=2.1u d=217.33u nr_r=3
+C5 D2 VDD cmim w=8.44u l=8.44u m=1
+C6 D2 OUT VSS rfcmim w=14.89u l=14.89u wfeed=2u
+C7 OUT VSS cmim w=8.8u l=8.8u m=1
+.ends lna_core</code></pre>
+<p>模擬版 <code>netlist/lna_sim.cir</code> 多了：電感的 π 模型 subckt、焊墊的「氧化層電容＋基板網路」、M1 的 Rg、兩顆電晶體的外加雜訊源；偏壓電阻用理想 20 kΩ（LVS 版用 <code>rhigh</code> w=1 µm、l=14 µm，約 20 kΩ）。</p>
+<h2>附錄 B：本章的檔案</h2>
+<table><tr><th>檔案</th><th>內容</th></tr><tr><td><code>tools/input_load.py</code></td><td>ESD＋焊墊的固定輸入負載</td></tr><tr><td><code>tools/spiral.py</code>、<code>tools/pcell_check.tcl</code></td><td>電感模型、與 PDK Tcl 公式的比對</td></tr><tr><td><code>tools/headroom.py</code></td><td>1.2 V 疊接 headroom</td></tr><tr><td><code>tools/lab.py</code>、<code>tools/lna.py</code></td><td>網表產生器（模擬版與 LVS 版）、單次模擬</td></tr><tr><td><code>tools/opt.py</code></td><td>Nelder–Mead 最佳化</td></tr><tr><td><code>tools/final.py</code>、<code>tools/report.py</code>、<code>tools/summarize.py</code></td><td>終值、角落、IIP3、SOA、出圖、json</td></tr><tr><td><code>tools/hbt_compare.py</code></td><td>HBT vs MOS</td></tr><tr><td><code>tools/run_all.sh</code></td><td>一鍵重跑</td></tr><tr><td><code>data/ch3_results.json</code>、<code>data/hbt_compare.json</code></td><td>本章數字的唯一來源</td></tr><tr><td><code>netlist/lna_sim.cir</code>、<code>netlist/lna_lvs.cir</code></td><td>最終網表</td></tr></table></body></html>

@@ -32,13 +32,18 @@ CH = [
   label_en="Layout + DRC + LVS", title_en="ch2: IHP SG13G2 layout, DRC and LVS — from devices to a clean GDS",
   short_en="Generate layout from the PDK's KLayout pcells in Python and check it with the PDK's own run_drc.py and run_lvs.py: one of each of the 16 device types the RX-5G receiver needs (an all-device LVS zoo), then an LNA input stage with its pad, with zero DRC violations and an LVS match; the RF path uses rfcmim, bypass uses cmim.",
   tags=["KLayout","DRC","LVS","pcell","IHP SG13G2"]),
+ dict(n="03", label="LNA 設計", dir="03-lna-design", guide="GUIDE_LNA_Design_IHP",
+  title="ch3：IHP SG13G2 的 3.5 GHz LNA——從 ngspice 網表到 15 個製程角落，含 SiGe HBT 側欄",
+  short="1.2 V 的 sg13_lv_nmos 電感源極退化＋疊接 LNA（n78 頻段）：焊墊與 ESD 當固定輸入負載、用 pcell 公式自建電感模型、數值最佳化，S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 角落通過；並記錄 PSP103 在 OSDI 下雜訊為 0 的坑與 SiGe HBT 對照表。",
+  label_en="LNA design", title_en="ch3: A 3.5 GHz LNA in IHP SG13G2 — from an ngspice netlist to 15 process corners, with a SiGe HBT side note",
+  short_en="A 1.2 V sg13_lv_nmos inductively degenerated cascode LNA for band n78: pad and ESD as a fixed input load, an inductor model built from the pcell formula, numerical optimisation, S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB, 15/15 corners pass; plus the finding that PSP103 noise is zero under OSDI and a SiGe HBT comparison table.",
+  tags=["LNA","ngspice","SiGe HBT","IHP SG13G2","PSP103"]),
 ]
 APPX = []   # appendices (same fields as CH); an appendix is shown only once its folder exists in chapters/
 APPX = [a for a in APPX if (R/"chapters"/a["dir"]).exists()]
 
 # Planned chapters (title only): they get a tab, a card and a "planned" page.
 PLANNED = [
- dict(n="03", title="ch3：（規劃中）LNA 設計——從 ngspice 網表起步，含 SiGe HBT 側欄", title_en="ch3: (planned) LNA design — starting from an ngspice netlist, with a SiGe HBT side note"),
  dict(n="04", title="ch4：（規劃中）RX-5G 接收前端系統（電路層級）", title_en="ch4: (planned) RX-5G receiver front-end system (circuit level)"),
  dict(n="05", title="ch5：（規劃中）全晶片佈局與驗證", title_en="ch5: (planned) Full-chip layout and verification"),
  dict(n="06", title="ch6：（規劃中，選做）延伸——電感 EM 驗證、Monte Carlo、送廠檢查清單", title_en="ch6: (planned, optional) Extensions — inductor EM verification, Monte Carlo, tape-out checklist"),
@@ -46,6 +51,9 @@ PLANNED = [
 
 # ---- update log (newest first; Taiwan time UTC+8). Add one line per site update: (time, 中文, English).
 UPDATES = [
+ ("2026-12-10 12:00",
+  "第 3 章上線：IHP 1.2 V 疊接 LNA（sg13_lv_nmos），S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 製程角落通過，附 SiGe HBT 對照側欄；記錄 PSP103 在 OSDI 下雜訊為 0 的發現，NF 改用外加雜訊模型（中英文、PDF）；影片製作中",
+  "Chapter 3 is online: an IHP 1.2 V lv cascode LNA (sg13_lv_nmos) with S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB and 15/15 process corners passing, plus a SiGe HBT side table; documents the finding that PSP103 noise is zero under OSDI, so NF uses an external noise model (Chinese and English, PDF); video in preparation"),
  ("2026-12-09 23:50",
   "第 2 章上線：IHP 佈局、DRC 與 LVS——用 Python 呼叫 PDK 的 KLayout pcell，16 種元件的全元件 LVS 動物園與 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符（中英文、PDF）；影片製作中",
   "Chapter 2 is online: IHP layout, DRC and LVS — PDK KLayout pcells driven from Python, an all-device LVS zoo of 16 device types and an LNA input-stage + pad block, with zero DRC violations and an LVS match (Chinese and English, PDF); video in preparation"),

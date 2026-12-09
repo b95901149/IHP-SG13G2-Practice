@@ -5,11 +5,6 @@ window.SITE = {
  "follow_it": "",
  "planned": [
   {
-   "n": "03",
-   "title": "ch3：（規劃中）LNA 設計——從 ngspice 網表起步，含 SiGe HBT 側欄",
-   "title_en": "ch3: (planned) LNA design — starting from an ngspice netlist, with a SiGe HBT side note"
-  },
-  {
    "n": "04",
    "title": "ch4：（規劃中）RX-5G 接收前端系統（電路層級）",
    "title_en": "ch4: (planned) RX-5G receiver front-end system (circuit level)"
@@ -26,6 +21,11 @@ window.SITE = {
   }
  ],
  "updates": [
+  {
+   "date": "2026-12-10 12:00",
+   "zh": "第 3 章上線：IHP 1.2 V 疊接 LNA（sg13_lv_nmos），S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 製程角落通過，附 SiGe HBT 對照側欄；記錄 PSP103 在 OSDI 下雜訊為 0 的發現，NF 改用外加雜訊模型（中英文、PDF）；影片製作中",
+   "en": "Chapter 3 is online: an IHP 1.2 V lv cascode LNA (sg13_lv_nmos) with S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB and 15/15 process corners passing, plus a SiGe HBT side table; documents the finding that PSP103 noise is zero under OSDI, so NF uses an external noise model (Chinese and English, PDF); video in preparation"
+  },
   {
    "date": "2026-12-09 23:50",
    "zh": "第 2 章上線：IHP 佈局、DRC 與 LVS——用 Python 呼叫 PDK 的 KLayout pcell，16 種元件的全元件 LVS 動物園與 LNA 輸入級＋焊墊小區塊，DRC 0 個違規、LVS 相符（中英文、PDF）；影片製作中",
@@ -67,7 +67,7 @@ window.SITE = {
    "en": "Site skeleton online; chapter 1 in progress"
   }
  ],
- "last_update": "2026-12-09 23:50",
+ "last_update": "2026-12-10 12:00",
  "chapters": [
   {
    "n": "01",
@@ -161,6 +161,32 @@ window.SITE = {
      "thumb": "youtube/upload/ch02/en/thumbnail.png"
     }
    }
+  },
+  {
+   "n": "03",
+   "label": "LNA 設計",
+   "dir": "03-lna-design",
+   "guide": "GUIDE_LNA_Design_IHP",
+   "title": "ch3：IHP SG13G2 的 3.5 GHz LNA——從 ngspice 網表到 15 個製程角落，含 SiGe HBT 側欄",
+   "short": "1.2 V 的 sg13_lv_nmos 電感源極退化＋疊接 LNA（n78 頻段）：焊墊與 ESD 當固定輸入負載、用 pcell 公式自建電感模型、數值最佳化，S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 角落通過；並記錄 PSP103 在 OSDI 下雜訊為 0 的坑與 SiGe HBT 對照表。",
+   "label_en": "LNA design",
+   "title_en": "ch3: A 3.5 GHz LNA in IHP SG13G2 — from an ngspice netlist to 15 process corners, with a SiGe HBT side note",
+   "short_en": "A 1.2 V sg13_lv_nmos inductively degenerated cascode LNA for band n78: pad and ESD as a fixed input load, an inductor model built from the pcell formula, numerical optimisation, S11 -13.5 dB, S21 17.5 dB, NF 2.00 dB, 15/15 corners pass; plus the finding that PSP103 noise is zero under OSDI and a SiGe HBT comparison table.",
+   "tags": [
+    "LNA",
+    "ngspice",
+    "SiGe HBT",
+    "IHP SG13G2",
+    "PSP103"
+   ],
+   "html": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.html",
+   "html_en": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.html",
+   "pdf": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.pdf",
+   "pdf_en": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.pdf",
+   "md": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.md",
+   "md_en": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.md",
+   "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/03-lna-design",
+   "yt": null
   }
  ],
  "usage": {}

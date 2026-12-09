@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>A 3.5 GHz LNA in IHP SG13G2: From an ngspice Netlist to 15 Process Corners (WSL)</title><style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Segoe UI", Arial, "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222; }
+h1 { font-size: 19pt; border-bottom: 3px solid #e8461d; padding-bottom: 4px; color: #c2410c; }
+h2 { font-size: 15pt; color: #c2410c; border-bottom: 1px solid #ccd; padding-bottom: 2px; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #333; margin-top: 14px; page-break-after: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f2f4f7; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f5f7fa; border: 1px solid #dde3ea; border-left: 4px solid #c2410c; padding: 8px 10px; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d0da; padding: 3px 8px; vertical-align: top; }
+th { background: #e8eef5; }
+img { max-width: 100%; max-height: 105mm; display: block; margin: 8px auto 2px auto; border: 1px solid #ccc; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-bottom: 10px; }
+.fig { page-break-inside: avoid; }
+blockquote { border-left: 4px solid #e0a800; background: #fff8e1; margin: 8px 0; padding: 6px 10px; }
+hr { border: none; border-top: 1px solid #ccd; margin: 18px 0; }
+</style></head><body><h1>A 3.5 GHz LNA in IHP SG13G2: From an ngspice Netlist to 15 Process Corners (WSL)</h1>
+<blockquote><p>English translation of the Chinese original (GUIDE_LNA_Design_IHP.md), made with Claude. If anything differs, the Chinese version is authoritative.</p></blockquote>
+<blockquote><p>This chapter is the IHP version of Chapter 3 (LNA design) of the [GF180PDK Practice](https://b95901149.github.io/GF180PDK-Practice/?lang=en) course. It also absorbs the former "Chapter 0: starting from an ngspice netlist". The GF180 LNA ran 3.3 V devices at 1.8 V; the IHP version uses the <b>1.2 V <code>sg13_lv_nmos</code></b> (0.13 µm gate length). It is the same inductively degenerated cascode architecture, in the same band, 5G NR n78 (3.3–3.8 GHz). This is the second step of porting the RX-5G receiver (ch2–ch5): ch4 connects this LNA to the mixer, and ch5 draws it into the full-chip layout.</p>
+<p>Audience: students who have taken "Introduction to Microwave Systems" but have little measurement or EDA experience. Every number in this chapter comes from <code>data/ch3_results.json</code> and <code>data/hbt_compare.json</code>; running <code>bash tools/run_all.sh</code> in WSL regenerates all of them (including the optimisation; a sub-agent measured about 100 seconds). Environment: IHP-Open-PDK commit <code>e73adb40</code>, ngspice 45.2 + OSDI (PSP103), Python 3 (there is no scipy inside WSL, so the optimiser is hand-written).</p></blockquote>
+<table><tr><th>What you will learn</th><th>Section</th></tr><tr><td>The spec table and "how each row is measured"</td><td>1</td></tr><tr><td>The pad and ESD are part of the LNA: a fixed input load</td><td>2</td></tr><tr><td>When the PDK has no inductor model, how to build <code>spiral.py</code> from the pcell formula</td><td>3</td></tr><tr><td>Can 1.2 V stack two transistors? The headroom budget</td><td>4</td></tr><tr><td><b>A noise-simulation trap</b>: PSP103 noise is 0 under OSDI</td><td>5</td></tr><tr><td>Hand-calculation starting point, the gap between formula and simulation, numerical optimisation</td><td>6</td></tr><tr><td>Typical result: S11, S21, NF, μ, noise budget</td><td>7</td></tr><tr><td>15 process corners and inductors ±10%</td><td>8</td></tr><tr><td>Linearity (IIP3) and SOA: is 1.2 V enough under large signals</td><td>9</td></tr><tr><td>Side note: SiGe HBT <code>npn13G2</code> vs MOS</td><td>10</td></tr></table>
+<hr>
+<h2>1. Specification and architecture</h2>
+<h3>1.1 Spec table (how each row is measured is written in the row)</h3>
+<p>The specs follow the GF180 version, with the difference that <b>every row includes the pad and ESD</b> (section 2), and each row says how it is measured.</p>
+<table><tr><th>Item</th><th>Target</th><th>How it is measured</th></tr><tr><td>S11</td><td>≤ −10 dB (3.3–3.8 GHz, typical and 15 corners)</td><td>ngspice <code>.sp</code>, 50 Ω ports</td></tr><tr><td>NF</td><td>≤ 2.5 dB @ 3.5 GHz (typical)</td><td>noise output of <code>.sp</code> (cross-checked with <code>.noise</code>, see 5.3)</td></tr><tr><td>S21</td><td>≥ 15 dB @ 3.5 GHz</td><td><code>.sp</code></td></tr><tr><td>Stability</td><td>μ &gt; 1 (0.1–20 GHz)</td><td>μ computed from the S matrix</td></tr><tr><td>IIP3</td><td>reported value</td><td>two-tone transient (9.1)</td></tr><tr><td>SOA</td><td>every terminal voltage ≤ 1.5 V; <code>SWSOA=1</code> (model threshold 1.6 V) with zero warnings</td><td>summarised by <code>tools/sim.py --swsoa</code></td></tr></table>
+<p>"15 corners" = <code>mos_{tt,ss,ff,sf,fs}</code> × {−40, 27, 85 °C}. The resistor, capacitor and HBT corners follow the MOS corner (ss pairs with wcs, ff with bcs). This is handled by <code>tools/sim.py</code>, built in ch2.</p>
+<h3>1.2 Architecture: inductive source degeneration + cascode</h3>
+<pre><code>RF pad ──┬─ ESD(diodevdd/diodevss) ─ Cin(rfcmim) ─ Lg ─┬─ M1 gate          VDD
+         │                                            Cex                  │
+   (pad capacitance)                                    │             Ld ‖ Cd
+                                                  M1 source ─ Ls ─ GND     │
+                         M2 (cascode, gate at VDD) source = M1 drain    M2 drain ─ Cout(rfcmim) ─┬─ OUT (50 Ω)
+                                                                                                 Cm</code></pre>
+<p>The reasons for this architecture are the same as in GF180 chapter 3: <code>Ls</code> produces a <b>noiseless real part</b> to match 50 Ω, and <code>Lg</code> tunes the input to resonance; the cascode transistor <code>M2</code> isolates output from input (less Cgd feedback, better stability) and also holds the drain voltage of <code>M1</code> fixed.</p>
+<p>M1 uses the ordinary <code>sg13_lv_nmos</code> pcell (<code>rfmode=0</code>) and <b>not</b> the <code>rfnmos</code> pcell: ch2 confirmed that LVS treats rfnmos as a different device class. The bias is a diode-connected replica of the same device type (a current mirror, ratio 86:8) plus a 20 kΩ resistor to the gate; the reference current is an ideal current source for now, and the real bias circuit is built in ch4.</p>
+<hr>
+<h2>2. A fixed input load: the pad and ESD are part of the LNA</h2>
+<p>The LNA input connects directly to a pad, and a pad always has ESD diodes. The capacitance of these two items cannot be ignored at 3.5 GHz, and it <b>will not change at ch5 layout either</b>, so we compute it first and write it into <code>ch3_results.json["input_load"]</code>; the LNA optimisation carries it from the start (<code>tools/input_load.py</code>).</p>
+<h3>2.1 ESD diodes: simulate the PDK model directly</h3>
+<p>The PDK has the fixed-size <code>diodevdd_2kv</code> (pad → VDD) and <code>diodevss_2kv</code> (VSS → pad); the models are in <code>sg13g2_esd.lib</code>. The pad is at 0 V DC (a DC-blocking capacitor follows) and VDD = 1.2 V:</p>
+<table><tr><th>Device</th><th>Bias</th><th>Capacitance at 3.5 GHz</th><th>Model series resistance</th></tr><tr><td><code>diodevdd_2kv</code></td><td>reverse 1.2 V</td><td>21.7 fF</td><td>8.3 Ω</td></tr><tr><td><code>diodevss_2kv</code></td><td>zero bias</td><td>33.0 fF</td><td>5.7 Ω</td></tr></table>
+<h3>2.2 Pad capacitance: the model is empty, so we calculate by hand</h3>
+<p>ch2 already found that the ngspice model of <code>bondpad</code> is an empty shell (capacitance 0). So we calculate it ourselves from the layer thicknesses in the process documentation. The PDK default pad is an octagon of 80 µm diameter, stacked from TopMetal2 down to Metal3:</p>
+<ul><li>Area term: C = ε_ox·A / h, with A = 5302 µm² and h = 2.92 µm from Metal3 to the substrate → <b>62.6 fF</b></li><li>Fringe term: with the empirical formula ε_ox·1.40·(t/h)^0.222·perimeter → <b>17.2 fF</b></li><li>Total oxide capacitance <b>79.8 fF</b></li></ul>
+<p>But below the pad is not an ideal ground; it is a resistive silicon substrate (50 Ω·cm). Treating the substrate as Rsi ‖ Csi (Rsi ≈ 3.0 kΩ, Csi ≈ 17 fF, estimated with a disc approximation) in series with the oxide capacitance, the <b>equivalent parallel capacitance at 3.5 GHz is only 15.7 fF, with about 4.6 kΩ of parallel loss added</b>. The simulation uses the full "oxide capacitance + substrate network", not the equivalent value.</p>
+<h3>2.3 Combined effect on the 50 Ω match</h3>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Total shunt capacitance (3.5 GHz equivalent)</td><td>70.4 fF</td></tr><tr><td>Equivalent shunt resistance</td><td>≈ 4.5 kΩ (mostly substrate loss under the pad)</td></tr><tr><td>Shunt susceptance</td><td>1.55 mS</td></tr><tr><td>S11 with an ideal 50 Ω core behind it</td><td>−28.2 dB</td></tr></table>
+<p>Looking at S11 alone, −28 dB seems to matter little; but it means the LNA core must "look like" 49.7 − j3.8 Ω rather than 50 Ω, and <code>Lg</code> has to be re-tuned. The 4.5 kΩ shunt loss is also a noise source (the "other" in the section 7 noise budget).</p>
+<h3>2.4 The DC-blocking capacitors use <code>rfcmim</code></h3>
+<p>The decision from ch2 section 9: series capacitors on the RF path use <code>rfcmim</code> (three terminals; the model includes capacitance and resistance to the substrate), and bypass and decoupling use <code>cmim</code>. The input blocking capacitor <code>Cin</code> is a 60 × 60 µm <code>rfcmim</code>, and the output <code>Cout</code> is also an <code>rfcmim</code>.</p>
+<hr>
+<h2>3. <code>spiral.py</code>: the PDK gives no inductor model, so we build one</h2>
+<p>IHP's ngspice model list has <b>no inductor</b>. The GF180 version wrote an analytic <code>spiral.py</code> itself; the IHP version has a better starting point: the <code>inductor2</code> pcell itself carries estimation formulas for L and R.</p>
+<h3>3.1 L and R_dc: use the pcell formula directly</h3>
+<p><code>lEstim</code> / <code>rEstim</code> at <code>inductors_code.py:72-73</code> call <code>inductor_L</code> in <code>callbacks/inductor_cb.tcl</code> (the modified Wheeler formula of Mohan et al., 1999). <code>spiral.py</code> copies this formula, and we ran the PDK's Tcl code directly with <code>tclsh</code> to compare 5 geometries: <b>the relative error is ≤ 4×10⁻¹⁶</b>, that is, identical.</p>
+<p>One side finding: the default values in the pcell parameter table (33.303 pH / 577.7 mΩ) are <b>old constants</b>; putting the same default geometry into the formula gives 35.24 pH / 589.6 mΩ. Do not use the default values shown in KLayout directly.</p>
+<h3>3.2 Two things the pcell formula does not provide</h3>
+<p>The pcell formula gives only the DC L and R. At 3.5 GHz there is also:</p>
+<ol><li><b>Skin effect</b>: TopMetal2 is 3 µm thick, the skin depth at 3.5 GHz is about 1.3 µm, and the AC resistance is 2.27 times the DC value. A two-section R-L ladder network is fitted to R(f), leaving the DC L unchanged (<code>img/inductor_skin_fit.png</code>).</li><li><b>Capacitance and loss to the substrate</b>: the coil metal area × the TopMetal2-to-substrate capacitance per unit area, in series with a substrate Rsi ‖ Csi, split into two halves hung at the two ends (π model).</li></ol>
+<h3>3.3 Two netlists</h3>
+<table><tr><th>Purpose</th><th>Form</th></tr><tr><td>Simulation</td><td>π-model <code>.subckt</code> (ladder network + substrate network at both ends)</td></tr><tr><td>LVS</td><td>one line <code>L… inductor w= s= d= nr_r=</code>, the same as ch2's <code>lvs_netlist.py</code></td></tr></table>
+<h3>3.4 The three inductors used in this chapter</h3>
+<table><tr><th>Inductor</th><th>Geometry (<code>inductor2</code>)</th><th>L_dc</th><th>R @ 3.5 GHz</th><th>Q @ 3.5 GHz</th><th>Self-resonant frequency</th><th>Outer diameter</th></tr><tr><td>Lg</td><td>w=10 µm, s=2.1 µm, d=226.39 µm, 3 turns</td><td>4.51 nH</td><td>14.0 Ω</td><td>7.7</td><td>9.5 GHz</td><td>≈ 295 µm</td></tr><tr><td>Ls</td><td>w=12 µm, s=2.1 µm, d=132.1 µm, 1 turn</td><td>0.32 nH</td><td>1.05 Ω</td><td>5.7</td><td>82 GHz</td><td>≈ 156 µm</td></tr><tr><td>Ld</td><td>w=10 µm, s=2.1 µm, d=217.33 µm, 3 turns</td><td>4.30 nH</td><td>12.7 Ω</td><td>8.0</td><td>9.9 GHz</td><td>≈ 280 µm</td></tr></table>
+<div class="fig"><img src="img/inductor_q_l.png"><div class="cap">Inductor Q and L versus frequency</div></div>
+<p>Q is only 6–8, and is one of the leading characters in the noise budget later. These substrate parameters are <b>estimates, not extracted values</b>; real electromagnetic verification (openEMS) is listed under ch6.</p>
+<hr>
+<h2>4. Can 1.2 V stack two transistors?</h2>
+<p>The plan's biggest worry is whether stacking two MOS at 1.2 V leaves enough headroom (<code>tools/headroom.py</code>). Operating point at tt, 27 °C:</p>
+<table><tr><th></th><th>Vgs</th><th>Vds</th><th>Vdsat (≈ 2Id/gm)</th><th>Margin Vds − Vdsat</th></tr><tr><td>M1</td><td>0.575 V</td><td>0.51 V</td><td>≈ 0.18 V</td><td>0.33 V</td></tr><tr><td>M2</td><td>0.69 V</td><td>0.68 V</td><td>≈ 0.24 V</td><td>0.44 V</td></tr></table>
+<p>Node voltages: M1 source 0.002 V, M1 drain 0.51 V, M2 drain 1.19 V (the load is an inductor, so the DC drop is almost 0). The worst margin over the 15 corners is 0.28 V for M1 and 0.36 V for M2. Another definition (gds rising to 2 times its value at Vds = 1 V) gives a knee voltage of 0.195 V for M1, also far below 0.51 V.</p>
+<div class="fig"><img src="img/headroom.png"><div class="cap">headroom</div></div>
+<p>Conclusion: <b>the 1.2 V cascode fits, and the fallback in §6 of the plan is not needed</b> (single stage + resistive feedback, or a 1.5 V supply). The real voltage limit is not at DC but in the large-signal swing at the M2 drain (section 9).</p>
+<hr>
+<h2>5. A noise-simulation trap: PSP103 noise is 0 under OSDI</h2>
+<h3>5.1 What happened</h3>
+<p>While building the HBT comparison table (section 10), the sub-agent found that the MOS NFmin was unreasonably good. We checked with the simplest circuit: one <code>sg13_lv_nmos</code> with a 1 kΩ load, the load resistor set noiseless (<code>noisy=0</code>), and ran <code>.noise</code>:</p>
+<pre><code>noise v(o) Vg lin 3 1e9 3e9
+onoise_spectrum = 0, 0, 0</code></pre>
+<p>The output noise is <b>exactly 0</b>. That is, in our environment (ngspice 45.2 + <code>psp103.osdi</code> compiled by OpenVAF 23.5) the MOS produces no noise at all; the HBT uses ngspice's built-in model, and its noise is normal.</p>
+<h3>5.2 Cause (presumed) and what we do about it</h3>
+<p>OpenVAF 23.5 produces the OSDI 0.3 interface, and this version has <b>no noise interface</b>; noise was added in OSDI 0.4 (OpenVAF-reloaded). The model card itself is fine (the thermal noise coefficient <code>fnt</code> uses its default of 1).</p>
+<p>Switching compilers means downloading a new executable, which this chapter does not do; we use an <b>external noise model</b> instead:</p>
+<ul><li>Channel thermal noise: i_n² = 4kTγ·gm. Implemented as a noise resistor Rn = 1/(γ·gm) in series with a 0 V measurement voltage source, then a current-controlled current source <code>F… d s Vsn 1</code> copies this noise current between drain and source. gm is obtained from one <code>.op</code> run beforehand (computed separately for each corner).</li><li>Gate resistance: a real (noisy) resistor Rg = R□·W_f / (3·L·ng), with R□ = 7 Ω/□ (silicided poly), giving 0.63 Ω for M1.</li><li>Induced gate noise and flicker noise are <b>ignored</b> (flicker noise is unimportant at 3.5 GHz).</li></ul>
+<p>γ is taken as 1 (a common value for short channels), and γ = 2/3 and 1.5 are reported as sensitivity. These elements exist only in the simulation netlist, not in the LVS netlist.</p>
+<blockquote><p>This is the most important lesson of the chapter: <b>however good the numbers from a simulator look, check them once with a small circuit whose answer you know</b>. Without finding this, the NF would contain only passive-component noise and look much better than reality.</p></blockquote>
+<h3>5.3 Verifying the NF measurement</h3>
+<table><tr><th>Check</th><th>Result</th></tr><tr><td>Matched 6 dB attenuator (pure resistors)</td><td><code>.sp</code> NF 6.00006 dB, theory 6.00005 dB</td></tr><tr><td>Same LNA, NF computed from source noise with <code>.noise</code></td><td>2.08 dB (T = 300 K) / 2.23 dB (T₀ = 290 K), <code>.sp</code> gives 2.00 dB</td></tr></table>
+<p>The 0.1–0.2 dB difference between <code>.noise</code> and <code>.sp</code> comes mainly from the reference temperature (the NF definition uses 290 K, the simulation runs at 27 °C = 300 K). The spec table of this chapter uses the <code>.sp</code> numbers.</p>
+<hr>
+<h2>6. From hand calculation to optimisation</h2>
+<h3>6.1 Textbook formulas</h3>
+<p>Two formulas for the inductively degenerated LNA:</p>
+<ul><li>Real part of input impedance Re(Zin) ≈ ω_T·Ls → must equal 50 Ω</li><li>Resonance ω₀² = 1 / [(Lg + Ls)·Cgs]</li></ul>
+<p>First take the M1 parameters from <code>.op</code> (<code>tools/lab.py</code>), W = 540 µm, Id = 5 mA:</p>
+<table><tr><th>gm</th><th>Cgg</th><th>f_T</th><th>Ls (hand)</th><th>Lg (hand)</th></tr><tr><td>65.7 mS</td><td>164 fF</td><td>64 GHz</td><td>0.125 nH</td><td><b>12.5 nH</b></td></tr></table>
+<p>If a 12.5 nH on-chip inductor has Q = 8, its series resistance at 3.5 GHz is about 34 Ω, and this one part alone raises the NF by more than 2 dB. The hand-calculated starting point itself shows that "following the formula fails the spec".</p>
+<h3>6.2 Numerical optimisation</h3>
+<p>Python in WSL has no scipy, so <code>tools/opt.py</code> contains a hand-written bounded Nelder–Mead: the variables are W1, Id, Lg, Ls, Ld, Cd, Cout, Cex, Cm, and the objective adds up weighted violations of S11 (over the whole band), S21, NF and μ. With 6 restarts and 1308 simulations in total, the cost went from 130 down to 0.386.</p>
+<p>Inductors are not free continuous values: each inductor first fixes a "turns + line width" class, then the outer diameter d is solved for the target L and rounded to 0.01 µm (the pcell grid). Ld started as 2 turns, 12 µm wide, needing a 520 µm outer diameter, which is too large, so it was changed to 3 turns, 10 µm and re-optimised.</p>
+<p>The final component values:</p>
+<table><tr><th>Component</th><th>Value</th></tr><tr><td>M1</td><td>W = 258 µm (86 fingers × 3 µm), L = 0.13 µm</td></tr><tr><td>M2</td><td>W = 132 µm (44 fingers)</td></tr><tr><td>Id</td><td>4.31 mA (tt27), 3.99–4.74 mA over 15 corners</td></tr><tr><td>Lg / Ls / Ld</td><td>4.51 / 0.32 / 4.30 nH (table 3.4)</td></tr><tr><td>Cin</td><td><code>rfcmim</code> 60 × 60 µm</td></tr><tr><td>Cex</td><td>9.5 fF (<code>cmim</code> 3.6 µm)</td></tr><tr><td>Cd</td><td>108 fF (<code>cmim</code> 8.44 µm)</td></tr><tr><td>Cout</td><td>335 fF (<code>rfcmim</code> 14.89 µm)</td></tr><tr><td>Cm (output shunt)</td><td>118 fF (<code>cmim</code> 8.8 µm)</td></tr></table>
+<h3>6.3 The gap between formula and simulation</h3>
+<p>The optimiser chose an <b>M1 half the size of the hand calculation</b> (258 vs 540 µm), a <b>much larger Ls</b> (0.32 vs 0.125 nH) and a <b>much smaller Lg</b> (4.5 vs 12.5 nH).</p>
+<p>Putting the final values back into the 6.1 formulas: gm/Cgg corresponds to an f_T of about 82 GHz, and ω_T·Ls is about 140 Ω, far above 50 Ω. But the simulated S11 is −13.5 dB. That is, <b>at this design point the textbook formula can no longer describe the input impedance</b>: Cgd feedback through the cascode node, Cex, the shunt network of pad and ESD, and the parasitic capacitance of the inductors themselves all change both the real and imaginary parts.</p>
+<p>This is exactly the conclusion of the "formula vs. simulation" section in GF180 chapter 3: use the formula to decide <b>where to start</b> and <b>which direction each knob moves</b>, and leave the final numbers to simulation. Exercise 2 asks you to take this gap apart yourself.</p>
+<hr>
+<h2>7. Typical result (tt, 27 °C)</h2>
+<div class="fig"><img src="img/s11_s21_nf.png"><div class="cap">S11, S21, NF</div></div>
+<table><tr><th>Item</th><th>Spec</th><th>Result</th><th></th></tr><tr><td>S11 (worst over 3.3–3.8 GHz)</td><td>≤ −10 dB</td><td><b>−13.5 dB</b> (centre −17.9 dB)</td><td>✅</td></tr><tr><td>S21 @ 3.5 GHz</td><td>≥ 15 dB</td><td><b>17.5 dB</b> (lowest in band 15.5 dB)</td><td>✅</td></tr><tr><td>NF @ 3.5 GHz</td><td>≤ 2.5 dB</td><td><b>2.00 dB</b> (γ = 1)</td><td>✅</td></tr><tr><td>μ (minimum over 0.1–20 GHz)</td><td>&gt; 1</td><td>1.00001 (at the 0.1 GHz endpoint); 2.05 at 3.5 GHz</td><td>✅</td></tr><tr><td>Id</td><td>≤ 6 mA</td><td>4.31 mA (5.2 mW)</td><td>✅</td></tr></table>
+<div class="fig"><img src="img/smith_s11.png"><div class="cap">S11 Smith chart</div></div>
+<p><b>Read the minimum of μ carefully</b>: 1.00001 occurs at 0.1 GHz, where S21 and S12 both approach 0, so μ naturally approaches 1⁺; it does not mean the circuit is "close to oscillating", but neither can we claim a stability margin from it. In the band μ = 2.05.</p>
+<div class="fig"><img src="img/mu_stability.png"><div class="cap">μ versus frequency</div></div>
+<p>NF sensitivity to γ: 1.81 dB at γ = 2/3, 2.00 dB at γ = 1, 2.27 dB at γ = 1.5; all three assumptions are within 2.5 dB.</p>
+<h3>7.1 Noise budget: where the money goes</h3>
+<p>Composition of the output noise power (tt27, γ = 1):</p>
+<table><tr><th>Source</th><th>Share</th></tr><tr><td>Signal source 50 Ω (unavoidable)</td><td>62 %</td></tr><tr><td><b>Lg</b></td><td><b>18.4 %</b></td></tr><tr><td>M1 channel</td><td>9.4 %</td></tr><tr><td>Pad / ESD / MIM loss</td><td>3.8 %</td></tr><tr><td>M2 channel</td><td>3.3 %</td></tr><tr><td>Ls</td><td>1.0 %</td></tr><tr><td>Rg, bias resistor, Ld</td><td>0.7 % each</td></tr></table>
+<div class="fig"><img src="img/noise_budget.png"><div class="cap">Noise budget</div></div>
+<p>Apart from the source, <b>the biggest noise source is Lg</b> (Q = 7.7, 14 Ω), twice as much as M1 itself. This agrees with GF180: the on-chip gate inductor is the leading noise contributor of an LNA. It is also why the optimiser pushed Lg down from 12.5 nH to 4.5 nH.</p>
+<hr>
+<h2>8. 15 process corners and inductors ±10%</h2>
+<h3>8.1 Corners</h3>
+<div class="fig"><img src="img/corners.png"><div class="cap">15 corners</div></div>
+<table><tr><th>Item</th><th>Spec</th><th>Worst of 15 corners</th><th>Occurs at</th></tr><tr><td>S11 (worst in band)</td><td>≤ −10 dB</td><td>−12.1 dB</td><td>ff, 85 °C</td></tr><tr><td>S21 @ 3.5 GHz</td><td>≥ 15 dB</td><td>16.6 dB (highest 18.3)</td><td>ss, 85 °C</td></tr><tr><td>NF</td><td>(typical spec)</td><td>up to 2.05 dB</td><td>ss, 85 °C</td></tr><tr><td>μ minimum</td><td>&gt; 1</td><td>1.00001</td><td>—</td></tr><tr><td>Id</td><td>—</td><td>3.99–4.74 mA</td><td>—</td></tr></table>
+<p><b>All 15 of 15 corners pass</b>, and SOA has zero warnings at the DC operating point.</p>
+<h3>8.2 Inductors ±10%</h3>
+<p>The self-built inductor model is not necessarily accurate, so each inductor is offset by ±10%, and then all three together (tt27):</p>
+<table><tr><th>Case</th><th>S11 worst in band</th><th>S21</th><th>NF</th></tr><tr><td>Nominal</td><td>−13.5</td><td>17.5</td><td>2.00</td></tr><tr><td>Lg −10% / +10%</td><td>−10.5 / −10.9</td><td>17.6 / 17.3</td><td>1.92 / 2.12</td></tr><tr><td>Ls −10% / +10%</td><td>−12.7 / −14.3</td><td>17.7 / 17.3</td><td>2.00</td></tr><tr><td>Ld −10% / +10%</td><td>−11.5 / −15.4</td><td>17.8 / 16.6</td><td>2.00</td></tr><tr><td><b>All three −10%</b></td><td><b>−8.6</b> ❌</td><td>18.0</td><td>1.92</td></tr><tr><td>All three +10%</td><td>−11.8</td><td>16.3</td><td>2.12</td></tr></table>
+<div class="fig"><img src="img/inductor_sensitivity.png"><div class="cap">Inductor sensitivity</div></div>
+<p>Any single inductor off by 10% still passes; with all three <b>10% low together</b>, S11 leaves the spec. Since the three inductors are on the same metal layer and use the same formula, the errors are likely to go in the same direction, so this item is listed as a known limitation: if the L can be confirmed with EM simulation (ch6) after the ch5 layout, we will know whether to move the design centre up.</p>
+<hr>
+<h2>9. Linearity and SOA</h2>
+<h3>9.1 IIP3: two-tone transient</h3>
+<p>Two tones at 3.45 and 3.55 GHz, 50 Ω source and load; after the transient simulation an FFT is taken over an integer number of periods in 100 ns, with IM3 at 3.35 / 3.65 GHz. IIP3 = Pin + (P_fund − P_IM3)/2 is computed for each input power:</p>
+<table><tr><th>Input power per tone</th><th>−35 dBm</th><th>−30 dBm</th><th>−25 dBm</th><th>−20 dBm</th></tr><tr><td>IIP3</td><td>−3.9 dBm</td><td>−6.0 dBm</td><td>−10.4 dBm</td><td>−9.7 dBm</td></tr></table>
+<div class="fig"><img src="img/iip3_two_tone.png"><div class="cap">Two-tone test</div></div>
+<p>The IM3 slope is not the ideal 3:1, so the extrapolated value changes with input power; this chapter reports the <b>worst, −10.4 dBm</b>. This is the LNA alone; the system IIP3 spec (≥ −11 dBm) is reported in ch4 with two measurement methods.</p>
+<h3>9.2 SOA: a 1.2 V device under large signal</h3>
+<p>DC is no problem, but when the input is large, the M2 drain (a high-impedance resonant node) swings a lot. Worst corner (ff, −40 °C), 3.5 GHz:</p>
+<table><tr><th>Input power</th><th>M2 drain peak</th><th>SWSOA warnings</th></tr><tr><td>−30 dBm</td><td>1.46 V</td><td>0</td></tr><tr><td>−27 dBm</td><td>1.57 V</td><td>0</td></tr><tr><td>−25 dBm</td><td>1.66 V</td><td>3866</td></tr><tr><td>−20 dBm</td><td><b>1.96 V</b></td><td>38592 (all are M2 Vdb &gt; 1.6 V)</td></tr></table>
+<p>Conclusion: <b>with input ≤ −30 dBm both the 1.5 V design target and zero warnings are met</b>; at −20 dBm they are not.</p>
+<p>The reason is the gain itself: output swing ≈ √(2·R_d·P_out), and the equivalent drain resistance is about 0.8 kΩ to get more than 15 dB of gain. To hold 1.5 V at −20 dBm as well, the gain would have to drop by about 9 dB, and S21 would fail. Here we choose to <b>keep the gain and list the safe input limit of −30 dBm as a known limitation</b>. The n78 received signal is far below −30 dBm; what one really meets is strong interference (blockers), which is looked at together at system level in ch4.</p>
+<p>(Counting method: SOA warnings are counted for transient only; the DC operating point uses <code>.nodeset</code> to avoid false warnings during Newton iterations, and the result is 0; in AC / <code>.sp</code> analysis OSDI evaluates with perturbed values and prints meaningless huge voltages, which are not counted.)</p>
+<hr>
+<h2>10. Side note: SiGe HBT <code>npn13G2</code> vs MOS</h2>
+<p>IHP's signature is the SiGe HBT (f_T / f_max about 350 / 450 GHz). Within the budget, this chapter makes only a single-point comparison table, and the system still uses MOS (comparable with GF180). The HBT is <code>npn13G2</code>, Nx = 4, VCE = 0.7 V; the MOS is <code>sg13_lv_nmos</code> W = 80 µm (40 fingers), VDS = 0.6 V; 3.5 GHz, tt27 (<code>tools/hbt_compare.py</code>).</p>
+<table><tr><th>Current</th><th>gm (HBT / MOS)</th><th>Input capacitance (HBT / MOS)</th><th>f_T (HBT / MOS)</th><th>NFmin (HBT / MOS*)</th></tr><tr><td>1 mA</td><td>26.1 / 11.9 mS</td><td>25 / 107 fF</td><td>176 / 18.5 GHz</td><td>0.34 / 0.41 dB</td></tr><tr><td>2 mA</td><td>40.4 / 19.1 mS</td><td>29 / 111 fF</td><td>246 / 27.9 GHz</td><td>0.46 / 0.30 dB</td></tr><tr><td>4 mA</td><td>56.1 / 29.5 mS</td><td>34 / 115 fF</td><td>305 / 41.2 GHz</td><td>0.65 / 0.22 dB</td></tr><tr><td>6 mA</td><td>65.0 / 37.1 mS</td><td>37 / 118 fF</td><td>329 / 50.4 GHz</td><td>0.83 / 0.19 dB</td></tr></table>
+<div class="fig"><img src="img/hbt_vs_mos.png"><div class="cap">HBT vs MOS</div></div>
+<p>How to read it:</p>
+<ul><li>At the same current the HBT's gm is about 2 times larger, its input capacitance about 4 times smaller, and its f_T 6–10 times higher.</li><li>The HBT's optimum source impedance is a high impedance of several hundred ohms (550 + j88 Ω at 4 mA), which needs a matching network to transform to 50 Ω.</li><li>**The MOS NFmin (marked *) is computed with the external noise model of section 5<b>, and it ignores induced gate noise, so it is optimistic; that the MOS looks better than the HBT in the table </b>must not** be read as "the MOS has better noise". A real comparison has to wait until the PSP noise of OSDI 0.4 is available and be recomputed.</li><li>The HBT's BVCEO is only 1.4–1.6 V, so the swing needs attention just like the 1.2 V MOS.</li></ul>
+<p>Both device types have zero SOA warnings.</p>
+<hr>
+<h2>11. Known limitations</h2>
+<table><tr><th>Item</th><th>Status</th><th>Impact / handling</th></tr><tr><td>MOS noise</td><td>PSP103 noise under OSDI 0.3 is 0; NF uses an external 4kTγgm + Rg model and ignores induced gate noise</td><td>actual NF may be slightly worse; recompute after switching to OpenVAF-reloaded (OSDI 0.4)</td></tr><tr><td>Large-signal SOA</td><td>at −20 dBm the M2 drain peak is 1.96 V with 38592 warnings; only ≤ −30 dBm meets both</td><td>keep the gain; blockers are handled at system level in ch4</td></tr><tr><td>All three inductors −10%</td><td>S11 worst in band −8.6 dB</td><td>decide whether to move the design centre after ch6 EM verification of L</td></tr><tr><td>Minimum of μ</td><td>1.00001 at the 0.1 GHz endpoint (caused by S → 0)</td><td>not evidence of stability margin; in band μ = 2.05</td></tr><tr><td>IIP3</td><td>varies between −3.9 and −10.4 dBm with input power; the worst value is reported</td><td>ch4 reports the system IIP3 with two measurement methods</td></tr><tr><td>Pre-layout</td><td>no routing parasitics; the substrate R and C of the inductors are estimates; the bias is an ideal current source</td><td>brought back with the ch4 bias and ch5 post-layout</td></tr><tr><td>Large inductors</td><td>Lg and Ld are about 290 µm outer diameter, Ls about 160 µm</td><td>ch5 floorplanning must place them first</td></tr></table>
+<hr>
+<h2>12. One-command rerun</h2>
+<pre><code>cd &quot;/mnt/d/clin/IHP-SG13G2 PDK-practice/chapters/03-lna-design&quot;
+bash tools/run_all.sh          # input load → inductor formula check → optimisation (opt.py, 6 rounds) → final values, corners, IIP3, SOA → headroom → plots, json
+python3 tools/hbt_compare.py   # HBT comparison table (run separately)</code></pre>
+<p>All simulations go through <code>tools/sim.py</code>, always with <code>--swsoa</code>.</p>
+<hr>
+<h2>13. Exercises</h2>
+<ol><li>Replace <code>Lg</code> with an ideal inductor (infinite Q). How far does the NF drop? Does it agree with the 7.1 noise budget?</li><li>With the final component values, set M1's Cgd to 0 in <code>.sp</code> (or remove M2 and connect the drain directly to AC ground), and see whether Re(Zin) is close to ω_T·Ls. Where does the gap in section 6.3 mainly come from?</li><li>Change the pad capacitance to an "ideal 80 fF to ground" (not through the substrate network). How much do S11 and NF change?</li><li>To hold 1.5 V at −20 dBm as well: try lowering the Q of <code>Ld</code> (the parallel resistance) or changing the output match, and see how much S21 drops.</li><li>Use the HBT of section 10 to build the input stage of a 3.5 GHz LNA: what Nx is needed to bring the optimum source impedance close to 50 Ω?</li></ol>
+<hr>
+<h2>Appendix A: the final netlist (LVS version, <code>netlist/lna_lvs.cir</code>)</h2>
+<pre><code>.subckt lna_core RFIN OUT VDD VSS IREF
+D1 VDD RFIN VSS diodevdd_2kv m=1
+D2 VDD RFIN VSS diodevss_2kv m=1
+C1 RFIN G0 VSS rfcmim w=60u l=60u wfeed=2u
+L1 G0 G VSS inductor w=10u s=2.1u d=226.39u nr_r=3
+R1 IREF G VSS rhigh w=1u l=14u m=1 b=0
+C2 IREF VSS cmim w=20u l=20u m=1
+MR IREF IREF VSS VSS sg13_lv_nmos w=24u l=0.13u ng=8 m=1
+M1 D1 G S1 VSS sg13_lv_nmos w=258u l=0.13u ng=86 m=1
+C3 G S1 cmim w=3.6u l=3.6u m=1
+L2 S1 VSS VSS inductor w=12u s=2.1u d=132.1u nr_r=1
+M2 D2 VDD D1 VSS sg13_lv_nmos w=132u l=0.13u ng=44 m=1
+C4 VDD VSS cmim w=20u l=20u m=1
+L3 D2 VDD VSS inductor w=10u s=2.1u d=217.33u nr_r=3
+C5 D2 VDD cmim w=8.44u l=8.44u m=1
+C6 D2 OUT VSS rfcmim w=14.89u l=14.89u wfeed=2u
+C7 OUT VSS cmim w=8.8u l=8.8u m=1
+.ends lna_core</code></pre>
+<p>The simulation version <code>netlist/lna_sim.cir</code> adds: the π-model subckts of the inductors, the pad's "oxide capacitance + substrate network", M1's Rg, and the external noise sources of the two transistors; the bias resistor is an ideal 20 kΩ (the LVS version uses <code>rhigh</code> w=1 µm, l=14 µm, about 20 kΩ).</p>
+<h2>Appendix B: the files of this chapter</h2>
+<table><tr><th>File</th><th>Content</th></tr><tr><td><code>tools/input_load.py</code></td><td>fixed input load of ESD + pad</td></tr><tr><td><code>tools/spiral.py</code>, <code>tools/pcell_check.tcl</code></td><td>inductor model, and its comparison with the PDK Tcl formula</td></tr><tr><td><code>tools/headroom.py</code></td><td>1.2 V cascode headroom</td></tr><tr><td><code>tools/lab.py</code>, <code>tools/lna.py</code></td><td>netlist generators (simulation and LVS versions), single simulation run</td></tr><tr><td><code>tools/opt.py</code></td><td>Nelder–Mead optimisation</td></tr><tr><td><code>tools/final.py</code>, <code>tools/report.py</code>, <code>tools/summarize.py</code></td><td>final values, corners, IIP3, SOA, plots, json</td></tr><tr><td><code>tools/hbt_compare.py</code></td><td>HBT vs MOS</td></tr><tr><td><code>tools/run_all.sh</code></td><td>one-command rerun</td></tr><tr><td><code>data/ch3_results.json</code>, <code>data/hbt_compare.json</code></td><td>the single source of the chapter's numbers</td></tr><tr><td><code>netlist/lna_sim.cir</code>, <code>netlist/lna_lvs.cir</code></td><td>final netlists</td></tr></table></body></html>
