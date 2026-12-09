@@ -150,6 +150,15 @@ window.SITE = {
      "seconds": "343.8",
      "srt": "youtube/upload/ch02/zh/subtitles.srt",
      "thumb": "youtube/upload/ch02/zh/thumbnail.png"
+    },
+    "en": {
+     "title": "[IHP SG13G2 Practice] ch2: layout, DRC and LVS (all 16 device types verified)",
+     "desc": "Chapter 2 of the IHP SG13G2 open PDK course: layout from the PDK's KLayout pcells in Python, checked with the PDK's run_drc.py and run_lvs.py. One of each of the 16 device types the RX-5G receiver needs, plus a small LNA input stage with its pad: zero DRC violations and an LVS match. RF path uses rfcmim, bypass uses cmim.\n\n📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.en.pdf\n📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.pdf\nGuide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/02-layout-drc-lvs\n\n📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ Chapters\n00:00 Intro\n00:24 Flow\n00:56 Pcells from Python\n01:22 Device zoo\n02:15 Reference netlist\n02:42 LNA input + pad\n03:08 DRC\n03:54 LVS\n04:45 cmim or rfcmim\n05:15 Summary\n\n⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.\n🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.\n\n#IHP #SG13G2 #OpenSourceEDA #KLayout #RFIC #AIassisted",
+     "tags": "IHP, SG13G2, open source PDK, KLayout, DRC, LVS, pcell, layout, RFIC, LNA, inductor, MIM, analog IC, tutorial",
+     "video": "ch02_IHP_Layout_DRC_LVS_en.mp4",
+     "seconds": "346.0",
+     "srt": "youtube/upload/ch02/en/subtitles.srt",
+     "thumb": "youtube/upload/ch02/en/thumbnail.png"
     }
    }
   }

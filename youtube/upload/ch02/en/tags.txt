@@ -1,0 +1,1 @@
+IHP, SG13G2, open source PDK, KLayout, DRC, LVS, pcell, layout, RFIC, LNA, inductor, MIM, analog IC, tutorial

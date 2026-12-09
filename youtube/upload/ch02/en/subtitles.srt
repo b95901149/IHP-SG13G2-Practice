@@ -1,0 +1,163 @@
+1
+00:00:00,000 --> 00:00:05,672
+Welcome to chapter 2 of the IHP SG13G2 PDK practice course.
+
+2
+00:00:05,872 --> 00:00:14,232
+In this chapter we turn a circuit into the GDS file a foundry accepts, and pass two checks: DRC and LVS.
+
+3
+00:00:14,432 --> 00:00:23,840
+It is also the first step of porting the RX-5G receiver: we place one of every device type the receiver needs, and make sure each one passes.
+
+4
+00:00:24,040 --> 00:00:32,568
+DRC checks the shapes against the process rules; for example, two Metal1 lines must be at least 0.18 microns apart.
+
+5
+00:00:32,768 --> 00:00:39,016
+LVS recognises the devices in the layout, builds a netlist, and compares it with your schematic.
+
+6
+00:00:39,216 --> 00:00:49,952
+The big difference from the GF180 version: everything here runs in KLayout, with the PDK's own pcells and the PDK's own DRC and LVS scripts.
+
+7
+00:00:50,152 --> 00:00:56,080
+The layout and the reference netlist come from one device list, so the two cannot drift apart.
+
+8
+00:00:56,280 --> 00:01:04,736
+A pcell is a device that draws itself from its parameters. We call it from Python, so every layout can be regenerated with one command.
+
+9
+00:01:04,936 --> 00:01:13,200
+The first trap: MIM capacitors and resistors need the Calculate parameter, or the pcell recomputes the size by itself.
+
+10
+00:01:13,400 --> 00:01:21,944
+Transistors always use the plain MOS pcell, not rfnmos; otherwise LVS treats them as a different device class.
+
+11
+00:01:22,144 --> 00:01:28,800
+This is the device zoo: one of each of the 16 device types the receiver uses, surrounded by a seal ring.
+
+12
+00:01:29,000 --> 00:01:38,992
+Four transistors, two MIM capacitors, three resistors, a varactor, two inductors, ESD diodes, a supply clamp and a bond pad.
+
+13
+00:01:39,192 --> 00:01:50,352
+The result: zero DRC violations, and LVS matches: 15 devices and 39 nets in 2.1 seconds. No device type had to be dropped.
+
+14
+00:01:50,552 --> 00:01:59,128
+For inductors, LVS compares geometry, not inductance: line width, spacing, inner diameter and number of turns.
+
+15
+00:01:59,328 --> 00:02:03,536
+Width, spacing and diameter may differ by up to 5 percent.
+
+16
+00:02:03,736 --> 00:02:15,376
+The bond pad is special: LVS does not extract it and its model is empty, so the reference netlist leaves it out, and we calculate the pad capacitance ourselves in chapter 3.
+
+17
+00:02:15,576 --> 00:02:21,560
+The reference netlist is written by lvs_netlist.py, and these are all of its rules.
+
+18
+00:02:21,760 --> 00:02:31,248
+Resistors have three terminals, the third one is the substrate; the centre tap of the three-terminal inductor is terminal two; the bond pad is not written.
+
+19
+00:02:31,448 --> 00:02:42,560
+Note that this netlist is for LVS only. For simulation in chapter 3 the inductors become pi models, so the receiver will have two netlists, both made from the same list.
+
+20
+00:02:42,760 --> 00:02:53,448
+The first small block is the very front of the LNA: the pad, two ESD diodes, a DC-blocking capacitor, a common-source transistor and a source inductor.
+
+21
+00:02:53,648 --> 00:03:01,576
+The sizes don't matter yet; chapter 3 designs them. What we check here is that these devices still pass when they are wired together.
+
+22
+00:03:01,776 --> 00:03:08,328
+The result: DRC zero, LVS matches, with 5 devices and 6 nets.
+
+23
+00:03:08,528 --> 00:03:16,408
+DRC uses the PDK's run_drc.py with the no-density option, which skips the density and fill rules.
+
+24
+00:03:16,608 --> 00:03:27,176
+Density rules need each metal layer to cover a minimum share of the whole chip. A 100-micron block can never meet them; we check density on the full chip with fill in chapter 5.
+
+25
+00:03:27,376 --> 00:03:35,032
+All the other maximal rules are checked. Each layout takes about 15 seconds, and both have zero violations.
+
+26
+00:03:35,232 --> 00:03:41,312
+Now we make one mistake on purpose: two Metal1 lines only 0.1 microns apart.
+
+27
+00:03:41,512 --> 00:03:49,512
+DRC finds exactly one violation, rule M1.b, the 0.18-micron minimum Metal1 spacing.
+
+28
+00:03:49,712 --> 00:03:54,680
+Click the rule in KLayout's Marker Browser, and the view jumps to the violation.
+
+29
+00:03:54,880 --> 00:04:01,728
+LVS uses the PDK's run_lvs.py, with the top-level text labels treated as pins.
+
+30
+00:04:01,928 --> 00:04:11,456
+The report lists how many of each device are in the layout and in the netlist. When both sides agree and no net is left unmatched, LVS matches.
+
+31
+00:04:11,656 --> 00:04:21,936
+Our KLayout is version 0.30.0, but the PDK asks for 0.30.5 or later, and the gap caused three traps.
+
+32
+00:04:22,136 --> 00:04:32,872
+The worst is the case of model names: the old netlist reader turns them to upper case, the extractor uses lower case, so every device except the transistors mismatches.
+
+33
+00:04:33,072 --> 00:04:45,096
+We fix it with a copy of the LVS deck plus one line that lower-cases the names. With 0.30.5 or later this should not be needed, but we have not verified that.
+
+34
+00:04:45,296 --> 00:04:49,864
+One last decision: which MIM capacitor to use in the RF path.
+
+35
+00:04:50,064 --> 00:05:01,712
+The rfcmim model includes the parasitic capacitance and loss to the substrate, which change matching and gain at 3.5 gigahertz; cmim is just an ideal capacitor.
+
+36
+00:05:01,912 --> 00:05:08,160
+rfcmim has a bigger footprint, but at 30 microns it is only 75 percent larger.
+
+37
+00:05:08,360 --> 00:05:15,248
+So the series capacitors in the RF path use rfcmim, and supply bypass uses cmim.
+
+38
+00:05:15,448 --> 00:05:24,168
+In this chapter, with the PDK's pcells and KLayout scripts, all 16 device types of the receiver passed DRC and LVS.
+
+39
+00:05:24,368 --> 00:05:29,080
+Density, fill and antenna rules wait for the full chip in chapter 5.
+
+40
+00:05:29,280 --> 00:05:39,848
+Next chapter: the low-noise amplifier. First we calculate the input load of the pad and the ESD diodes, then we design an inductively degenerated cascode LNA.
+
+41
+00:05:40,048 --> 00:05:45,832
+The guide, the PDF and all the scripts are on the website. Thanks for watching.
