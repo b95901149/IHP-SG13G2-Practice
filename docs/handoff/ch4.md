@@ -53,6 +53,6 @@ The area figures are rough: device and inductor footprint × 1.3, excluding pads
   - System NF is an estimate (mixer trnoise + Friis): single IF channel 5.90 dB, I/Q combined 3.06 dB.
 
 ## Budget
-- ch4 actual: see `docs/handoff/ch4_usage.json` (ch4 cap $22).
-- The cumulative total at the end of ch4 is recorded in `Progress.md`.
+- ch4 actual: $18.59 (Opus 4.90, Sonnet 11.08, Fable 2.61; cap $22); per-model JSON in `docs/handoff/ch4_usage.json`.
+- Cumulative ≈ $46.0 (end-of-ch4 cap $52).
 - Next checkpoint: $70 at ch5 LVS pass.
