@@ -38,6 +38,7 @@
 | 5.3 | IHP 文件 RAG（`rag/`） | Sonnet | ✅ | 111 份文件、395 段；BM25 + 向量混合檢索；索引不進 git |
 | 5.4 | ch1 ADS 交叉驗證（ngspice vs ADS） | Sonnet／Opus | ✅ | 路線 A、B 皆通過，差 ~1e-15；教材第 7 節；抽取流程 docs/MODEL_EXTRACTION_ngspice_to_ADS.md |
 | 5.5 | ch1 影片：中、英文各一支（內嵌字幕＋配音）＋上傳輔助頁 | Opus | ✅ | 雙語腳本 `chapters/01-pdk-xschem/tools/video_script.py`；產生器 `tools/make_video.py`；`youtube/uploader.html` |
+| 6.0 | RX-5G 移植計畫（ch2–ch5，總額度 ≤ 每週 10%） | Opus／Fable 5.2 | 🔄 | [docs/PLAN_RX5G.md](docs/PLAN_RX5G.md) v2；Fable：approve with changes（5 must、6 should）；等使用者核准（G0）才派 Sonnet |
 
 ## 暫緩 / Deferred
 
@@ -61,3 +62,4 @@
 - 2026-12-08　影片方案改為中、英文各一支（PLAN §6）。ch1 兩版完成：中文 11:47、英文 11:26，各約 26 MB、22 個場景、64 句字幕；音量平均 −22／−24 dB、無超過 2.5 s 的空白。上傳資料在 youtube/upload/ch01/{zh,en}/，上傳輔助頁 youtube/uploader.html（測過 ID 擷取與雙語互連）。
 - 2026-12-08　ch1 影片上線：中文 https://youtu.be/hjQPt_4SmOo 、英文 https://youtu.be/50gOQQKjeV0 ；網站已填 YT_IDS／YT_IDS_EN。
 - 2026-12-08　抽取指南新增第 15 節：BSIM4 分段模型卡（GF180 `nfet_03v3`，16 張卡、ADS BinModel），資料取自 GF180 第 0 章報告與本機 PDK 卡片。
+- 2026-12-09　RX-5G 移植計畫 v1（Opus）→ Fable 審核（approve with changes）→ v2：VCO 改 hv 交錯對＋inductor3、拿掉 LPF＋Wilkinson、ch2 全元件 LVS 動物園、HBM 改報告值、bondpad 電容自算、G2 > $45 降單混頻器、週用量增量 10% 停損。預算 $81＋保留 $4（≈ $85）。
