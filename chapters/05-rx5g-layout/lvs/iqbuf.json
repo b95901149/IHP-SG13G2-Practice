@@ -1,0 +1,26 @@
+{
+ "layout": "iqbuf",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 6,
+  "rppd": 4,
+  "rhigh": 4,
+  "cap_cmim": 4
+ },
+ "schematic_devices": {
+  "cap_cmim": 4,
+  "rhigh": 4,
+  "sg13_hv_nmos": 6,
+  "rppd": 4
+ },
+ "total_layout": 18,
+ "total_schematic": 18,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 16,
+ "seconds": 2.0,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "iqbuf.lvsdb"
+}

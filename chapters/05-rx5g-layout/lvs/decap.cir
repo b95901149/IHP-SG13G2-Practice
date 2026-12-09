@@ -1,0 +1,4 @@
+* ch5 decap unit: cmim 72x72 um (5184 um2), TM1 = vdd (VDD33), M5 = gnd
+.subckt decap vdd gnd
+Cdec vdd gnd cap_cmim w=72u l=72u m=1
+.ends

@@ -1,0 +1,11 @@
+{
+ "layout": "lna",
+ "reports": [
+  "lna_lna_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 14.3,
+ "run_rc": 0,
+ "violations": {}
+}

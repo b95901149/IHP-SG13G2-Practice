@@ -1,0 +1,11 @@
+{
+ "layout": "bias",
+ "reports": [
+  "bias_bias_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 16.4,
+ "run_rc": 0,
+ "violations": {}
+}

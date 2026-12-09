@@ -1,0 +1,4 @@
+* ch5 inductor cell ind_lg
+.subckt ind_lg a b gnd
+Llg a b gnd inductor w=10u s=2.1u d=226.39u nr_r=3
+.ends

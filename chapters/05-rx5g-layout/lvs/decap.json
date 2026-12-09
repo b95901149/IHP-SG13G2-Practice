@@ -1,0 +1,20 @@
+{
+ "layout": "decap",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "cap_cmim": 1
+ },
+ "schematic_devices": {
+  "cap_cmim": 1
+ },
+ "total_layout": 1,
+ "total_schematic": 1,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 2,
+ "seconds": 1.9,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "decap.lvsdb"
+}

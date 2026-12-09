@@ -1,0 +1,11 @@
+{
+ "layout": "mixer",
+ "reports": [
+  "mixer_mixer_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 18.7,
+ "run_rc": 0,
+ "violations": {}
+}

@@ -1,0 +1,24 @@
+{
+ "layout": "vco",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 2,
+  "sg13_hv_pmos": 1,
+  "sg13_hv_svaricap": 16
+ },
+ "schematic_devices": {
+  "sg13_hv_nmos": 2,
+  "sg13_hv_pmos": 1,
+  "sg13_hv_svaricap": 16
+ },
+ "total_layout": 19,
+ "total_schematic": 19,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 7,
+ "seconds": 2.0,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "vco.lvsdb"
+}

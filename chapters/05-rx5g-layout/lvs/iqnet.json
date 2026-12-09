@@ -1,0 +1,22 @@
+{
+ "layout": "iqnet",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "rppd": 4,
+  "cap_cmim": 4
+ },
+ "schematic_devices": {
+  "rppd": 4,
+  "cap_cmim": 4
+ },
+ "total_layout": 8,
+ "total_schematic": 8,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 8,
+ "seconds": 1.8,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "iqnet.lvsdb"
+}

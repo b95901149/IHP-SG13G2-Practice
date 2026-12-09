@@ -1,0 +1,20 @@
+{
+ "layout": "ind_ld",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "inductor": 1
+ },
+ "schematic_devices": {
+  "inductor": 1
+ },
+ "total_layout": 1,
+ "total_schematic": 1,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 3,
+ "seconds": 1.8,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "ind_ld.lvsdb"
+}

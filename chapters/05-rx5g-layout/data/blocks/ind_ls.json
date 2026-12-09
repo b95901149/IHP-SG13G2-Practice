@@ -1,0 +1,21 @@
+{
+ "name": "ind_ls",
+ "bbox_um": [
+  5.0,
+  7.97,
+  221.12,
+  236.12
+ ],
+ "size_um": [
+  216.12,
+  228.15
+ ],
+ "ports": [],
+ "n_devices": 1,
+ "n_ref_devices": 1,
+ "ref_netlist": "lvs/ind_ls.cir (Lls of ch4 netlist)",
+ "ports_list": [
+  "gnd"
+ ],
+ "note": "ports are Metal3 pads at the bottom edge (y), connected through M3->TM1 (TM2 for tap c) via stacks"
+}

@@ -1,0 +1,11 @@
+{
+ "layout": "ind_lt",
+ "reports": [
+  "ind_lt_ind_lt_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 15.7,
+ "run_rc": 0,
+ "violations": {}
+}

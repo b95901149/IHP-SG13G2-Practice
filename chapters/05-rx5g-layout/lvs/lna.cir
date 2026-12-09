@@ -1,0 +1,14 @@
+* ch5 reference netlist for block lna: ch4 lna_lvs.cir minus ['Desd1', 'Desd2', 'Lld', 'Llg', 'Lls']
+.subckt lna rfin g0 g iref out d2 s1 vdd gnd
+Ccin rfin g0 gnd rfcmim w=60u l=60u wfeed=2u
+Rb iref g gnd rhigh w=1u l=14.0u m=1 b=0
+Ccbb iref gnd cap_cmim w=20u l=20u m=1
+Mr iref iref gnd gnd sg13_lv_nmos w=24u l=0.13u ng=8 m=1
+M1 d1 g s1 gnd sg13_lv_nmos w=258u l=0.13u ng=86 m=1
+Ccex g s1 cap_cmim w=3.6u l=3.6u m=1
+M2 d2 vdd d1 gnd sg13_lv_nmos w=132u l=0.13u ng=44 m=1
+Ccg2 vdd gnd cap_cmim w=20u l=20u m=1
+Ccd d2 vdd cap_cmim w=11u l=11u m=1
+Rrd d2 vdd gnd rsil w=1u l=42.05u m=1 b=0
+Ccout d2 out gnd rfcmim w=14.89u l=14.89u wfeed=2u
+.ends

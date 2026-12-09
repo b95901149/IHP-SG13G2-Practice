@@ -1,0 +1,24 @@
+{
+ "layout": "biasq",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 2,
+  "sg13_hv_pmos": 2,
+  "cap_cmim": 1
+ },
+ "schematic_devices": {
+  "sg13_hv_nmos": 2,
+  "sg13_hv_pmos": 2,
+  "cap_cmim": 1
+ },
+ "total_layout": 5,
+ "total_schematic": 5,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 5,
+ "seconds": 1.9,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "biasq.lvsdb"
+}

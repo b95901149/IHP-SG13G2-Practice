@@ -1,0 +1,4 @@
+* ch5 inductor cell ind_lt
+.subckt ind_lt a c b gnd
+Ltank a c b gnd inductor3 w=6u s=2.1u d=97.82u nr_r=4 m=1
+.ends

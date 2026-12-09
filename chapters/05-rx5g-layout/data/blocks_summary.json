@@ -1,0 +1,1021 @@
+{
+ "blocks": {
+  "bias": {
+   "bbox_um": [
+    -7.695,
+    0.005,
+    277.14,
+    263.7
+   ],
+   "size_um": [
+    284.835,
+    263.695
+   ],
+   "devices": 21,
+   "layout_devices": 16,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "vcmiq",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -7.695,
+     "y": 7.405,
+     "w": 1.0
+    },
+    {
+     "net": "vcmlo",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -7.695,
+     "y": 9.005,
+     "w": 1.0
+    },
+    {
+     "net": "vcmrf",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -7.695,
+     "y": 10.605,
+     "w": 1.0
+    },
+    {
+     "net": "ibias",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -7.695,
+     "y": 30.61,
+     "w": 1.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 277.14,
+     "y": 5.805,
+     "w": 1.0
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 277.14,
+     "y": 12.205,
+     "w": 1.0
+    },
+    {
+     "net": "vbp",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 277.14,
+     "y": 32.21,
+     "w": 1.0
+    },
+    {
+     "net": "vbt",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 277.14,
+     "y": 33.81,
+     "w": 1.0
+    },
+    {
+     "net": "iref",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 277.14,
+     "y": 49.745000000000005,
+     "w": 1.0
+    }
+   ],
+   "ref_netlist": "lvs/bias.cir (ch4 bias_lvs.cir minus [])",
+   "seconds": {
+    "drc": 16.4,
+    "lvs": 2.0
+   }
+  },
+  "biasq": {
+   "bbox_um": [
+    -4.495,
+    0.005,
+    138.77,
+    103.595
+   ],
+   "size_um": [
+    143.265,
+    103.59
+   ],
+   "devices": 6,
+   "layout_devices": 5,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "ibias",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -4.495,
+     "y": 12.405000000000001,
+     "w": 1.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 138.77,
+     "y": 10.805,
+     "w": 1.0
+    },
+    {
+     "net": "vbq",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 138.77,
+     "y": 15.605,
+     "w": 1.0
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 138.77,
+     "y": 34.61,
+     "w": 1.0
+    }
+   ],
+   "ref_netlist": "lvs/biasq.cir (ch4 biasq_lvs.cir minus [])",
+   "seconds": {
+    "drc": 16.3,
+    "lvs": 1.9
+   }
+  },
+  "decap": {
+   "bbox_um": [
+    -2.895,
+    0.005,
+    90.31,
+    83.305
+   ],
+   "size_um": [
+    93.205,
+    83.3
+   ],
+   "devices": 1,
+   "layout_devices": 1,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "vdd",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -2.895,
+     "y": 81.805,
+     "w": 3.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 90.31,
+     "y": 78.205,
+     "w": 3.0
+    }
+   ],
+   "ref_netlist": "lvs/decap.cir",
+   "seconds": {
+    "drc": 16.1,
+    "lvs": 1.9
+   }
+  },
+  "esd_pad": {
+   "bbox_um": [
+    0.0,
+    0.0,
+    135.0,
+    98.0
+   ],
+   "size_um": [
+    135.0,
+    98.0
+   ],
+   "devices": 2,
+   "layout_devices": 2,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "sig",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 135.0,
+     "y": 40.0,
+     "w": 6.0
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 135.0,
+     "y": 95.0,
+     "w": 6.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 135.0,
+     "y": 13.0,
+     "w": 6.0
+    }
+   ],
+   "ref_netlist": "lvs/esd_pad.cir",
+   "seconds": {
+    "drc": 14.5,
+    "lvs": 1.9
+   }
+  },
+  "ind_ld": {
+   "bbox_um": [
+    5.0,
+    6.0,
+    350.79,
+    365.79
+   ],
+   "size_um": [
+    345.79,
+    359.79
+   ],
+   "devices": 1,
+   "layout_devices": 1,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "a",
+     "layer": "Metal3",
+     "x": 151.785,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    },
+    {
+     "net": "b",
+     "layer": "Metal3",
+     "x": 204.005,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    }
+   ],
+   "ref_netlist": "lvs/ind_ld.cir (Lld of ch4 netlist)",
+   "seconds": {
+    "drc": 15.8,
+    "lvs": 1.8
+   }
+  },
+  "ind_lg": {
+   "bbox_um": [
+    5.0,
+    6.0,
+    359.85,
+    374.85
+   ],
+   "size_um": [
+    354.85,
+    368.85
+   ],
+   "devices": 1,
+   "layout_devices": 1,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "a",
+     "layer": "Metal3",
+     "x": 156.315,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    },
+    {
+     "net": "b",
+     "layer": "Metal3",
+     "x": 208.535,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    }
+   ],
+   "ref_netlist": "lvs/ind_lg.cir (Llg of ch4 netlist)",
+   "seconds": {
+    "drc": 15.7,
+    "lvs": 1.9
+   }
+  },
+  "ind_ls": {
+   "bbox_um": [
+    5.0,
+    7.97,
+    221.12,
+    236.12
+   ],
+   "size_um": [
+    216.12,
+    228.15
+   ],
+   "devices": 1,
+   "layout_devices": 1,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [],
+   "ref_netlist": "lvs/ind_ls.cir (Lls of ch4 netlist)",
+   "seconds": {
+    "drc": 15.5,
+    "lvs": 1.8
+   }
+  },
+  "ind_lt": {
+   "bbox_um": [
+    5.0,
+    6.0,
+    223.5,
+    238.5
+   ],
+   "size_um": [
+    218.5,
+    232.5
+   ],
+   "devices": 1,
+   "layout_devices": 1,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "a",
+     "layer": "Metal3",
+     "x": 96.97,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    },
+    {
+     "net": "b",
+     "layer": "Metal3",
+     "x": 131.53,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    },
+    {
+     "net": "c",
+     "layer": "Metal3",
+     "x": 114.25,
+     "y": 6.0,
+     "w": 3.0,
+     "side": "B"
+    }
+   ],
+   "ref_netlist": "lvs/ind_lt.cir (Ltank of ch4 netlist)",
+   "seconds": {
+    "drc": 15.7,
+    "lvs": 1.9
+   }
+  },
+  "iqbuf": {
+   "bbox_um": [
+    -25.895,
+    0.005,
+    167.3,
+    214.265
+   ],
+   "size_um": [
+    193.195,
+    214.26
+   ],
+   "devices": 20,
+   "layout_devices": 18,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "vcm",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -25.895,
+     "y": 15.805,
+     "w": 1.0
+    },
+    {
+     "net": "xn",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -25.895,
+     "y": 107.185,
+     "w": 1.0
+    },
+    {
+     "net": "xp",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -25.895,
+     "y": 108.785,
+     "w": 1.0
+    },
+    {
+     "net": "vbq",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -25.895,
+     "y": 193.965,
+     "w": 1.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 167.3,
+     "y": 26.305,
+     "w": 8.0
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 167.3,
+     "y": 34.905,
+     "w": 8.0
+    },
+    {
+     "net": "on",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 167.3,
+     "y": 52.76,
+     "w": 2.9
+    },
+    {
+     "net": "op",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 167.3,
+     "y": 56.26,
+     "w": 2.9
+    }
+   ],
+   "ref_netlist": "lvs/iqbuf.cir (ch4 iqbuf_lvs.cir minus [])",
+   "seconds": {
+    "drc": 16.4,
+    "lvs": 2.0
+   }
+  },
+  "iqnet": {
+   "bbox_um": [
+    -6.095,
+    0.005,
+    80.46,
+    44.42
+   ],
+   "size_um": [
+    86.555,
+    44.415
+   ],
+   "devices": 8,
+   "layout_devices": 8,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "inn",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 7.405,
+     "w": 1.0
+    },
+    {
+     "net": "inp",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 9.005,
+     "w": 1.0
+    },
+    {
+     "net": "vcm",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 10.605,
+     "w": 1.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 80.46000000000001,
+     "y": 5.805,
+     "w": 1.0
+    },
+    {
+     "net": "xin",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 80.46000000000001,
+     "y": 12.205,
+     "w": 1.0
+    },
+    {
+     "net": "xip",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 80.46000000000001,
+     "y": 13.805,
+     "w": 1.0
+    },
+    {
+     "net": "yqn",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 80.46000000000001,
+     "y": 15.405000000000001,
+     "w": 1.0
+    },
+    {
+     "net": "yqp",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 80.46000000000001,
+     "y": 17.005,
+     "w": 1.0
+    }
+   ],
+   "ref_netlist": "lvs/iqnet.cir (ch4 iqnet_lvs.cir minus [])",
+   "seconds": {
+    "drc": 16.0,
+    "lvs": 1.8
+   }
+  },
+  "isobuf": {
+   "bbox_um": [
+    -6.095,
+    0.005,
+    188.955,
+    93.575
+   ],
+   "size_um": [
+    195.05,
+    93.57
+   ],
+   "devices": 11,
+   "layout_devices": 9,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "vcm",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 12.605,
+     "w": 1.0
+    },
+    {
+     "net": "tn",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 52.7,
+     "w": 1.0
+    },
+    {
+     "net": "tp",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 54.300000000000004,
+     "w": 1.0
+    },
+    {
+     "net": "vbq",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 79.47500000000001,
+     "w": 1.0
+    },
+    {
+     "net": "on",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 188.955,
+     "y": 14.655000000000001,
+     "w": 1.9000000000000001
+    },
+    {
+     "net": "op",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 188.955,
+     "y": 17.155,
+     "w": 1.9000000000000001
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 188.955,
+     "y": 20.555,
+     "w": 3.7
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 188.955,
+     "y": 24.855,
+     "w": 3.7
+    }
+   ],
+   "ref_netlist": "lvs/isobuf.cir (ch4 isobuf_lvs.cir minus [])",
+   "seconds": {
+    "drc": 15.8,
+    "lvs": 1.8
+   }
+  },
+  "lna": {
+   "bbox_um": [
+    -6.095,
+    0.005,
+    216.64,
+    142.84
+   ],
+   "size_um": [
+    222.735,
+    142.835
+   ],
+   "devices": 11,
+   "layout_devices": 11,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "g",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 75.265,
+     "w": 1.0
+    },
+    {
+     "net": "g0",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 76.865,
+     "w": 1.0
+    },
+    {
+     "net": "iref",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 78.465,
+     "w": 1.0
+    },
+    {
+     "net": "rfin",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -6.095,
+     "y": 81.665,
+     "w": 1.0
+    },
+    {
+     "net": "out",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 216.64000000000001,
+     "y": 80.065,
+     "w": 1.0
+    },
+    {
+     "net": "d2",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 216.64000000000001,
+     "y": 84.915,
+     "w": 4.3
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 216.64000000000001,
+     "y": 89.815,
+     "w": 4.3
+    },
+    {
+     "net": "s1",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 216.64000000000001,
+     "y": 94.715,
+     "w": 4.3
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 216.64000000000001,
+     "y": 99.61500000000001,
+     "w": 4.3
+    }
+   ],
+   "ref_netlist": "lvs/lna.cir (ch4 lna_lvs.cir minus ['Llg', 'Lls', 'Lld', 'Desd1', 'Desd2'])",
+   "seconds": {
+    "drc": 14.3,
+    "lvs": 1.9
+   }
+  },
+  "lobuf": {
+   "bbox_um": [
+    -9.295,
+    0.005,
+    127.335,
+    107.905
+   ],
+   "size_um": [
+    136.63,
+    107.9
+   ],
+   "devices": 10,
+   "layout_devices": 10,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "vcm",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.295,
+     "y": 15.765,
+     "w": 1.0
+    },
+    {
+     "net": "tn",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.295,
+     "y": 72.63,
+     "w": 1.0
+    },
+    {
+     "net": "tp",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.295,
+     "y": 74.23,
+     "w": 1.0
+    },
+    {
+     "net": "vbt",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.295,
+     "y": 102.605,
+     "w": 1.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 127.33500000000001,
+     "y": 17.765,
+     "w": 1.8
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 127.33500000000001,
+     "y": 20.165,
+     "w": 1.8
+    },
+    {
+     "net": "out",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 127.33500000000001,
+     "y": 71.03,
+     "w": 1.0
+    }
+   ],
+   "ref_netlist": "lvs/lobuf.cir (ch4 lobuf_lvs.cir minus [])",
+   "seconds": {
+    "drc": 16.0,
+    "lvs": 1.8
+   }
+  },
+  "mixer": {
+   "bbox_um": [
+    -13.295,
+    0.005,
+    236.89,
+    174.35
+   ],
+   "size_um": [
+    250.185,
+    174.345
+   ],
+   "devices": 22,
+   "layout_devices": 20,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "rf",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -13.295,
+     "y": 12.605,
+     "w": 1.0
+    },
+    {
+     "net": "vcmlo",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -13.295,
+     "y": 15.805,
+     "w": 1.0
+    },
+    {
+     "net": "vcmrf",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -13.295,
+     "y": 17.405,
+     "w": 1.0
+    },
+    {
+     "net": "lon",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -13.295,
+     "y": 93.2,
+     "w": 1.0
+    },
+    {
+     "net": "lop",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -13.295,
+     "y": 96.4,
+     "w": 1.0
+    },
+    {
+     "net": "vbt",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -13.295,
+     "y": 166.35,
+     "w": 1.0
+    },
+    {
+     "net": "ifn",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 236.89000000000001,
+     "y": 19.205000000000002,
+     "w": 1.4000000000000001
+    },
+    {
+     "net": "ifp",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 236.89000000000001,
+     "y": 21.205000000000002,
+     "w": 1.4000000000000001
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 236.89000000000001,
+     "y": 27.955000000000002,
+     "w": 2.9
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 236.89000000000001,
+     "y": 31.455000000000002,
+     "w": 2.9
+    }
+   ],
+   "ref_netlist": "lvs/mixer.cir (ch4 mixer_lvs.cir minus [])",
+   "seconds": {
+    "drc": 18.7,
+    "lvs": 1.9
+   }
+  },
+  "vco": {
+   "bbox_um": [
+    -9.695,
+    0.005,
+    152.55,
+    94.92
+   ],
+   "size_um": [
+    162.245,
+    94.915
+   ],
+   "devices": 19,
+   "layout_devices": 19,
+   "drc_violations": 0,
+   "drc_rules": [],
+   "lvs": "match",
+   "ports": [
+    {
+     "net": "tn",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.695,
+     "y": 17.305,
+     "w": 2.0
+    },
+    {
+     "net": "tp",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.695,
+     "y": 19.905,
+     "w": 2.0
+    },
+    {
+     "net": "vbp",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.695,
+     "y": 45.910000000000004,
+     "w": 1.0
+    },
+    {
+     "net": "tc",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.695,
+     "y": 49.06,
+     "w": 4.1
+    },
+    {
+     "net": "vtune",
+     "side": "L",
+     "layer": "Metal3",
+     "x": -9.695,
+     "y": 69.665,
+     "w": 1.0
+    },
+    {
+     "net": "gnd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 152.55,
+     "y": 23.555,
+     "w": 4.1
+    },
+    {
+     "net": "vdd",
+     "side": "R",
+     "layer": "Metal3",
+     "x": 152.55,
+     "y": 53.76,
+     "w": 4.1
+    }
+   ],
+   "ref_netlist": "lvs/vco.cir (ch4 vco_lvs.cir minus ['Ltank'])",
+   "seconds": {
+    "drc": 19.0,
+    "lvs": 2.0
+   }
+  }
+ },
+ "issues": [],
+ "q_iqbuf": "same cell as iqbuf: ch4 netlists iqbuf/q_iqbuf differ only in the subckt name"
+}

@@ -1,0 +1,97 @@
+{
+ "name": "biasq",
+ "bbox_um": [
+  -4.495,
+  0.005,
+  138.77,
+  103.595
+ ],
+ "size_um": [
+  143.265,
+  103.59
+ ],
+ "ports": [
+  {
+   "net": "ibias",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -4.495,
+   "y": 12.405000000000001,
+   "w": 1.0
+  },
+  {
+   "net": "gnd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 138.77,
+   "y": 10.805,
+   "w": 1.0
+  },
+  {
+   "net": "vbq",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 138.77,
+   "y": 15.605,
+   "w": 1.0
+  },
+  {
+   "net": "vdd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 138.77,
+   "y": 34.61,
+   "w": 1.0
+  }
+ ],
+ "n_devices": 8,
+ "trunks": [
+  {
+   "net": "gnd",
+   "x": 135.67000000000002,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "pg",
+   "x": -2.995,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vbq",
+   "x": 137.27,
+   "layer": "Metal4",
+   "w": 1.0
+  }
+ ],
+ "track_w_um": {
+  "gnd": 1.0,
+  "ibias": 1.0,
+  "pg": 1.0,
+  "vbq": 1.0,
+  "vdd": 1.0
+ },
+ "rows_y_um": [
+  [
+   6.8,
+   16.1
+  ],
+  [
+   27.41,
+   35.11
+  ],
+  [
+   97.5,
+   103.59
+  ]
+ ],
+ "n_ref_devices": 6,
+ "ref_netlist": "lvs/biasq.cir (ch4 biasq_lvs.cir minus [])",
+ "ports_list": [
+  "ibias",
+  "vbq",
+  "vdd",
+  "gnd"
+ ]
+}

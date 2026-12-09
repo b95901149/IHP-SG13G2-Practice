@@ -1,0 +1,11 @@
+{
+ "layout": "biasq",
+ "reports": [
+  "biasq_biasq_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 16.3,
+ "run_rc": 0,
+ "violations": {}
+}

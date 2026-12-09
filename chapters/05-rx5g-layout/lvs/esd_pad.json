@@ -1,0 +1,22 @@
+{
+ "layout": "esd_pad",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "diodevdd_2kv": 1,
+  "diodevss_2kv": 1
+ },
+ "schematic_devices": {
+  "diodevdd_2kv": 1,
+  "diodevss_2kv": 1
+ },
+ "total_layout": 2,
+ "total_schematic": 2,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 3,
+ "seconds": 1.9,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "esd_pad.lvsdb"
+}

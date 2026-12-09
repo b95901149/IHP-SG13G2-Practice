@@ -1,0 +1,50 @@
+{
+ "name": "decap",
+ "bbox_um": [
+  -2.895,
+  0.005,
+  90.31,
+  83.305
+ ],
+ "size_um": [
+  93.205,
+  83.3
+ ],
+ "ports": [
+  {
+   "net": "vdd",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -2.895,
+   "y": 81.805,
+   "w": 3.0
+  },
+  {
+   "net": "gnd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 90.31,
+   "y": 78.205,
+   "w": 3.0
+  }
+ ],
+ "n_devices": 2,
+ "trunks": [],
+ "track_w_um": {
+  "gnd": 3.0,
+  "vdd": 3.0
+ },
+ "rows_y_um": [
+  [
+   73.21,
+   83.31
+  ]
+ ],
+ "n_ref_devices": 1,
+ "ref_netlist": "lvs/decap.cir",
+ "ports_list": [
+  "vdd",
+  "gnd"
+ ],
+ "cap_area_um2": 5184.0
+}

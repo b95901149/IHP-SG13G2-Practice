@@ -1,0 +1,26 @@
+{
+ "layout": "isobuf",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 3,
+  "rppd": 2,
+  "rhigh": 2,
+  "cap_cmim": 2
+ },
+ "schematic_devices": {
+  "cap_cmim": 2,
+  "rhigh": 2,
+  "sg13_hv_nmos": 3,
+  "rppd": 2
+ },
+ "total_layout": 9,
+ "total_schematic": 9,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 11,
+ "seconds": 1.8,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "isobuf.lvsdb"
+}

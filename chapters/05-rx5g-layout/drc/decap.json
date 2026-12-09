@@ -1,0 +1,11 @@
+{
+ "layout": "decap",
+ "reports": [
+  "decap_decap_full.lyrdb"
+ ],
+ "total": 0,
+ "rules_with_violations": 0,
+ "seconds": 16.1,
+ "run_rc": 0,
+ "violations": {}
+}

@@ -1,0 +1,156 @@
+{
+ "name": "iqnet",
+ "bbox_um": [
+  -6.095,
+  0.005,
+  80.46,
+  44.42
+ ],
+ "size_um": [
+  86.555,
+  44.415
+ ],
+ "ports": [
+  {
+   "net": "inn",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -6.095,
+   "y": 7.405,
+   "w": 1.0
+  },
+  {
+   "net": "inp",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -6.095,
+   "y": 9.005,
+   "w": 1.0
+  },
+  {
+   "net": "vcm",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -6.095,
+   "y": 10.605,
+   "w": 1.0
+  },
+  {
+   "net": "gnd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 80.46000000000001,
+   "y": 5.805,
+   "w": 1.0
+  },
+  {
+   "net": "xin",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 80.46000000000001,
+   "y": 12.205,
+   "w": 1.0
+  },
+  {
+   "net": "xip",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 80.46000000000001,
+   "y": 13.805,
+   "w": 1.0
+  },
+  {
+   "net": "yqn",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 80.46000000000001,
+   "y": 15.405000000000001,
+   "w": 1.0
+  },
+  {
+   "net": "yqp",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 80.46000000000001,
+   "y": 17.005,
+   "w": 1.0
+  }
+ ],
+ "n_devices": 9,
+ "trunks": [
+  {
+   "net": "gnd",
+   "x": 72.56,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "inn",
+   "x": -2.995,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "inp",
+   "x": -4.595,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "xin",
+   "x": 74.16,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "xip",
+   "x": 75.76,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "yqn",
+   "x": 77.36,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "yqp",
+   "x": 78.96000000000001,
+   "layer": "Metal4",
+   "w": 1.0
+  }
+ ],
+ "track_w_um": {
+  "gnd": 1.0,
+  "inn": 1.0,
+  "inp": 1.0,
+  "vcm": 1.0,
+  "xin": 1.0,
+  "xip": 1.0,
+  "yqn": 1.0,
+  "yqp": 1.0
+ },
+ "rows_y_um": [
+  [
+   1.81,
+   17.5
+  ],
+  [
+   30.32,
+   44.42
+  ]
+ ],
+ "n_ref_devices": 8,
+ "ref_netlist": "lvs/iqnet.cir (ch4 iqnet_lvs.cir minus [])",
+ "ports_list": [
+  "inp",
+  "inn",
+  "vcm",
+  "xip",
+  "xin",
+  "yqp",
+  "yqn",
+  "gnd"
+ ]
+}

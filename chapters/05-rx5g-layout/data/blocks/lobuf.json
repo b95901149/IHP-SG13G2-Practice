@@ -1,0 +1,143 @@
+{
+ "name": "lobuf",
+ "bbox_um": [
+  -9.295,
+  0.005,
+  127.335,
+  107.905
+ ],
+ "size_um": [
+  136.63,
+  107.9
+ ],
+ "ports": [
+  {
+   "net": "vcm",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -9.295,
+   "y": 15.765,
+   "w": 1.0
+  },
+  {
+   "net": "tn",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -9.295,
+   "y": 72.63,
+   "w": 1.0
+  },
+  {
+   "net": "tp",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -9.295,
+   "y": 74.23,
+   "w": 1.0
+  },
+  {
+   "net": "vbt",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -9.295,
+   "y": 102.605,
+   "w": 1.0
+  },
+  {
+   "net": "gnd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 127.33500000000001,
+   "y": 17.765,
+   "w": 1.8
+  },
+  {
+   "net": "vdd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 127.33500000000001,
+   "y": 20.165,
+   "w": 1.8
+  },
+  {
+   "net": "out",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 127.33500000000001,
+   "y": 71.03,
+   "w": 1.0
+  }
+ ],
+ "n_devices": 11,
+ "trunks": [
+  {
+   "net": "dn",
+   "x": -2.995,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "dp",
+   "x": -4.595,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "gn",
+   "x": -6.195,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "gnd",
+   "x": 125.435,
+   "layer": "Metal4",
+   "w": 1.8
+  },
+  {
+   "net": "gp",
+   "x": -7.795,
+   "layer": "Metal4",
+   "w": 1.0
+  }
+ ],
+ "track_w_um": {
+  "bs": 1.8,
+  "dn": 1.0,
+  "dp": 1.0,
+  "gn": 1.0,
+  "gnd": 1.8,
+  "gp": 1.0,
+  "out": 1.0,
+  "tn": 1.0,
+  "tp": 1.0,
+  "vbt": 1.0,
+  "vcm": 1.0,
+  "vdd": 1.8
+ },
+ "rows_y_um": [
+  [
+   5.36,
+   21.06
+  ],
+  [
+   62.23,
+   74.73
+  ],
+  [
+   92.2,
+   107.9
+  ]
+ ],
+ "n_ref_devices": 10,
+ "ref_netlist": "lvs/lobuf.cir (ch4 lobuf_lvs.cir minus [])",
+ "ports_list": [
+  "tp",
+  "tn",
+  "vcm",
+  "vbt",
+  "out",
+  "vdd",
+  "gnd"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "layout": "bias",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 3,
+  "sg13_hv_pmos": 3,
+  "rhigh": 5,
+  "cap_cmim": 5
+ },
+ "schematic_devices": {
+  "rhigh": 5,
+  "cap_cmim": 5,
+  "sg13_hv_nmos": 3,
+  "sg13_hv_pmos": 3
+ },
+ "total_layout": 16,
+ "total_schematic": 16,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 9,
+ "seconds": 2.0,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "bias.lvsdb"
+}

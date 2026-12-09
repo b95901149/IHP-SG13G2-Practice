@@ -1,0 +1,11 @@
+* ch5 reference netlist for block iqnet: ch4 iqnet_lvs.cir minus []
+.subckt iqnet inp inn vcm xip xin yqp yqn gnd
+Rrip inp xip gnd rppd w=1u l=1.375u m=1 b=0
+Rrin inn xin gnd rppd w=1u l=1.375u m=1 b=0
+Ccip xip gnd cap_cmim w=8.11u l=8.11u m=1
+Ccin xin gnd cap_cmim w=8.11u l=8.11u m=1
+Ccqp inp yqp cap_cmim w=8.11u l=8.11u m=1
+Ccqn inn yqn cap_cmim w=8.11u l=8.11u m=1
+Rrqp yqp vcm gnd rppd w=1u l=1.325u m=1 b=0
+Rrqn yqn vcm gnd rppd w=1u l=1.325u m=1 b=0
+.ends

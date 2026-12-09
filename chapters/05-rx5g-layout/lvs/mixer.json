@@ -1,0 +1,28 @@
+{
+ "layout": "mixer",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 8,
+  "rsil": 1,
+  "rppd": 2,
+  "rhigh": 4,
+  "cap_cmim": 5
+ },
+ "schematic_devices": {
+  "rhigh": 4,
+  "cap_cmim": 5,
+  "sg13_hv_nmos": 8,
+  "rsil": 1,
+  "rppd": 2
+ },
+ "total_layout": 20,
+ "total_schematic": 20,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 17,
+ "seconds": 1.9,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "mixer.lvsdb"
+}

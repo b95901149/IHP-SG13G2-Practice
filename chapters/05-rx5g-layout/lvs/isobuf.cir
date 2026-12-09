@@ -1,0 +1,14 @@
+* ch5 reference netlist for block isobuf: ch4 isobuf_lvs.cir minus []
+.subckt isobuf tp tn vcm vbq op on vdd gnd
+Ccbip tp gp cap_cmim w=14.09u l=14.09u m=1
+Ccbin tn gn cap_cmim w=14.09u l=14.09u m=1
+Rrbbp vcm gp gnd rhigh w=1u l=6.95u m=1 b=0
+Rrbbn vcm gn gnd rhigh w=1u l=6.95u m=1 b=0
+Mbp op gp bs gnd sg13_hv_nmos w=70u l=0.45u ng=7 m=1
+Mbn on gn bs gnd sg13_hv_nmos w=70u l=0.45u ng=7 m=1
+Mtb bs vbq gnd gnd sg13_hv_nmos w=510u l=0.5u ng=51 m=1
+Rrdpp0 vdd op gnd rppd w=5u l=26.81u m=1 b=0
+Rrdpp1 vdd op gnd rppd w=5u l=26.81u m=1 b=0
+Rrdnp0 vdd on gnd rppd w=5u l=26.81u m=1 b=0
+Rrdnp1 vdd on gnd rppd w=5u l=26.81u m=1 b=0
+.ends

@@ -1,0 +1,5 @@
+* ch5 ESD pad cell: bondpad (no LVS device) + diodevdd_2kv + diodevss_2kv; layout/terminal order as ch2 lna_in
+.subckt esd_pad sig vdd gnd
+Desd1 vdd sig gnd diodevdd_2kv m=1
+Desd2 vdd sig gnd diodevss_2kv m=1
+.ends

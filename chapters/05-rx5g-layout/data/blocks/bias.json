@@ -1,0 +1,182 @@
+{
+ "name": "bias",
+ "bbox_um": [
+  -7.695,
+  0.005,
+  277.14,
+  263.7
+ ],
+ "size_um": [
+  284.835,
+  263.695
+ ],
+ "ports": [
+  {
+   "net": "vcmiq",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -7.695,
+   "y": 7.405,
+   "w": 1.0
+  },
+  {
+   "net": "vcmlo",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -7.695,
+   "y": 9.005,
+   "w": 1.0
+  },
+  {
+   "net": "vcmrf",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -7.695,
+   "y": 10.605,
+   "w": 1.0
+  },
+  {
+   "net": "ibias",
+   "side": "L",
+   "layer": "Metal3",
+   "x": -7.695,
+   "y": 30.61,
+   "w": 1.0
+  },
+  {
+   "net": "gnd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 277.14,
+   "y": 5.805,
+   "w": 1.0
+  },
+  {
+   "net": "vdd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 277.14,
+   "y": 12.205,
+   "w": 1.0
+  },
+  {
+   "net": "vbp",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 277.14,
+   "y": 32.21,
+   "w": 1.0
+  },
+  {
+   "net": "vbt",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 277.14,
+   "y": 33.81,
+   "w": 1.0
+  },
+  {
+   "net": "iref",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 277.14,
+   "y": 49.745000000000005,
+   "w": 1.0
+  }
+ ],
+ "n_devices": 25,
+ "trunks": [
+  {
+   "net": "gnd",
+   "x": 270.84000000000003,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vbp",
+   "x": 272.44,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vbt",
+   "x": 274.04,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vcmiq",
+   "x": -2.995,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vcmlo",
+   "x": -4.595,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vcmrf",
+   "x": -6.195,
+   "layer": "Metal4",
+   "w": 1.0
+  },
+  {
+   "net": "vdd",
+   "x": 275.64,
+   "layer": "Metal4",
+   "w": 1.0
+  }
+ ],
+ "track_w_um": {
+  "gnd": 1.0,
+  "ibias": 1.0,
+  "iref": 1.0,
+  "vbp": 1.0,
+  "vbt": 1.0,
+  "vcmiq": 1.0,
+  "vcmlo": 1.0,
+  "vcmrf": 1.0,
+  "vdd": 1.0
+ },
+ "rows_y_um": [
+  [
+   1.81,
+   12.7
+  ],
+  [
+   25.01,
+   34.31
+  ],
+  [
+   45.74,
+   55.05
+  ],
+  [
+   117.43,
+   125.13
+  ],
+  [
+   187.52,
+   195.22
+  ],
+  [
+   257.6,
+   263.7
+  ]
+ ],
+ "n_ref_devices": 21,
+ "ref_netlist": "lvs/bias.cir (ch4 bias_lvs.cir minus [])",
+ "ports_list": [
+  "ibias",
+  "vbt",
+  "vbp",
+  "iref",
+  "vcmlo",
+  "vcmrf",
+  "vcmiq",
+  "vdd",
+  "gnd"
+ ]
+}

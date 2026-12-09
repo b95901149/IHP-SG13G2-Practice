@@ -1,0 +1,24 @@
+* ch5 reference netlist for block bias: ch4 bias_lvs.cir minus []
+.subckt bias ibias vbt vbp iref vcmlo vcmrf vcmiq vdd gnd
+Rrdiv1 vdd vcmlo gnd rhigh w=1u l=21.075u m=1 b=0
+Rrdiv2 vcmlo vcmrf gnd rhigh w=1u l=15.775u m=1 b=0
+Rrdiv3 vcmrf gnd gnd rhigh w=1u l=32.725u m=1 b=0
+Rrvq1 vdd vcmiq gnd rhigh w=1u l=16.34u m=1 b=0
+Rrvq2 vcmiq gnd gnd rhigh w=1u l=22.275u m=1 b=0
+Ccml_0 vcmlo gnd cap_cmim w=57.68u l=57.68u m=1
+Ccml_1 vcmlo gnd cap_cmim w=57.68u l=57.68u m=1
+Ccmr_0 vcmrf gnd cap_cmim w=57.68u l=57.68u m=1
+Ccmr_1 vcmrf gnd cap_cmim w=57.68u l=57.68u m=1
+Ccmq_0 vcmiq gnd cap_cmim w=57.68u l=57.68u m=1
+Ccmq_1 vcmiq gnd cap_cmim w=57.68u l=57.68u m=1
+Mr1 ibias ibias gnd gnd sg13_hv_nmos w=8u l=1u ng=2 m=1
+Mc vbp ibias gnd gnd sg13_hv_nmos w=8u l=1u ng=2 m=1
+Mp1 vbp vbp vdd vdd sg13_hv_pmos w=10u l=1u ng=2 m=1
+Mp2 vbt vbp vdd vdd sg13_hv_pmos w=10u l=1u ng=2 m=1
+Mpl iref vbp vdd vdd sg13_hv_pmos w=10.26u l=1u ng=2 m=4
+Mr2 vbt vbt gnd gnd sg13_hv_nmos w=36u l=1u ng=6 m=1
+Ccvbt_0 vbt gnd cap_cmim w=57.68u l=57.68u m=1
+Ccvbt_1 vbt gnd cap_cmim w=57.68u l=57.68u m=1
+Ccpg_0 vbp vdd cap_cmim w=57.68u l=57.68u m=1
+Ccpg_1 vbp vdd cap_cmim w=57.68u l=57.68u m=1
+.ends

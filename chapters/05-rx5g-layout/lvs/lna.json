@@ -1,0 +1,28 @@
+{
+ "layout": "lna",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_lv_nmos": 3,
+  "rsil": 1,
+  "rhigh": 1,
+  "cap_cmim": 4,
+  "rfcmim": 2
+ },
+ "schematic_devices": {
+  "rfcmim": 2,
+  "rhigh": 1,
+  "cap_cmim": 4,
+  "sg13_lv_nmos": 3,
+  "rsil": 1
+ },
+ "total_layout": 11,
+ "total_schematic": 11,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 10,
+ "seconds": 1.9,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "lna.lvsdb"
+}

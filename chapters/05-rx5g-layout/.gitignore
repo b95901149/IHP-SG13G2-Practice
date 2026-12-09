@@ -1,0 +1,4 @@
+drc/*/
+lvs/*/
+*.log
+__pycache__/

@@ -1,0 +1,26 @@
+{
+ "layout": "lobuf",
+ "match": true,
+ "top_status": "match",
+ "layout_devices": {
+  "sg13_hv_nmos": 3,
+  "rsil": 2,
+  "rhigh": 2,
+  "cap_cmim": 3
+ },
+ "schematic_devices": {
+  "cap_cmim": 3,
+  "rhigh": 2,
+  "sg13_hv_nmos": 3,
+  "rsil": 2
+ },
+ "total_layout": 10,
+ "total_schematic": 10,
+ "unmatched_devices": [],
+ "unmatched_nets": [],
+ "n_nets": 12,
+ "seconds": 1.8,
+ "run_rc": 0,
+ "log_says_match": true,
+ "lvsdb": "lobuf.lvsdb"
+}

@@ -1,0 +1,48 @@
+{
+ "name": "esd_pad",
+ "bbox_um": [
+  0.0,
+  0.0,
+  135.0,
+  98.0
+ ],
+ "size_um": [
+  135.0,
+  98.0
+ ],
+ "ports": [
+  {
+   "net": "sig",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 135.0,
+   "y": 40.0,
+   "w": 6.0
+  },
+  {
+   "net": "vdd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 135.0,
+   "y": 95.0,
+   "w": 6.0
+  },
+  {
+   "net": "gnd",
+   "side": "R",
+   "layer": "Metal3",
+   "x": 135.0,
+   "y": 13.0,
+   "w": 6.0
+  }
+ ],
+ "n_devices": 3,
+ "n_ref_devices": 2,
+ "ref_netlist": "lvs/esd_pad.cir",
+ "ports_list": [
+  "sig",
+  "vdd",
+  "gnd"
+ ],
+ "note": "bondpad centre (40,40.005); port 'sig' also reachable on TopMetal2 (pad)"
+}
