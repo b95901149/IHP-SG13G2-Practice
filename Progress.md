@@ -5,11 +5,11 @@
 
 ## 目前狀態（工作中每 30–60 分鐘更新）
 
-- **更新時間**：2026-12-10 01:40（台灣時間，ch3 session 結束）
-- **現在**：**ch3 完成並 push**。LNA typical S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、Id 4.31 mA，15/15 角落通過；中英教材、PDF、網站、中英影片（各約 5:50）都好了。ch3 session 沒有在跑的工作。
-- **等你**：(1) 看影片 `youtube/upload/ch03/zh/ch03_IHP_LNA_Design_zh.mp4`、`youtube/upload/ch03/en/ch03_IHP_LNA_Design_en.mp4`，沒問題再上傳（我沒上傳）；(2) 回報每週用量增加幾 %；(3) G1 檢查點：是否保留 HBT／openEMS、要不要換 OpenVAF-reloaded（OSDI 0.4）讓 MOS 有雜訊。
-- **下一步**：開新 session 做 ch4（交接摘要 [docs/handoff/ch3.md](docs/handoff/ch3.md)）。
-- **累計用量**：ch3 $8.94（Opus 4.04＋Sonnet 4.90；上限 $11），累計約 $27.4／上限 $85（ch3 檢查點 $31，未超過）。
+- **更新時間**：2026-12-10 02:00（台灣時間，ch4 session）
+- **現在**：**ch4 開工**（RX-5G 系統，電路層級，含 I/Q）。偏壓介面表已寫好（`chapters/04-rx5g-system/design/bias_interface.md`）；Sonnet 子代理在做 W4a：全部方塊網表、偏壓 `.op` 驗證、VCO 15 角落調諧、混頻器 lin_tb、typical 全鏈（CG、I/Q 相位、IRR、IIP3、LO 洩漏、NF）。
+- **等你**：沒有（決策照計畫規則自行做，記在下方「ch4 決策紀錄」）。ch2／ch3 影片仍待你看。
+- **下一步**：W4a 結果 → Fable 審核（W4b）→ 必修項 → 15 角落全鏈（W4c）→ G2 判斷 → 教材與影片。
+- **累計用量**：ch4 開始時約 $27.4／上限 $85（ch4 上限 $22，G2 檢查點 $45）。
 
 圖例：✅ 完成　🔄 進行中　⏳ 待辦　⏸ 暫緩　❌ 卡住
 
@@ -84,6 +84,17 @@
 | 01:30 | 1.2 V 疊接保留，不用 §6 備案 | 15 角落最差 Vds − Vdsat 餘裕 M1 0.28 V、M2 0.36 V |
 | 01:30 | IIP3 報最差值 −10.4 dBm（隨輸入功率變） | IM3 斜率不是 3:1；保守 |
 | 01:30 | HBT 表中 MOS 的 NFmin 用外加雜訊模型，教材註明偏樂觀、不可直接比 | 同上 OSDI 雜訊問題 |
+
+## ch4 決策紀錄（使用者授權自行決定，依計畫規則）
+
+| 時間 | 決策 | 理由 |
+|---|---|---|
+| 01:50 | VCO 用 3.3 V 頂端偏壓：hv PMOS 電流源接 `inductor3` 中心抽頭、hv NMOS 交錯對源極接地 | hv Vth 0.70 V，1.2 V 供電下尾端只剩約 0.3 V；3.3 V 底端尾端會讓交錯對 VSB ≈ 2.5 V；頂端偏壓兩者都避開，也不用加第三個電源 |
+| 01:50 | 只用兩個電源：VDD12（LNA）、VDD33（其他全部）；LNA 的 Iref 由 hv PMOS 鏡從 VDD33 供給 | GF180 v4 用三個電源；少一個焊墊與去耦 |
+| 01:50 | LNA 輸出不再匹配 50 Ω：拿掉 Cm，重調 Cout／Cd 讓汲極槽帶兩顆混頻器閘極負載在 3.5 GHz 共振 | 混頻器 RF 閘是電容性高阻抗，匹配 50 Ω 沒有意義 |
+| 01:50 | 系統 NF：理想 LO 混頻器＋外加 trnoise（MOS 4kTγgm、電阻 4kT/R）量混頻器 SSB NF，再用 Friis 加 LNA（typical）；不做全鏈帶雜訊暫態 | PSP103 在 OSDI 0.3 沒有雜訊；全鏈雜訊暫態太貴 |
+| 01:50 | W4a 整包交給一個 Sonnet 子代理（方塊＋typical 全鏈＋VCO 15 角落調諧曲線） | 同一代理接續省重讀；VCO 角落曲線便宜，且 W4c 需要每角落的 V_TUNE |
+| 01:50 | 兩音 IIP3 用 3.49／3.51 GHz（IF 110／90 MHz） | 3.45／3.55 GHz 時 2f2−f1 的 IF 會落在 f2 的 IF（50 MHz）上 |
 
 ## 暫緩 / Deferred
 
