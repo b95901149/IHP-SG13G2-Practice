@@ -1,0 +1,199 @@
+{
+ "freq_GHz": 3.5,
+ "temp_C": 27,
+ "corner": "mos_tt@27 / hbt_typ",
+ "swsoa": true,
+ "bias": {
+  "hbt": "npn13G2 Nx=4 (4 emitters 0.07x0.9um, fixed), VCE=0.7 V",
+  "mos": "sg13_lv_nmos L=0.13u, ng=40 fingers, total W=80u (w is total width), rfmode=1, VDS=0.6 V"
+ },
+ "noise_method": "F=inoise^2/(4kTRs) over Rs x X grid (series ideal L/C) at 3.5 GHz, coarse 14x17 then fine 9x7; min of grid",
+ "nfmin_method": {
+  "hbt": "native VBIC noise, grid min",
+  "mos": "psp103.osdi gives exactly 0 device noise in ngspice 45.2 (verified, rfmode 0 and 1), so explicit model: channel thermal i_n^2=4kT*gamma*gm via Rn=1/(gamma*gm) in loop with 0V sense Vsn and CCCS Fn d 0 Vsn 1 (gamma=1.0, gm from op/ac pass), plus noisy series gate resistance Rg=Rsh*Wf/(3*L*ng)=7 ohm/sq(RSNRSIL target, salicided GatPoly)*2u/(3*0.13u*40)~0.9 ohm; induced gate noise, flicker noise and bulk/substrate-network noise neglected; rfmode=1 kept (as in the gm/Cin/fT runs); same Rs x X grid method as HBT; gm/Cin/fT taken without Rg/Rn elements"
+ },
+ "ft_method": "fT = 10 GHz*|h21(10 GHz)| from small-signal Y21/Y11, output shorted; gm/(2pi Cin) also given",
+ "rows": {
+  "hbt": {
+   "1mA": {
+    "Vb_V": 0.8191,
+    "I_mA": 1.011569,
+    "gm_mS": 26.12754,
+    "gm_over_I": 25.82872745210658,
+    "Cin_fF": 25.152440000000002,
+    "fT_h21_GHz": 176.2126,
+    "fT_gm_Cin_GHz": 165.3249999535321,
+    "NFmin_dB": 0.3433663,
+    "Zopt_ohm": [
+     1200.0,
+     440
+    ],
+    "grid_edge_hit": true,
+    "vn_excess_nV_rtHz": 1.279259053983984,
+    "soa": [
+     0,
+     0
+    ]
+   },
+   "2mA": {
+    "Vb_V": 0.8451,
+    "I_mA": 2.045115,
+    "gm_mS": 40.38797,
+    "gm_over_I": 19.748508030110777,
+    "Cin_fF": 28.795209999999997,
+    "fT_h21_GHz": 245.5336,
+    "fT_gm_Cin_GHz": 223.22966448055692,
+    "NFmin_dB": 0.4564887,
+    "Zopt_ohm": [
+     900.0,
+     212
+    ],
+    "grid_edge_hit": false,
+    "vn_excess_nV_rtHz": 1.2858714148000956,
+    "soa": [
+     0,
+     0
+    ]
+   },
+   "4mA": {
+    "Vb_V": 0.8783,
+    "I_mA": 4.141253,
+    "gm_mS": 56.10524,
+    "gm_over_I": 13.547889974362832,
+    "Cin_fF": 33.47877,
+    "fT_h21_GHz": 305.1709,
+    "fT_gm_Cin_GHz": 266.71906642200804,
+    "NFmin_dB": 0.650328,
+    "Zopt_ohm": [
+     550.0,
+     88
+    ],
+    "grid_edge_hit": false,
+    "vn_excess_nV_rtHz": 1.2135487045438267,
+    "soa": [
+     0,
+     0
+    ]
+   },
+   "6mA": {
+    "Vb_V": 0.9037,
+    "I_mA": 6.2825750000000005,
+    "gm_mS": 65.02777999999999,
+    "gm_over_I": 10.35049800440106,
+    "Cin_fF": 36.60114,
+    "fT_h21_GHz": 329.2613,
+    "fT_gm_Cin_GHz": 282.76421513898987,
+    "NFmin_dB": 0.8301219,
+    "Zopt_ohm": [
+     385.00000000000006,
+     50
+    ],
+    "grid_edge_hit": false,
+    "vn_excess_nV_rtHz": 1.1594004143564893,
+    "soa": [
+     0,
+     0
+    ]
+   }
+  },
+  "mos": {
+   "1mA": {
+    "Vb_V": 0.5525,
+    "I_mA": 1.004523,
+    "gm_mS": 11.89493,
+    "gm_over_I": 11.841371476810385,
+    "Cin_fF": 106.5076,
+    "fT_h21_GHz": 18.46983,
+    "fT_gm_Cin_GHz": 17.77466497444388,
+    "NFmin_dB": 0.4060658,
+    "Zopt_ohm": [
+     60.0,
+     425
+    ],
+    "Rg_ohm": 0.8974358974358975,
+    "Rn_ohm": 84.06943126189057,
+    "grid_edge_hit": true,
+    "vn_excess_nV_rtHz": 0.3122141674556104,
+    "soa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "2mA": {
+    "Vb_V": 0.6176,
+    "I_mA": 2.006765,
+    "gm_mS": 19.110370000000003,
+    "gm_over_I": 9.522973541994205,
+    "Cin_fF": 110.6707,
+    "fT_h21_GHz": 27.90822,
+    "fT_gm_Cin_GHz": 27.482521117288172,
+    "NFmin_dB": 0.2963225,
+    "Zopt_ohm": [
+     66.0,
+     400
+    ],
+    "Rg_ohm": 0.8974358974358975,
+    "Rn_ohm": 52.327610611411494,
+    "grid_edge_hit": true,
+    "vn_excess_nV_rtHz": 0.2779410998682995,
+    "soa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "4mA": {
+    "Vb_V": 0.7001,
+    "I_mA": 4.008841,
+    "gm_mS": 29.515179999999997,
+    "gm_over_I": 7.362521985780927,
+    "Cin_fF": 115.00739999999999,
+    "fT_h21_GHz": 41.18645,
+    "fT_gm_Cin_GHz": 40.84508295333211,
+    "NFmin_dB": 0.2233768,
+    "Zopt_ohm": [
+     81.0,
+     388
+    ],
+    "Rg_ohm": 0.8974358974358975,
+    "Rn_ohm": 33.880870792588766,
+    "grid_edge_hit": true,
+    "vn_excess_nV_rtHz": 0.26620701828839893,
+    "soa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "6mA": {
+    "Vb_V": 0.7602,
+    "I_mA": 6.010649,
+    "gm_mS": 37.07572,
+    "gm_over_I": 6.168338893187741,
+    "Cin_fF": 117.6094,
+    "fT_h21_GHz": 50.44449,
+    "fT_gm_Cin_GHz": 50.1727251962092,
+    "NFmin_dB": 0.1946829,
+    "Zopt_ohm": [
+     81.0,
+     388
+    ],
+    "Rg_ohm": 0.8974358974358975,
+    "Rn_ohm": 26.971829542352786,
+    "grid_edge_hit": true,
+    "vn_excess_nV_rtHz": 0.2481071876951571,
+    "soa": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "soa_warning_counts": {
+  "hbt": 0,
+  "mos": 0
+ },
+ "hbt_rating": "process spec (RAG): npn13G2 BVCEO min 1.4 / typ 1.6 V, BVCBO 3.8-4.8 V; model validity header: Ic < 0.003*Nx A, Vce 0.4-2.0 V, Nx 1-10 (layout rules: Nx 1..4); VCE=0.7 V is inside"
+}
