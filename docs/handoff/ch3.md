@@ -50,4 +50,4 @@ Output is matched to 50 Ω. ch4 must re-tune Cout/Cm (or Cd) for the mixer input
 - HBT side table: npn13G2 Nx=4 has 2× gm, ¼ Cin, fT 176–329 GHz at 1–6 mA. The MOS NFmin there is optimistic (external model).
 
 ## Budget
-ch3 actual: see `docs/handoff/ch3_usage.json`. Cumulative checkpoint at the end of ch3 is $31.
+ch3 actual: $8.94 API-equivalent (Opus 4.04, Sonnet 4.90; limit $11); per-model JSON in `docs/handoff/ch3_usage.json`. Cumulative ≈ $27.4 vs the $31 checkpoint. Next checkpoint G2 (ch4 typical full chain): $45.

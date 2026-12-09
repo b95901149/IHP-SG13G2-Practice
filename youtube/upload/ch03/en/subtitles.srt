@@ -1,0 +1,159 @@
+1
+00:00:00,000 --> 00:00:05,768
+Welcome to chapter 3 of the IHP SG13G2 PDK practice course.
+
+2
+00:00:05,968 --> 00:00:14,352
+In this chapter we design the first block of the receiver in ngspice: a 3.5 GHz low noise amplifier, the LNA.
+
+3
+00:00:14,552 --> 00:00:25,784
+The transistor is the 1.2 volt sg13_lv_nmos, and the band is 5G n78, 3.3 to 3.8 GHz.
+
+4
+00:00:25,984 --> 00:00:33,288
+The topology is the same as the GF180 version: inductive source degeneration plus a cascode transistor.
+
+5
+00:00:33,488 --> 00:00:40,744
+The source inductor creates a noiseless real part to match 50 ohms, and the cascode isolates the output from the input.
+
+6
+00:00:40,944 --> 00:00:50,424
+Every row of the spec table says how it is measured, and every row includes the pad and the ESD. These are the final results, and every item passes.
+
+7
+00:00:50,624 --> 00:00:58,408
+The LNA input connects straight to a pad, and the pad always carries ESD diodes, so both are part of the LNA.
+
+8
+00:00:58,608 --> 00:01:07,472
+The ESD diodes are simulated with the PDK model; the pad model is empty, so we compute its capacitance by hand from the layer stack.
+
+9
+00:01:07,672 --> 00:01:19,224
+Under the pad is resistive silicon, so the 80 femtofarad oxide cap looks like only 16 femtofarads at 3.5 GHz, plus a 4.6 kilo-ohm loss.
+
+10
+00:01:19,424 --> 00:01:24,896
+These numbers go into the results file, and ch5 reuses them for the layout.
+
+11
+00:01:25,096 --> 00:01:30,528
+IHP's ngspice models have no inductor, so we build our own spiral.py.
+
+12
+00:01:30,728 --> 00:01:39,352
+Inductance and DC resistance come straight from the pcell's own formulas, and match the PDK's Tcl code to ten to the minus sixteen.
+
+13
+00:01:39,552 --> 00:01:46,208
+Then we add two things the pcell formula leaves out: the skin effect, and the capacitance to the substrate.
+
+14
+00:01:46,408 --> 00:01:52,960
+The three inductors only reach a Q of 6 to 8, and as we will see, they dominate the noise.
+
+15
+00:01:53,160 --> 00:01:58,184
+The plan's biggest worry: is 1.2 volts enough to stack two transistors?
+
+16
+00:01:58,384 --> 00:02:06,288
+The load is an inductor with almost no DC drop, so each transistor gets 0.5 to 0.7 volts.
+
+17
+00:02:06,488 --> 00:02:17,168
+The worst margin over all 15 corners is still 0.28 volts, so no fallback is needed. The real limit shows up at large signals, as we will see.
+
+18
+00:02:17,368 --> 00:02:21,288
+The most important lesson of this chapter is a simulation trap.
+
+19
+00:02:21,488 --> 00:02:30,976
+While building the HBT table, the MOS noise looked too good. A minimal test, with the load resistor made noiseless, gave exactly zero output noise.
+
+20
+00:02:31,176 --> 00:02:38,432
+The likely cause: our OSDI model is version 0.3, which has no noise interface yet.
+
+21
+00:02:38,632 --> 00:02:45,504
+So we add the channel thermal noise and the gate resistance as external elements, and report three values of gamma.
+
+22
+00:02:45,704 --> 00:02:51,152
+The lesson: however good a number looks, check it once on a small circuit whose answer you know.
+
+23
+00:02:51,352 --> 00:03:00,768
+The hand formula asks for a 12.5 nanohenry gate inductor. With an on-chip Q of 8, that one inductor alone adds 2 dB of noise figure.
+
+24
+00:03:00,968 --> 00:03:07,960
+So we hand it to a numerical optimiser: a Nelder-Mead we wrote ourselves, 1308 simulations.
+
+25
+00:03:08,160 --> 00:03:14,240
+It chose a transistor half as wide, a larger source inductor, and a much smaller gate inductor.
+
+26
+00:03:14,440 --> 00:03:26,152
+Put the result back into the textbook formula and the real part is nowhere near 50 ohms. The formula tells you where to start and which way to turn each knob; the final numbers come from simulation.
+
+27
+00:03:26,352 --> 00:03:40,568
+Here are the final results. In band, S11 is minus 13.5 dB at worst, the gain at 3.5 GHz is 17.5 dB, and the noise figure is 2.00 dB.
+
+28
+00:03:40,768 --> 00:03:45,592
+The current is 4.31 milliamps, about 5 milliwatts.
+
+29
+00:03:45,792 --> 00:03:54,320
+The noise budget: apart from the source itself, the biggest contributor is the gate inductor, 18 percent, twice the transistor.
+
+30
+00:03:54,520 --> 00:04:00,856
+Same conclusion as in GF180: the on-chip gate inductor dominates the LNA noise.
+
+31
+00:04:01,056 --> 00:04:12,728
+All 15 process corners pass: S11 minus 12.1 dB at worst, the gain at least 16.6 dB, and the noise figure at most 2.05 dB.
+
+32
+00:04:12,928 --> 00:04:24,208
+Each inductor alone can move 10 percent and still pass; only when all three are 10 percent low together does S11 reach minus 8.6 dB, which is a known limit.
+
+33
+00:04:24,408 --> 00:04:31,160
+The two-tone IIP3 depends on the input level; the worst value is minus 10.4 dBm.
+
+34
+00:04:31,360 --> 00:04:39,864
+At large signals the cascode drain swings hard. Up to minus 30 dBm the peak is 1.46 volts with zero warnings.
+
+35
+00:04:40,064 --> 00:04:52,376
+At minus 20 dBm it reaches 1.96 volts. Holding the limit would cost 9 dB of gain, so we keep the gain and record minus 30 dBm as the safe input limit.
+
+36
+00:04:52,576 --> 00:05:04,728
+IHP's signature device is the SiGe HBT. At the same current, npn13G2 has twice the gm, a quarter of the input capacitance, and six to ten times the fT.
+
+37
+00:05:04,928 --> 00:05:14,360
+The MOS minimum noise figure looks better in the table, but that comes from the external noise model and is optimistic, so the two are not directly comparable.
+
+38
+00:05:14,560 --> 00:05:29,976
+To sum up: a 1.2 volt cascode LNA, with pad and ESD, S11 of minus 13.5 dB, 17.5 dB of gain, 2.00 dB noise figure, and all 15 corners pass.
+
+39
+00:05:30,176 --> 00:05:40,528
+Three known limits: the MOS noise uses an external model, the large-signal limit is minus 30 dBm, and all three inductors low together breaks the match.
+
+40
+00:05:40,728 --> 00:05:49,344
+Next chapter, we connect this LNA to the mixer and the VCO, and build the whole RX-5G front end. Thanks for watching.

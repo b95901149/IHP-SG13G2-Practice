@@ -1,0 +1,1 @@
+IHP, SG13G2, 開源 PDK, LNA, 低雜訊放大器, ngspice, PSP103, OSDI, 5G, n78, RFIC, 螺旋電感, SiGe HBT, 類比 IC, 教學

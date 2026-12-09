@@ -1,0 +1,25 @@
+Chapter 3 of the IHP SG13G2 open PDK course: an inductively degenerated cascode LNA for 5G n78 in ngspice. 1.2 V sg13_lv_nmos, pad and ESD as a fixed input load, inductor models from the pcell formulas, numerical optimisation: S11 −13.5 dB, S21 17.5 dB, NF 2.00 dB, all 15 process corners pass. Also: PSP103 has zero noise under OSDI 0.3, and a SiGe HBT comparison table.
+
+📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.pdf
+📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/03-lna-design/GUIDE_LNA_Design_IHP.pdf
+Guide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/03-lna-design
+
+📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice
+🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/
+
+⏱ Chapters
+00:00 Intro
+00:25 Specs and topology
+00:50 Pad and ESD
+01:25 Inductor model
+01:53 1.2 V headroom
+02:17 The noise trap
+02:51 Hand calc and optimiser
+03:26 Results and corners
+04:24 Linearity and SOA
+05:14 Summary
+
+⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.
+🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.
+
+#IHP #SG13G2 #OpenSourceEDA #LNA #RFIC #AIassisted

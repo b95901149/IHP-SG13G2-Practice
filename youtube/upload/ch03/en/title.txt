@@ -1,0 +1,1 @@
+[IHP SG13G2 Practice] ch3: a 3.5 GHz LNA (1.2 V cascode, 2.0 dB NF, all 15 corners pass)

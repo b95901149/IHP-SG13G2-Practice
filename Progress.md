@@ -5,12 +5,11 @@
 
 ## 目前狀態（工作中每 30–60 分鐘更新）
 
-- **更新時間**：2026-12-10 01:35（台灣時間，ch3 session）
-- **現在**：ch3 LNA 設計完成並已 push（`2e2497f`）：typical S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、Id 4.31 mA，15/15 角落通過。中文教材已寫完；Sonnet 在做英文版、html／pdf、網站；中英文影片在背景算圖（不上傳）。
-- **剛完成**：W3a（輸入負載、`spiral.py`、headroom）、W3b（最佳化、角落、SOA、IIP3）、W3c（HBT 對照表）、中文教材、影片腳本（中英）、交接摘要草稿。
-- **下一步**：等英文版與影片 → 用量結算 → commit、push。
-- **等你**：起床後看影片 `youtube/upload/ch03/{zh,en}/`；決定要不要換 OpenVAF-reloaded（OSDI 0.4）讓 MOS 有雜訊（需要下載執行檔）。
-- **累計用量**：ch3 目前 $8.50（上限 $11）；累計約 $27／上限 $85（ch3 檢查點 $31）。
+- **更新時間**：2026-12-10 01:40（台灣時間，ch3 session 結束）
+- **現在**：**ch3 完成並 push**。LNA typical S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、Id 4.31 mA，15/15 角落通過；中英教材、PDF、網站、中英影片（各約 5:50）都好了。ch3 session 沒有在跑的工作。
+- **等你**：(1) 看影片 `youtube/upload/ch03/zh/ch03_IHP_LNA_Design_zh.mp4`、`youtube/upload/ch03/en/ch03_IHP_LNA_Design_en.mp4`，沒問題再上傳（我沒上傳）；(2) 回報每週用量增加幾 %；(3) G1 檢查點：是否保留 HBT／openEMS、要不要換 OpenVAF-reloaded（OSDI 0.4）讓 MOS 有雜訊。
+- **下一步**：開新 session 做 ch4（交接摘要 [docs/handoff/ch3.md](docs/handoff/ch3.md)）。
+- **累計用量**：ch3 $8.94（Opus 4.04＋Sonnet 4.90；上限 $11），累計約 $27.4／上限 $85（ch3 檢查點 $31，未超過）。
 
 圖例：✅ 完成　🔄 進行中　⏳ 待辦　⏸ 暫緩　❌ 卡住
 
@@ -65,8 +64,9 @@
 | W3b | ch3 LNA 最佳化、15 角落、SOA、L ±10%、IIP3 | Sonnet | ✅ | S11 −13.5、S21 17.5、NF 2.00 dB；15/15 角落過；SOA ≤ −30 dBm；IIP3 −10.4 dBm |
 | W3c | ch3 `npn13G2` vs `sg13_lv_nmos` 對照表 | Sonnet | ✅ | HBT gm 約 2 倍、輸入電容約 1/4 |
 | 3.1 | ch3 中文教材 GUIDE_LNA_Design_IHP.md | Opus | ✅ | |
-| 3.2 | ch3 英文、html／pdf、網站 | Sonnet | 🔄 | |
-| 3.3 | ch3 影片（中、英） | Opus／make_video | 🔄 | 不上傳，等你看過 |
+| 3.2 | ch3 英文、html／pdf、網站 | Sonnet | ✅ | PDF 中文 15 頁、英文 17 頁 |
+| 3.3 | ch3 影片（中 5:53、英 5:50，13 場景） | Opus／make_video | ✅ | 不上傳，等你看過 |
+| 3.4 | ch3 用量結算 | Opus | ✅ | API 等值 $8.94（Opus 4.04＋Sonnet 4.90）；`docs/handoff/ch3_usage.json` |
 
 ## ch3 決策紀錄（使用者授權到 10:00 自行決定）
 
@@ -109,3 +109,4 @@
 - 2026-12-08　抽取指南新增第 15 節：BSIM4 分段模型卡（GF180 `nfet_03v3`，16 張卡、ADS BinModel），資料取自 GF180 第 0 章報告與本機 PDK 卡片。
 - 2026-12-09　RX-5G 移植計畫 v1（Opus）→ Fable 審核（approve with changes）→ v2：VCO 改 hv 交錯對＋inductor3、拿掉 LPF＋Wilkinson、ch2 全元件 LVS 動物園、HBM 改報告值、bondpad 電容自算、G2 > $45 降單混頻器、週用量增量 10% 停損。預算 $81＋保留 $4（≈ $85）。
 - 2026-12-09　計畫 G0 核准。W0：`sim.py` 完成，ch1 點誤差 0.000%。ch2：16 種元件 DRC 0／LVS 相符、LNA 輸入級＋焊墊小區塊、cmim／rfcmim 決定、中英教材與 PDF、網站、中文影片（待審）。交接摘要 [docs/handoff/ch2.md](docs/handoff/ch2.md)。W0＋ch2 實際 API 等值 $10.52（上限 $12）。
+- 2026-12-10　ch3 LNA 完成（使用者睡覺期間自行決定，決策見「ch3 決策紀錄」）：1.2 V lv 疊接，S11 −13.5 dB、S21 17.5 dB、NF 2.00 dB、15/15 角落；發現 PSP103 在 OSDI 0.3 下 MOS 雜訊為 0，改用外加 4kTγgm 模型；SOA 安全輸入 ≤ −30 dBm；HBT 對照表；中英教材、PDF、網站、中英影片（未上傳）。ch3 用量 $8.94，累計約 $27.4。
