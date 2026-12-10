@@ -6,7 +6,14 @@
   <atom:link href="https://b95901149.github.io/IHP-SG13G2-Practice/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New chapters and site changes of IHP SG13G2 PDK Practice, an RF chip flow with open-source tools. IHP SG13G2 PDK 實作練習的新章節與網站更新。</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 18:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 22:00:00 +0800</lastBuildDate>
+  <item>
+   <title>Chapter 5 is online: the IHP RX-5G full-chip layout (2600 x 1760 um, 17 pads) with DRC 0 violations and an LVS match (177 devices, 76 nets); after layout V_TUNE and Cd/Rd are retuned at tt27, giving CG 17.4/17.1 dB (ch4: 25.3/25.1) and IRR 33.6 dB, with ss85 / ff-40 as report-only numbers; documents the gain gap of about 8 dB and the known limitations (Chinese and English, PDF); video in preparation</title>
+   <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>
+   <guid isPermaLink="false">ihp-sg13g2-practice-2026-12-10T22:00</guid>
+   <pubDate>Thu, 10 Dec 2026 22:00:00 +0800</pubDate>
+   <description>Chapter 5 is online: the IHP RX-5G full-chip layout (2600 x 1760 um, 17 pads) with DRC 0 violations and an LVS match (177 devices, 76 nets); after layout V_TUNE and Cd/Rd are retuned at tt27, giving CG 17.4/17.1 dB (ch4: 25.3/25.1) and IRR 33.6 dB, with ss85 / ff-40 as report-only numbers; documents the gain gap of about 8 dB and the known limitations (Chinese and English, PDF); video in preparation / 第 5 章上線：IHP RX-5G 全晶片佈局（2600×1760 µm、17 焊墊），DRC 0 違規、LVS 相符（177 顆元件、76 條網）；佈局後 tt27 重調 V_TUNE 與 Cd／Rd，CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB，ss85／ff−40 只報數字；記錄約 8 dB 增益缺口與已知限制（中英文、PDF）；影片製作中</description>
+  </item>
   <item>
    <title>Chapter 4 is online: the IHP RX-5G receiver front-end system (LNA + I/Q mixers + VCO + quadrature LO chain, circuit level) with CG 25.3 dB, IIP3 -10.8 dBm and IRR 40 dB at tt27, a worst-case I/Q phase error of 1.83 deg and the VCO covering 3.6 GHz at 15/15 corners; documents the three fixes from the external review and the LO-leakage requirement on the coupling factor k (Chinese and English, PDF); video in preparation</title>
    <link>https://b95901149.github.io/IHP-SG13G2-Practice/#updates</link>

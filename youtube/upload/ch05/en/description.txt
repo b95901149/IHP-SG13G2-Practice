@@ -1,0 +1,26 @@
+Chapter 5 of the IHP SG13G2 open PDK course: the ch4 RX-5G receiver front end drawn as a complete 2600 by 1760 micron chip: 15 block cells, pads, ESD, seal ring, A-star routing and power. Full-chip DRC 0 and LVS match; the largest coupling k between the VCO tank inductor and the other inductors is 1.8e-4. Post-layout back-annotation of route RC, inductance and k: CG falls from 25.3 to 16.3 dB, 17.4 dB after retuning the LNA load. Also the V_TUNE trap, rcheck, an HBM estimate, a fill demo and the known limits.
+
+📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.pdf
+📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.pdf
+Guide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/05-rx5g-layout
+
+📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice
+🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/
+
+⏱ Chapters
+00:00 Intro
+00:46 Floorplan
+01:18 Mutual k
+01:53 Block cells
+02:21 Full chip
+03:42 DRC / LVS
+04:16 Review
+04:52 Back-annotation
+05:38 rcheck and HBM
+06:05 Fill
+06:27 Summary
+
+⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.
+🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.
+
+#IHP #SG13G2 #OpenSourceEDA #RFIC #Layout #AIassisted

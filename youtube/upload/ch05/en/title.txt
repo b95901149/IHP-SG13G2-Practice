@@ -1,0 +1,1 @@
+[IHP SG13G2 Practice] ch5: RX-5G full-chip layout (DRC 0, LVS match, 17 dB post-layout gain)

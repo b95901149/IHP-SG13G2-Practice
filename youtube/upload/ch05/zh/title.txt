@@ -1,0 +1,1 @@
+[IHP SG13G2 實作練習] ch5：RX-5G 全晶片佈局（DRC 0、LVS 相符、佈局後 CG 17 dB）

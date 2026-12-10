@@ -1,0 +1,1 @@
+IHP, SG13G2, open source PDK, chip layout, KLayout, DRC, LVS, mutual inductance, ESD, HBM, post-layout simulation, RFIC, analog IC, tutorial

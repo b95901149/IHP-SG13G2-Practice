@@ -1,0 +1,26 @@
+IHP SG13G2 開源 PDK 第五章：把 ch4 的 RX-5G 接收前端畫成 2600×1760 µm 的完整晶片：15 個區塊單元、焊墊、ESD、封環、A* 繞線與電源。全晶片 DRC 0、LVS 相符；VCO 槽電感與其他電感的互感 k 最大 1.8×10⁻⁴。佈局後反標走線 RC、電感 L 與 k：CG 從 25.3 掉到 16.3 dB，重調 LNA 負載後 17.4 dB；也談 V_TUNE 的陷阱、rcheck、HBM 估算、填充示範與已知限制。
+
+📄 PDF 教材：https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.pdf
+📄 English PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.pdf
+教材本文與程式：https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/05-rx5g-layout
+
+📚 完整課程與原始碼：https://github.com/b95901149/IHP-SG13G2-Practice
+🌐 課程網頁（可切換中英文，英文介面播放英文版影片）：https://b95901149.github.io/IHP-SG13G2-Practice/
+
+⏱ 章節
+00:00 開場
+00:47 平面規劃
+01:17 互感 k
+01:49 區塊單元
+02:17 全晶片
+03:35 DRC／LVS
+04:10 審核
+04:42 佈局後反標
+05:21 rcheck 與 HBM
+05:47 填充
+06:11 總結
+
+⚠️ 關於這支影片：本系列由作者在 Claude Code（Claude Opus 5.5）協助下完成，作者的角色是審核 AI 產出的內容。目標是熟悉整套開源工具鏈（IHP SG13G2 PDK、OpenVAF、ngspice、Xschem），不是做出高性能的晶片，數據請當作學習範例。
+🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕直接內嵌在畫面上。本片另有英文配音版。
+
+#IHP #SG13G2 #開源EDA #RFIC #晶片佈局 #AI輔助設計

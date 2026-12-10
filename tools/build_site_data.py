@@ -44,18 +44,26 @@ CH = [
   label_en="RX-5G system", title_en="ch4: The RX-5G receiver front end in IHP SG13G2 — full-chain system simulation of LNA + I/Q mixers + VCO (circuit level)",
   short_en="The ch3 LNA connected to two Gilbert mixers, a top-biased LC VCO and an RC-CR quadrature LO chain on just two supplies (1.2 V and 3.3 V), with the bias-interface table made before the full chain; at tt27 CG 25.3 dB, IIP3 -10.8 dBm, IRR 40 dB, over 15 corners the phase error is at most 1.83 deg and the VCO covers 3.6 GHz in 15/15; plus the three fixes from the external review and the LO-leakage requirement on k.",
   tags=["RX-5G","Gilbert mixer","LC VCO","I/Q","IHP SG13G2"]),
+ dict(n="05", label="RX-5G 佈局", dir="05-rx5g-layout", guide="GUIDE_RX5G_Layout_IHP",
+  title="ch5：IHP SG13G2 的 RX-5G 全晶片佈局——平面規劃、電感互感、DRC／LVS 與佈局後反標",
+  short="把 ch4 的接收前端畫成一顆 2600×1760 µm、17 個焊墊的晶片：先估電感互感再擺位，15 個區塊單元＋焊墊、ESD、封環與全晶片繞線，DRC 0 違規、LVS 相符（177 顆元件、76 條網）；佈局後 tt27 重調 V_TUNE 與 Cd／Rd，CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB，ss85／ff−40 只報數字；約 8 dB 增益缺口誠實列出。",
+  label_en="RX-5G layout", title_en="ch5: The RX-5G full-chip layout in IHP SG13G2 — floorplan, inductor coupling, DRC/LVS and post-layout back-annotation",
+  short_en="The ch4 receiver front end drawn as one 2600 x 1760 um chip with 17 pads: inductor coupling estimated before placement, 15 block cells plus pads, ESD, seal ring and full-chip routing, DRC 0 violations, LVS match (177 devices, 76 nets); after layout V_TUNE and Cd/Rd are retuned at tt27, giving CG 17.4/17.1 dB (ch4: 25.3/25.1) and IRR 33.6 dB, with ss85 / ff-40 as report-only numbers; the gain gap of about 8 dB is stated honestly.",
+  tags=["RX-5G","layout","DRC/LVS","post-layout","IHP SG13G2"]),
 ]
 APPX = []   # appendices (same fields as CH); an appendix is shown only once its folder exists in chapters/
 APPX = [a for a in APPX if (R/"chapters"/a["dir"]).exists()]
 
 # Planned chapters (title only): they get a tab, a card and a "planned" page.
 PLANNED = [
- dict(n="05", title="ch5：（規劃中）全晶片佈局與驗證", title_en="ch5: (planned) Full-chip layout and verification"),
  dict(n="06", title="ch6：（規劃中，選做）延伸——電感 EM 驗證、Monte Carlo、送廠檢查清單", title_en="ch6: (planned, optional) Extensions — inductor EM verification, Monte Carlo, tape-out checklist"),
 ]
 
 # ---- update log (newest first; Taiwan time UTC+8). Add one line per site update: (time, 中文, English).
 UPDATES = [
+ ("2026-12-10 22:00",
+  "第 5 章上線：IHP RX-5G 全晶片佈局（2600×1760 µm、17 焊墊），DRC 0 違規、LVS 相符（177 顆元件、76 條網）；佈局後 tt27 重調 V_TUNE 與 Cd／Rd，CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB，ss85／ff−40 只報數字；記錄約 8 dB 增益缺口與已知限制（中英文、PDF）；影片製作中",
+  "Chapter 5 is online: the IHP RX-5G full-chip layout (2600 x 1760 um, 17 pads) with DRC 0 violations and an LVS match (177 devices, 76 nets); after layout V_TUNE and Cd/Rd are retuned at tt27, giving CG 17.4/17.1 dB (ch4: 25.3/25.1) and IRR 33.6 dB, with ss85 / ff-40 as report-only numbers; documents the gain gap of about 8 dB and the known limitations (Chinese and English, PDF); video in preparation"),
  ("2026-12-10 18:00",
   "第 4 章上線：IHP RX-5G 接收前端系統（LNA＋I/Q 混頻器＋VCO＋正交 LO 鏈，電路層級），tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；記錄外部審核三項修正與 LO 洩漏對耦合係數 k 的要求（中英文、PDF）；影片製作中",
   "Chapter 4 is online: the IHP RX-5G receiver front-end system (LNA + I/Q mixers + VCO + quadrature LO chain, circuit level) with CG 25.3 dB, IIP3 -10.8 dBm and IRR 40 dB at tt27, a worst-case I/Q phase error of 1.83 deg and the VCO covering 3.6 GHz at 15/15 corners; documents the three fixes from the external review and the LO-leakage requirement on the coupling factor k (Chinese and English, PDF); video in preparation"),
@@ -107,8 +115,8 @@ def chapter(c, appendix=False):
             rd = lambda f: (u / f).read_text(encoding="utf-8").strip() if (u / f).exists() else ""
             up[lang] = dict(title=rd("title.txt"), desc=rd("description.txt"), tags=rd("tags.txt"),
                             video=rd("video_file.txt"), seconds=rd("duration.txt"),
-                            srt=f"youtube/upload/ch{c['n']}/{lang}/subtitles.srt",
                             thumb=f"youtube/upload/ch{c['n']}/{lang}/thumbnail.png")
+            if (u / "subtitles.srt").exists(): up[lang]["srt"] = f"youtube/upload/ch{c['n']}/{lang}/subtitles.srt"
     if up: d["yt_up"] = up
     if appendix: d["appendix"] = True
     return d

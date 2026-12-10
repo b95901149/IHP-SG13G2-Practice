@@ -1,0 +1,1 @@
+IHP, SG13G2, 開源 PDK, 晶片佈局, KLayout, DRC, LVS, 互感, ESD, HBM, 佈局後模擬, RFIC, 類比 IC, 教學

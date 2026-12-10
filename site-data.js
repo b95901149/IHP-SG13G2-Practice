@@ -5,17 +5,17 @@ window.SITE = {
  "follow_it": "",
  "planned": [
   {
-   "n": "05",
-   "title": "ch5：（規劃中）全晶片佈局與驗證",
-   "title_en": "ch5: (planned) Full-chip layout and verification"
-  },
-  {
    "n": "06",
    "title": "ch6：（規劃中，選做）延伸——電感 EM 驗證、Monte Carlo、送廠檢查清單",
    "title_en": "ch6: (planned, optional) Extensions — inductor EM verification, Monte Carlo, tape-out checklist"
   }
  ],
  "updates": [
+  {
+   "date": "2026-12-10 22:00",
+   "zh": "第 5 章上線：IHP RX-5G 全晶片佈局（2600×1760 µm、17 焊墊），DRC 0 違規、LVS 相符（177 顆元件、76 條網）；佈局後 tt27 重調 V_TUNE 與 Cd／Rd，CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB，ss85／ff−40 只報數字；記錄約 8 dB 增益缺口與已知限制（中英文、PDF）；影片製作中",
+   "en": "Chapter 5 is online: the IHP RX-5G full-chip layout (2600 x 1760 um, 17 pads) with DRC 0 violations and an LVS match (177 devices, 76 nets); after layout V_TUNE and Cd/Rd are retuned at tt27, giving CG 17.4/17.1 dB (ch4: 25.3/25.1) and IRR 33.6 dB, with ss85 / ff-40 as report-only numbers; documents the gain gap of about 8 dB and the known limitations (Chinese and English, PDF); video in preparation"
+  },
   {
    "date": "2026-12-10 18:00",
    "zh": "第 4 章上線：IHP RX-5G 接收前端系統（LNA＋I/Q 混頻器＋VCO＋正交 LO 鏈，電路層級），tt27 CG 25.3 dB、IIP3 −10.8 dBm、IRR 40 dB，15 角落相位誤差最大 1.83°、VCO 15/15 涵蓋 3.6 GHz；記錄外部審核三項修正與 LO 洩漏對耦合係數 k 的要求（中英文、PDF）；影片製作中",
@@ -67,7 +67,7 @@ window.SITE = {
    "en": "Site skeleton online; chapter 1 in progress"
   }
  ],
- "last_update": "2026-12-10 18:00",
+ "last_update": "2026-12-10 22:00",
  "chapters": [
   {
    "n": "01",
@@ -102,8 +102,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, SiGe BiCMOS, 開源 PDK, PSP103, OpenVAF, ngspice, Xschem, Keysight ADS, RFIC, LNA, 類比 IC, 教學",
      "video": "ch01_IHP_PDK_Xschem_zh.mp4",
      "seconds": "706.7",
-     "srt": "youtube/upload/ch01/zh/subtitles.srt",
-     "thumb": "youtube/upload/ch01/zh/thumbnail.png"
+     "thumb": "youtube/upload/ch01/zh/thumbnail.png",
+     "srt": "youtube/upload/ch01/zh/subtitles.srt"
     },
     "en": {
      "title": "[IHP SG13G2 Practice] ch1: PDK tour, transistor transplant and Xschem (with an ADS cross-check)",
@@ -111,8 +111,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, SiGe BiCMOS, open source PDK, PSP103, OpenVAF, ngspice, Xschem, Keysight ADS, RFIC, LNA, analog IC, tutorial",
      "video": "ch01_IHP_PDK_Xschem_en.mp4",
      "seconds": "686.0",
-     "srt": "youtube/upload/ch01/en/subtitles.srt",
-     "thumb": "youtube/upload/ch01/en/thumbnail.png"
+     "thumb": "youtube/upload/ch01/en/thumbnail.png",
+     "srt": "youtube/upload/ch01/en/subtitles.srt"
     }
    }
   },
@@ -148,8 +148,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, 開源 PDK, KLayout, DRC, LVS, pcell, 佈局, RFIC, LNA, 電感, MIM, 類比 IC, 教學",
      "video": "ch02_IHP_Layout_DRC_LVS_zh.mp4",
      "seconds": "343.8",
-     "srt": "youtube/upload/ch02/zh/subtitles.srt",
-     "thumb": "youtube/upload/ch02/zh/thumbnail.png"
+     "thumb": "youtube/upload/ch02/zh/thumbnail.png",
+     "srt": "youtube/upload/ch02/zh/subtitles.srt"
     },
     "en": {
      "title": "[IHP SG13G2 Practice] ch2: layout, DRC and LVS (all 16 device types verified)",
@@ -157,8 +157,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, open source PDK, KLayout, DRC, LVS, pcell, layout, RFIC, LNA, inductor, MIM, analog IC, tutorial",
      "video": "ch02_IHP_Layout_DRC_LVS_en.mp4",
      "seconds": "346.0",
-     "srt": "youtube/upload/ch02/en/subtitles.srt",
-     "thumb": "youtube/upload/ch02/en/thumbnail.png"
+     "thumb": "youtube/upload/ch02/en/thumbnail.png",
+     "srt": "youtube/upload/ch02/en/subtitles.srt"
     }
    }
   },
@@ -194,8 +194,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, 開源 PDK, LNA, 低雜訊放大器, ngspice, PSP103, OSDI, 5G, n78, RFIC, 螺旋電感, SiGe HBT, 類比 IC, 教學",
      "video": "ch03_IHP_LNA_Design_zh.mp4",
      "seconds": "352.6",
-     "srt": "youtube/upload/ch03/zh/subtitles.srt",
-     "thumb": "youtube/upload/ch03/zh/thumbnail.png"
+     "thumb": "youtube/upload/ch03/zh/thumbnail.png",
+     "srt": "youtube/upload/ch03/zh/subtitles.srt"
     },
     "en": {
      "title": "[IHP SG13G2 Practice] ch3: a 3.5 GHz LNA (1.2 V cascode, 2.0 dB NF, all 15 corners pass)",
@@ -203,8 +203,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, open source PDK, LNA, low noise amplifier, ngspice, PSP103, OSDI, 5G, n78, RFIC, spiral inductor, SiGe HBT, analog IC, tutorial",
      "video": "ch03_IHP_LNA_Design_en.mp4",
      "seconds": "349.5",
-     "srt": "youtube/upload/ch03/en/subtitles.srt",
-     "thumb": "youtube/upload/ch03/en/thumbnail.png"
+     "thumb": "youtube/upload/ch03/en/thumbnail.png",
+     "srt": "youtube/upload/ch03/en/subtitles.srt"
     }
    }
   },
@@ -240,8 +240,8 @@ window.SITE = {
      "tags": "IHP, SG13G2, 開源 PDK, RF 接收機, Gilbert 混頻器, VCO, I/Q, IRR, IIP3, ngspice, 5G, n78, RFIC, 類比 IC, 教學",
      "video": "ch04_IHP_RX5G_System_zh.mp4",
      "seconds": "291.1",
-     "srt": "youtube/upload/ch04/zh/subtitles.srt",
-     "thumb": "youtube/upload/ch04/zh/thumbnail.png"
+     "thumb": "youtube/upload/ch04/zh/thumbnail.png",
+     "srt": "youtube/upload/ch04/zh/subtitles.srt"
     },
     "en": {
      "title": "[IHP SG13G2 Practice] ch4: the RX-5G receiver system (I/Q, 25 dB CG, 40 dB IRR, 15 corners)",
@@ -249,8 +249,52 @@ window.SITE = {
      "tags": "IHP, SG13G2, open source PDK, RF receiver, Gilbert mixer, VCO, I/Q, image rejection, IIP3, ngspice, 5G, n78, RFIC, analog IC, tutorial",
      "video": "ch04_IHP_RX5G_System_en.mp4",
      "seconds": "294.1",
-     "srt": "youtube/upload/ch04/en/subtitles.srt",
-     "thumb": "youtube/upload/ch04/en/thumbnail.png"
+     "thumb": "youtube/upload/ch04/en/thumbnail.png",
+     "srt": "youtube/upload/ch04/en/subtitles.srt"
+    }
+   }
+  },
+  {
+   "n": "05",
+   "label": "RX-5G 佈局",
+   "dir": "05-rx5g-layout",
+   "guide": "GUIDE_RX5G_Layout_IHP",
+   "title": "ch5：IHP SG13G2 的 RX-5G 全晶片佈局——平面規劃、電感互感、DRC／LVS 與佈局後反標",
+   "short": "把 ch4 的接收前端畫成一顆 2600×1760 µm、17 個焊墊的晶片：先估電感互感再擺位，15 個區塊單元＋焊墊、ESD、封環與全晶片繞線，DRC 0 違規、LVS 相符（177 顆元件、76 條網）；佈局後 tt27 重調 V_TUNE 與 Cd／Rd，CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB，ss85／ff−40 只報數字；約 8 dB 增益缺口誠實列出。",
+   "label_en": "RX-5G layout",
+   "title_en": "ch5: The RX-5G full-chip layout in IHP SG13G2 — floorplan, inductor coupling, DRC/LVS and post-layout back-annotation",
+   "short_en": "The ch4 receiver front end drawn as one 2600 x 1760 um chip with 17 pads: inductor coupling estimated before placement, 15 block cells plus pads, ESD, seal ring and full-chip routing, DRC 0 violations, LVS match (177 devices, 76 nets); after layout V_TUNE and Cd/Rd are retuned at tt27, giving CG 17.4/17.1 dB (ch4: 25.3/25.1) and IRR 33.6 dB, with ss85 / ff-40 as report-only numbers; the gain gap of about 8 dB is stated honestly.",
+   "tags": [
+    "RX-5G",
+    "layout",
+    "DRC/LVS",
+    "post-layout",
+    "IHP SG13G2"
+   ],
+   "html": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.html",
+   "html_en": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.html",
+   "pdf": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.pdf",
+   "pdf_en": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.pdf",
+   "md": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.md",
+   "md_en": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.md",
+   "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/05-rx5g-layout",
+   "yt": null,
+   "yt_up": {
+    "zh": {
+     "title": "[IHP SG13G2 實作練習] ch5：RX-5G 全晶片佈局（DRC 0、LVS 相符、佈局後 CG 17 dB）",
+     "desc": "IHP SG13G2 開源 PDK 第五章：把 ch4 的 RX-5G 接收前端畫成 2600×1760 µm 的完整晶片：15 個區塊單元、焊墊、ESD、封環、A* 繞線與電源。全晶片 DRC 0、LVS 相符；VCO 槽電感與其他電感的互感 k 最大 1.8×10⁻⁴。佈局後反標走線 RC、電感 L 與 k：CG 從 25.3 掉到 16.3 dB，重調 LNA 負載後 17.4 dB；也談 V_TUNE 的陷阱、rcheck、HBM 估算、填充示範與已知限制。\n\n📄 PDF 教材：https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.pdf\n📄 English PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.pdf\n教材本文與程式：https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/05-rx5g-layout\n\n📚 完整課程與原始碼：https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 課程網頁（可切換中英文，英文介面播放英文版影片）：https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ 章節\n00:00 開場\n00:47 平面規劃\n01:17 互感 k\n01:49 區塊單元\n02:17 全晶片\n03:35 DRC／LVS\n04:10 審核\n04:42 佈局後反標\n05:21 rcheck 與 HBM\n05:47 填充\n06:11 總結\n\n⚠️ 關於這支影片：本系列由作者在 Claude Code（Claude Opus 5.5）協助下完成，作者的角色是審核 AI 產出的內容。目標是熟悉整套開源工具鏈（IHP SG13G2 PDK、OpenVAF、ngspice、Xschem），不是做出高性能的晶片，數據請當作學習範例。\n🔊 旁白為 AI 合成語音（Microsoft Edge neural TTS，zh-TW），字幕直接內嵌在畫面上。本片另有英文配音版。\n\n#IHP #SG13G2 #開源EDA #RFIC #晶片佈局 #AI輔助設計",
+     "tags": "IHP, SG13G2, 開源 PDK, 晶片佈局, KLayout, DRC, LVS, 互感, ESD, HBM, 佈局後模擬, RFIC, 類比 IC, 教學",
+     "video": "ch05_IHP_RX5G_Layout_zh.mp4",
+     "seconds": "400.0",
+     "thumb": "youtube/upload/ch05/zh/thumbnail.png"
+    },
+    "en": {
+     "title": "[IHP SG13G2 Practice] ch5: RX-5G full-chip layout (DRC 0, LVS match, 17 dB post-layout gain)",
+     "desc": "Chapter 5 of the IHP SG13G2 open PDK course: the ch4 RX-5G receiver front end drawn as a complete 2600 by 1760 micron chip: 15 block cells, pads, ESD, seal ring, A-star routing and power. Full-chip DRC 0 and LVS match; the largest coupling k between the VCO tank inductor and the other inductors is 1.8e-4. Post-layout back-annotation of route RC, inductance and k: CG falls from 25.3 to 16.3 dB, 17.4 dB after retuning the LNA load. Also the V_TUNE trap, rcheck, an HBM estimate, a fill demo and the known limits.\n\n📄 PDF guide: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.pdf\n📄 Chinese PDF: https://b95901149.github.io/IHP-SG13G2-Practice/chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.pdf\nGuide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/05-rx5g-layout\n\n📚 Full course and source: https://github.com/b95901149/IHP-SG13G2-Practice\n🌐 Course site (switch to English to get this version): https://b95901149.github.io/IHP-SG13G2-Practice/\n\n⏱ Chapters\n00:00 Intro\n00:46 Floorplan\n01:18 Mutual k\n01:53 Block cells\n02:21 Full chip\n03:42 DRC / LVS\n04:16 Review\n04:52 Back-annotation\n05:38 rcheck and HBM\n06:05 Fill\n06:27 Summary\n\n⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.\n🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.\n\n#IHP #SG13G2 #OpenSourceEDA #RFIC #Layout #AIassisted",
+     "tags": "IHP, SG13G2, open source PDK, chip layout, KLayout, DRC, LVS, mutual inductance, ESD, HBM, post-layout simulation, RFIC, analog IC, tutorial",
+     "video": "ch05_IHP_RX5G_Layout_en.mp4",
+     "seconds": "417.2",
+     "thumb": "youtube/upload/ch05/en/thumbnail.png"
     }
    }
   }

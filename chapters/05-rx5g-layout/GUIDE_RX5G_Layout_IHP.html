@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>IHP SG13G2 的 RX-5G 全晶片佈局：平面規劃、互感、DRC／LVS 與佈局後反標</title><style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+body { font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; font-size: 10.5pt; line-height: 1.6; color: #222; }
+h1 { font-size: 19pt; border-bottom: 3px solid #e8461d; padding-bottom: 4px; color: #c2410c; }
+h2 { font-size: 15pt; color: #c2410c; border-bottom: 1px solid #ccd; padding-bottom: 2px; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #333; margin-top: 14px; page-break-after: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; background: #f2f4f7; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+pre { background: #f5f7fa; border: 1px solid #dde3ea; border-left: 4px solid #c2410c; padding: 8px 10px; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d0da; padding: 3px 8px; vertical-align: top; }
+th { background: #e8eef5; }
+img { max-width: 100%; max-height: 105mm; display: block; margin: 8px auto 2px auto; border: 1px solid #ccc; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.cap { text-align: center; font-size: 9pt; color: #555; margin-bottom: 10px; }
+.fig { page-break-inside: avoid; }
+blockquote { border-left: 4px solid #e0a800; background: #fff8e1; margin: 8px 0; padding: 6px 10px; }
+hr { border: none; border-top: 1px solid #ccd; margin: 18px 0; }
+</style></head><body><h1>IHP SG13G2 的 RX-5G 全晶片佈局：平面規劃、互感、DRC／LVS 與佈局後反標</h1>
+<blockquote><p>本章是 [GF180PDK 實作練習](https://b95901149.github.io/GF180PDK-Practice/) 第五章（RX-5G 佈局）的 IHP 版。 本章把 ch4 的接收前端（LNA＋I/Q 混頻器＋LC VCO＋正交 LO 鏈）畫成一顆完整晶片：15 個區塊單元、焊墊、ESD、封環、全晶片繞線與電源，通過 DRC 0／LVS 相符，再把走線的 RC、電感 L 與互感 k 帶回 ngspice 重跑全鏈。 結果先講：佈局把轉換增益從 25.3 dB 拉到 16.3 dB，重調 LNA 負載後回到 17.4 dB；約 8 dB 的缺口沒有再追（原因見第 7、11 節）。</p>
+<p>對象：修過「微波系統導論」，看過本系列 ch4 的同學。 本章所有數字都出自 <code>data/</code>、<code>drc/</code>、<code>lvs/</code> 下的 json。環境：IHP-Open-PDK commit <code>e73adb40</code>、KLayout 0.30.0（DRC／LVS）、ngspice 45.2＋OSDI（PSP103）。</p></blockquote>
+<table><tr><th>你會學到</th><th>對應小節</th></tr><tr><td>本章的目標、與 ch4 的差別</td><td>0</td></tr><tr><td>平面規劃：先估電感互感、再決定擺位</td><td>1</td></tr><tr><td>電感互感怎麼算（Neumann 積分）與自我檢查</td><td>2</td></tr><tr><td>區塊單元產生器、每個單元的 DRC／LVS</td><td>3</td></tr><tr><td>全晶片組裝：焊墊、ESD、封環、A* 繞線、電源</td><td>4</td></tr><tr><td>全晶片 DRC 0／LVS 相符</td><td>5</td></tr><tr><td>外部審核與必修改動</td><td>6</td></tr><tr><td>佈局後反標與 tt27 重調（V_TUNE 的陷阱）</td><td>7</td></tr><tr><td>角落 ss85／ff−40（只報數字）</td><td>8</td></tr><tr><td>電源軌電阻 rcheck 與 HBM 估算</td><td>9</td></tr><tr><td>填充示範與密度 waiver</td><td>10</td></tr><tr><td>已知限制</td><td>11</td></tr></table>
+<hr>
+<h2>0. 本章目標與規格</h2>
+<p>ch4 只做電路。ch5 回答兩個問題：這個電路畫得出來嗎？畫出來之後，規格還剩多少？</p>
+<table><tr><th>項目</th><th>目標</th><th>結果</th></tr><tr><td>全晶片 DRC</td><td>0 違規</td><td>0（<code>drc/rx_top.json</code>）</td></tr><tr><td>全晶片 LVS</td><td>相符</td><td>相符，177 顆元件、76 條網（<code>lvs/rx_top.json</code>）</td></tr><tr><td>槽電感 ↔ Lg／Ld／Ls 互感 k</td><td>≤ 0.001</td><td>最大 1.83×10⁻⁴（<code>data/top_k.json</code>）</td></tr><tr><td>佈局後 CG、IRR、相位、洩漏</td><td>報告值</td><td>第 7 節</td></tr><tr><td>電源軌電阻、HBM</td><td>報告值</td><td>第 9 節</td></tr><tr><td>密度（填充）</td><td>示範一區塊＋waiver 表</td><td>第 10 節</td></tr></table>
+<p>與 ch4 的最大差別：ch4 的規格是通過／不通過；ch5 的佈局後數字是<b>報告值</b>。佈局本來就會讓增益變差，本章要做的是量出差多少，並把原因講清楚。</p>
+<p>流程分五段：平面規劃（W5a）→ 區塊單元（W5b）→ 全晶片組裝與驗證 → 外部審核（W5c）→ 佈局後反標（W5d）。<code>tools/flow_all.sh</code> 與 <code>tools/run_all.sh</code> 可串起前幾段。</p>
+<p>重現的順序是：<code>tools/env.sh</code> 設環境，<code>tools/floorplan.py</code> 出平面圖，<code>tools/gen_blocks.py</code> 產生單元，<code>tools/run_top.sh</code> 組裝全晶片並跑 DRC／LVS，最後 <code>tools/postlayout.py</code> 做佈局後模擬。每一步都把結果寫成 <code>data/</code> 下的 json，本章所有表格都是從這些檔案讀出來的，沒有手填的數字。</p>
+<hr>
+<h2>1. 平面規劃：先估 k，再擺位</h2>
+<div class="fig"><img src="img/floorplan.png"><div class="cap">W5a 平面圖（佈局前的規劃，不是最後的結果）</div></div>
+<p><code>tools/floorplan.py</code> 在動手畫之前做三件事：擺放各區塊（含三顆電感 Lg、Ld、Ls 與 VCO 槽電感 LT）、搜尋電感位置使 LT 與其他電感的 k 都低於 0.001、以走線長度估 RC。輸出在 <code>data/floorplan.json</code>。</p>
+<p>W5a 的估計：</p>
+<table><tr><th>項目</th><th>W5a 估計</th></tr><tr><td>晶片</td><td>1384.2 × 1285 µm = 1.779 mm²（含封環）</td></tr><tr><td>電感外徑</td><td>Lg 294.8、Ld 285.7、Ls 156.1 µm</td></tr><tr><td>k（LT–Lg／LT–Ld／LT–Ls）</td><td>−9.0×10⁻⁵／−2.5×10⁻⁴／−3.6×10⁻⁴</td></tr><tr><td>位置誤差 ±25 µm 時的最大 k</td><td>Lg 1.0×10⁻⁴、Ld 2.9×10⁻⁴、Ls 4.2×10⁻⁴</td></tr></table>
+<p>做兩件事是為了省後面的功夫。第一，ch4 第 8 節算過槽電感與 Lg 的 k 只要 0.01，LO 洩漏就到 −31 dBm，所以 k ≤ 0.001 是<b>平面規劃的硬規則</b>，在畫之前先過。第二，計畫書要求 LNA 出到兩顆混頻器、LO 的 I／Q 路徑必須等長（±2%）：W5a 的估計是 380 對 510 µm 的長度差會造成 1.05° 相位誤差，所以後來繞線時強制等長。</p>
+<p>這裡有一個容易忽略的設計順序：<b>先估、再畫、再驗</b>。佈局前的估計讓我們知道哪些量要在繞線時被強制（等長、k），畫完之後的萃取再告訴我們估得準不準。對照第 7 節就會看到，估計值把增益損失低估了約 7 dB，但對 k 與等長的判斷是對的。</p>
+<p><code>img/floorplan.png</code> 是 W5a 的規劃圖，<b>不是最終佈局</b>。最終晶片是 2600 × 1760 µm（4.58 mm²），是估計值的 2.6 倍，原因見第 4、11 節。</p>
+<hr>
+<h2>2. 電感互感：Neumann 積分</h2>
+<p><code>tools/kextract.py</code> 把 IHP <code>inductor2</code>／<code>inductor3</code> 的中心線折線（八角形）當成細導線，用 Neumann 雙重積分算互感：</p>
+<pre><code>M = (μ0 / 4π) ∮∮ (dl1 · dl2) / |r1 − r2|
+k = M / √(L1 · L2)</code></pre>
+<p>L 用 pcell 自帶的 <code>lEstim</code>。差一個幾何因子的檢查在 <code>data/kextract_selfcheck.json</code>：</p>
+<table><tr><th>自我檢查</th><th>結果</th></tr><tr><td>同軸圓環（4 組，解析解 vs 數值）</td><td>最大誤差 0.0018 %</td></tr><tr><td>八角形偶極（D = 4000／8000 µm，共面）</td><td>誤差 0.139 %／0.028 %</td></tr><tr><td>自感 L：Neumann ÷ pcell 的 <code>lEstim</code></td><td>Lg 0.955、Ld 0.956、Ls 0.956、LT 0.965</td></tr></table>
+<p>自感比值約 0.955 說明 Neumann 中心線版本比 pcell 公式低約 4.5 %；k 用 pcell 的 L 正規化。這是已知的不確定度，所以 k 是<b>量級</b>而非精確值。</p>
+<p>最後擺定的佈局，<code>tools/top_k.py</code> 再算一次（<code>data/top_k.json</code>）：</p>
+<table><tr><th>電感對</th><th>k</th></tr><tr><td>LT–Lg／LT–Ld／LT–Ls</td><td>−1.17×10⁻⁴／−1.04×10⁻⁴／−1.83×10⁻⁴</td></tr><tr><td>Lg–Ld／Lg–Ls／Ld–Ls</td><td>−5.25×10⁻⁴／−1.85×10⁻³／−5.38×10⁻⁴</td></tr></table>
+<p>槽電感與其他電感的 k 全部低於 0.001（目標達成）。Lg–Ls 的 1.85×10⁻³ 超過 0.001，但那是 LNA 內部的退化電感耦合，不在 LO 洩漏路徑上；它在 ngspice 裡以 K 卡帶回（<code>data/postlayout_tt27.json</code> 的 <code>K_spice</code>）。</p>
+<p>為什麼 k 的要求是 0.001 而不是更寬？因為 LO 洩漏約隨 k 按 20 dB／decade 變化：k 每放寬 10 倍，RF 焊墊的 LO 洩漏就高 20 dB。LNA 的輸入電感 Lg 直接接在焊墊上，沒有任何反向隔離，是最敏感的一顆，所以 W5a 的搜尋把 LT 放在離 Lg 最遠的位置，再用 ±25 µm 的位置擾動確認 k 仍低於限值。擾動後最差的是 LT–Ls（4.2×10⁻⁴），仍有餘裕。</p>
+<hr>
+<h2>3. 區塊單元產生器與 DRC／LVS</h2>
+<p><code>tools/gen_blocks.py</code> 在 KLayout 裡用 Python 產生 15 個單元：<code>lna</code>、<code>mixer</code>、<code>iqbuf</code>、<code>iqnet</code>、<code>vco</code>、<code>isobuf</code>、<code>lobuf</code>、<code>bias</code>、<code>biasq</code>、<code>decap</code>、<code>esd_pad</code> 與四顆電感 <code>ind_lg</code>、<code>ind_ld</code>、<code>ind_ls</code>、<code>ind_lt</code>。元件一律用 PDK 的 pcell；<code>tools/lay_lib.py</code> 包裝足印與一個決定性的軌道繞線器（deterministic track router），所以每次執行結果相同。</p>
+<p>為什麼自己寫產生器而不是手畫？因為 ch4 的元件值只有一個來源（<code>rx.py</code>），若佈局也由同一份參數產生，改一個元件尺寸就能重畫、重跑 DRC／LVS，不會出現「網表改了、佈局忘了改」。代價是前期要花時間寫足印與繞線函式；好處是審核之後的每一輪修改，都只要幾分鐘就能重新產生整顆晶片。決定性很重要：同一份輸入永遠得到同一份 GDS，差異才看得出是改動造成的。</p>
+<p>每個單元各自跑 DRC（<code>tools/run_drc.sh</code>）與 LVS（<code>tools/run_lvs.sh</code>，參考網表由 <code>tools/lvs_netlist.py</code> 從 ch4 的網表產生）。<code>data/blocks_summary.json</code> 的結果：</p>
+<table><tr><th>單元</th><th>大小（µm）</th><th>元件數</th><th>DRC</th><th>LVS</th></tr><tr><td>lna</td><td>222.7 × 142.8</td><td>11</td><td>0</td><td>相符</td></tr><tr><td>mixer</td><td>250.2 × 174.3</td><td>22</td><td>0</td><td>相符</td></tr><tr><td>iqbuf</td><td>193.2 × 214.3</td><td>20</td><td>0</td><td>相符</td></tr><tr><td>vco</td><td>162.2 × 94.9</td><td>19</td><td>0</td><td>相符</td></tr><tr><td>bias</td><td>284.8 × 263.7</td><td>21</td><td>0</td><td>相符</td></tr><tr><td>其他 10 個（iqnet、isobuf、lobuf、biasq、decap、esd_pad、四顆電感）</td><td>—</td><td>—</td><td>0</td><td>相符</td></tr></table>
+<p>15 個單元 DRC 全為 0、LVS 全部相符。不先把每個單元畫乾淨，全晶片出現違規時就分不清是單元錯還是繞線錯。</p>
+<p><b>KLayout 版本的小手術</b>：PDK 的 DRC／LVS 腳本要求較新的 KLayout，我們用 0.30.0。<code>tools/pdk_run.py</code> 原樣執行 PDK 腳本，只把版本檢查（version guard）略過。這是已知限制（第 11 節）。</p>
+<hr>
+<h2>4. 全晶片組裝</h2>
+<p><code>tools/gen_top.py</code> 做全晶片：擺放、焊墊、ESD、封環、繞線、電源。</p>
+<div class="fig"><img src="img/rx_top.png"><div class="cap">全晶片佈局（2600 × 1760 µm）</div></div>
+<p><b>焊墊與 ESD。</b> 17 個焊墊（<code>data/top_info.json</code>）：RFIN、IF_IP／IN／QP／QN、VTUNE、IBIAS、LO_OUT、VDD12、VDD33 ×2 與 GND ×6。IF、VTUNE、IBIAS、LO_OUT 各用一顆 <code>esd_pad</code>（<code>diodevdd_2kv</code>＋<code>diodevss_2kv</code>，PDK 固定尺寸元件）；RFIN 的 ESD 放在 LNA 旁（<code>esd_rf</code>），避免在輸入路徑加長線。電源箝位用 <code>nmoscl_2</code>（全晶片 3 顆）。要注意：ngspice 裡 <code>nmoscl_2</code> 只是閘極接地的 lv PSP，沒有 snapback，<b>只當關斷電容，不能模擬箝位動作</b>。</p>
+<p><b>封環與尺寸。</b> 封環用 PDK 的 <code>sealring</code>，焊墊與封環至少 25 µm。這些規則加上 Ls 必須放在 LNA 與混頻器之間，把晶片撐到 2600 × 1760 µm。面積不影響規格，縮小要多做一輪佈局，所以接受（決策見第 6 節）。</p>
+<p>擺位的邏輯是把會互相干擾的東西隔開、把要等長的東西放在對稱位置：LNA 與 Lg 靠 RFIN 焊墊在左側，VCO 與 LT 在最右側、遠離 Lg，兩顆混頻器與 iqbuf 在中間，IF 焊墊分在上下兩側。這個安排的代價是走線變長（LNA 出到混頻器 740 µm、IF 約 713 µm），也是第 7 節增益損失的主要嫌疑。</p>
+<p>**A\* 繞線。** 訊號線用 A\* 在 Metal3／Metal4／TopMetal1 之間走，結果存 <code>data/routes.json</code>。關鍵路徑的長度（<code>data/top_lengths.json</code>）：</p>
+<table><tr><th>路徑</th><th>長度（µm）</th></tr><tr><td>LNA 出 → 混頻器 I／Q（各）</td><td>740.4／740.4</td></tr><tr><td>混頻器 RF 的 I 路兩端／Q 路兩端</td><td>311.2、319.2／319.2、312.8</td></tr><tr><td>LO（I、Q，p／n）</td><td>411.7、419.7／421.0、414.6</td></tr><tr><td>IF 輸出（IP／IN／QP／QN）</td><td>713.8、711.8、713.8、711.8</td></tr><tr><td>VCO 槽 → LT（tp／tn）</td><td>38.0／38.0</td></tr><tr><td>槽 → isobuf（tp／tn）</td><td>246.3／216.1</td></tr></table>
+<p>LNA 出到 I／Q 的兩條完全等長（740.4 µm），LO 的四條差 2 % 以內，IF 四條差 2 µm。槽到 isobuf 的兩條沒有等長（246／216 µm），是已知限制。</p>
+<div class="fig"><img src="img/rx_top_zoom_lna.png"><div class="cap">LNA 區域放大</div></div>
+<p><b>電源。</b> 3.3 V、1.2 V 與兩組地（GND_W 給 LNA、GND_B 給其他）用 TopMetal2 的 rib 沿晶片分配；<code>data/top_info.json</code> 的 <code>jmax_ok</code> 為真，沒有超過電流密度上限。局部去耦 8 顆（<code>decap</code>），箝位 3 顆。</p>
+<hr>
+<h2>5. 全晶片 DRC 0／LVS 相符</h2>
+<table><tr><th>檢查</th><th>結果</th><th>檔案</th></tr><tr><td>DRC（IHP 完整規則，34.1 秒）</td><td>0 違規、0 條規則被觸發</td><td><code>drc/rx_top.json</code></td></tr><tr><td>LVS</td><td>相符；佈局 177 顆＝網表 177 顆；76 條網；無未匹配元件／網</td><td><code>lvs/rx_top.json</code></td></tr><tr><td>連通檢查工具</td><td>繞線後檢查開路與短路（輸出未存檔）</td><td><code>tools/conn_check.py</code></td></tr></table>
+<p>LVS 元件計數（部分）：<code>sg13_hv_nmos</code> 41、<code>rhigh</code> 25、<code>cap_cmim</code> 39、<code>sg13_hv_svaricap</code> 16、<code>diodevdd_2kv</code>／<code>diodevss_2kv</code> 各 8、<code>inductor</code> 3、<code>inductor3</code> 1、<code>nmoscl_2</code> 2。</p>
+<p>LVS 的一個副作用：GND_W 與 GND_B 兩組地在 LVS 中透過基板被合併成同一個網（KLayout 的 LVS 把共用 p 基板視為連通）。意思是 LVS 無法驗證兩組地在晶片上真的分開，只能靠繞線不連在一起來保證。</p>
+<hr>
+<h2>6. 外部審核與必修改動</h2>
+<p>初版佈局完成後，把平面圖與佈局交給另一個模型（Fable）審核。<code>Progress.md</code> 的「ch5 決策紀錄」留下了決策：</p>
+<table><tr><th>決策</th><th>理由</th></tr><tr><td>LNA 出→I／Q 混頻器、LO 的 I／Q 路徑強制等長（±2 %）</td><td>長度差會直接變成相位誤差</td></tr><tr><td>晶片 2600 × 1760 µm 接受</td><td>面積不影響規格，縮小要多一輪佈局</td></tr><tr><td>審核的 4 個必修全採納：電源樹電阻、槽引線、<code>routes.json</code> 的負寬度、沒有電源箝位</td><td>不改會讓佈局後的數字失真</td></tr><tr><td>建議項只做 IF 等長與局部去耦；ptap 保護環、偏壓 RC 濾波列為已知限制</td><td>每項都要再一輪佈局，預算不夠</td></tr></table>
+<p>四個必修在佈局上的樣子：</p>
+<p>審核的價值不在於挑出會讓 DRC 失敗的錯誤（DRC 與 LVS 本來就會抓），而在於挑出「規則全過、但數字會失真」的問題。例如電源樹電阻太大，DRC 不會報錯，卻會讓佈局後的增益與偏壓偏離；槽引線太長同樣不違規，卻會讓 LO 頻率與擺幅不對。這類問題只有靠第二雙眼睛，或靠佈局後模擬才看得出來。</p>
+<ol><li><b>VCO 槽電感緊貼</b>：原本槽引線很長，會在 LC 槽上加寄生。改成槽與 LT 緊貼，引線 tp／tn 各 38.0 µm。</li><li><b>IF 等長</b>：IF 的 p／n 與 I／Q 各路做到 711.8–713.8 µm。</li><li><b>nmoscl 箝位</b>：每條電源加上 <code>nmoscl_2</code> 箝位與局部去耦，避免 ESD 事件時電流走訊號線。</li><li><b>LNA 獨立地</b>：LNA 與 Ls 用 GND_W，其他區塊用 GND_B，避免混頻器與 VCO 的切換電流灌進 LNA 的源極（LVS 看不出差別，見第 5 節）。</li></ol>
+<hr>
+<h2>7. 佈局後反標與 tt27 重調</h2>
+<p>ch4 的網表是「理想接線」：沒有走線電阻、沒有走線電容、電感之間沒有耦合。<code>tools/backannot.py</code> 從 <code>data/routes.json</code> 與 <code>data/top_k.json</code> 把以下三件事帶回 ngspice：</p>
+<ul><li>每條關鍵網的走線 R、C、L（分層 R 與通孔，<code>data/backannot_nets.json</code>）；</li><li>電感之間的互感 K 卡（<code>K_spice</code>）；</li><li>佈局估算的槽電容附加量。</li></ul>
+<p>幾個代表性的走線（<code>data/backannot_nets.json</code>）：</p>
+<table><tr><th>網</th><th>長度（µm）</th><th>R（Ω）</th><th>C（fF）</th></tr><tr><td>RFIN</td><td>373.7</td><td>10.2</td><td>33.7</td></tr><tr><td>lnaout</td><td>850.8</td><td>15.6</td><td>74.0</td></tr><tr><td>IF_IP</td><td>722.8</td><td>71.0</td><td>52.4</td></tr><tr><td>VTUNE</td><td>948.9</td><td>91.3</td><td>66.7</td></tr><tr><td>VDD33（整條電源樹）</td><td>9166.5</td><td>58.9</td><td>1546.7</td></tr></table>
+<h3>7.1 V_TUNE 的陷阱</h3>
+<p>佈局後第一次直接重跑：沿用 ch4 的 V_TUNE（1.353 V），VCO 起振了，但 f_LO 變成 <b>3.447 GHz</b>，比 RF（3.5 GHz）還低。LO 低於 RF＋20 MHz 的量測下限，IF 音落在可量範圍之外，<b>沒有 IF 音可以量</b>（<code>lo_at_ch4_vtune</code>）。原因是佈局加上去的槽電容讓 LO 往下掉。</p>
+<p>教訓：<b>走線 RC 會移動 LO 頻率</b>，佈局後第一件事不是量增益，而是重新對 V_TUNE。我們用二分法重新找 V_TUNE：</p>
+<table><tr><th></th><th>V_TUNE</th><th>f_LO</th></tr><tr><td>ch4 值（佈局前 RC 模型）</td><td>1.353 V</td><td>3.562 GHz</td></tr><tr><td>ch4 值（佈局後）</td><td>1.353 V</td><td>3.447 GHz（無 IF 音）</td></tr><tr><td>重新二分</td><td><b>1.671 V</b></td><td>3.5977 GHz</td></tr></table>
+<h3>7.2 結果與 ch4 比較</h3>
+<table><tr><th>項目</th><th>ch4（理想）</th><th>佈局前估計 RC</th><th>佈局後（V_TUNE 重調）</th><th>重調 Cd／Rd 後</th></tr><tr><td>CG I／Q（dB）</td><td>25.3／25.1</td><td>23.5／23.3</td><td>16.3／16.0</td><td><b>17.4／17.1</b></td></tr><tr><td>IRR（dB）</td><td>40.0</td><td>36.5</td><td>33.7</td><td>33.6</td></tr><tr><td>相位誤差（°）</td><td>0.26</td><td>1.05</td><td>1.34</td><td>1.35</td></tr><tr><td>RF 焊墊 LO 洩漏（dBm）</td><td>−151</td><td>−66.9</td><td>−72.2</td><td>−72.1</td></tr><tr><td>IIP3（dBm）</td><td>−10.8</td><td>—</td><td>約 −6.3</td><td>約 −7.5</td></tr><tr><td>I(3.3 V)（mA）</td><td>—</td><td>32.7</td><td>32.7</td><td>32.7</td></tr></table>
+<p>重調：LNA 的負載參數 Cd、Rd 掃四個點（<code>retune_candidates</code>），Cd 9.8、Rd 360 最好，CG 17.4／17.1 dB，代價是 IIP3 從約 −6.3 掉到約 −7.5 dBm，仍比 ch4 的 −10.8 dBm 好。每個問題只做一輪「找原因→修」，所以沒有再繼續。</p>
+<p><b>LO 洩漏</b>：ch4 的 −151 dBm 只是對稱下限。ch4 估 k = 0.001 時約 −51 dBm；本章 LT–Lg 的 k 是 1.17×10⁻⁴（約低 18.6 dB），推算約 −70 dBm，實測 −72.1 dBm，量級相符。</p>
+<p>讀這張表的方式：先看「佈局前估計 RC」那一欄，它只加了走線長度估計的 RC 與 W5a 的 k，增益就掉到 23.5 dB；再看「佈局後」，增益再掉約 7 dB，差別在於佈局後的 RC 用實際繞線（不是直線估計）、槽電容改變、K 卡用最終位置。換句話說，佈局前的估計低估了實際損失，所以佈局前跑一次、佈局後再跑一次是值得的：兩次的差距本身就是資訊。相位誤差從 0.26° 增加到 1.35°，IRR 從 40 掉到 33.6 dB，仍高於 ch4 的 30 dB 目標，所以真正的缺口只有增益。</p>
+<h3>7.3 誠實的缺口</h3>
+<p>增益比 ch4 低約 8 dB（25.3 → 17.4），<b>沒有追到底</b>。疑點有三個，皆未驗證：</p>
+<ol><li>LNA 出到兩顆混頻器的走線 740 µm，串聯 R 與對地 C 讓 LNA 的負載與耦合變差；</li><li>LO 擺幅只有 0.46 V（<code>tank_amp_se</code>），開關混頻器沒有被完全打開；</li><li>佈局的 GND_W 與 GND_B 在 LVS 中被基板合併，若真有耦合，等於在 ngspice 沒有模擬的地方損失增益。</li></ol>
+<p>為什麼不繼續追？計畫書的規則是每個問題只做一輪「找原因→修」。這一輪我們找到並修掉的是 V_TUNE（讓 IF 音可量）與 Cd／Rd（拉回約 1.2 dB），其餘三個疑點每一個都要重畫一輪佈局才能驗證：縮短 LNA 出線要重排 LNA 與混頻器的相對位置，提高 LO 擺幅要改 VCO 或 isobuf，分開兩組地要處理基板接觸。這些都不是改個參數重跑模擬就能判斷的，所以我們選擇把數字老實報出來，並把疑點寫進交接。讀者若想繼續，最便宜的實驗是先把 <code>data/backannot_nets.json</code> 裡 lnaout 的 R、C 手動減半重跑，看增益回升多少，就能知道第一個疑點占了多少。</p>
+<hr>
+<h2>8. 角落 ss85／ff−40（只報數字）</h2>
+<p><code>tools/postlayout_corners.py</code> 用相同的佈局後 RC＋L＋k 網表，在 ss@85 與 ff@−40 各重找一次 V_TUNE，再跑全鏈。這兩個角落只列為<b>報告值</b>，沒有判定，也沒有另外重調 Cd／Rd（沿用 tt27 的 9.8／360 Ω）。</p>
+<table><tr><th>角落</th><th>V_TUNE（V）</th><th>f_LO（GHz）</th><th>CG I／Q（dB）</th><th>相位誤差（°）</th><th>IRR（dB）</th><th>IIP3（dBm）</th><th>LO 洩漏 RF 腳（dBm）</th></tr><tr><td>tt@27（重調後）</td><td>1.671</td><td>3.598</td><td>17.4／17.1</td><td>1.35</td><td>33.6</td><td>−7.5</td><td>−72</td></tr><tr><td>ss@85</td><td>1.774</td><td>3.593</td><td>9.3／11.0</td><td>1.65</td><td>20.0</td><td>−4.0</td><td>−74</td></tr><tr><td>ff@−40</td><td>1.553</td><td>3.602</td><td>20.1／19.5</td><td>0.88</td><td>29.2</td><td>−6.0</td><td>−71</td></tr></table>
+<p>ss@85 是最弱的角落：增益只剩 9–11 dB，I／Q 振幅差約 1.7 dB，IRR 掉到 20 dB。槽振幅也從 tt 的 0.46 V 降到 0.38 V，混頻器的 LO 驅動不足，這和 tt27 的增益缺口指向同一個方向。ff@−40 增益最高（約 20 dB），IIP3 約 −6 dBm。IIP3 取 −35／−30／−25 dBm 三點估計的平均。</p>
+<hr>
+<h2>9. 電源軌電阻與 HBM 估算</h2>
+<p><b>rcheck。</b> <code>tools/rcheck.py</code> 從 <code>data/routes.json</code> 算每個焊墊到它的保護元件（ESD 單元或箝位）的串聯電阻，上下限分別是「最寬線段」與「平均 R／長度」。17 個焊墊中：</p>
+<ul><li>7 個有 <code>esd_pad</code>（IF ×4、VTUNE、IBIAS、LO_OUT）：路徑電阻約 0.1 Ω；</li><li>10 個 <code>pad_only</code>（RFIN、電源、地）：3.8–12.0 Ω，全部超過 1 Ω 旗標；最大是兩個 VDD33 焊墊的 12.0 Ω。</li></ul>
+<p>電源樹（<code>top_info.json</code>）：V33 路徑 9.8 Ω（最差是 <code>bias.vdd</code>）、GB 10.5 Ω、V12 4.3 Ω、GW 4.0 Ω；<code>jmax_ok</code> 為真。</p>
+<p><b>HBM 2 kV 估算。</b> <code>tools/hbm.py</code> 用 1.33 A 的 HBM 電流，估每個焊墊在四種放電組合（PS、NS、PD、ND）下的峰值焊墊電壓＝元件壓降＋電流×走線 R。只報數字，沒有通過門檻。</p>
+<table><tr><th>焊墊</th><th>保護</th><th>PS 峰值（V，最佳／最差）</th></tr><tr><td>RFIN</td><td>遠端 <code>esd_rf</code></td><td>27.9／54.2</td></tr><tr><td>IF_IP</td><td><code>esd_pad</code></td><td>17.7／35.6</td></tr><tr><td>LO_OUT</td><td><code>esd_pad</code></td><td>35.9／50.5</td></tr><tr><td>VDD33</td><td>無（電源焊墊）</td><td>3.6／25.2</td></tr></table>
+<p>假設（必須誠實列出）：<code>nmoscl_2</code> 當理想開關、導通電阻 2 Ω、維持電壓 0（PDK 文件沒有給導通電阻）；箝位在佈局未被辨識時，假設在 VDD 焊墊；<code>esd_pad</code> 單元內部 R 設 0.1 Ω；反向放電的體二極體 Vf 取 1.0 V；TopVia 每個切口 3 Ω。<code>diodevdd_2kv</code>／<code>diodevss_2kv</code> 的壓降取自 ngspice 在 1.33 A 的 <code>.op</code>（12.10／8.76 V）。這張表告訴你<b>路徑電阻佔了多大比例</b>，不是 ESD 可靠度的證明。</p>
+<p>rcheck 的 1 Ω 旗標是這樣理解的：電源焊墊到 ESD 元件的路徑若超過 1 Ω，HBM 的 1.33 A 電流就會在這段線上多出 1.33 V 以上，讓內部元件承受更高電壓。我們沒有消掉這十個旗標，因為它們多數是電源與地焊墊，走線長度由晶片尺寸決定；若要改善，下一輪應把箝位放在電源焊墊旁、加寬 TopMetal 電源線。</p>
+<hr>
+<h2>10. 填充示範與密度 waiver</h2>
+<p>IHP 要求每層有最低密度（例如 Activ 0.35–0.55、Metal1–5 0.35–0.60）。<code>tools/density.py</code> 做兩件事：</p>
+<p><b>示範一個區塊。</b> 對 <code>mixer</code> 加封環與 prBoundary，用 PDK 的 <code>filler.py</code> 填充（Activ／GatPoly／Metal1–5／TopMetal1／2）：</p>
+<table><tr><th></th><th>密度規則違規</th><th>各層密度</th></tr><tr><td>填充前</td><td>9 條（AFil.g、GFil.g、M1.j–M5.j、TM1.c、TM2.c）</td><td>1–9 %</td></tr><tr><td>填充後</td><td>0</td><td>26–45 %</td></tr></table>
+<div class="fig"><img src="img/fill_mixer.png"><div class="cap">填充後的 mixer</div></div>
+<p><b>全晶片密度表。</b> 全晶片沒有填充，各層密度只有 1–4 %（Activ 1.03 %、GatPoly 0.13 %、Metal1 0.99 %、Metal3 2.64 %、Metal5 3.98 %、TopMetal1 3.64 %、TopMetal2 3.96 %），全部低於下限。</p>
+<p><b>waiver 的理由</b>：填充必須最後做，而且要在最終 GDS 上做（任何改線都會讓填充失效，又一次 DRC）。所以全晶片填充排在 tape-out 時，waiver 為「fill at tape-out」。示範的目的是證明 PDK 填充腳本在我們的單元上可用。</p>
+<p>補充一個實務觀察：填充前 mixer 的密度只有 1–9 %，填充後全部拉到 26–45 %，填充金屬面積遠大於原本的圖形（例如 Metal1 從約 756 µm² 增加到約 24600 µm²）。這表示填充會明顯改變寄生電容；若要精確的佈局後模擬，應在填充後再抽一次 RC。我們的 k 與 RC 模型沒有包含填充（第 11 節）。</p>
+<hr>
+<h2>11. 已知限制</h2>
+<ol><li>ss85／ff−40 只報數字，沒有判定（第 8 節）。</li><li>約 8 dB 的增益缺口未追到根因，只做一輪重調（第 7.3 節）。</li><li>沒有 ptap 保護環、偏壓 RC 濾波，也沒有混頻器與 iqbuf 的局部去耦。</li><li>槽到 isobuf 的兩條引線不等長（246／216 µm）。</li><li>晶片 2600 × 1760 µm = 4.58 mm²，比 W5a 估的 1.78 mm² 大 2.6 倍。</li><li>全晶片沒有填充（waiver「fill at tape-out」，密度 1–4 %）；沒有天線規則檢查。</li><li>HBM 表的假設：箝位理想開關 R_on = 2 Ω、esd 單元 R、TopVia R 皆為假設值。</li><li><code>img/floorplan.png</code> 是 W5a 的規劃圖，不是最終佈局。</li><li>k 模型只算電感中心線，沒有基板與填充金屬的效應。</li><li>LVS 把 GND_W 與 GND_B 透過基板合併。</li><li>KLayout 0.30.0 的 PDK 腳本略過版本檢查（<code>tools/pdk_run.py</code>）。</li></ol>
+<hr>
+<h2>附錄：本章工具</h2>
+<table><tr><th>檔案</th><th>作用</th></tr><tr><td><code>tools/floorplan.py</code></td><td>W5a：平面圖、電感 k 搜尋、走線長度與 RC 估計</td></tr><tr><td><code>tools/prelayout.py</code></td><td>佈局前以 floorplan 的 RC 與 k 跑一次 tt27 全鏈</td></tr><tr><td><code>tools/kextract.py</code></td><td>Neumann 雙重積分的互感與自感</td></tr><tr><td><code>tools/top_k.py</code></td><td>最終佈局電感之間的 k → <code>data/top_k.json</code></td></tr><tr><td><code>tools/lay_lib.py</code></td><td>PDK pcell 包裝與決定性軌道繞線器</td></tr><tr><td><code>tools/gen_blocks.py</code></td><td>產生 15 個區塊單元、LVS 參考網表</td></tr><tr><td><code>tools/gen_top.py</code></td><td>全晶片組裝：擺放、焊墊、ESD、封環、繞線、電源</td></tr><tr><td><code>tools/conn_check.py</code></td><td>繞線後的開路／短路檢查</td></tr><tr><td><code>tools/run_drc.sh</code>、<code>run_lvs.sh</code>、<code>pdk_run.py</code></td><td>呼叫 PDK 的 DRC／LVS（略過 KLayout 版本檢查）</td></tr><tr><td><code>tools/lvs_netlist.py</code>、<code>lvs_report.py</code>、<code>drc_summary.py</code></td><td>LVS 參考網表、LVS 與 DRC 報告轉 json</td></tr><tr><td><code>tools/summarize.py</code></td><td>合併成 <code>data/blocks_summary.json</code></td></tr><tr><td><code>tools/render_top.py</code>、<code>render_lib.py</code>、<code>render.sh</code></td><td>出圖</td></tr><tr><td><code>tools/rcheck.py</code></td><td>焊墊到保護元件的路徑電阻</td></tr><tr><td><code>tools/hbm.py</code></td><td>HBM 2 kV 峰值焊墊電壓估算</td></tr><tr><td><code>tools/backannot.py</code></td><td>走線 RC、L 與 K 卡帶回 ngspice</td></tr><tr><td><code>tools/postlayout.py</code></td><td>tt27 佈局後全鏈與 Cd／Rd 重調</td></tr><tr><td><code>tools/postlayout_corners.py</code></td><td>ss85、ff−40 報告值</td></tr><tr><td><code>tools/density.py</code></td><td>填充示範與各層密度表</td></tr><tr><td><code>tools/video_script.py</code></td><td>本章影片腳本（中英）</td></tr></table></body></html>

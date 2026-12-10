@@ -15,25 +15,25 @@
   {
    "model": "opus",
    "who": "main",
-   "calls": 85,
-   "in": 202,
-   "out": 48234,
-   "cache_write": 304666,
-   "cache_read": 11203073,
-   "usd": 5.64
+   "calls": 108,
+   "in": 254,
+   "out": 59002,
+   "cache_write": 329987,
+   "cache_read": 14456120,
+   "usd": 6.71
   },
   {
    "model": "sonnet",
    "who": "subagent",
-   "calls": 417,
-   "in": 866,
-   "out": 1019174,
-   "cache_write": 2771145,
-   "cache_read": 86473878,
-   "usd": 29.93
+   "calls": 432,
+   "in": 896,
+   "out": 1054189,
+   "cache_write": 2858516,
+   "cache_read": 87957455,
+   "usd": 30.77
   }
  ],
- "total_usd": 37.4,
+ "total_usd": 39.31,
  "price": {
   "opus": {
    "inp": 4.0,

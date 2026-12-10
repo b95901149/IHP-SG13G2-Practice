@@ -60,6 +60,8 @@ After the tt27 retune: Cd 11.0 → **9.8**, Rd 300 → **360 Ω**. V_TUNE was re
 8. KLayout 0.30.0: the LVS deck version guard is skipped. Deck patches are in `tools/env.sh` and `run_lvs.sh`.
 
 ## Usage
-- ch5: see `docs/handoff/ch5_usage.json` (≈ $37 at the time of writing). Cumulative ≈ $83.
-- The cap was raised by the user from $85 to $110 (16:4x).
-- Under the >$70 rule the corners were first skipped; they ran once the cap was raised.
+- ch5 total: **$39.31** (Sonnet subagents $30.77, Opus main $6.71, Fable review $1.83; `docs/handoff/ch5_usage.json`).
+- Cumulative is about $85.3. The user raised the cap from $85 to $110 at about 16:40.
+- ss85 and ff−40 were held by the >$70 rule, then run after the cap was raised.
+- W6 done: English guide, zh/en html and pdf, README, site entry, and CHANGELOG/feed.
+- Videos: zh 400 s and en 417 s, rendered and **not uploaded**. No .srt files; `build_site_data.py` now links srt only if it exists.
