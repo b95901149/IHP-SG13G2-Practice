@@ -2,7 +2,7 @@
 
 > This chapter is the IHP version of chapter 5 (RX-5G layout) of the [GF180PDK Practice](https://b95901149.github.io/GF180PDK-Practice/) course.
 > This chapter draws the ch4 receiver front end (LNA + I/Q mixers + LC VCO + quadrature LO chain) as one complete chip: 15 block cells, pads, ESD, seal ring, full-chip routing and power. It passes DRC 0 / LVS match, and then brings the wire RC, the inductances L and the mutual coupling k back into ngspice to re-run the full chain.
-> The result first: layout pulls the conversion gain from 25.3 dB down to 16.3 dB; after retuning the LNA load it comes back to 17.4 dB. The remaining gap of about 8 dB was not chased further (reasons in sections 7 and 11).
+> The result first: layout pulls the conversion gain from 25.3 dB down to 16.3 dB; after retuning the LNA load it comes back to 17.4 dB. The remaining gap of about 8 dB was traced, group by group, to the LNA's own Lg/Ls routes (section 7.3).
 >
 > Audience: students who took "Introduction to Microwave Systems" and have read ch4 of this series.
 > Every number in this chapter comes from the json files under `data/`, `drc/` and `lvs/`. Environment: IHP-Open-PDK commit `e73adb40`, KLayout 0.30.0 (DRC/LVS), ngspice 45.2 + OSDI (PSP103).
@@ -237,15 +237,48 @@ Retune: the LNA load parameters Cd and Rd were swept over four points (`retune_c
 
 How to read this table: look first at the "pre-layout estimated RC" column. It adds only the RC from the wire-length estimate and the k of W5a, and the gain already drops to 23.5 dB. Then look at "post-layout": the gain drops by about another 7 dB, the difference being that the post-layout RC uses the real routing (not a straight-line estimate), the tank capacitance has changed, and the K cards use the final positions. In other words, the pre-layout estimate underestimated the actual loss, so running once before layout and once after is worth it: the gap between the two is information in itself. The phase error grows from 0.26° to 1.35° and IRR drops from 40 to 33.6 dB, which is still above the 30 dB target of ch4, so the real gap is only the gain.
 
-### 7.3 The honest gap
+### 7.3 Chasing the 8 dB: group-by-group ablation
 
-The gain is about 8 dB lower than in ch4 (25.3 -> 17.4) and **we did not chase it to the end**. There are three suspects, none verified:
+The gain is about 9 dB below ch4 (25.3 → 16.3 dB, before retune). To find out why, `tools/ablate.py` splits the back-annotation into groups and runs two experiments:
+- starting from pre-layout (ideal wiring), **add one group at a time**;
+- starting from the full back-annotation, **remove one group at a time**.
 
-1. The wire from the LNA output to the two mixers is 740 µm; its series R and shunt C make the LNA load and the coupling worse;
-2. The LO swing is only 0.46 V (`tank_amp_se`), so the switching mixer is not fully turned on;
-3. GND_W and GND_B of the layout are merged by the substrate in LVS; if there really is coupling, it costs gain in a place that ngspice does not simulate.
+Every configuration re-bisects V_TUNE, so f_LO stays on target, and then measures CG_I (`data/ablate_tt27.json`, `data/ablate2_tt27.json`).
 
-Why not keep chasing? The rule of the plan is one round of "find the cause -> fix" per problem. In this round what we found and fixed was V_TUNE (making the IF tone measurable) and Cd/Rd (pulling back about 1.2 dB); each of the other three suspects needs a layout round to verify: shortening the LNA output wire means rearranging the LNA and the mixers relative to each other, raising the LO swing means changing the VCO or the isobuf, and separating the two grounds means handling the substrate contacts. None of these can be judged by changing a parameter and re-running the simulation, so we chose to report the numbers honestly and to write the suspects into the handoff. For readers who want to continue, the cheapest experiment is to halve the R and C of lnaout in `data/backannot_nets.json` by hand and re-run, to see how much gain comes back; that tells you how much the first suspect accounts for.
+| Group | Contents | Add only this (dB) | Remove only this (dB) | Operating point (pre-layout → with group) |
+|---|---|--:|--:|---|
+| f | LNA-internal routes g0, g, s1, d2 | **−4.5** | **−4.9** | I(VDD12) 4.29 → 3.39 mA; lnaout RF 36.3 → 21.5 mV |
+| 　f-s1 | source → Ls (213 µm, 5.7 Ω) | −2.6 | | current drops 0.9 mA |
+| 　f-g0/g | both ends of Lg (about 14.5 Ω) | −1.5 | | |
+| 　f-d2 | Ld (7.5 Ω) | −0.7 | | |
+| b | LO chain: tank leads, → isobuf, → RC-CR, → iqbuf, → mixers | −2.2 | −2.2 | tank 0.60 → 0.46 V; LO at mixer gates 1250 → 891 mV (diff. peak); IRR 40 → 34.6 dB |
+| a | LNA out to the I/Q mixers (740 µm each, 64 fF) | −1.7 | −2.0 | lnaout RF 36.3 → 28.7 mV (extra C on the Ld tank) |
+| d | IF outputs and LO_OUT | −0.2 | −0.2 | |
+| e | inductor coupling k | 0.0 | 0.0 | |
+| c | GND_W/GND_B merge, shared rails | 0 (not modelled) | | the back-annotated deck has ideal rails and grounds |
+
+The add-one deltas sum to −8.7 dB against −9.0 dB in total, so the groups add up roughly.
+
+**Root cause: the LNA's own routes, not the long signal wires.** Lg and Ls sit in the input-match loop. The g0, g and s1 routes add about 20 Ω of series resistance to a 50 Ω match. s1 also has a DC effect:
+
+- 5.7 Ω raises M1's source, but the mirror reference MR has no matching resistor;
+- as a result the LNA current falls from 4.29 to 3.39 mA.
+
+This is a floor-plan trade-off: spreading the inductors to keep k below 0.001 also moved them away from M1.
+
+**One fix loop (full back-annotation, simulated):**
+
+| Candidate | CG_I (dB) | I(VDD12) (mA) |
+|---|--:|--:|
+| Full back-annotation (no retune) | 16.25 | 3.39 |
+| Smaller MR (18/0.13, ng 6) to restore the current | 17.26 | 4.22 |
+| s1 route R / 4 (TM1 + TM2 strap, full via array) | 17.65 | 4.01 |
+| Both (MR 21/0.13, ng 7) | 18.07 | 4.48 |
+
+The best candidate recovers only 1.8 dB, and each one needs an LNA layout change plus a DRC/LVS rerun, so **this chapter does not adopt them**. The real fix is a new floor plan that puts Lg and Ls right at M1's gate and source while keeping the LT↔L* k; that is left for the next revision. The lesson matches the V_TUNE trap:
+
+- after layout, take the parasitics apart before fixing anything;
+- the most expensive wires are the few tens of microns inside the 50 Ω match loop, not the longest net.
 
 ---
 
@@ -311,7 +344,7 @@ One more practical observation: before fill the density of the mixer is only 1�
 ## 11. Known limitations
 
 1. ss85/ff−40 are numbers only, with no pass/fail judgement (section 8).
-2. The gain gap of about 8 dB was not chased to the root cause; only one retune round was done (section 7.3).
+2. The gain gap of about 8 dB is root-caused: LNA-internal routes about −4.9 dB, LO chain about −2.2 dB, LNA-out routes about −2.0 dB. The fix candidates recover at most 1.8 dB and need an LNA layout change, so they were not adopted (section 7.3). The videos were rendered before this analysis and still say the gap was not root-caused.
 3. There is no ptap guard ring, no bias RC filter, and no local decoupling for the mixer and iqbuf.
 4. The two tank-to-isobuf leads are not equal in length (246/216 µm).
 5. The chip is 2600 × 1760 µm = 4.58 mm², 2.6 times the 1.78 mm² estimated in W5a.

@@ -1,0 +1,273 @@
+{
+ "note": "ablate.py - ch5: attribute the post-layout CG loss (tt27) to back-annotation groups.\nConfigs: none (pre-layout ideal wiring), add-one group, remove-one group, full.  V_TUNE re-bisected per config (secant, <= 4 rounds,\nall configs in parallel per round).  Original Cd/Rd (no retune).  Also records operating points: RF amplitude at lnaout (3.5 GHz),\nLO amplitude at the I-mixer gates (xmi.lopi - xmi.loni), tank amplitude, I(VDD12), I(VDD33).\nGroups (backannot.EDITS rows / K cards):\n  a  LNA-out routes to the I/Q mixers          (Xmi/Xmq lnaout)\n  b  LO chain: tank leads, tank->isobuf/lobuf, isobuf->RC-CR, RC-CR->iqbuf, iqbuf->mixer LO   (Xtank, Xiso, Xbuf tp/tn, Xph, Xib, Xqb, Xmi/Xmq i_o*/q_o*)\n  d  IF outputs + LO_OUT                        (ifp*/ifn*, lobo)\n  e  inductor k (K cards)\n  f  LNA-internal nets (g0, g, d2, s1)\n  c  GND_W/GND_B merge, shared rails: NOT in the back-annotated deck (ideal rails/grounds) -> 0 by construction.\nUsage: python3 ablate.py [fix]   -> data/ablate_tt27.json",
+ "configs": {
+  "none": {
+   "groups": [],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5999892692433284,
+    "tank_amp_se": 0.600709678,
+    "v_lnaout_rf_mv": 36.32870994917844,
+    "v_lo_mixI_diff_mv": 1249.513381844565,
+    "i_vdd12_ma": 4.293233799345226,
+    "i_vdd33_ma": 32.7408188473061,
+    "cg_i_db": 25.287283474303024,
+    "cg_q_db": 25.11818663949727,
+    "irr_db": 40.012586955184034,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "+a": {
+   "groups": [
+    "a"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5999892905922706,
+    "tank_amp_se": 0.6007093514999999,
+    "v_lnaout_rf_mv": 28.68709192269879,
+    "v_lo_mixI_diff_mv": 1249.5854345730509,
+    "i_vdd12_ma": 4.293146619282428,
+    "i_vdd33_ma": 32.74077222817487,
+    "cg_i_db": 23.619519509060808,
+    "cg_q_db": 23.449034218854564,
+    "irr_db": 39.90930512895484,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "+b": {
+   "groups": [
+    "b"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.597666063871506,
+    "tank_amp_se": 0.46371951999999994,
+    "v_lnaout_rf_mv": 36.38860470726054,
+    "v_lo_mixI_diff_mv": 891.4861423451331,
+    "i_vdd12_ma": 4.293066365229391,
+    "i_vdd33_ma": 32.69743135173793,
+    "cg_i_db": 23.042327575655257,
+    "cg_q_db": 22.745312429574458,
+    "irr_db": 34.614731695152024,
+    "vtune": 1.670488491789817
+   },
+   "steps": 2
+  },
+  "+d": {
+   "groups": [
+    "d"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.599944304563159,
+    "tank_amp_se": 0.6007046705000001,
+    "v_lnaout_rf_mv": 36.306155889394184,
+    "v_lo_mixI_diff_mv": 1248.435076697296,
+    "i_vdd12_ma": 4.2932335321407145,
+    "i_vdd33_ma": 32.73521211033959,
+    "cg_i_db": 25.051684839642782,
+    "cg_q_db": 24.882963223841905,
+    "irr_db": 40.00631942910783,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "+e": {
+   "groups": [
+    "e"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5999890043238145,
+    "tank_amp_se": 0.6007251595,
+    "v_lnaout_rf_mv": 36.38025109069641,
+    "v_lo_mixI_diff_mv": 1249.5123524270432,
+    "i_vdd12_ma": 4.293245304268229,
+    "i_vdd33_ma": 32.740822072289106,
+    "cg_i_db": 25.299579949148022,
+    "cg_q_db": 25.13041786383159,
+    "irr_db": 40.00896656899057,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "+f": {
+   "groups": [
+    "f"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5999892206274042,
+    "tank_amp_se": 0.6007087099999999,
+    "v_lnaout_rf_mv": 21.539357386614952,
+    "v_lo_mixI_diff_mv": 1249.5025039999077,
+    "i_vdd12_ma": 3.385493900269589,
+    "i_vdd33_ma": 32.74077876789328,
+    "cg_i_db": 20.75170735900711,
+    "cg_q_db": 20.58187994259122,
+    "irr_db": 39.98525164722637,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "-a": {
+   "groups": [
+    "b",
+    "d",
+    "e",
+    "f"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.597649724457428,
+    "tank_amp_se": 0.4637259315,
+    "v_lnaout_rf_mv": 21.61103187341626,
+    "v_lo_mixI_diff_mv": 890.6225125864739,
+    "i_vdd12_ma": 3.385382073569058,
+    "i_vdd33_ma": 32.69190113449462,
+    "cg_i_db": 18.287162827838387,
+    "cg_q_db": 17.99035924887039,
+    "irr_db": 33.7057011786709,
+    "vtune": 1.6705913417585079
+   },
+   "steps": 2
+  },
+  "-b": {
+   "groups": [
+    "a",
+    "d",
+    "e",
+    "f"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.599944349046129,
+    "tank_amp_se": 0.6007122619999999,
+    "v_lnaout_rf_mv": 16.33071680739131,
+    "v_lo_mixI_diff_mv": 1248.465289052149,
+    "i_vdd12_ma": 3.3855036512031518,
+    "i_vdd33_ma": 32.73513072784689,
+    "cg_i_db": 18.500060047120442,
+    "cg_q_db": 18.32956572435217,
+    "irr_db": 39.94492862267671,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "-d": {
+   "groups": [
+    "a",
+    "b",
+    "e",
+    "f"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.597666108326467,
+    "tank_amp_se": 0.46373011199999997,
+    "v_lnaout_rf_mv": 16.371819334864572,
+    "v_lo_mixI_diff_mv": 891.3911248229913,
+    "i_vdd12_ma": 3.3853856567621294,
+    "i_vdd33_ma": 32.69738859925604,
+    "cg_i_db": 16.49471857638044,
+    "cg_q_db": 16.19742798446703,
+    "irr_db": 33.77211478355426,
+    "vtune": 1.6704887778525326
+   },
+   "steps": 2
+  },
+  "-e": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "f"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5976499036197658,
+    "tank_amp_se": 0.4637194175,
+    "v_lnaout_rf_mv": 16.320635207290234,
+    "v_lo_mixI_diff_mv": 890.5760710770203,
+    "i_vdd12_ma": 3.385380405875765,
+    "i_vdd33_ma": 32.69187768654054,
+    "cg_i_db": 16.232228771007907,
+    "cg_q_db": 15.93466970062212,
+    "irr_db": 33.667940429559295,
+    "vtune": 1.6705910223974163
+   },
+   "steps": 2
+  },
+  "-f": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "e"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5976497497449538,
+    "tank_amp_se": 0.463734245,
+    "v_lnaout_rf_mv": 28.79943531178213,
+    "v_lo_mixI_diff_mv": 890.6083282938934,
+    "i_vdd12_ma": 4.292991599217231,
+    "i_vdd33_ma": 32.69188441667533,
+    "cg_i_db": 21.159944790744845,
+    "cg_q_db": 20.8621143971587,
+    "irr_db": 34.13253387362111,
+    "vtune": 1.6705911379088763
+   },
+   "steps": 2
+  },
+  "full": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "e",
+    "f"
+   ],
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.59764989946002,
+    "tank_amp_se": 0.46372644100000004,
+    "v_lnaout_rf_mv": 16.362500117177056,
+    "v_lo_mixI_diff_mv": 890.5733064597397,
+    "i_vdd12_ma": 3.385385638224471,
+    "i_vdd33_ma": 32.69187740818368,
+    "cg_i_db": 16.2544083852881,
+    "cg_q_db": 15.956834553393936,
+    "irr_db": 33.66351116797834,
+    "vtune": 1.6705912802452916
+   },
+   "steps": 2
+  }
+ },
+ "attribution_cg_i": {
+  "a": {
+   "add_one_db": -1.6677639652422158,
+   "remove_one_db": -2.032754442550285
+  },
+  "b": {
+   "add_one_db": -2.244955898647767,
+   "remove_one_db": -2.2456516618323406
+  },
+  "d": {
+   "add_one_db": -0.2355986346602421,
+   "remove_one_db": -0.24031019109233753
+  },
+  "e": {
+   "add_one_db": 0.012296474844998073,
+   "remove_one_db": 0.022179614280194215
+  },
+  "f": {
+   "add_one_db": -4.535576115295914,
+   "remove_one_db": -4.905536405456743
+  }
+ },
+ "group_c": "not modelled in the back-annotated deck: 0 dB by construction"
+}

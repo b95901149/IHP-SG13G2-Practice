@@ -15,12 +15,12 @@
   {
    "model": "opus",
    "who": "main",
-   "calls": 108,
-   "in": 254,
-   "out": 59002,
-   "cache_write": 329987,
-   "cache_read": 14456120,
-   "usd": 6.71
+   "calls": 133,
+   "in": 310,
+   "out": 81766,
+   "cache_write": 368062,
+   "cache_read": 18735096,
+   "usd": 8.33
   },
   {
    "model": "sonnet",
@@ -33,7 +33,7 @@
    "usd": 30.77
   }
  ],
- "total_usd": 39.31,
+ "total_usd": 40.93,
  "price": {
   "opus": {
    "inp": 4.0,

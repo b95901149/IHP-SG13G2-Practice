@@ -39,9 +39,23 @@ After the tt27 retune: Cd 11.0 → **9.8**, Rd 300 → **360 Ω**. V_TUNE was re
 - **Trap:** the ch4 V_TUNE gives f_LO = 3.447 GHz post-layout, below f_RF, so there is no IF tone. Always re-bisect V_TUNE before measuring CG. `fullchain.measure_cg` now raises a clear error in this case.
 
 ## Known limits (carry into ch6 or the write-up)
-1. **About 8 dB CG loss versus pre-layout, not root-caused.** This follows the one find-cause→fix loop rule.
-   - Suspects: the 740 µm LNA-out routes to I/Q (C loading on the Ld tank); the LO swing at the mixers (tank 0.46 V se); GND_W/GND_B merged through the substrate.
+1. **About 9 dB CG loss versus pre-layout: root-caused** (`tools/ablate.py`, `ablate2.py`, `data/ablate{,2}_tt27.json`). Add-one / remove-one CG_I deltas:
+   - (f) LNA-internal routes: −4.5 / −4.9 dB.
+     - s1 −2.6: 5.7 Ω in M1's source degenerates it versus the mirror MR, so I(VDD12) falls 4.29 → 3.39 mA.
+     - g0/g −1.5 and d2 −0.7: about 20 Ω of series R in the 50 Ω match loop.
+   - (b) LO chain: −2.2 / −2.2 dB. Tank 0.60 → 0.46 V; LO at the mixer gates 1250 → 891 mV; IRR 40 → 34.6 dB.
+   - (a) lnaout to the I/Q mixers: −1.7 / −2.0 dB.
+   - (d) IF and LO_OUT: −0.2 dB.
+   - (e) k: 0 dB.
+   - (c) GND merge and rails: not modelled in the deck.
+   - One fix loop, simulated:
+     - smaller MR (18/0.13, ng 6): +1.0 dB;
+     - s1 R/4: +1.4 dB;
+     - both: +1.8 dB.
+
+     Not adopted: each needs an LNA layout change plus DRC/LVS, for at most 1.8 dB. Real fix for ch6: re-floorplan Lg/Ls against M1 while keeping the LT↔L* k ≤ 0.001.
    - ss85 is the weak corner: CG 9–11 dB, IRR 20 dB.
+   - LVS count note: the "201 devices" in commit 9487455 was the number of instance lines in `lvs/rx_top.cir`. LVS has reported 177 = 177 since then, after merging parallel and series devices, so nothing was removed.
 2. LO leakage at the RF pad is −72 dBm versus −151 pre-layout. The back-annotated coupling paths (shared rails, route C) dominate.
 3. ss85 and ff−40 are report-only. There is no retune per corner, except V_TUNE.
 4. Not done:
@@ -60,8 +74,8 @@ After the tt27 retune: Cd 11.0 → **9.8**, Rd 300 → **360 Ω**. V_TUNE was re
 8. KLayout 0.30.0: the LVS deck version guard is skipped. Deck patches are in `tools/env.sh` and `run_lvs.sh`.
 
 ## Usage
-- ch5 total: **$39.31** (Sonnet subagents $30.77, Opus main $6.71, Fable review $1.83; `docs/handoff/ch5_usage.json`).
-- Cumulative is about $85.3. The user raised the cap from $85 to $110 at about 16:40.
+- ch5 total: **$40.93** including the 8 dB root-cause pass (`docs/handoff/ch5_usage.json`).
+- Cumulative is about $86.9. The user raised the cap from $85 to $110 at about 16:40.
 - ss85 and ff−40 were held by the >$70 rule, then run after the cap was raised.
 - W6 done: English guide, zh/en html and pdf, README, site entry, and CHANGELOG/feed.
 - Videos: zh 400 s and en 417 s, rendered and **not uploaded**. No .srt files; `build_site_data.py` now links srt only if it exists.

@@ -1,0 +1,201 @@
+{
+ "note": "ablate2.py - ch5: split group f (LNA-internal nets) and test one fix loop for the LNA bias shift.  -> data/ablate2_tt27.json\ns1 route R (~5.7 ohm) degenerates M1's source but not the mirror reference MR -> I(VDD12) 4.29 -> 3.39 mA.\nFix candidates (full back-annotation, V_TUNE re-bisected): smaller MR (higher mirror ratio) to restore the current; s1 route R / 4 (wider TopMetal1\n+ TopMetal2 strap and a full via array at the M1 source = layout change).",
+ "configs": {
+  "+s1": {
+   "groups": [
+    "s1"
+   ],
+   "rscale": null,
+   "lna": {
+    "w": 24.0,
+    "l": 0.13,
+    "ng": 8
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5999891799549575,
+    "tank_amp_se": 0.6007090709999999,
+    "v_lnaout_rf_mv": 26.79394125684578,
+    "v_lo_mixI_diff_mv": 1249.5061340570044,
+    "i_vdd12_ma": 3.388286965868166,
+    "i_vdd33_ma": 32.74078810636375,
+    "cg_i_db": 22.645953529786755,
+    "cg_q_db": 22.477139587908766,
+    "irr_db": 40.02357192198925,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "+g0g": {
+   "groups": [
+    "g0",
+    "g"
+   ],
+   "rscale": null,
+   "lna": {
+    "w": 24.0,
+    "l": 0.13,
+    "ng": 8
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.599989247396216,
+    "tank_amp_se": 0.6007092294999999,
+    "v_lnaout_rf_mv": 30.477510052889492,
+    "v_lo_mixI_diff_mv": 1249.5084886865698,
+    "i_vdd12_ma": 4.292396519333627,
+    "i_vdd33_ma": 32.74079914308228,
+    "cg_i_db": 23.763853508318352,
+    "cg_q_db": 23.594976127124518,
+    "irr_db": 40.02386774128311,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "+d2": {
+   "groups": [
+    "d2"
+   ],
+   "rscale": null,
+   "lna": {
+    "w": 24.0,
+    "l": 0.13,
+    "ng": 8
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5999892746499524,
+    "tank_amp_se": 0.600709295,
+    "v_lnaout_rf_mv": 33.365468371775414,
+    "v_lo_mixI_diff_mv": 1249.5114981990837,
+    "i_vdd12_ma": 4.289009335608976,
+    "i_vdd33_ma": 32.74080407474901,
+    "cg_i_db": 24.54978887559886,
+    "cg_q_db": 24.379513802776973,
+    "irr_db": 39.967488230903186,
+    "vtune": 1.352760318617099
+   },
+   "steps": 1
+  },
+  "full_mr21": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "e",
+    "f"
+   ],
+   "rscale": null,
+   "lna": {
+    "w": 21.0,
+    "l": 0.13,
+    "ng": 7
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5978115224157263,
+    "tank_amp_se": 0.4637717855,
+    "v_lnaout_rf_mv": 17.136574947868016,
+    "v_lo_mixI_diff_mv": 894.7797338506737,
+    "i_vdd12_ma": 3.748819505058198,
+    "i_vdd33_ma": 32.6917034200832,
+    "cg_i_db": 16.820748584752227,
+    "cg_q_db": 16.523271299001962,
+    "irr_db": 34.192269046353545,
+    "vtune": 1.671
+   },
+   "steps": 1
+  },
+  "full_mr18": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "e",
+    "f"
+   ],
+   "rscale": null,
+   "lna": {
+    "w": 18.0,
+    "l": 0.13,
+    "ng": 6
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5978115281119987,
+    "tank_amp_se": 0.4637723355,
+    "v_lnaout_rf_mv": 18.029225560739714,
+    "v_lo_mixI_diff_mv": 894.7820290974678,
+    "i_vdd12_ma": 4.2157476882056715,
+    "i_vdd33_ma": 32.69167750017199,
+    "cg_i_db": 17.261548085972905,
+    "cg_q_db": 16.96403478537606,
+    "irr_db": 34.181781590948695,
+    "vtune": 1.671
+   },
+   "steps": 1
+  },
+  "full_s1R/4": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "e",
+    "f"
+   ],
+   "rscale": {
+    "s1": 0.25
+   },
+   "lna": {
+    "w": 24.0,
+    "l": 0.13,
+    "ng": 8
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.597811556703548,
+    "tank_amp_se": 0.4637731575,
+    "v_lnaout_rf_mv": 18.846277408118777,
+    "v_lo_mixI_diff_mv": 894.7843374405961,
+    "i_vdd12_ma": 4.00543136423303,
+    "i_vdd33_ma": 32.69172908439663,
+    "cg_i_db": 17.646283169548468,
+    "cg_q_db": 17.348749840340343,
+    "irr_db": 34.411322289586785,
+    "vtune": 1.671
+   },
+   "steps": 1
+  },
+  "full_s1R/4_mr21": {
+   "groups": [
+    "a",
+    "b",
+    "d",
+    "e",
+    "f"
+   ],
+   "rscale": {
+    "s1": 0.25
+   },
+   "lna": {
+    "w": 21.0,
+    "l": 0.13,
+    "ng": 7
+   },
+   "result": {
+    "osc": true,
+    "flo_ghz": 3.5978115602235716,
+    "tank_amp_se": 0.46377379300000005,
+    "v_lnaout_rf_mv": 19.797207613272636,
+    "v_lo_mixI_diff_mv": 894.7865528324148,
+    "i_vdd12_ma": 4.484534676320947,
+    "i_vdd33_ma": 32.69170881681533,
+    "cg_i_db": 18.073538526049617,
+    "cg_q_db": 17.775962990175284,
+    "irr_db": 34.415313361599196,
+    "vtune": 1.671
+   },
+   "steps": 1
+  }
+ }
+}

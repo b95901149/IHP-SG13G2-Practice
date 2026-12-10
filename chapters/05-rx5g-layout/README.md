@@ -4,8 +4,8 @@
 This folder holds everything of chapter 5: the block-cell and full-chip generators, DRC/LVS scripts and reports, the mutual-coupling and post-layout back-annotation tools, figures and every number the guide cites. The guide text is `GUIDE_RX5G_Layout_IHP.md` (Chinese, authoritative) and `GUIDE_RX5G_Layout_IHP.en.md` (English translation).
 
 環境 / environment：IHP-Open-PDK `e73adb40`、KLayout 0.30.0（DRC／LVS）、ngspice 45.2＋OSDI（PSP103）、WSL Ubuntu、Python 3。
-結果 / Result：把 ch4 的接收前端畫成一顆 2600 × 1760 µm、17 個焊墊的晶片；全晶片 DRC 0 違規、LVS 相符（177 顆元件、76 條網）；槽電感與 Lg／Ld／Ls 的 k 最大 1.83×10⁻⁴。佈局後 tt27（V_TUNE 重調 1.671 V、Cd／Rd 重調）CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB；ss85／ff−40 只報數字，CG 9.3／11.0 與 20.1／19.5 dB。約 8 dB 的增益缺口未追到根因，見教材第 7.3 與 11 節。
-The ch4 receiver front end drawn as one 2600 × 1760 µm chip with 17 pads: full-chip DRC 0 violations and an LVS match (177 devices, 76 nets); the tank-to-Lg/Ld/Ls coupling k is at most 1.83×10⁻⁴. Post-layout at tt27 (V_TUNE re-bisected to 1.671 V, Cd/Rd retuned): CG 17.4/17.1 dB (ch4: 25.3/25.1), IRR 33.6 dB; ss85 / ff−40 are report-only, with CG 9.3/11.0 and 20.1/19.5 dB. The gain gap of about 8 dB was not chased to the root cause; see sections 7.3 and 11 of the guide.
+結果 / Result：把 ch4 的接收前端畫成一顆 2600 × 1760 µm、17 個焊墊的晶片；全晶片 DRC 0 違規、LVS 相符（177 顆元件、76 條網）；槽電感與 Lg／Ld／Ls 的 k 最大 1.83×10⁻⁴。佈局後 tt27（V_TUNE 重調 1.671 V、Cd／Rd 重調）CG 17.4／17.1 dB（ch4 為 25.3／25.1）、IRR 33.6 dB；ss85／ff−40 只報數字，CG 9.3／11.0 與 20.1／19.5 dB。約 8 dB 的增益缺口已追到根因：LNA 內部的 Lg／Ls 走線約 −4.9 dB、LO 鏈約 −2.2 dB、LNA 出線約 −2.0 dB；見教材第 7.3 節。
+The ch4 receiver front end drawn as one 2600 × 1760 µm chip with 17 pads: full-chip DRC 0 violations and an LVS match (177 devices, 76 nets); the tank-to-Lg/Ld/Ls coupling k is at most 1.83×10⁻⁴. Post-layout at tt27 (V_TUNE re-bisected to 1.671 V, Cd/Rd retuned): CG 17.4/17.1 dB (ch4: 25.3/25.1), IRR 33.6 dB; ss85 / ff−40 are report-only, with CG 9.3/11.0 and 20.1/19.5 dB. The gain gap of about 8 dB is root-caused: LNA-internal Lg/Ls routes about −4.9 dB, LO chain about −2.2 dB, LNA-out routes about −2.0 dB; see section 7.3 of the guide.
 
 ## 檔案 / Files
 
