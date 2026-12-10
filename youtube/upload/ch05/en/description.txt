@@ -16,9 +16,9 @@ Guide and code: https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapt
 03:42 DRC / LVS
 04:16 Review
 04:52 Back-annotation
-05:38 rcheck and HBM
-06:05 Fill
-06:27 Summary
+06:24 rcheck and HBM
+06:51 Fill
+07:12 Summary
 
 ⚠️ About this video: the series was made with the help of Claude Code (Claude Opus 5.5); the author's role is to review what the AI produced. The goal is to learn the open-source tool chain (IHP SG13G2 PDK, OpenVAF, ngspice, Xschem), not to build a high-performance chip; treat the numbers as learning examples.
 🔊 Narration is an AI-generated voice (Microsoft Edge neural TTS, en-US); subtitles are burned into the picture. A Chinese-narrated version of this video is also available.

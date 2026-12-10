@@ -138,6 +138,23 @@ T_HBM = {"zh": [["焊墊", "保護", "PS 峰值（V，最佳／最差）"],
                 ["VDD33", "none", "3.6 / 25.2"]]}
 
 # (picture, {zh, en} title, {zh: [...], en: [...]})
+T_ABL = {"zh": [["反標組", "只加這組", "只拿掉這組", "工作點"],
+                ["LNA 內部 Lg／Ls／Ld 走線", "−4.5 dB", "−4.9 dB", "I(VDD12) 4.29 → 3.39 mA"],
+                ["　其中 s1（源極 5.7 Ω）", "−2.6 dB", "", "電流鏡失配"],
+                ["LO 鏈", "−2.2 dB", "−2.2 dB", "LO 1250 → 891 mV"],
+                ["LNA 出到混頻器", "−1.7 dB", "−2.0 dB", "多 64 fF"],
+                ["IF 與 LO_OUT", "−0.2 dB", "−0.2 dB", ""],
+                ["電感互感 k", "0.0 dB", "0.0 dB", ""],
+                ["修正候選（全反標）", "最多 +1.8 dB", "未採用", "要改 LNA 佈局"]],
+         "en": [["Back-annotation group", "Add only", "Remove only", "Operating point"],
+                ["LNA-internal Lg / Ls / Ld routes", "−4.5 dB", "−4.9 dB", "I(VDD12) 4.29 → 3.39 mA"],
+                ["  of which s1 (5.7 Ω source)", "−2.6 dB", "", "mirror mismatch"],
+                ["LO chain", "−2.2 dB", "−2.2 dB", "LO 1250 → 891 mV"],
+                ["LNA out to the mixers", "−1.7 dB", "−2.0 dB", "+64 fF"],
+                ["IF and LO_OUT", "−0.2 dB", "−0.2 dB", ""],
+                ["Inductor coupling k", "0.0 dB", "0.0 dB", ""],
+                ["Fix candidates (full deck)", "≤ +1.8 dB", "not adopted", "needs LNA layout change"]]}
+
 SCENES = [
     (None, {"zh": "RX-5G 全晶片佈局", "en": "The RX-5G full-chip layout"}, {
         "zh": ["歡迎來到 IHP SG13G2 PDK 實作練習第五章。",
@@ -206,10 +223,19 @@ SCENES = [
     (("table", T_RESULT), {"zh": "7. 佈局後結果", "en": "7. Post-layout results"}, {
         "zh": ["佈局後轉換增益從 25.3 掉到 16.3 dB。把 LNA 的負載 Cd 和 Rd 重調一輪，回到 17.4 和 17.1 dB，IIP3 約負 7.5 dBm。",
                "鏡像抑制 33.6 dB，相位誤差 1.35 度，LO 洩漏負 72 dBm，和 k 推算的量級相符。",
-               "約 8 dB 的增益缺口沒有再追。疑點有三個：740 微米的 LNA 輸出走線、只有 0.46 V 的 LO 擺幅，和兩組地在 LVS 裡被基板合併。"],
+               "剩下約 8 dB 的缺口，下一段用逐組拆解找出原因。"],
         "en": ["After layout the conversion gain falls from 25.3 to 16.3 dB. One retune of the LNA load, Cd and Rd, brings it back to 17.4 and 17.1 dB, with an IIP3 of about minus 7.5 dBm.",
                "Image rejection is 33.6 dB, the phase error is 1.35 degrees, and the LO leakage of minus 72 dBm matches the order of magnitude predicted from k.",
-               "About 8 dB of gain gap was not chased further. There are three suspects: the 740 micron LNA output routes, an LO swing of only 0.46 volts, and the two grounds merged through the substrate in LVS."]}),
+               "The remaining gap of about 8 dB is taken apart group by group in the next scene."]}),
+    (("table", T_ABL), {"zh": "7b. 追查 8 dB：逐組拆解", "en": "7b. Chasing the 8 dB: group ablation"}, {
+        "zh": ["我們把反標分成幾組，從乾淨的網表一次加一組，也從完整反標一次拿掉一組，每次都重新對準 LO。",
+               "最大的是 LNA 自己的走線，約負 4.9 dB。源極到 Ls 多了 5.7 歐姆，電流鏡的參考管沒有對應的電阻，LNA 電流從 4.29 掉到 3.39 毫安；Lg 的走線又在 50 歐姆匹配迴路裡加了約 20 歐姆。",
+               "LO 鏈負 2.2 dB，混頻器閘極的 LO 從 1250 掉到 891 毫伏；LNA 出線負 2.0 dB。",
+               "修正候選最多拿回 1.8 dB，而且都要改 LNA 佈局，所以沒有採用。真正的修法是在 ch6 重新規劃，讓 Lg、Ls 緊貼 M1。"],
+        "en": ["We split the back-annotation into groups, added one group at a time to the clean netlist, removed one group at a time from the full set, and re-tuned the LO each time.",
+               "The largest is the LNA's own routing, about minus 4.9 dB. The source route to Ls adds 5.7 ohms that the mirror reference does not see, so the LNA current falls from 4.29 to 3.39 milliamps, and the Lg routes add about 20 ohms inside the 50 ohm match loop.",
+               "The LO chain costs 2.2 dB, with the LO at the mixer gates falling from 1250 to 891 millivolts, and the LNA output routes cost 2.0 dB.",
+               "The fix candidates recover at most 1.8 dB and all need an LNA layout change, so they were not adopted. The real fix is a new floor plan in ch6 that puts Lg and Ls right at M1."]}),
     (("table", T_HBM), {"zh": "8. rcheck 與 HBM 估算", "en": "8. rcheck and the HBM estimate"}, {
         "zh": ["rcheck 算每個焊墊到保護元件的走線電阻：七個有 ESD 單元的焊墊約 0.1 歐姆，十個只有焊墊的電源和地，3.8 到 12 歐姆。",
                "HBM 2 kV 的峰值焊墊電壓，是元件壓降加上電流乘走線電阻。箝位導通電阻 2 歐姆是假設值，所以這張表只報數字，不判過關。"],
@@ -222,9 +248,9 @@ SCENES = [
                "The full chip is not filled, and the layer densities are only 1 to 4 percent. Fill must be done last on the final GDS, so the waiver reads: fill at tape-out."]}),
     (None, {"zh": "10. 已知限制與總結", "en": "10. Known limits and summary"}, {
         "zh": ["總結：全晶片 DRC 零違規、LVS 相符，槽電感互感 k 小於 2 乘十的負四次方，佈局後增益 17 dB。",
-               "已知限制包括：ss85 和 ff 負 40 度只報數字、沒有保護環和偏壓濾波、全晶片沒有填充、HBM 表有假設值，還有約 8 dB 的增益缺口沒有追到根因。謝謝收看。"],
+               "已知限制包括：ss85 和 ff 負 40 度只報數字、沒有保護環和偏壓濾波、全晶片沒有填充、HBM 表有假設值，約 8 dB 的增益缺口已追到 LNA 內部走線，修正留給 ch6。謝謝收看。"],
         "en": ["To sum up: the full chip has zero DRC violations and an LVS match, the tank inductor coupling k is below 2 times ten to the minus four, and the post-layout gain is 17 dB.",
-               "The known limits: the ss85 and ff minus 40 corners are report-only, there are no guard rings or bias filters, the chip has no fill, the HBM table rests on assumptions, and about 8 dB of gain gap was not traced to its root cause. Thanks for watching."]}),
+               "The known limits: the ss85 and ff minus 40 corners are report-only, there are no guard rings or bias filters, the chip has no fill, the HBM table rests on assumptions, and the 8 dB gain gap, now traced to the LNA's internal routing, is left for ch6. Thanks for watching."]}),
 ]
 
 # Pronunciation fixes for TTS only (subtitles keep the original text)

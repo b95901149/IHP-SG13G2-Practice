@@ -74,8 +74,8 @@ After the tt27 retune: Cd 11.0 → **9.8**, Rd 300 → **360 Ω**. V_TUNE was re
 8. KLayout 0.30.0: the LVS deck version guard is skipped. Deck patches are in `tools/env.sh` and `run_lvs.sh`.
 
 ## Usage
-- ch5 total: **$40.93** including the 8 dB root-cause pass (`docs/handoff/ch5_usage.json`).
-- Cumulative is about $86.9. The user raised the cap from $85 to $110 at about 16:40.
+- ch5 total: **$41.85** including the 8 dB root-cause pass and the video re-render (`docs/handoff/ch5_usage.json`).
+- Cumulative is about $87.9. The user raised the cap from $85 to $110 at about 16:40.
 - ss85 and ff−40 were held by the >$70 rule, then run after the cap was raised.
 - W6 done: English guide, zh/en html and pdf, README, site entry, and CHANGELOG/feed.
-- Videos: zh 400 s and en 417 s, rendered and **not uploaded**. No .srt files; `build_site_data.py` now links srt only if it exists.
+- Videos: re-rendered with the ablation scene (7b): zh 447 s and en 465 s, **not uploaded**. No .srt files; `build_site_data.py` now links srt only if it exists.

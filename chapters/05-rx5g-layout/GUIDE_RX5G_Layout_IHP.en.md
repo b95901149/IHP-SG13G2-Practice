@@ -344,7 +344,7 @@ One more practical observation: before fill the density of the mixer is only 1�
 ## 11. Known limitations
 
 1. ss85/ff−40 are numbers only, with no pass/fail judgement (section 8).
-2. The gain gap of about 8 dB is root-caused: LNA-internal routes about −4.9 dB, LO chain about −2.2 dB, LNA-out routes about −2.0 dB. The fix candidates recover at most 1.8 dB and need an LNA layout change, so they were not adopted (section 7.3). The videos were rendered before this analysis and still say the gap was not root-caused.
+2. The gain gap of about 8 dB is root-caused: LNA-internal routes about −4.9 dB, LO chain about −2.2 dB, LNA-out routes about −2.0 dB. The fix candidates recover at most 1.8 dB and need an LNA layout change, so they were not adopted (section 7.3).
 3. There is no ptap guard ring, no bias RC filter, and no local decoupling for the mixer and iqbuf.
 4. The two tank-to-isobuf leads are not equal in length (246/216 µm).
 5. The chip is 2600 × 1760 µm = 4.58 mm², 2.6 times the 1.78 mm² estimated in W5a.
