@@ -1,0 +1,943 @@
+{
+ "nets": {
+  "RFIN": {
+   "length_um": 373.66,
+   "R_wire_ohm": 5.8296,
+   "R_via_ohm": 4.41,
+   "R_ohm": 10.2396,
+   "C_fF": 33.6759,
+   "L_tm1_nH": 0.2987,
+   "L_all_nH": 0.3314,
+   "vias": 9,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 45.265,
+    "Metal4": 14.4,
+    "TopMetal1": 314.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "g0": {
+   "length_um": 280.47,
+   "R_wire_ohm": 4.2375,
+   "R_via_ohm": 2.94,
+   "R_ohm": 7.1775,
+   "C_fF": 24.65,
+   "L_tm1_nH": 0.2334,
+   "L_all_nH": 0.2535,
+   "vias": 5,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 31.265,
+    "Metal4": 5.2,
+    "TopMetal1": 244.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "g": {
+   "length_um": 326.28,
+   "R_wire_ohm": 4.3356,
+   "R_via_ohm": 2.94,
+   "R_ohm": 7.2756,
+   "C_fF": 28.7851,
+   "L_tm1_nH": 0.2828,
+   "L_all_nH": 0.3011,
+   "vias": 5,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 31.485,
+    "Metal4": 2.8,
+    "TopMetal1": 292.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "d2": {
+   "length_um": 403.85,
+   "R_wire_ohm": 4.601,
+   "R_via_ohm": 2.94,
+   "R_ohm": 7.541,
+   "C_fF": 36.2612,
+   "L_tm1_nH": 0.3195,
+   "L_all_nH": 0.3432,
+   "vias": 5,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 35.0,
+    "Metal4": 12.85,
+    "TopMetal1": 356.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "s1": {
+   "length_um": 213.35,
+   "R_wire_ohm": 2.7195,
+   "R_via_ohm": 2.94,
+   "R_ohm": 5.6595,
+   "C_fF": 19.7647,
+   "L_tm1_nH": 0.1449,
+   "L_all_nH": 0.1687,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 38.0,
+    "Metal4": 7.35,
+    "TopMetal1": 168.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "iref": {
+   "length_um": 1567.99,
+   "R_wire_ohm": 137.9827,
+   "R_via_ohm": 18.0,
+   "R_ohm": 155.9827,
+   "C_fF": 106.3155,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 2.0702,
+   "vias": 8,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 40.43,
+    "Metal4": 528.5550000000001,
+    "Metal5": 999.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "lnaout": {
+   "length_um": 850.84,
+   "R_wire_ohm": 11.1987,
+   "R_via_ohm": 4.41,
+   "R_ohm": 15.6087,
+   "C_fF": 73.9866,
+   "L_tm1_nH": 0.8995,
+   "L_all_nH": 0.9302,
+   "vias": 9,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 41.629999999999995,
+    "Metal4": 7.210000000000001,
+    "TopMetal1": 802.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "IBIAS": {
+   "length_um": 411.69,
+   "R_wire_ohm": 35.0554,
+   "R_via_ohm": 11.25,
+   "R_ohm": 46.3054,
+   "C_fF": 29.4616,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 0.4587,
+   "vias": 4,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 48.0,
+    "Metal4": 134.69,
+    "Metal5": 229.0
+   },
+   "R_per_um_widest": 0.0147
+  },
+  "vbt": {
+   "length_um": 855.99,
+   "R_wire_ohm": 75.3267,
+   "R_via_ohm": 11.25,
+   "R_ohm": 86.5767,
+   "C_fF": 61.0895,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 1.0749,
+   "vias": 5,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 84.79499999999999,
+    "Metal4": 726.19,
+    "Metal5": 45.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "vbp": {
+   "length_um": 1574.37,
+   "R_wire_ohm": 138.5446,
+   "R_via_ohm": 13.5,
+   "R_ohm": 152.0446,
+   "C_fF": 107.8718,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 2.0836,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 26.165,
+    "Metal4": 786.205,
+    "Metal5": 762.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "vcmlo": {
+   "length_um": 1023.72,
+   "R_wire_ohm": 90.0869,
+   "R_via_ohm": 11.25,
+   "R_ohm": 101.3369,
+   "C_fF": 71.0024,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 1.2779,
+   "vias": 5,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 49.63,
+    "Metal4": 597.085,
+    "Metal5": 377.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "vcmrf": {
+   "length_um": 1042.91,
+   "R_wire_ohm": 91.7765,
+   "R_via_ohm": 11.25,
+   "R_ohm": 103.0265,
+   "C_fF": 72.4561,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 1.2914,
+   "vias": 5,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 61.629999999999995,
+    "Metal4": 604.2850000000001,
+    "Metal5": 377.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "vcmiq": {
+   "length_um": 1999.53,
+   "R_wire_ohm": 175.9591,
+   "R_via_ohm": 31.5,
+   "R_ohm": 207.4591,
+   "C_fF": 137.4464,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 2.3987,
+   "vias": 14,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 72.055,
+    "Metal4": 987.48,
+    "Metal5": 940.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "vbq": {
+   "length_um": 2261.39,
+   "R_wire_ohm": 199.0019,
+   "R_via_ohm": 27.0,
+   "R_ohm": 226.0019,
+   "C_fF": 155.6826,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 2.7993,
+   "vias": 12,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 107.345,
+    "Metal4": 1098.04,
+    "Metal5": 1056.0
+   },
+   "R_per_um_widest": 0.088
+  },
+  "tp": {
+   "length_um": 497.13,
+   "R_wire_ohm": 9.7003,
+   "R_via_ohm": 8.3908,
+   "R_ohm": 18.0911,
+   "C_fF": 43.7225,
+   "L_tm1_nH": 0.3234,
+   "L_all_nH": 0.3925,
+   "vias": 36,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 78.08,
+    "Metal4": 29.05,
+    "TopMetal1": 390.0
+   },
+   "R_per_um_widest": 0.0022
+  },
+  "tn": {
+   "length_um": 497.83,
+   "R_wire_ohm": 9.0291,
+   "R_via_ohm": 8.3908,
+   "R_ohm": 17.4199,
+   "C_fF": 43.8628,
+   "L_tm1_nH": 0.3256,
+   "L_all_nH": 0.3866,
+   "vias": 36,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 70.08,
+    "Metal4": 27.75,
+    "TopMetal1": 400.0
+   },
+   "R_per_um_widest": 0.0022
+  },
+  "tc": {
+   "length_um": 61.55,
+   "R_wire_ohm": 2.2515,
+   "R_via_ohm": 0.72,
+   "R_ohm": 2.9715,
+   "C_fF": 5.7813,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 0.0381,
+   "vias": 2,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 22.0,
+    "Metal4": 39.545
+   },
+   "R_per_um_widest": 0.0215
+  },
+  "iso_p": {
+   "length_um": 282.2,
+   "R_wire_ohm": 5.5247,
+   "R_via_ohm": 15.0,
+   "R_ohm": 20.5247,
+   "C_fF": 24.3393,
+   "L_tm1_nH": 0.2064,
+   "L_all_nH": 0.2352,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 33.394999999999996,
+    "Metal4": 7.805,
+    "TopMetal1": 236.0,
+    "Metal5": 5.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "iso_n": {
+   "length_um": 301.1,
+   "R_wire_ohm": 5.7834,
+   "R_via_ohm": 15.0,
+   "R_ohm": 20.7834,
+   "C_fF": 25.9145,
+   "L_tm1_nH": 0.2199,
+   "L_all_nH": 0.2471,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 29.395,
+    "Metal4": 8.705,
+    "TopMetal1": 258.0,
+    "Metal5": 5.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "i_xp": {
+   "length_um": 317.2,
+   "R_wire_ohm": 6.7416,
+   "R_via_ohm": 15.0,
+   "R_ohm": 21.7416,
+   "C_fF": 27.2382,
+   "L_tm1_nH": 0.2545,
+   "L_all_nH": 0.2896,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 40.805,
+    "Metal4": 8.395,
+    "TopMetal1": 268.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "i_xn": {
+   "length_um": 329.2,
+   "R_wire_ohm": 6.8496,
+   "R_via_ohm": 15.0,
+   "R_ohm": 21.8496,
+   "C_fF": 28.2875,
+   "L_tm1_nH": 0.2547,
+   "L_all_nH": 0.2902,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 40.805,
+    "Metal4": 8.395,
+    "TopMetal1": 280.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "q_yp": {
+   "length_um": 329.21,
+   "R_wire_ohm": 6.8505,
+   "R_via_ohm": 15.0,
+   "R_ohm": 21.8505,
+   "C_fF": 28.2882,
+   "L_tm1_nH": 0.2547,
+   "L_all_nH": 0.2903,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 40.805,
+    "Metal4": 8.405000000000001,
+    "TopMetal1": 280.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "q_yn": {
+   "length_um": 318.83,
+   "R_wire_ohm": 6.885,
+   "R_via_ohm": 15.0,
+   "R_ohm": 21.885,
+   "C_fF": 27.3537,
+   "L_tm1_nH": 0.2545,
+   "L_all_nH": 0.2907,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 40.805,
+    "Metal4": 10.024999999999999,
+    "TopMetal1": 268.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "i_op": {
+   "length_um": 104.48,
+   "R_wire_ohm": 3.8904,
+   "R_via_ohm": 15.0,
+   "R_ohm": 18.8904,
+   "C_fF": 9.1349,
+   "L_tm1_nH": 0.0412,
+   "L_all_nH": 0.0774,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 47.815,
+    "Metal4": 2.665,
+    "TopMetal1": 54.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "i_on": {
+   "length_um": 105.78,
+   "R_wire_ohm": 3.5181,
+   "R_via_ohm": 15.0,
+   "R_ohm": 18.5181,
+   "C_fF": 9.1263,
+   "L_tm1_nH": 0.0529,
+   "L_all_nH": 0.0799,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 35.815,
+    "Metal4": 3.965,
+    "TopMetal1": 66.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "q_op": {
+   "length_um": 104.48,
+   "R_wire_ohm": 3.8904,
+   "R_via_ohm": 15.0,
+   "R_ohm": 18.8904,
+   "C_fF": 9.1349,
+   "L_tm1_nH": 0.0412,
+   "L_all_nH": 0.0774,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 47.815,
+    "Metal4": 2.665,
+    "TopMetal1": 54.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "q_on": {
+   "length_um": 105.78,
+   "R_wire_ohm": 3.5181,
+   "R_via_ohm": 15.0,
+   "R_ohm": 18.5181,
+   "C_fF": 9.1263,
+   "L_tm1_nH": 0.0529,
+   "L_all_nH": 0.0799,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 35.815,
+    "Metal4": 3.965,
+    "TopMetal1": 66.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "IF_IP": {
+   "length_um": 722.79,
+   "R_wire_ohm": 61.957,
+   "R_via_ohm": 9.0,
+   "R_ohm": 70.957,
+   "C_fF": 52.3675,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 0.9784,
+   "vias": 3,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 33.0,
+    "Metal4": 620.795,
+    "Metal5": 69.0
+   },
+   "R_per_um_widest": 0.0147
+  },
+  "IF_IN": {
+   "length_um": 720.79,
+   "R_wire_ohm": 61.9822,
+   "R_via_ohm": 9.0,
+   "R_ohm": 70.9822,
+   "C_fF": 52.0998,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 0.9823,
+   "vias": 3,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 25.0,
+    "Metal4": 622.795,
+    "Metal5": 73.0
+   },
+   "R_per_um_widest": 0.0147
+  },
+  "IF_QP": {
+   "length_um": 722.79,
+   "R_wire_ohm": 61.957,
+   "R_via_ohm": 9.0,
+   "R_ohm": 70.957,
+   "C_fF": 52.3675,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 0.9784,
+   "vias": 3,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 33.0,
+    "Metal4": 620.795,
+    "Metal5": 69.0
+   },
+   "R_per_um_widest": 0.0147
+  },
+  "IF_QN": {
+   "length_um": 720.79,
+   "R_wire_ohm": 61.9822,
+   "R_via_ohm": 9.0,
+   "R_ohm": 70.9822,
+   "C_fF": 52.0998,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 0.9823,
+   "vias": 3,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 25.0,
+    "Metal4": 622.795,
+    "Metal5": 73.0
+   },
+   "R_per_um_widest": 0.0147
+  },
+  "LO_OUT": {
+   "length_um": 73.39,
+   "R_wire_ohm": 2.2494,
+   "R_via_ohm": 15.0,
+   "R_ohm": 17.2494,
+   "C_fF": 6.8223,
+   "L_tm1_nH": 0.0285,
+   "L_all_nH": 0.0452,
+   "vias": 6,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 27.37,
+    "Metal4": 2.025,
+    "TopMetal1": 44.0
+   },
+   "R_per_um_widest": 0.009
+  },
+  "VTUNE": {
+   "length_um": 948.94,
+   "R_wire_ohm": 82.3334,
+   "R_via_ohm": 9.0,
+   "R_ohm": 91.3334,
+   "C_fF": 66.7015,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 1.2936,
+   "vias": 3,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "Metal3": 25.0,
+    "Metal4": 566.94,
+    "Metal5": 357.0
+   },
+   "R_per_um_widest": 0.0147
+  },
+  "GND": {
+   "length_um": 10179.4,
+   "R_wire_ohm": 31.77,
+   "R_via_ohm": 49.4765,
+   "R_ohm": 81.2465,
+   "C_fF": 1711.3056,
+   "L_tm1_nH": 0.075,
+   "L_all_nH": 8.8907,
+   "vias": 769,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "TopMetal2": 8963.06,
+    "TopMetal1": 168.0,
+    "Metal3": 1048.3349999999996
+   },
+   "R_per_um_widest": 0.0005
+  },
+  "VDD33": {
+   "length_um": 9166.52,
+   "R_wire_ohm": 24.4134,
+   "R_via_ohm": 34.5309,
+   "R_ohm": 58.9443,
+   "C_fF": 1546.6623,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 9.0296,
+   "vias": 521,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "TopMetal2": 8374.544999999998,
+    "Metal3": 791.975
+   },
+   "R_per_um_widest": 0.0005
+  },
+  "VDD12": {
+   "length_um": 1611.0,
+   "R_wire_ohm": 4.5312,
+   "R_via_ohm": 8.6819,
+   "R_ohm": 13.2131,
+   "C_fF": 269.5861,
+   "L_tm1_nH": 0.0,
+   "L_all_nH": 1.3038,
+   "vias": 126,
+   "clamped_segments": 0,
+   "by_layer_um": {
+    "TopMetal2": 1449.0,
+    "Metal3": 162.0
+   },
+   "R_per_um_widest": 0.0005
+  }
+ },
+ "sim_branches": [
+  {
+   "inst": "Xlg",
+   "node": "g0",
+   "route_net": "g0",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 7.1775,
+   "C_fF": 24.65,
+   "L_nH": 0.2334,
+   "L_all_nH": 0.2535,
+   "length_um": 280.47
+  },
+  {
+   "inst": "Xlg",
+   "node": "g",
+   "route_net": "g",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 7.2756,
+   "C_fF": 28.7851,
+   "L_nH": 0.2828,
+   "L_all_nH": 0.3011,
+   "length_um": 326.28
+  },
+  {
+   "inst": "Xld",
+   "node": "d2",
+   "route_net": "d2",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 7.541,
+   "C_fF": 36.2612,
+   "L_nH": 0.3195,
+   "L_all_nH": 0.3432,
+   "length_um": 403.85
+  },
+  {
+   "inst": "Xls",
+   "node": "s1",
+   "route_net": "s1",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 5.6595,
+   "C_fF": 19.7647,
+   "L_nH": 0.1449,
+   "L_all_nH": 0.1687,
+   "length_um": 213.35
+  },
+  {
+   "inst": "Xmi",
+   "node": "lnaout",
+   "route_net": "lnaout",
+   "branch": "lnaout_i",
+   "share": 0.87,
+   "R_ohm": 13.5827,
+   "C_fF": 64.3831,
+   "L_nH": 0.7827,
+   "L_all_nH": 0.8095,
+   "length_um": 850.84
+  },
+  {
+   "inst": "Xmq",
+   "node": "lnaout",
+   "route_net": "lnaout",
+   "branch": "lnaout_q",
+   "share": 0.87,
+   "R_ohm": 13.5827,
+   "C_fF": 64.3831,
+   "L_nH": 0.7827,
+   "L_all_nH": 0.8095,
+   "length_um": 850.84
+  },
+  {
+   "inst": "Xtank",
+   "node": "tp",
+   "route_net": "tp",
+   "branch": "tank_lt_tp",
+   "share": 0.076,
+   "R_ohm": 1.3829,
+   "C_fF": 3.3421,
+   "L_nH": 0.0247,
+   "L_all_nH": 0.03,
+   "length_um": 497.13
+  },
+  {
+   "inst": "Xtank",
+   "node": "tn",
+   "route_net": "tn",
+   "branch": "tank_lt_tn",
+   "share": 0.076,
+   "R_ohm": 1.3297,
+   "C_fF": 3.3481,
+   "L_nH": 0.0249,
+   "L_all_nH": 0.0295,
+   "length_um": 497.83
+  },
+  {
+   "inst": "Xiso",
+   "node": "tp",
+   "route_net": "tp",
+   "branch": "tank_isobuf_tp",
+   "share": 0.495,
+   "R_ohm": 8.9631,
+   "C_fF": 21.662,
+   "L_nH": 0.1602,
+   "L_all_nH": 0.1945,
+   "length_um": 497.13
+  },
+  {
+   "inst": "Xiso",
+   "node": "tn",
+   "route_net": "tn",
+   "branch": "tank_isobuf_tn",
+   "share": 0.434,
+   "R_ohm": 7.5617,
+   "C_fF": 19.0401,
+   "L_nH": 0.1413,
+   "L_all_nH": 0.1678,
+   "length_um": 497.83
+  },
+  {
+   "inst": "Xbuf",
+   "node": "tp",
+   "route_net": "tp",
+   "branch": "REST_tp",
+   "share": 0.428,
+   "R_ohm": 7.7451,
+   "C_fF": 18.7184,
+   "L_nH": 0.1385,
+   "L_all_nH": 0.168,
+   "length_um": 497.13
+  },
+  {
+   "inst": "Xbuf",
+   "node": "tn",
+   "route_net": "tn",
+   "branch": "REST_tn",
+   "share": 0.49,
+   "R_ohm": 8.5285,
+   "C_fF": 21.4745,
+   "L_nH": 0.1594,
+   "L_all_nH": 0.1893,
+   "length_um": 497.83
+  },
+  {
+   "inst": "Xph",
+   "node": "iso_p",
+   "route_net": "iso_p",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 20.5247,
+   "C_fF": 24.3393,
+   "L_nH": 0.2064,
+   "L_all_nH": 0.2352,
+   "length_um": 282.2
+  },
+  {
+   "inst": "Xph",
+   "node": "iso_n",
+   "route_net": "iso_n",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 20.7834,
+   "C_fF": 25.9145,
+   "L_nH": 0.2199,
+   "L_all_nH": 0.2471,
+   "length_um": 301.1
+  },
+  {
+   "inst": "Xib",
+   "node": "i_xp",
+   "route_net": "i_xp",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 21.7416,
+   "C_fF": 27.2382,
+   "L_nH": 0.2545,
+   "L_all_nH": 0.2896,
+   "length_um": 317.2
+  },
+  {
+   "inst": "Xib",
+   "node": "i_xn",
+   "route_net": "i_xn",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 21.8496,
+   "C_fF": 28.2875,
+   "L_nH": 0.2547,
+   "L_all_nH": 0.2902,
+   "length_um": 329.2
+  },
+  {
+   "inst": "Xqb",
+   "node": "q_yp",
+   "route_net": "q_yp",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 21.8505,
+   "C_fF": 28.2882,
+   "L_nH": 0.2547,
+   "L_all_nH": 0.2903,
+   "length_um": 329.21
+  },
+  {
+   "inst": "Xqb",
+   "node": "q_yn",
+   "route_net": "q_yn",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 21.885,
+   "C_fF": 27.3537,
+   "L_nH": 0.2545,
+   "L_all_nH": 0.2907,
+   "length_um": 318.83
+  },
+  {
+   "inst": "Xmi",
+   "node": "i_op",
+   "route_net": "i_op",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 18.8904,
+   "C_fF": 9.1349,
+   "L_nH": 0.0412,
+   "L_all_nH": 0.0774,
+   "length_um": 104.48
+  },
+  {
+   "inst": "Xmi",
+   "node": "i_on",
+   "route_net": "i_on",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 18.5181,
+   "C_fF": 9.1263,
+   "L_nH": 0.0529,
+   "L_all_nH": 0.0799,
+   "length_um": 105.78
+  },
+  {
+   "inst": "Xmq",
+   "node": "q_op",
+   "route_net": "q_op",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 18.8904,
+   "C_fF": 9.1349,
+   "L_nH": 0.0412,
+   "L_all_nH": 0.0774,
+   "length_um": 104.48
+  },
+  {
+   "inst": "Xmq",
+   "node": "q_on",
+   "route_net": "q_on",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 18.5181,
+   "C_fF": 9.1263,
+   "L_nH": 0.0529,
+   "L_all_nH": 0.0799,
+   "length_um": 105.78
+  },
+  {
+   "inst": "Xmi",
+   "node": "ifpi",
+   "route_net": "IF_IP",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 70.957,
+   "C_fF": 52.3675,
+   "L_nH": 0.0,
+   "L_all_nH": 0.9784,
+   "length_um": 722.79
+  },
+  {
+   "inst": "Xmi",
+   "node": "ifni",
+   "route_net": "IF_IN",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 70.9822,
+   "C_fF": 52.0998,
+   "L_nH": 0.0,
+   "L_all_nH": 0.9823,
+   "length_um": 720.79
+  },
+  {
+   "inst": "Xmq",
+   "node": "ifpq",
+   "route_net": "IF_QP",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 70.957,
+   "C_fF": 52.3675,
+   "L_nH": 0.0,
+   "L_all_nH": 0.9784,
+   "length_um": 722.79
+  },
+  {
+   "inst": "Xmq",
+   "node": "ifnq",
+   "route_net": "IF_QN",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 70.9822,
+   "C_fF": 52.0998,
+   "L_nH": 0.0,
+   "L_all_nH": 0.9823,
+   "length_um": 720.79
+  },
+  {
+   "inst": "Xbuf",
+   "node": "lobo",
+   "route_net": "LO_OUT",
+   "branch": null,
+   "share": 1.0,
+   "R_ohm": 17.2494,
+   "C_fF": 6.8223,
+   "L_nH": 0.0285,
+   "L_all_nH": 0.0452,
+   "length_um": 73.39
+  }
+ ],
+ "clamped_total": 0,
+ "assumptions": "see module docstring; TopVia1/2 3 ohm/cut assumed"
+}

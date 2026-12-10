@@ -1,0 +1,272 @@
+{
+ "block": "mixer",
+ "demo": "block + EdgeSeal ring + prBoundary (filler.py fills EdgeSeal.holes); density window = the prBoundary box (block bbox + 15 um)",
+ "filler_rc": 0,
+ "filler": "PDK libs.tech/klayout/tech/scripts/filler.py (Activ/GatPoly, Metal1-5, TopMetal1/2 all on)",
+ "density_deck_before": {
+  "rc": 1,
+  "violations": {
+   "AFil.g": 1,
+   "GFil.g": 1,
+   "M1.j": 1,
+   "M2.j": 1,
+   "M3.j": 1,
+   "M4.j": 1,
+   "M5.j": 1,
+   "TM1.c": 1,
+   "TM2.c": 1
+  },
+  "total": 9
+ },
+ "density_deck_after": {
+  "rc": 0,
+  "violations": {},
+  "total": 0
+ },
+ "block_density": {
+  "before": {
+   "Activ": {
+    "drawn": 1684.1763999999998,
+    "fill": 0.0,
+    "total": 1684.1763999999998,
+    "density": 0.029415665651636884
+   },
+   "GatPoly": {
+    "drawn": 1324.3383999999999,
+    "fill": 0.0,
+    "total": 1324.3383999999999,
+    "density": 0.023130769190224817
+   },
+   "Metal1": {
+    "drawn": 756.4151999999999,
+    "fill": 0.0,
+    "total": 756.4151999999999,
+    "density": 0.013211476313892087
+   },
+   "Metal2": {
+    "drawn": 808.7009999999999,
+    "fill": 0.0,
+    "total": 808.7009999999999,
+    "density": 0.014124695149596207
+   },
+   "Metal3": {
+    "drawn": 4967.807,
+    "fill": 0.0,
+    "total": 4967.807,
+    "density": 0.086767247025823
+   },
+   "Metal4": {
+    "drawn": 1613.5515,
+    "fill": 0.0,
+    "total": 1613.5515,
+    "density": 0.02818213783051299
+   },
+   "Metal5": {
+    "drawn": 4565.7881,
+    "fill": 0.0,
+    "total": 4565.7881,
+    "density": 0.07974562295601723
+   },
+   "TopMetal1": {
+    "drawn": 4249.1208,
+    "fill": 0.0,
+    "total": 4249.1208,
+    "density": 0.07421474185614751
+   },
+   "TopMetal2": {
+    "drawn": 0.0,
+    "fill": 0.0,
+    "total": 0.0,
+    "density": 0.0
+   },
+   "LBE": {
+    "drawn": 0.0,
+    "fill": 0.0,
+    "total": 0.0,
+    "density": 0.0
+   }
+  },
+  "before_chip_um2": 57254.403824999994,
+  "after": {
+   "Activ": {
+    "drawn": 1684.1763999999998,
+    "fill": 22657.6,
+    "total": 24341.7764,
+    "density": 0.4251511634703499
+   },
+   "GatPoly": {
+    "drawn": 1324.3383999999999,
+    "fill": 13720.0,
+    "total": 15044.338399999999,
+    "density": 0.2627629910527673
+   },
+   "Metal1": {
+    "drawn": 756.4151999999999,
+    "fill": 23867.75,
+    "total": 24624.1652,
+    "density": 0.430083339532529
+   },
+   "Metal2": {
+    "drawn": 808.7009999999999,
+    "fill": 22771.75,
+    "total": 23580.450999999997,
+    "density": 0.4118539260678434
+   },
+   "Metal3": {
+    "drawn": 4967.807,
+    "fill": 16092.0,
+    "total": 21059.807,
+    "density": 0.367828596458187
+   },
+   "Metal4": {
+    "drawn": 1613.5515,
+    "fill": 21987.0,
+    "total": 23600.551499999998,
+    "density": 0.4122049994990058
+   },
+   "Metal5": {
+    "drawn": 4565.7881,
+    "fill": 21090.0,
+    "total": 25655.788099999998,
+    "density": 0.4481015674954502
+   },
+   "TopMetal1": {
+    "drawn": 4249.1208,
+    "fill": 20700.0,
+    "total": 24949.1208,
+    "density": 0.43575898329598933
+   },
+   "TopMetal2": {
+    "drawn": 0.0,
+    "fill": 25500.0,
+    "total": 25500.0,
+    "density": 0.4453805872809645
+   },
+   "LBE": {
+    "drawn": 0.0,
+    "fill": 0.0,
+    "total": 0.0,
+    "density": 0.0
+   }
+  },
+  "after_chip_um2": 57254.403824999994
+ },
+ "chip": {
+  "gds": "layout/rx_top.gds",
+  "chip_um2": 4576000.0,
+  "chip_source": "bbox",
+  "table": [
+   {
+    "layer": "Activ",
+    "gds": "1/0",
+    "rule": "AFil.g/g1",
+    "min": 0.35,
+    "max": 0.55,
+    "area_um2": 47356.3,
+    "density": 0.0103,
+    "status": "below min",
+    "waiver": "chip has no filler; Activ/GatPoly are only inside the blocks and the ESD cells. Run PDK filler.py on the final GDS (fill step, done last)."
+   },
+   {
+    "layer": "GatPoly",
+    "gds": "5/0",
+    "rule": "GFil.g",
+    "min": 0.15,
+    "max": null,
+    "area_um2": 5987.1,
+    "density": 0.0013,
+    "status": "below min",
+    "waiver": "same: GatPoly filler by filler.py at tape-out"
+   },
+   {
+    "layer": "Metal1",
+    "gds": "8/0",
+    "rule": "M1.j/k",
+    "min": 0.35,
+    "max": 0.6,
+    "area_um2": 45128.3,
+    "density": 0.0099,
+    "status": "below min",
+    "waiver": "metal filler by filler.py at tape-out"
+   },
+   {
+    "layer": "Metal2",
+    "gds": "10/0",
+    "rule": "Mn.j/k",
+    "min": 0.35,
+    "max": 0.6,
+    "area_um2": 50013.8,
+    "density": 0.0109,
+    "status": "below min",
+    "waiver": "metal filler by filler.py at tape-out"
+   },
+   {
+    "layer": "Metal3",
+    "gds": "30/0",
+    "rule": "Mn.j/k",
+    "min": 0.35,
+    "max": 0.6,
+    "area_um2": 120830.6,
+    "density": 0.0264,
+    "status": "below min",
+    "waiver": "metal filler by filler.py at tape-out"
+   },
+   {
+    "layer": "Metal4",
+    "gds": "50/0",
+    "rule": "Mn.j/k",
+    "min": 0.35,
+    "max": 0.6,
+    "area_um2": 98484.4,
+    "density": 0.0215,
+    "status": "below min",
+    "waiver": "metal filler by filler.py at tape-out"
+   },
+   {
+    "layer": "Metal5",
+    "gds": "67/0",
+    "rule": "Mn.j/k",
+    "min": 0.35,
+    "max": 0.6,
+    "area_um2": 182308.8,
+    "density": 0.0398,
+    "status": "below min",
+    "waiver": "metal filler by filler.py at tape-out"
+   },
+   {
+    "layer": "TopMetal1",
+    "gds": "126/0",
+    "rule": "TM1.c/d",
+    "min": 0.25,
+    "max": 0.7,
+    "area_um2": 166600.8,
+    "density": 0.0364,
+    "status": "below min",
+    "waiver": "TopMetal filler by filler.py; inductor keep-out regions carry the PDK nofill layers"
+   },
+   {
+    "layer": "TopMetal2",
+    "gds": "134/0",
+    "rule": "TM2.c/d",
+    "min": 0.25,
+    "max": 0.7,
+    "area_um2": 181080.1,
+    "density": 0.0396,
+    "status": "below min",
+    "waiver": "TopMetal filler by filler.py; inductor keep-out regions carry the PDK nofill layers"
+   },
+   {
+    "layer": "LBE",
+    "gds": "157/0",
+    "rule": "LBE.i",
+    "min": null,
+    "max": 0.2,
+    "area_um2": 0.0,
+    "density": 0.0,
+    "status": "pass",
+    "waiver": null
+   }
+  ],
+  "note": "unfilled chip, raw drawn density; filler is applied last (it raises Activ/GatPoly/metal densities towards the minimum; filler.py fills every empty area outside the nofill layers)"
+ }
+}

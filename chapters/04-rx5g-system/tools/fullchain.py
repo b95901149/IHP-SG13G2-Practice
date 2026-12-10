@@ -38,6 +38,8 @@ def measure_cg(P, vtune, pin=-40.0, tstop=300e-9, twin=200e-9, corner="mos_tt@27
     ii, qq = c[0] - c[1], c[2] - c[3]
     fi, ai = dsp.spectrum(t, ii, t0, t1, window="hann"); _, aq = dsp.spectrum(t, qq, t0, t1, window="hann")
     vi, vq = dsp.tone(fi, ai, fif, 2.5e6), dsp.tone(fi, aq, fif, 2.5e6)
+    if fif < 20e6 or not (vi > 0 and vq > 0):
+        raise RuntimeError(f"measure_cg: no IF tone (f_LO={flo/1e9:.4f} GHz, f_IF={fif/1e6:.1f} MHz, vi={vi:.3g}, vq={vq:.3g}); re-bisect V_TUNE so f_LO > f_RF + 20 MHz")
     # phase via lock-in at the IF frequency (peak found on the Hann spectrum)
     k = np.argmax(ai * ((fi > fif - 2.5e6) & (fi < fif + 2.5e6))); fpk = fi[k]
     zi, zq = dsp.lockin(t, ii, fpk, t0, t1), dsp.lockin(t, qq, fpk, t0, t1)

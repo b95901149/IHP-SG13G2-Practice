@@ -1,0 +1,334 @@
+{
+ "I_HBM_A": 1.33,
+ "vf_diodevdd_2kv_V": 12.0973,
+ "vf_diodevss_2kv_V": 8.76334,
+ "R_ON_CLAMP_ohm": 2.0,
+ "VF_BODY_V": 1.0,
+ "R_CELL_ohm": 0.1,
+ "assumptions": "hbm.py - ch5 W5d: HBM 2 kV (1.33 A) peak-pad-voltage estimate per pad and zap pair (report only, no pass threshold).\n\n    python3 hbm.py          -> data/hbm.json\n\nMethod = GF180 ch8 esd_matrix.py: peak V = (element drops at I_HBM) + I_HBM * (sum of series route R), no dynamic effects, no Cs.\n  * diode drops: ngspice op of the PDK subckts diodevdd_2kv / diodevss_2kv (series R included: rs/area = 289.6/35 = 8.3 ohm, 200/35 = 5.7 ohm,\n    high-injection ikf) forced with 1.33 A; the in-cell R (pad -> diode) is R_CELL (rcheck.py).\n  * power clamp nmoscl_2: ideal switch with on-resistance R_ON_CLAMP.  The PDK docs give NO on-resistance or holding voltage for nmoscl_2\n    (only: grounded-gate NMOS, 12 fingers; the ngspice model is a gate-grounded lv PSP without snapback) -> ASSUMPTION R_ON_CLAMP = 2 ohm, V_hold = 0.\n    If the layout has no clamp yet (rcheck no_clamp_yet) the clamp is assumed AT the VDD pad (rail leg = 0 on the pad side).\n  * reverse rail zaps (supply negative vs GND): clamp body diode, ASSUMED Vf 1.0 V + I * R_ON_CLAMP / 2.\n  * rail / ground return R from routes.json (rcheck.path_R): `lo` = widest segment + GND pad nearest to the ESD cell; `hi` = mean R/length + farthest GND pad.\nZap pairs per signal pad: PS (pad+, GND ref) pad->diodevdd->VDD rail->clamp->GND;  NS (pad-, GND ref) GND->diodevss->pad;\n PD (pad+, VDD pad grounded) pad->diodevdd->VDD rail->VDD pad;  ND (pad-, VDD pad grounded) VDD pad->rail->clamp->GND rail->diodevss->pad.\nSupply pads: PS (VDD+ vs GND) rail->clamp->GND;  NS (VDD- vs GND) body-diode path.   RF pads other than RFIN/LO_OUT have no special handling.\n",
+ "pads": {
+  "pRFIN": {
+   "net": "RFIN",
+   "protection": "remote esd_rf",
+   "zaps": {
+    "lo": {
+     "PS": 27.86689978248369,
+     "NS": -15.66014138432769,
+     "PD": 21.968740535361846,
+     "ND": -21.988466205189724,
+     "R_sig_route": 4.5639967778194075,
+     "R_vdd_to_clamp": 2.758138963054159,
+     "R_gnd_esd": 0.5215681728029168,
+     "R_vdd_pad": 2.758138963054159,
+     "clamp_in_layout": false,
+     "rail": "VDD12",
+     "gnd_ref": "pGND_W1"
+    },
+    "hi": {
+     "PS": 54.166081594523305,
+     "NS": -40.85157674523892,
+     "PD": 25.292536627484033,
+     "ND": -48.57742128230207,
+     "R_sig_route": 6.0123248800157,
+     "R_vdd_to_clamp": 3.8089056669647734,
+     "R_gnd_esd": 18.01416891339702,
+     "R_vdd_pad": 3.8089056669647734,
+     "clamp_in_layout": false,
+     "rail": "VDD12",
+     "gnd_ref": "pGND_E"
+    }
+   }
+  },
+  "pVDD12": {
+   "net": "VDD12",
+   "protection": "none",
+   "zaps": {
+    "lo": {
+     "PS": 3.7393864157072816,
+     "NS": -3.4093864157072815,
+     "R_rail_to_clamp": 0.0,
+     "R_gnd_return": 0.8115687336144973,
+     "clamp_in_layout": false,
+     "gnd_ref": "pGND_W3"
+    },
+    "hi": {
+     "PS": 28.87354496703928,
+     "NS": -28.543544967039278,
+     "R_rail_to_clamp": 0.0,
+     "R_gnd_return": 19.70943230604457,
+     "clamp_in_layout": false,
+     "gnd_ref": "pGND_E"
+    }
+   }
+  },
+  "pIF_IP": {
+   "net": "IF_IP",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 17.709045749368595,
+     "NS": -12.782131096546212,
+     "PD": 14.113577522422283,
+     "ND": -17.325408618968495,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 1.4159981371596109,
+     "R_gnd_esd": 2.9216474410121904,
+     "R_vdd_pad": 1.4159981371596109,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_N"
+    },
+    "hi": {
+     "PS": 35.62906489687224,
+     "NS": -31.182205515429768,
+     "PD": 15.035492827820583,
+     "ND": -36.647398343250345,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 2.109167539714724,
+     "R_gnd_esd": 16.756289861225387,
+     "R_vdd_pad": 2.109167539714724,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_E"
+    }
+   }
+  },
+  "pIF_IN": {
+   "net": "IF_IN",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 16.859274184373174,
+     "NS": -11.717136499715028,
+     "PD": 13.263805957426863,
+     "ND": -15.41064245714189,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 0.7770721484412499,
+     "R_gnd_esd": 2.120899623845886,
+     "R_vdd_pad": 0.7770721484412499,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_N"
+    },
+    "hi": {
+     "PS": 34.363307157489785,
+     "NS": -29.611133734785962,
+     "PD": 13.769735088438125,
+     "ND": -33.81056882322409,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 1.1574699913068605,
+     "R_gnd_esd": 15.575032883297716,
+     "R_vdd_pad": 1.1574699913068605,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_E"
+    }
+   }
+  },
+  "pVDD33_N": {
+   "net": "VDD33",
+   "protection": "none",
+   "zaps": {
+    "lo": {
+     "PS": 3.595468226946311,
+     "NS": -3.265468226946311,
+     "R_rail_to_clamp": 0.0,
+     "R_gnd_return": 0.7033595691325644,
+     "clamp_in_layout": false,
+     "gnd_ref": "pGND_N"
+    },
+    "hi": {
+     "PS": 25.158172512814065,
+     "NS": -24.828172512814067,
+     "R_rail_to_clamp": 0.0,
+     "R_gnd_return": 16.915919182566967,
+     "clamp_in_layout": false,
+     "gnd_ref": "pGND_W2"
+    }
+   }
+  },
+  "pVTUNE": {
+   "net": "VTUNE",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 18.667909609870183,
+     "NS": -10.932782370967738,
+     "PD": 15.072441382923872,
+     "ND": -16.43492375389161,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 2.136948408213437,
+     "R_gnd_esd": 1.5311596774193517,
+     "R_vdd_pad": 2.136948408213437,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_N"
+    },
+    "hi": {
+     "PS": 41.62191900601891,
+     "NS": -35.778652008799824,
+     "PD": 16.463746493204845,
+     "ND": -42.672098502004665,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 3.183042476093866,
+     "R_gnd_esd": 20.212264668270542,
+     "R_vdd_pad": 3.183042476093866,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_W2"
+    }
+   }
+  },
+  "pIF_QP": {
+   "net": "IF_QP",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 18.340632723351675,
+     "NS": -12.393551986891591,
+     "PD": 14.745164496405366,
+     "ND": -17.568416483296957,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 1.8908755612070414,
+     "R_gnd_esd": 2.6294826969109715,
+     "R_vdd_pad": 1.8908755612070414,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_S"
+    },
+    "hi": {
+     "PS": 36.78213778163539,
+     "NS": -30.82128361987646,
+     "PD": 15.976258715199437,
+     "ND": -37.2272423350759,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 2.8165103121800272,
+     "R_gnd_esd": 16.484920014944706,
+     "R_vdd_pad": 2.8165103121800272,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_E"
+    }
+   }
+  },
+  "pIF_QN": {
+   "net": "IF_QN",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 17.490861158356257,
+     "NS": -11.328557390060407,
+     "PD": 13.895392931409946,
+     "ND": -15.653650321470352,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 1.2519495724886804,
+     "R_gnd_esd": 1.8287348797446674,
+     "R_vdd_pad": 1.2519495724886804,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_S"
+    },
+    "hi": {
+     "PS": 35.51638004225293,
+     "NS": -29.250211839232655,
+     "PD": 14.710500975816979,
+     "ND": -34.39041281504963,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 1.864812763772164,
+     "R_gnd_esd": 15.303663037017033,
+     "R_vdd_pad": 1.864812763772164,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_E"
+    }
+   }
+  },
+  "pVDD33_S": {
+   "net": "VDD33",
+   "protection": "none",
+   "zaps": {
+    "lo": {
+     "PS": 3.595468226946311,
+     "NS": -3.265468226946311,
+     "R_rail_to_clamp": 0.0,
+     "R_gnd_return": 0.7033595691325644,
+     "clamp_in_layout": false,
+     "gnd_ref": "pGND_S"
+    },
+    "hi": {
+     "PS": 23.565870032431835,
+     "NS": -23.235870032431833,
+     "R_rail_to_clamp": 0.0,
+     "R_gnd_return": 15.718699272505138,
+     "clamp_in_layout": false,
+     "gnd_ref": "pGND_W3"
+    }
+   }
+  },
+  "pIBIAS": {
+   "net": "IBIAS",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 18.84016060277466,
+     "NS": -12.328788801949155,
+     "PD": 15.24469237582835,
+     "ND": -18.003181177777506,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 2.2664604329536457,
+     "R_gnd_esd": 2.5807885728941016,
+     "R_vdd_pad": 2.2664604329536457,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_S"
+    },
+    "hi": {
+     "PS": 40.28618904037637,
+     "NS": -36.24572740304528,
+     "PD": 16.720319007944532,
+     "ND": -43.395746410989815,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 3.3759541413116763,
+     "R_gnd_esd": 20.563449175222015,
+     "R_vdd_pad": 3.3759541413116763,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_W3"
+    }
+   }
+  },
+  "pLO_OUT": {
+   "net": "LO_OUT",
+   "protection": "esd_pad cell",
+   "zaps": {
+    "lo": {
+     "PS": 35.857133521726865,
+     "NS": -10.601770536817504,
+     "PD": 21.040364117087655,
+     "ND": -22.071834653905157,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 6.624108358712521,
+     "R_gnd_esd": 1.2822785991109058,
+     "R_vdd_pad": 6.624108358712521,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_E"
+    },
+    "hi": {
+     "PS": 50.511301400033275,
+     "NS": -37.83802988342752,
+     "PD": 25.353128887219214,
+     "ND": -53.62085877064673,
+     "R_sig_route": 0.0,
+     "R_vdd_to_clamp": 9.866788637006925,
+     "R_gnd_esd": 21.760669085283844,
+     "R_vdd_pad": 9.866788637006925,
+     "clamp_in_layout": false,
+     "rail": "VDD33",
+     "gnd_ref": "pGND_W2"
+    }
+   }
+  }
+ },
+ "note": "values in volts at the pad (negative = negative zap); lo/hi = best/worst route R and GND reference; no pass threshold"
+}

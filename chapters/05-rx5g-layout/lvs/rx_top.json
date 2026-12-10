@@ -14,6 +14,7 @@
   "sg13_hv_svaricap": 16,
   "diodevdd_2kv": 8,
   "diodevss_2kv": 8,
+  "nmoscl_2": 2,
   "inductor": 3,
   "inductor3": 1
  },
@@ -30,14 +31,15 @@
   "inductor": 3,
   "inductor3": 1,
   "diodevdd_2kv": 8,
-  "diodevss_2kv": 8
+  "diodevss_2kv": 8,
+  "nmoscl_2": 2
  },
- "total_layout": 175,
- "total_schematic": 175,
+ "total_layout": 177,
+ "total_schematic": 177,
  "unmatched_devices": [],
  "unmatched_nets": [],
  "n_nets": 76,
- "seconds": 4.0,
+ "seconds": 4.2,
  "run_rc": 0,
  "log_says_match": true,
  "lvsdb": "rx_top.lvsdb"

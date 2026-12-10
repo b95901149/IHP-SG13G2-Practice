@@ -173,7 +173,7 @@ Cbiasq_cvq_1 vbq GND cap_cmim w=57.68u l=57.68u m=1
 LLg_lg g0 g GND inductor w=10u s=2.1u d=226.39u nr_r=3
 LLd_ld VDD12 d2 GND inductor w=10u s=2.1u d=217.33u nr_r=3
 LLs_ls GND s1 GND inductor w=12u s=2.1u d=132.1u nr_r=1
-LLT_tank tp tc tn GND inductor3 w=6u s=2.1u d=97.82u nr_r=4 m=1
+LLT_tank tn tc tp GND inductor3 w=6u s=2.1u d=97.82u nr_r=4 m=1
 DpIF_IP_esd1 VDD33 IF_IP GND diodevdd_2kv m=1
 DpIF_IP_esd2 VDD33 IF_IP GND diodevss_2kv m=1
 DpIF_IN_esd1 VDD33 IF_IN GND diodevdd_2kv m=1
@@ -190,12 +190,15 @@ DpLO_OUT_esd1 VDD33 LO_OUT GND diodevdd_2kv m=1
 DpLO_OUT_esd2 VDD33 LO_OUT GND diodevss_2kv m=1
 Desd_rf_esd1 VDD12 RFIN GND diodevdd_2kv m=1
 Desd_rf_esd2 VDD12 RFIN GND diodevss_2kv m=1
-Cdc33_00_dec VDD33 GND cap_cmim w=72u l=72u m=1
-Cdc33_01_dec VDD33 GND cap_cmim w=72u l=72u m=1
-Cdc33_02_dec VDD33 GND cap_cmim w=72u l=72u m=1
-Cdc33_10_dec VDD33 GND cap_cmim w=72u l=72u m=1
-Cdc33_11_dec VDD33 GND cap_cmim w=72u l=72u m=1
-Cdc33_12_dec VDD33 GND cap_cmim w=72u l=72u m=1
+Cdc33_0_dec VDD33 GND cap_cmim w=72u l=72u m=1
+Cdc33_1_dec VDD33 GND cap_cmim w=72u l=72u m=1
+Cdc33_2_dec VDD33 GND cap_cmim w=72u l=72u m=1
+Cdc33_3_dec VDD33 GND cap_cmim w=72u l=72u m=1
+Cdc33_4_dec VDD33 GND cap_cmim w=72u l=72u m=1
+Cdc33_5_dec VDD33 GND cap_cmim w=72u l=72u m=1
 Cdc12_0_dec VDD12 GND cap_cmim w=72u l=72u m=1
 Cdc12_1_dec VDD12 GND cap_cmim w=72u l=72u m=1
+DclampN_cl VDD33 GND nmoscl_2 m=1
+DclampS_cl VDD33 GND nmoscl_2 m=1
+DclampW_cl VDD12 GND nmoscl_2 m=1
 .ends

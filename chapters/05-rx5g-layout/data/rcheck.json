@@ -1,0 +1,729 @@
+{
+ "pads": {
+  "pGND_W2": {
+   "net": "GND",
+   "kind": "pad_only",
+   "pad_xy": [
+    210.3,
+    580.0
+   ],
+   "targets": [
+    {
+     "inst": "esd_rf",
+     "port": "gnd",
+     "manhattan_um": 232.4,
+     "R_lo": 1.257390491280061,
+     "R_mid": 1.8548927139891302
+    },
+    {
+     "inst": "pIF_QP",
+     "port": "gnd",
+     "manhattan_um": 1163.4,
+     "R_lo": 6.294527097914042,
+     "R_mid": 9.285637622439562
+    },
+    {
+     "inst": "pIF_QN",
+     "port": "gnd",
+     "manhattan_um": 1311.4,
+     "R_lo": 7.095274915080346,
+     "R_mid": 10.466894600367237
+    }
+   ],
+   "R_max_mid_ohm": 10.466894600367237,
+   "flag_gt_1ohm": true
+  },
+  "pGND_W1": {
+   "net": "GND",
+   "kind": "pad_only",
+   "pad_xy": [
+    210.3,
+    730.0
+   ],
+   "targets": [
+    {
+     "inst": "esd_rf",
+     "port": "gnd",
+     "manhattan_um": 96.4,
+     "R_lo": 0.5215681728029168,
+     "R_mid": 0.7694133288664033
+    },
+    {
+     "inst": "pIF_QP",
+     "port": "gnd",
+     "manhattan_um": 1313.4,
+     "R_lo": 7.106095831528539,
+     "R_mid": 10.482857532501395
+    },
+    {
+     "inst": "pIF_QN",
+     "port": "gnd",
+     "manhattan_um": 1461.4,
+     "R_lo": 7.906843648694843,
+     "R_mid": 11.66411451042907
+    }
+   ],
+   "R_max_mid_ohm": 11.66411451042907,
+   "flag_gt_1ohm": true
+  },
+  "pRFIN": {
+   "net": "RFIN",
+   "kind": "pad_only",
+   "pad_xy": [
+    210.3,
+    880.0
+   ],
+   "targets": [
+    {
+     "inst": "esd_rf",
+     "port": "sig",
+     "manhattan_um": 219.4,
+     "R_lo": 4.5639967778194075,
+     "R_mid": 6.0123248800157
+    }
+   ],
+   "R_max_mid_ohm": 6.0123248800157,
+   "flag_gt_1ohm": true
+  },
+  "pGND_W3": {
+   "net": "GND",
+   "kind": "pad_only",
+   "pad_xy": [
+    210.3,
+    1030.0
+   ],
+   "targets": [
+    {
+     "inst": "esd_rf",
+     "port": "gnd",
+     "manhattan_um": 396.4,
+     "R_lo": 2.1447056400319116,
+     "R_mid": 3.163853148990066
+    },
+    {
+     "inst": "pIF_IP",
+     "port": "gnd",
+     "manhattan_um": 1259.4,
+     "R_lo": 6.81393108742732,
+     "R_mid": 10.051858364879136
+    },
+    {
+     "inst": "pIF_IN",
+     "port": "gnd",
+     "manhattan_um": 1407.4,
+     "R_lo": 7.6146789045936245,
+     "R_mid": 11.233115342806808
+    }
+   ],
+   "R_max_mid_ohm": 11.233115342806808,
+   "flag_gt_1ohm": true
+  },
+  "pVDD12": {
+   "net": "VDD12",
+   "kind": "pad_only",
+   "pad_xy": [
+    210.3,
+    1180.0
+   ],
+   "targets": [
+    {
+     "inst": "esd_rf",
+     "port": "vdd",
+     "manhattan_um": 464.4,
+     "R_lo": 2.758138963054159,
+     "R_mid": 3.8089056669647734
+    }
+   ],
+   "clamp_in_layout": false,
+   "no_clamp_yet": true,
+   "R_max_mid_ohm": 3.8089056669647734,
+   "flag_gt_1ohm": true
+  },
+  "pIF_IP": {
+   "net": "IF_IP",
+   "kind": "esd_pad",
+   "pad_xy": [
+    977.0,
+    1549.7
+   ],
+   "targets": [
+    {
+     "inst": "pIF_IP",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pIF_IN": {
+   "net": "IF_IN",
+   "kind": "esd_pad",
+   "pad_xy": [
+    1125.0,
+    1549.7
+   ],
+   "targets": [
+    {
+     "inst": "pIF_IN",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pVDD33_N": {
+   "net": "VDD33",
+   "kind": "pad_only",
+   "pad_xy": [
+    1360.0,
+    1549.7
+   ],
+   "targets": [
+    {
+     "inst": "pIF_IP",
+     "port": "vdd",
+     "manhattan_um": 328.0,
+     "R_lo": 1.4159981371596109,
+     "R_mid": 2.109167539714724
+    },
+    {
+     "inst": "pIF_IN",
+     "port": "vdd",
+     "manhattan_um": 180.0,
+     "R_lo": 0.7770721484412499,
+     "R_mid": 1.1574699913068605
+    },
+    {
+     "inst": "pIF_QP",
+     "port": "vdd",
+     "manhattan_um": 1777.4,
+     "R_lo": 7.67315575910821,
+     "R_mid": 11.429373125271189
+    },
+    {
+     "inst": "pIF_QN",
+     "port": "vdd",
+     "manhattan_um": 1629.4,
+     "R_lo": 7.034229770389848,
+     "R_mid": 10.477675576863327
+    },
+    {
+     "inst": "pLO_OUT",
+     "port": "vdd",
+     "manhattan_um": 1534.4,
+     "R_lo": 6.624108358712521,
+     "R_mid": 9.866788637006925
+    },
+    {
+     "inst": "pVTUNE",
+     "port": "vdd",
+     "manhattan_um": 495.0,
+     "R_lo": 2.136948408213437,
+     "R_mid": 3.183042476093866
+    },
+    {
+     "inst": "pIBIAS",
+     "port": "vdd",
+     "manhattan_um": 1864.4,
+     "R_lo": 8.048740630854814,
+     "R_mid": 11.98881695440284
+    }
+   ],
+   "clamp_in_layout": false,
+   "no_clamp_yet": true,
+   "R_max_mid_ohm": 11.98881695440284,
+   "flag_gt_1ohm": true
+  },
+  "pGND_N": {
+   "net": "GND",
+   "kind": "pad_only",
+   "pad_xy": [
+    1490.0,
+    1549.7
+   ],
+   "targets": [
+    {
+     "inst": "pVTUNE",
+     "port": "gnd",
+     "manhattan_um": 283.0,
+     "R_lo": 1.5311596774193517,
+     "R_mid": 2.2587548969833215
+    },
+    {
+     "inst": "pIF_IN",
+     "port": "gnd",
+     "manhattan_um": 392.0,
+     "R_lo": 2.120899623845886,
+     "R_mid": 3.128734698294919
+    },
+    {
+     "inst": "pIF_IP",
+     "port": "gnd",
+     "manhattan_um": 540.0,
+     "R_lo": 2.9216474410121904,
+     "R_mid": 4.309991676222593
+    }
+   ],
+   "R_max_mid_ohm": 4.309991676222593,
+   "flag_gt_1ohm": true
+  },
+  "pVTUNE": {
+   "net": "VTUNE",
+   "kind": "esd_pad",
+   "pad_xy": [
+    1800.0,
+    1549.7
+   ],
+   "targets": [
+    {
+     "inst": "pVTUNE",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pIF_QP": {
+   "net": "IF_QP",
+   "kind": "esd_pad",
+   "pad_xy": [
+    977.0,
+    210.3
+   ],
+   "targets": [
+    {
+     "inst": "pIF_QP",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pIF_QN": {
+   "net": "IF_QN",
+   "kind": "esd_pad",
+   "pad_xy": [
+    1125.0,
+    210.3
+   ],
+   "targets": [
+    {
+     "inst": "pIF_QN",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pVDD33_S": {
+   "net": "VDD33",
+   "kind": "pad_only",
+   "pad_xy": [
+    1360.0,
+    210.3
+   ],
+   "targets": [
+    {
+     "inst": "pIF_IP",
+     "port": "vdd",
+     "manhattan_um": 1667.4,
+     "R_lo": 7.198278335060778,
+     "R_mid": 10.722030352805884
+    },
+    {
+     "inst": "pIF_IN",
+     "port": "vdd",
+     "manhattan_um": 1519.4,
+     "R_lo": 6.559352346342418,
+     "R_mid": 9.770332804398022
+    },
+    {
+     "inst": "pIF_QP",
+     "port": "vdd",
+     "manhattan_um": 438.0,
+     "R_lo": 1.8908755612070414,
+     "R_mid": 2.8165103121800272
+    },
+    {
+     "inst": "pIF_QN",
+     "port": "vdd",
+     "manhattan_um": 290.0,
+     "R_lo": 1.2519495724886804,
+     "R_mid": 1.864812763772164
+    },
+    {
+     "inst": "pLO_OUT",
+     "port": "vdd",
+     "manhattan_um": 1864.4,
+     "R_lo": 8.048740630854812,
+     "R_mid": 11.988816954402836
+    },
+    {
+     "inst": "pVTUNE",
+     "port": "vdd",
+     "manhattan_um": 1834.4,
+     "R_lo": 7.919228606114605,
+     "R_mid": 11.79590528918503
+    },
+    {
+     "inst": "pIBIAS",
+     "port": "vdd",
+     "manhattan_um": 525.0,
+     "R_lo": 2.2664604329536457,
+     "R_mid": 3.3759541413116763
+    }
+   ],
+   "clamp_in_layout": false,
+   "no_clamp_yet": true,
+   "R_max_mid_ohm": 11.988816954402836,
+   "flag_gt_1ohm": true
+  },
+  "pGND_S": {
+   "net": "GND",
+   "kind": "pad_only",
+   "pad_xy": [
+    1490.0,
+    210.3
+   ],
+   "targets": [
+    {
+     "inst": "pIF_QN",
+     "port": "gnd",
+     "manhattan_um": 338.0,
+     "R_lo": 1.8287348797446674,
+     "R_mid": 2.69773553067266
+    },
+    {
+     "inst": "pIBIAS",
+     "port": "gnd",
+     "manhattan_um": 477.0,
+     "R_lo": 2.5807885728941016,
+     "R_mid": 3.8071593139966233
+    },
+    {
+     "inst": "pIF_QP",
+     "port": "gnd",
+     "manhattan_um": 486.0,
+     "R_lo": 2.6294826969109715,
+     "R_mid": 3.878992508600333
+    }
+   ],
+   "R_max_mid_ohm": 3.878992508600333,
+   "flag_gt_1ohm": true
+  },
+  "pIBIAS": {
+   "net": "IBIAS",
+   "kind": "esd_pad",
+   "pad_xy": [
+    1940.0,
+    210.3
+   ],
+   "targets": [
+    {
+     "inst": "pIBIAS",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pLO_OUT": {
+   "net": "LO_OUT",
+   "kind": "esd_pad",
+   "pad_xy": [
+    2389.7,
+    1100.0
+   ],
+   "targets": [
+    {
+     "inst": "pLO_OUT",
+     "port": "in-cell",
+     "manhattan_um": 0.0,
+     "R_lo": 0.1,
+     "R_mid": 0.1,
+     "note": "esd_pad cell: diodes abut the bondpad; R_CELL assumed"
+    }
+   ],
+   "R_max_mid_ohm": 0.1,
+   "flag_gt_1ohm": false
+  },
+  "pGND_E": {
+   "net": "GND",
+   "kind": "pad_only",
+   "pad_xy": [
+    2389.7,
+    890.0
+   ],
+   "targets": [
+    {
+     "inst": "pLO_OUT",
+     "port": "gnd",
+     "manhattan_um": 237.0,
+     "R_lo": 1.2822785991109058,
+     "R_mid": 1.8916074578976934
+    },
+    {
+     "inst": "pIBIAS",
+     "port": "gnd",
+     "manhattan_um": 1102.4,
+     "R_lo": 5.964489146244145,
+     "R_mid": 8.798768192347751
+    },
+    {
+     "inst": "pVTUNE",
+     "port": "gnd",
+     "manhattan_um": 1276.4,
+     "R_lo": 6.905908877236962,
+     "R_mid": 10.187543288019475
+    }
+   ],
+   "R_max_mid_ohm": 10.187543288019475,
+   "flag_gt_1ohm": true
+  }
+ },
+ "R_prime_ohm_per_um": {
+  "RFIN": {
+   "lo": 0.009,
+   "mid": 0.015601313136719655,
+   "via_per_um": 0.011802173098538779,
+   "length": 373.66
+  },
+  "g0": {
+   "lo": 0.009,
+   "mid": 0.015108401373884313,
+   "via_per_um": 0.01048240453524441,
+   "length": 280.47
+  },
+  "g": {
+   "lo": 0.009,
+   "mid": 0.013288096113767316,
+   "via_per_um": 0.00901066568591394,
+   "length": 326.28
+  },
+  "d2": {
+   "lo": 0.009,
+   "mid": 0.011392759419271679,
+   "via_per_um": 0.007279930667326977,
+   "length": 403.85
+  },
+  "s1": {
+   "lo": 0.009,
+   "mid": 0.0127466277162213,
+   "via_per_um": 0.013780173423951254,
+   "length": 213.35
+  },
+  "iref": {
+   "lo": 0.088,
+   "mid": 0.08799971938596546,
+   "via_per_um": 0.01147966504888424,
+   "length": 1567.99
+  },
+  "lnaout": {
+   "lo": 0.009,
+   "mid": 0.013161910582483194,
+   "via_per_um": 0.005183113158760754,
+   "length": 850.84
+  },
+  "IBIAS": {
+   "lo": 0.014666666666666666,
+   "mid": 0.08514995911162929,
+   "via_per_um": 0.02732638635866793,
+   "length": 411.69
+  },
+  "vbt": {
+   "lo": 0.088,
+   "mid": 0.08799948597530344,
+   "via_per_um": 0.01314267690043108,
+   "length": 855.99
+  },
+  "vbp": {
+   "lo": 0.088,
+   "mid": 0.088,
+   "via_per_um": 0.008574858514834506,
+   "length": 1574.37
+  },
+  "vcmlo": {
+   "lo": 0.088,
+   "mid": 0.08799957019497517,
+   "via_per_um": 0.01098933302074786,
+   "length": 1023.72
+  },
+  "vcmrf": {
+   "lo": 0.088,
+   "mid": 0.08800042189642442,
+   "via_per_um": 0.010787124488210871,
+   "length": 1042.91
+  },
+  "vcmiq": {
+   "lo": 0.088,
+   "mid": 0.08800022005171215,
+   "via_per_um": 0.0157537021199982,
+   "length": 1999.53
+  },
+  "vbq": {
+   "lo": 0.088,
+   "mid": 0.08799980542940403,
+   "via_per_um": 0.01193955929760015,
+   "length": 2261.39
+  },
+  "tp": {
+   "lo": 0.00225,
+   "mid": 0.019512642568342283,
+   "via_per_um": 0.01687842059575811,
+   "length": 497.13
+  },
+  "tn": {
+   "lo": 0.00225,
+   "mid": 0.018136954382017956,
+   "via_per_um": 0.016854687806619188,
+   "length": 497.83
+  },
+  "tc": {
+   "lo": 0.021463414634146343,
+   "mid": 0.03658041779767919,
+   "via_per_um": 0.011697806661251016,
+   "length": 61.55
+  },
+  "iso_p": {
+   "lo": 0.009,
+   "mid": 0.019577380730351746,
+   "via_per_um": 0.05315379163713679,
+   "length": 282.2
+  },
+  "iso_n": {
+   "lo": 0.009,
+   "mid": 0.019207607194672165,
+   "via_per_um": 0.04981733643307871,
+   "length": 301.1
+  },
+  "i_xp": {
+   "lo": 0.009,
+   "mid": 0.021253467843631774,
+   "via_per_um": 0.04728877679697352,
+   "length": 317.2
+  },
+  "i_xn": {
+   "lo": 0.009,
+   "mid": 0.020806804374240585,
+   "via_per_um": 0.04556500607533415,
+   "length": 329.2
+  },
+  "q_yp": {
+   "lo": 0.009,
+   "mid": 0.02080884541781841,
+   "via_per_um": 0.04556362200419185,
+   "length": 329.21
+  },
+  "q_yn": {
+   "lo": 0.009,
+   "mid": 0.021594705642505405,
+   "via_per_um": 0.04704701565097388,
+   "length": 318.83
+  },
+  "i_op": {
+   "lo": 0.009,
+   "mid": 0.03723628346623013,
+   "via_per_um": 0.14356814701378254,
+   "length": 104.48
+  },
+  "i_on": {
+   "lo": 0.009,
+   "mid": 0.033258539193250794,
+   "via_per_um": 0.14180374361883152,
+   "length": 105.78
+  },
+  "q_op": {
+   "lo": 0.009,
+   "mid": 0.03723628346623013,
+   "via_per_um": 0.14356814701378254,
+   "length": 104.48
+  },
+  "q_on": {
+   "lo": 0.009,
+   "mid": 0.033258539193250794,
+   "via_per_um": 0.14180374361883152,
+   "length": 105.78
+  },
+  "IF_IP": {
+   "lo": 0.014666666666666666,
+   "mid": 0.08571923742587421,
+   "via_per_um": 0.012451749470800648,
+   "length": 722.79
+  },
+  "IF_IN": {
+   "lo": 0.014666666666666666,
+   "mid": 0.08599196780780875,
+   "via_per_um": 0.012486299754436105,
+   "length": 720.79
+  },
+  "IF_QP": {
+   "lo": 0.014666666666666666,
+   "mid": 0.08571923742587421,
+   "via_per_um": 0.012451749470800648,
+   "length": 722.79
+  },
+  "IF_QN": {
+   "lo": 0.014666666666666666,
+   "mid": 0.08599196780780875,
+   "via_per_um": 0.012486299754436105,
+   "length": 720.79
+  },
+  "LO_OUT": {
+   "lo": 0.009,
+   "mid": 0.03065031566516782,
+   "via_per_um": 0.20438751873552255,
+   "length": 73.39
+  },
+  "VTUNE": {
+   "lo": 0.014666666666666666,
+   "mid": 0.08676353264344074,
+   "via_per_um": 0.009484266655426054,
+   "length": 948.94
+  },
+  "GND": {
+   "lo": 0.0005499999999999999,
+   "mid": 0.003121007842982226,
+   "via_per_um": 0.004860458224096649,
+   "length": 10179.4
+  },
+  "VDD33": {
+   "lo": 0.0005499999999999999,
+   "mid": 0.002663321349253392,
+   "via_per_um": 0.0037670674913402773,
+   "length": 9166.52
+  },
+  "VDD12": {
+   "lo": 0.0005499999999999999,
+   "mid": 0.0028126328680245787,
+   "via_per_um": 0.005389145053949524,
+   "length": 1611.0
+  }
+ },
+ "R_CELL_ohm": 0.1,
+ "bounds": "lo = widest segment, mid = mean R/length; vias included proportionally",
+ "clamp_pins_in_layout": []
+}

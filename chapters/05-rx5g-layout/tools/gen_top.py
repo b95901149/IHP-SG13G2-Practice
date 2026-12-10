@@ -28,7 +28,7 @@ from zoo_lib import L, new_layout, pcell        # noqa: E402
 
 STAGE = globals().get("stage") or "all"
 P = 4.0                     # router pitch
-A = 1000.0                  # mirror axis (y)
+A = 880.0                   # mirror axis (y) = die centre (I/Q halves equidistant from their pad rows)
 DW, DH = 2600.0, 1760.0     # die
 INSET = 115.0              # pad centre to die edge (Pad.dR: >= 25 um pad opening to edge seal)
 DX = 40.0                   # shift of the LO / mixer columns (tuning knob)
@@ -113,6 +113,18 @@ def make_pad_cells():
 
 make_pad_cells()
 
+
+def make_clamp_cell():
+    """power clamp: PDK nmoscl_2 (M3 bar VDD at local y 16.2..20.7, M3 bar VSS at y -3.0..-0.1); landings are added at chip level"""
+    c = ly.create_cell("clamp")
+    pc = pcell(ly, "esd", dict(model="nmoscl_2"))
+    c.insert(pya.DCellInstArray(pc.cell_index(), pya.DTrans(0, False, 0.0, 0.0)))
+    CELL["clamp"] = c
+    INFO["clamp"] = dict(bbox_um=[-2.25, -3.02, 34.96, 20.68], ports=[])
+
+
+make_clamp_cell()
+
 # ------------------------------------------------------------------------------------------------ floor plan
 INST = {}      # name -> dict(cell, rot, mir, ox, oy, T)
 
@@ -152,26 +164,46 @@ place("Lg", "ind_lg", 0, False, ("port", "a"), (445.0, A + 200.0))
 place("Ld", "ind_ld", 2, False, ("port", "a"), (480.0, A - 190.0))
 place("Ls", "ind_ls", 3, False, ("port", "a"), (720.0, A + 130.0))
 # ---- mixers / iqbufs (MY at the north, R180 at the south)
-place("mixI", "mixer", *MY, ("bbox", "nw"), (1020.0 + DX, A + 20.0 + 174.35))
-place("ibI", "iqbuf", *MY, ("bbox", "nw"), (1370.0 + DX, A + 60.0 + 214.27))
-place("iqn", "iqnet", 2, False, ("bbox", "sw"), (1700.0 + DX, A - 29.8))
-place("iso", "isobuf", *MY, ("bbox", "sw"), (1860.0 + DX, A - 10.0))
-place("vco", "vco", 0, False, ("bbox", "sw"), (2125.0 + DX, A + 25.4 - 0.0))
-place("LT", "ind_lt", 0, False, ("bbox", "sw"), (2060.0 + DX, A + 200.0))
-place("lobuf", "lobuf", 0, False, ("bbox", "sw"), (2125.0 + DX, A - 175.0))
-place("bias", "bias", *MY, ("bbox", "ne"), (1650.0 + DX, A - 330.0))
-place("biasq", "biasq", 0, False, ("bbox", "sw"), (1700.0 + DX, A - 470.0))
+place("mixI", "mixer", *MY, ("bbox", "nw"), (1060.0, A + 20.0 + 174.35))
+place("ibI", "iqbuf", *MY, ("bbox", "nw"), (1410.0, A + 60.0 + 214.27))
+place("iqn", "iqnet", 2, False, ("bbox", "sw"), (1740.0, A - 29.8))
+place("vco", "vco", 0, False, ("bbox", "sw"), (2165.0, A + 25.4))
+def _pp(nm, pn):
+    pp = [p for p in INFO[INST[nm]["cell"]]["ports"] if p["net"] == pn][0]
+    return INST[nm]["T"] * pya.DPoint(pp["x"], pp["y"])
+
+
+YC = 0.5 * (_pp("vco", "tp").y + _pp("vco", "tn").y)            # tank axis (y of the vco tp/tn pair)
+place("LT", "ind_lt", 1, False, ("port", "c"), (2143.0, YC))     # LT abutted to the VCO west face (terminals face east, a/b symmetric about c)
+place("iso", "isobuf", *MY, ("bbox", "ne"), (2115.0, A - 91.0))    # south of LT
+place("lobuf", "lobuf", 0, False, ("bbox", "sw"), (2190.0, A + 145.0))   # north of the vco
+place("bias", "bias", *MY, ("bbox", "ne"), (1690.0, A - 300.0))
+place("biasq", "biasq", 0, False, ("bbox", "sw"), (1722.0, A - 550.0))
 DC33 = []
-for r_, y_ in enumerate((470.0, 620.0)):                 # VDD33 decap bank (south east, along the VDD33 / GND wiring)
-    for c_, x_ in enumerate((1950.0, 2080.0, 2210.0)):
-        nm_ = "dc33_%d%d" % (r_, c_)
-        place(nm_, "decap", 0, False, ("bbox", "sw"), (x_ + DX, y_))
-        DC33.append(nm_)
+for r_ in range(6):                                       # VDD33 decap column (south of the vco, between the VDD33 rib and the GND rib)
+    nm_ = "dc33_%d" % r_
+    place(nm_, "decap", 0, False, ("bbox", "sw"), (2200.0, 330.0 + 90.0 * r_))
+    DC33.append(nm_)
 DC12 = []
-for c_, x_ in enumerate((710.0, 840.0)):                  # VDD12 decaps next to the LNA
+for c_, x_ in enumerate((700.0, 795.0)):                  # VDD12 decaps east of the LNA (rot 90: vdd south face, gnd north face)
     nm_ = "dc12_%d" % c_
-    place(nm_, "decap", 0, False, ("bbox", "sw"), (x_, 760.0))
+    place(nm_, "decap", 1, False, ("bbox", "sw"), (x_, A - 140.0))
     DC12.append(nm_)
+CLAMPS = {}                                               # name -> (rot, vdd landing target (x, y), gnd landing target (x, y))
+CLAMPS["clampN"] = (2, (1425.0, 1480.0), (1425.0, 1516.0))
+CLAMPS["clampS"] = (2, (1425.0, 244.0), (1425.0, 280.0))
+CLAMPS["clampW"] = (3, (260.0, A + 230.0), (232.0, A + 230.0))
+CLAMPG = {}                                               # name -> (ev, eg, T)  M3 extension lengths so that the landings reach the targets
+for nm_, (rot_, tv_, tg_) in CLAMPS.items():
+    d_ = (tg_[1] - tv_[1]) if rot_ == 2 else (tv_[0] - tg_[0])
+    ev_ = eg_ = (d_ - 20.0) / 2.0
+    assert ev_ >= 0, nm_
+    if rot_ == 2:                     # chip = (ox - lx, oy - ly)
+        ox_, oy_ = tv_[0] + 16.0, tv_[1] + 18.4 + ev_
+    else:                             # chip = (ox + ly, oy - lx)
+        ox_, oy_ = tv_[0] - 18.4 - ev_, tv_[1] + 16.0
+    INST[nm_] = dict(cell="clamp", rot=rot_, mir=False, ox=sn(ox_), oy=sn(oy_), T=pya.DTrans(rot_, False, sn(ox_), sn(oy_)))
+    CLAMPG[nm_] = (ev_, eg_)
 INST["mixI"]["T"] = pya.DTrans(2, True, INST["mixI"]["ox"], INST["mixI"]["oy"])
 mirror_inst("mixQ", "mixI")
 mirror_inst("ibQ", "ibI")
@@ -180,11 +212,13 @@ mirror_inst("ibQ", "ibI")
 PADS = [
     ("pGND_W2", "pad_only", "W", A - 300, "GND"), ("pGND_W1", "pad_only", "W", A - 150, "GND"), ("pRFIN", "pad_only", "W", A, "RFIN"),
     ("pGND_W3", "pad_only", "W", A + 150, "GND"), ("pVDD12", "pad_only", "W", A + 300, "VDD12"),
-    ("pIF_IP", "esd_pad", "N", 1060.0 + DX, "IF_IP"), ("pIF_IN", "esd_pad", "N", 1190.0 + DX, "IF_IN"),
-    ("pVDD33_N", "pad_only", "N", 1320.0 + DX, "VDD33"), ("pVTUNE", "esd_pad", "N", 1760.0 + DX, "VTUNE"),
-    ("pIF_QP", "esd_pad", "S", 1060.0 + DX, "IF_QP"), ("pIF_QN", "esd_pad", "S", 1190.0 + DX, "IF_QN"),
-    ("pVDD33_S", "pad_only", "S", 1320.0 + DX, "VDD33"), ("pIBIAS", "esd_pad", "S", 1900.0 + DX, "IBIAS"),
-    ("pLO_OUT", "esd_pad", "E", A - 130, "LO_OUT"), ("pGND_E", "pad_only", "E", A + 80, "GND"),
+    ("pIF_IP", "esd_pad", "N", 977.0, "IF_IP"), ("pIF_IN", "esd_pad", "N", 1125.0, "IF_IN"),      # IF pads straddle the mixer escape columns (equal P/N run)
+    ("pVDD33_N", "pad_only", "N", 1360.0, "VDD33"), ("pGND_N", "pad_only", "N", 1490.0, "GND"),
+    ("pVTUNE", "esd_pad", "N", 1800.0, "VTUNE"),
+    ("pIF_QP", "esd_pad", "S", 977.0, "IF_QP"), ("pIF_QN", "esd_pad", "S", 1125.0, "IF_QN"),
+    ("pVDD33_S", "pad_only", "S", 1360.0, "VDD33"), ("pGND_S", "pad_only", "S", 1490.0, "GND"),
+    ("pIBIAS", "esd_pad", "S", 1940.0, "IBIAS"),
+    ("pLO_OUT", "esd_pad", "E", A + 220, "LO_OUT"), ("pGND_E", "pad_only", "E", A + 10, "GND"),
 ]
 PADNET = {}
 for nm, cell, edge, c, net in PADS:
@@ -194,7 +228,7 @@ for nm, cell, edge, c, net in PADS:
     ox, oy = sn(xc - q.x), sn(yc - q.y)
     INST[nm] = dict(cell=cell, rot=rot, mir=False, ox=ox, oy=oy, T=pya.DTrans(rot, False, ox, oy))
     PADNET[nm] = net
-place("esd_rf", "esd_only", 0, False, ("bbox", "sw"), (250.0, A - 190.0))
+place("esd_rf", "esd_only", *MY, ("bbox", "sw"), (300.0, A - 170.0))      # supply ports face west (towards the pad-side ribs)
 # ---- instantiate
 for nm, d in INST.items():
     top.insert(pya.DCellInstArray(CELL[d["cell"]].cell_index(), d["T"]))
@@ -243,8 +277,9 @@ net("vcmlo", [("bias", "vcmlo"), ("mixI", "vcmlo"), ("mixQ", "vcmlo")])
 net("vcmrf", [("bias", "vcmrf"), ("mixI", "vcmrf"), ("mixQ", "vcmrf")])
 net("vcmiq", [("bias", "vcmiq"), ("lobuf", "vcm"), ("iso", "vcm"), ("iqn", "vcm"), ("ibI", "vcm"), ("ibQ", "vcm")])
 net("vbq", [("biasq", "vbq"), ("lobuf", "vbt"), ("iso", "vbq"), ("ibI", "vbq"), ("ibQ", "vbq")])
-net("tp", [("vco", "tp"), ("LT", "a"), ("lobuf", "tp"), ("iso", "tp")], rf=True, w=2.0)
-net("tn", [("vco", "tn"), ("LT", "b"), ("lobuf", "tn"), ("iso", "tn")], rf=True, w=2.0)
+net("tp", [("vco", "tp"), ("LT", "b"), ("lobuf", "tp"), ("iso", "tp")], rf=True, w=2.0)     # LT.b (upper terminal) <-> vco.tp (upper port)
+net("tn", [("vco", "tn"), ("LT", "a"), ("lobuf", "tn"), ("iso", "tn")], rf=True, w=2.0)
+NOESC = {("vco", "tp"), ("vco", "tn"), ("LT", "a"), ("LT", "b")}      # drawn as 8 um TM1 leads (tank_leads), not by the router
 net("tc", [("vco", "tc"), ("LT", "c")], rf=True, w=2.0)
 net("iso_p", [("iso", "op"), ("iqn", "inp")], rf=True, w=1.0)
 net("iso_n", [("iso", "on"), ("iqn", "inn")], rf=True, w=1.0)
@@ -262,14 +297,16 @@ net("IF_QP", [("mixQ", "ifp"), ("pIF_QP", "sig")])
 net("IF_QN", [("mixQ", "ifn"), ("pIF_QN", "sig")])
 net("LO_OUT", [("lobuf", "out"), ("pLO_OUT", "sig")], rf=True)
 net("VTUNE", [("vco", "vtune"), ("pVTUNE", "sig")])
+GWSET = {"lna", "Ls", "esd_rf", "dc12_0", "dc12_1", "pGND_W1", "pGND_W2", "pGND_W3", "clampW"}     # west ground tree (LNA, Ls, RF ESD, west pads)
+ESDP = ("pIF_IP", "pIF_IN", "pIF_QP", "pIF_QN", "pLO_OUT", "pVTUNE", "pIBIAS")
 GNDP = [("lna", "gnd"), ("mixI", "gnd"), ("mixQ", "gnd"), ("vco", "gnd"), ("lobuf", "gnd"), ("iso", "gnd"), ("iqn", "gnd"),
         ("ibI", "gnd"), ("ibQ", "gnd"), ("bias", "gnd"), ("biasq", "gnd"), ("Ls", "b"), ("esd_rf", "gnd")] + \
-       [(p, "sig") for p in ("pGND_W1", "pGND_W2", "pGND_W3", "pGND_E")] + \
-       [(p, "gnd") for p in ("pIF_IP", "pIF_IN", "pIF_QP", "pIF_QN", "pLO_OUT", "pVTUNE", "pIBIAS")]
+       [(p, "sig") for p in ("pGND_W1", "pGND_W2", "pGND_W3", "pGND_N", "pGND_S", "pGND_E")] + \
+       [(p, "gnd") for p in ESDP] + [(c_, "gnd") for c_ in CLAMPS]
 V33P = [("vco", "vdd"), ("lobuf", "vdd"), ("iso", "vdd"), ("ibI", "vdd"), ("ibQ", "vdd"), ("mixI", "vdd"), ("mixQ", "vdd"),
         ("bias", "vdd"), ("biasq", "vdd")] + [(p, "sig") for p in ("pVDD33_N", "pVDD33_S")] + \
-       [(p, "vdd") for p in ("pIF_IP", "pIF_IN", "pIF_QP", "pIF_QN", "pLO_OUT", "pVTUNE", "pIBIAS")]
-V12P = [("lna", "vdd"), ("Ld", "b"), ("esd_rf", "vdd"), ("pVDD12", "sig")]
+       [(p, "vdd") for p in ESDP] + [("clampN", "vdd"), ("clampS", "vdd")]
+V12P = [("lna", "vdd"), ("Ld", "b"), ("esd_rf", "vdd"), ("pVDD12", "sig"), ("clampW", "vdd")]
 GNDP += [(d_, "gnd") for d_ in DC33 + DC12]
 V33P += [(d_, "vdd") for d_ in DC33]
 V12P += [(d_, "vdd") for d_ in DC12]
@@ -278,10 +315,10 @@ net("VDD33", V33P, w=3.0, pwr=True)
 net("VDD12", V12P, w=3.0, pwr=True)
 
 MIRROR = {"q_op": ("i_op", {}), "q_on": ("i_on", {}),
-          "q_yn": ("i_xp", {("ibQ", "xn"): ("ibI", "xp")}), "q_yp": ("i_xn", {("ibQ", "xp"): ("ibI", "xn")})}
+          "q_yn": ("i_xp", {("ibQ", "xn"): ("ibI", "xp")}), "q_yp": ("i_xn", {("ibQ", "xp"): ("ibI", "xn")}),
+          "IF_QP": ("IF_IP", {}), "IF_QN": ("IF_IN", {})}
 ORDER = ["RFIN", "lnaout", "g0", "g", "d2", "s1", "tp", "tn", "tc", "i_op", "i_on", "i_xp", "i_xn", "iso_p", "iso_n", "LO_OUT",
-         "iref", "vbt", "vbp", "vcmlo", "vcmrf", "vcmiq", "vbq", "IBIAS", "IF_IP", "IF_IN", "IF_QP", "IF_QN", "VTUNE",
-         "VDD12", "VDD33", "GND"]
+         "iref", "vbt", "vbp", "vcmlo", "vcmrf", "vcmiq", "vbq", "IBIAS", "IF_IP", "IF_IN", "VTUNE"]
 
 # ------------------------------------------------------------------------------------------------ router grid
 occ = np.zeros((3, NX, NY), dtype=np.int16)         # 0 free, -1 obstacle, k>0 net id
@@ -331,12 +368,258 @@ for n, d in NETS.items():
     for pin in d["pins"]:
         NETOF[pin] = n
 
+# ------------------------------------------------------------------------------------------------ W5c: supply network (TM2 ribs/buses)
+def pxy(nm, pn):
+    for (p, x, y, dr, w) in ports_of(nm):
+        if p == pn:
+            return x, y, dr, w
+    raise KeyError((nm, pn))
+
+
+def Yp(nm, pn):
+    return pxy(nm, pn)[1]
+
+
+def ceil_sqrt(v, per):
+    return max(2, int(math.ceil(math.sqrt(max(v, 0.01) / per) - 1e-9)))
+
+
+CURB = dict(lna=4.3, mixer=2.9, vco=4.1, lobuf=1.8, isobuf=3.7, iqnet=0.2, iqbuf=10.0, bias=1.0, biasq=0.5)       # DC supply current [mA] per block
+CURI = {("Ls", "b"): 4.3, ("Ld", "b"): 4.3, ("pGND_E", "sig"): 6.0}
+TABP = {"pVDD33_N", "pVDD33_S", "pGND_N", "pGND_S", "pVDD12", "pGND_W1", "pGND_W2", "pGND_W3"}    # pads wired by TM2 tabs straight into the bond pad
+TREE = {"VDD33": "V33", "VDD12": "V12"}
+HB = 10.0                                  # half width of the 20 um TM2 buses / ribs
+VN_Y, GN_Y, VS_Y, GS_Y = 1480.0, 1516.0, 244.0, 280.0      # bus centre lines (north: GND outer / VDD inner; south: VDD outer / GND inner)
+LC = {}
+
+
+def Lset(inst, **kw):
+    for p, c in kw.items():
+        LC[(inst, p)] = float(c)
+
+
+for i_ in ("mixI", "mixQ"):
+    Lset(i_, gnd=1048.0, vdd=1024.0)
+for i_ in ("ibI", "ibQ", "bias"):
+    Lset(i_, gnd=1396.0, vdd=1372.0)
+Lset("iqn", gnd=1728.0)
+Lset("iso", gnd=1908.0, vdd=1880.0)
+Lset("biasq", gnd=1908.0, vdd=1880.0)
+for i_ in ("vco", "lobuf"):
+    Lset(i_, gnd=2340.0, vdd=2364.0)
+for i_ in DC33:
+    Lset(i_, vdd=2180.0, gnd=2340.0)
+Lset("lna", gnd=646.0, vdd=672.0)
+Lset("Ls", b=698.0)
+Lset("esd_rf", vdd=260.0, gnd=232.0)
+Lset("Ld", b=A - 162.0)
+for i_ in DC12:
+    Lset(i_, vdd=A - 162.0, gnd=A - 15.0)
+for nm_, cell_, edge_, c_, nt_ in PADS:
+    if cell_ == "esd_pad":
+        Lset(nm_, **({"N": dict(vdd=VN_Y, gnd=GN_Y), "S": dict(vdd=VS_Y, gnd=GS_Y), "E": dict(vdd=2364.0, gnd=2340.0)}[edge_]))
+Lset("pGND_E", sig=2340.0)
+
+LAND = {}                                  # (inst, port) -> dict
+for n_ in ("GND", "VDD33", "VDD12"):
+    for (inst_, port_) in NETS[n_]["pins"]:
+        if inst_ in CLAMPS or inst_ in TABP:
+            continue
+        c_ = LC[(inst_, port_)]
+        x_, y_, dr_, w_ = pxy(inst_, port_)
+        if dr_[1] == 0:
+            lx_, ly_ = c_, y_
+            gap_ = (lx_ - x_) * dr_[0]
+        else:
+            lx_, ly_ = x_, c_
+            gap_ = (ly_ - y_) * dr_[1]
+        assert gap_ > 4.0, ("landing behind the face", inst_, port_, gap_)
+        cell_ = INST[inst_]["cell"]
+        cur_ = CURI.get((inst_, port_), CURB[cell_] if cell_ in CURB else 0.5)
+        tree_ = "GW" if (n_ == "GND" and inst_ in GWSET) else ("GB" if n_ == "GND" else TREE[n_])
+        LAND[(inst_, port_)] = dict(net=n_, tree=tree_, p0=(x_, y_), dir=dr_, w=w_, L=(lx_, ly_), I=cur_, stub=gap_)
+for nm_ in CLAMPS:                          # clamp landings (M3 extension of the two bars)
+    rot_, tv_, tg_ = CLAMPS[nm_]
+    for pt_, tgt_, nt_ in (("vdd", tv_, "VDD12" if nm_ == "clampW" else "VDD33"), ("gnd", tg_, "GND")):
+        tree_ = "V12" if nt_ == "VDD12" else ("V33" if nt_ == "VDD33" else ("GW" if nm_ == "clampW" else "GB"))
+        LAND[(nm_, pt_)] = dict(net=nt_, tree=tree_, p0=tgt_, dir=(0, 0), w=3.0, L=tgt_, I=0.5, stub=0.0, clamp=True)
+def _wst(d_):
+    return max(d_["w"], math.ceil(d_["I"] / 1.8 * 2.0) / 2.0)
+
+
+def _stubrect(d_):
+    x_, y_ = d_["p0"]
+    lx_, ly_ = d_["L"]
+    hw_ = _wst(d_) / 2.0
+    return (min(x_, lx_), y_ - hw_, max(x_, lx_), y_ + hw_) if d_["dir"][1] == 0 else (x_ - hw_, min(y_, ly_), x_ + hw_, max(y_, ly_))
+
+
+def _hit(a_, b_, m=0.3):
+    return a_[0] < b_[2] + m and b_[0] < a_[2] + m and a_[1] < b_[3] + m and b_[1] < a_[3] + m
+
+
+for k_, d_ in LAND.items():                # move a landing stack along its rib when another net's stub runs through it
+    d_["jog"] = 0.0
+    if d_.get("clamp") or d_["dir"][1] != 0:
+        continue
+    others_ = [_stubrect(o_) for k2_, o_ in LAND.items() if o_["net"] != d_["net"] and not o_.get("clamp") and o_["dir"][1] == 0]
+    for (p2_, q2_), n2_ in NETOF.items():            # signal escape corridors (stub from the port out to the escape column)
+        if NETS[n2_]["pwr"] or (p2_, q2_) in NOESC:
+            continue
+        x2_, y2_, dr2_, w2_ = pxy(p2_, q2_)
+        if dr2_[1] == 0:
+            others_.append((min(x2_, x2_ + 28.0 * dr2_[0]), y2_ - w2_ / 2 - 0.3, max(x2_, x2_ + 28.0 * dr2_[0]), y2_ + w2_ / 2 + 0.3))
+    lx_, ly_ = d_["L"]
+    y0_ = d_["p0"][1]
+    for sh_ in sorted((0.5 * k for k in range(-120, 121)), key=lambda v: (abs(v), v)):
+        hs_ = 0.1 * ceil_sqrt(d_["I"], 0.4) + 0.6
+        stack_ = (lx_ - hs_, y0_ + sh_ - hs_, lx_ + hs_, y0_ + sh_ + hs_)
+        jog_ = (lx_ - _wst(d_) / 2, min(y0_, y0_ + sh_) - 0.0, lx_ + _wst(d_) / 2, max(y0_, y0_ + sh_))
+        if not any(_hit(stack_, o_) or _hit(jog_, o_) for o_ in others_ if o_ != _stubrect(d_)):
+            break
+    else:
+        raise AssertionError(("no free landing", k_, d_["p0"], d_["L"], sorted((round(o_[1], 1), round(o_[3], 1), round(o_[0]), round(o_[2])) for o_ in others_ if abs(o_[1] - y0_) < 70 and o_[0] < lx_ < o_[2])))
+    d_["L"] = (lx_, y0_ + sh_)
+    d_["jog"] = sh_
+    d_["stub"] += abs(sh_)
+for k_, d_ in LAND.items():
+    d_["n"] = ceil_sqrt(d_["I"], 0.4) + (1 if d_["I"] >= 8.0 else 0)
+    d_["m"] = ceil_sqrt(d_["I"], 1.4)
+    d_["k"] = 1 if d_["I"] < 8.0 else 2
+
+
+def res_rect(layers, x1, y1, x2, y2, nid, strict=True):
+    for l_ in layers:
+        for i in range(max(0, int(math.ceil(x1 / P))), min(NX - 1, int(math.floor(x2 / P))) + 1):
+            for j in range(max(0, int(math.ceil(y1 / P))), min(NY - 1, int(math.floor(y2 / P))) + 1):
+                if strict:
+                    assert occ[l_, i, j] in (0, nid), ("reservation clash", l_, i, j, i * P, j * P, occ[l_, i, j], IDN.get(nid))
+                if occ[l_, i, j] == 0:
+                    occ[l_, i, j] = nid
+
+
+for k_, d_ in LAND.items():                # keep M4/M5/TopMetal1 pads of the landing stacks free of the router
+    lx_, ly_ = d_["L"]
+    nid_ = NID[d_["net"]]
+    res_rect((0, 1), lx_ - 2.5, ly_ - 6.0, lx_ + 2.5, ly_ + 6.0, nid_, not d_.get("clamp"))
+    res_rect((2,), lx_ - 6.0, ly_ - 6.0, lx_ + 6.0, ly_ + 6.0, nid_, not d_.get("clamp"))
+BANC = {}                                  # instance -> set of grid columns used by supply landings (not available to signal escapes)
+for (inst_, port_), d_ in LAND.items():
+    if d_["dir"][1] == 0 and d_["dir"][0] != 0:
+        BANC.setdefault(inst_, set()).add(gi(d_["L"][0]))
+
+def Yp(nm, pn):
+    d_ = LAND.get((nm, pn))
+    return d_["L"][1] if d_ else pxy(nm, pn)[1]
+
+
+# ---- TM2 ribs / buses: (x1, y1, x2, y2, tag)
+RIB = {"V33": [], "GB": [], "V12": [], "GW": []}
+BRIDGE = []                                # dict(tree, tm1=(x1,y1,x2,y2), st=[(x,y),..])
+
+
+def R(tree, x1, y1, x2, y2, tag):
+    RIB[tree].append((float(x1), float(y1), float(x2), float(y2), tag))
+
+
+# east / centre: VDD33 (inner bus north, outer bus south) and GND (outer bus north, inner bus south), vertical ribs on the block faces
+R("V33", 1014, VN_Y - HB, 2374, VN_Y + HB, "V_N")
+R("V33", 912, VS_Y - HB, 2374, VS_Y + HB, "V_S")
+R("V33", 2354, VS_Y - HB, 2374, VN_Y + HB, "ring_E")
+R("V33", 1014, Yp("mixQ", "vdd") - 10, 1034, VN_Y + HB, "rib_mix")
+R("V33", 1362, Yp("bias", "vdd") - 10, 1382, VN_Y + HB, "rib_iq")
+R("V33", 1870, Yp("biasq", "vdd") - 10, 1890, VN_Y + HB, "rib_iso")
+R("V33", 2170, Yp("dc33_0", "vdd") - 10, 2190, VN_Y + HB, "rib_dec")
+R("V33", 1350, VN_Y, 1370, DH - INSET - 32.0, "tab_N")
+R("V33", 1350, INSET + 32.0, 1370, VS_Y, "tab_S")
+R("GB", 968, GS_Y - HB, 2350, GS_Y + HB, "G_S")
+R("GB", 968, GS_Y - HB, 988, GN_Y + HB, "ring_W")
+R("GB", 940, GN_Y - HB, 1344, GN_Y + HB, "G_N1")
+R("GB", 1376, GN_Y - HB, 1900, GN_Y + HB, "G_N2")
+BRIDGE.append(dict(tree="GB", tm1=(1332.0, GN_Y - HB, 1388.0, GN_Y + HB), st=[(1338.0, GN_Y), (1382.0, GN_Y)]))
+R("GB", 1038, GS_Y - HB, 1058, max(Yp("mixI", "gnd"), Yp("mixQ", "gnd")) + 10, "rib_mix")
+R("GB", 1386, GS_Y - HB, 1406, Yp("ibI", "gnd") + 10, "rib_iq")
+R("GB", 1718, GS_Y - HB, 1738, Yp("iqn", "gnd") + 10, "rib_iqn")
+R("GB", 1898, GS_Y - HB, 1918, max(Yp("iso", "gnd"), Yp("biasq", "gnd")) + 10, "rib_iso")
+R("GB", 2330, GS_Y - HB, 2350, max(Yp("lobuf", "gnd"), Yp("pLO_OUT", "gnd"), Yp("pGND_E", "sig")) + 10, "rib_vco")
+R("GB", 1480, GN_Y, 1500, DH - INSET - 32.0, "tab_N")
+R("GB", 1480, INSET + 32.0, 1500, VS_Y - HB + 0.0 - 4.0, "tab_S_lo")
+R("GB", 1480, VS_Y + HB + 4.0, 1500, GS_Y + HB, "tab_S_hi")
+BRIDGE.append(dict(tree="GB", tm1=(1480.0, VS_Y - HB - 12.0, 1500.0, VS_Y + HB + 12.0), st=[(1490.0, VS_Y - HB - 8.0), (1490.0, VS_Y + HB + 8.0)]))
+# west: LNA / Ls ground (GW) and VDD12 (V12)
+R("GW", 222, A - 310, 242, A + 260, "Gw")
+R("V12", 250, A - 172, 270, A + 310, "Vw")
+R("V12", 250, A - 172, 900, A - 152, "V2bar")
+R("V12", 662, A - 172, 682, A + 30, "V12e")
+R("GW", 636, A - 5, 656, A + 185, "Ge")
+R("GW", 688, A - 25, 708, A + 185, "Gp")
+R("GW", 688, A - 25, 890, A - 5, "Gsbar")
+R("GW", 276, A + 165, 708, A + 185, "Gnbar")
+BRIDGE.append(dict(tree="GW", tm1=(226.0, A + 165, 294.0, A + 185), st=[(234.0, A + 175), (286.0, A + 175)]))
+for yc_ in (A - 300, A - 150, A + 150):
+    R("GW", INSET + 32.0, yc_ - 10, 232, yc_ + 10, "tab_W")
+R("V12", INSET + 32.0, A + 300 - 10, 262, A + 300 + 10, "tab_V12")
+
+# ---- checks: collisions with foreign TM2 (inductors, bond pads), spacing between rails
+_tm2 = pya.Region(top.begin_shapes_rec(li("TopMetal2")))
+for tr_, lst_ in RIB.items():
+    for (x1_, y1_, x2_, y2_, tg_) in lst_:
+        if tg_.startswith("tab"):
+            continue
+        rg_ = pya.Region(pya.Box(int(x1_ * 1000), int(y1_ * 1000), int(x2_ * 1000), int(y2_ * 1000))).sized(3000)
+        assert (rg_ & _tm2).is_empty(), ("TM2 rib hits foreign TM2", tr_, tg_)
+_allr = [(tr_, r_) for tr_, lst_ in RIB.items() for r_ in lst_]
+for i_, (t1_, a_) in enumerate(_allr):
+    for (t2_, b_) in _allr[i_ + 1:]:
+        if t1_ == t2_:
+            continue
+        gx_ = max(a_[0] - b_[2], b_[0] - a_[2])
+        gy_ = max(a_[1] - b_[3], b_[1] - a_[3])
+        assert max(gx_, gy_) >= 3.9 or (gx_ < 0 and gy_ < 0 and False), ("TM2 spacing between rails", t1_, a_[4], t2_, b_[4], gx_, gy_)
+for k_, d_ in LAND.items():                # every landing stack must sit inside a rib of its own rail, with margin
+    lx_, ly_ = d_["L"]
+    assert any(a_[0] + 3.5 <= lx_ <= a_[2] - 3.5 and a_[1] + 3.5 <= ly_ <= a_[3] - 3.5 for a_ in RIB[d_["tree"]]), ("landing outside its rib", k_, d_["L"], d_["tree"])
+for b_ in BRIDGE:
+    x1_, y1_, x2_, y2_ = b_["tm1"]
+    res_rect((2,), x1_ - 4.0, y1_ - 4.0, x2_ + 4.0, y2_ + 4.0, NID[{"GB": "GND", "GW": "GND"}[b_["tree"]]], strict=False)
+
+# ---- tank: LT abutted to the vco (terminals face the vco west face); 8 um TM1 leads, mirror symmetric about the tank axis
+_ltp = {p[0]: p for p in ports_of("LT")}
+_vp = {p[0]: p for p in ports_of("vco")}
+XLT, XV = _ltp["c"][1], _vp["tp"][1]
+assert _ltp["c"][3] == (1, 0) and _vp["tp"][3] == (-1, 0)
+assert abs(_ltp["a"][2] + _ltp["b"][2] - 2 * _ltp["c"][2]) < 0.2 and _ltp["a"][2] < _ltp["b"][2] and _vp["tn"][2] < _vp["tp"][2]
+XS, XVS = XLT + 9.0, XLT + 13.0
+TANK = []                                  # ("r", layer, x1, y1, x2, y2) | ("v", a, b, x, y, kw)
+SEED = {}
+LEADLEN = {}
+for tn_, ltn_ in (("tn", "a"), ("tp", "b")):
+    yl_, yv_ = _ltp[ltn_][2], _vp[tn_][2]
+    TANK.append(("r", "Metal3", XLT - 0.3, yl_ - 1.5, XS + 1.5, yl_ + 1.5))
+    TANK.append(("r", "Metal3", XVS - 1.0, yv_ - 1.0, XV + 0.3, yv_ + 1.0))
+    TANK.append(("r", "Metal3", XVS - 1.0, min(yv_, yl_) - 1.0, XVS + 1.0, max(yv_, yl_) + 1.0))
+    for xx_ in (XS, XVS):
+        TANK.append(("v", "Metal3", "TopMetal1", xx_, yl_, dict(vn=(3, 3), vt1=(2, 2))))
+    TANK.append(("r", "TopMetal1", XS - 4.0, yl_ - 4.0, XVS + 4.0, yl_ + 4.0))
+    LEADLEN[tn_] = abs(XV - XLT) + abs(yv_ - yl_)
+    nid_ = NID[tn_]
+    for xx_ in (XS, XVS):
+        res_rect((0, 1), xx_ - 2.5, yl_ - 5.0, xx_ + 2.5, yl_ + 5.0, nid_, False)
+        res_rect((2,), xx_ - 6.0, yl_ - 6.0, xx_ + 6.0, yl_ + 6.0, nid_, False)
+    res_rect((2,), XS - 8.5, yl_ - 8.5, XVS + 8.5, yl_ + 8.5, nid_, False)
+    BANC.setdefault("LT", set()).update(range(gi(XVS) - 1, gi(XVS) + 6))      # the LT.c escape must stay west of the tank lead stacks
+    i_s, j_s = gi(0.5 * (XS + XVS)), gi(yl_)
+    if abs(j_s * P - yl_) > 3.0:
+        j_s += 1 if j_s * P < yl_ else -1
+    assert abs(j_s * P - yl_) <= 3.0 and occ[2, i_s, j_s] == nid_, ("tank seed", tn_, i_s, j_s)
+    SEED[tn_] = (2, i_s, j_s)
+
 
 def auto_specs(nm):
     ports = ports_of(nm)
     faces = {}
     for (pn, x, y, dr, w) in ports:
-        if (nm, pn) not in NETOF:
+        if (nm, pn) not in NETOF or NETS[NETOF[(nm, pn)]]["pwr"] or (nm, pn) in NOESC:
             continue
         faces.setdefault(dr, []).append((pn, x, y, w))
     for dr, lst in faces.items():
@@ -345,9 +628,14 @@ def auto_specs(nm):
             lst.sort(key=lambda t: t[2])
             xe = lst[0][1]
             c0 = gi(xe) + (3 if dr[0] > 0 else -3)
+            cused = set()
             for k, (pn, x, y, w) in enumerate(lst):
-                ci = c0 + dr[0] * k
                 j0 = gi(y)
+                base = c0 + dr[0] * k
+                ci = next((c for c in [base] + [base + s_ * o_ for o_ in range(1, 8) for s_ in (1, -1)]
+                           if c not in cused and c not in BANC.get(nm, ()) and 0 < c < NX and occ[0, c, j0] == 0), None)
+                assert ci is not None, ("no escape column", nm, pn, base, j0, [int(occ[0, base + o_, j0]) for o_ in range(-4, 5)])
+                cused.add(ci)
                 cand = [j0 + s * o for o in range(0, 12) for s in ((1, -1) if o else (1,))]
                 rj = next(j for j in cand if j not in used)
                 used.add(rj)
@@ -366,16 +654,21 @@ def auto_specs(nm):
 
 
 MIRPAIR = {"mixQ": "mixI", "ibQ": "ibI"}
+PADMIR = {"pIF_QP": "pIF_IP", "pIF_QN": "pIF_IN"}
 for nm in INST:
-    if nm not in MIRPAIR:
+    if nm not in MIRPAIR and nm not in PADMIR:
         auto_specs(nm)
+for nm, src in PADMIR.items():
+    s_ = SPEC[(src, "sig")]
+    assert s_[0] == "V"
+    SPEC[(nm, "sig")] = ("V", 2 * JA - s_[1], s_[2])
 TW = {}
 for q, (i, tw) in MIRROR.items():
     for k, v in tw.items():
         TW[k] = v
 for nm, src in MIRPAIR.items():
     for (pn, x, y, dr, w) in ports_of(nm):
-        if (nm, pn) not in NETOF:
+        if (nm, pn) not in NETOF or NETS[NETOF[(nm, pn)]]["pwr"]:
             continue
         sp = TW.get((nm, pn), (src, pn))
         s = SPEC[sp]
@@ -547,9 +840,12 @@ def route_all():
     PIN = {}
     for n in NETS:
         nid = NID[n]
+        if NETS[n]["pwr"]:
+            continue
         for (nm, pn) in NETS[n]["pins"]:
-            if n in MIRROR and nm in MIRPAIR.values():
-                pass
+            if (nm, pn) in NOESC:
+                PIN[(n, nm, pn)] = SEED[n]
+                continue
             PIN[(n, nm, pn)] = build_escape(nm, pn, nid, NETS[n]["w"])
     JN = (2, gi(1240.0 + DX + 4), JA)       # junction of the lnaout trunk on the axis (TM1)
     occ[2, JN[1], JN[2]] = NID["lnaout"]
@@ -560,7 +856,9 @@ def route_all():
         nid = NID[n]
         w, rf, pwr = d["w"], d["rf"], d["pwr"]
         cost = ([6.0, 6.0, 1.0] if rf else ([1.0, 1.0, 60.0] if not pwr else [1.0, 1.0, 40.0]), 3.0 if not rf else 4.0)
-        pins = [PIN[(n, nm, pn)] for (nm, pn) in d["pins"]]
+        pins = [PIN[(n, nm, pn)] for (nm, pn) in d["pins"] if (nm, pn) not in NOESC]
+        if n in SEED:
+            pins = [SEED[n]] + pins
         qn = None
         for q, (src, tw) in MIRROR.items():
             if src == n:
@@ -671,6 +969,284 @@ def labels():
         top.shapes(lt).insert(pya.DText(("p_" + nm[1:]) if nt in ("GND", "VDD33") else nt, q.x, q.y))
 
 
+SUPSEG = []         # routes.json records of the supply / tank geometry
+RS = dict(M3=0.088, TM2=0.011, TM1=0.018)        # ohm/sq (typ; TM1/TM2 = SG13G2 "snake" sheet values, M3 per PDK table)
+RV = dict(V34=9.0, TV1=2.2, TV2=1.1)             # ohm per cut
+
+
+def seg(net, layer, x1, y1, x2, y2, tag=""):
+    w_, l_ = min(x2 - x1, y2 - y1), max(x2 - x1, y2 - y1)
+    assert w_ > 0, ("zero width segment", net, layer, tag)
+    SUPSEG.append(dict(net=net, layer=layer, width_um=round(w_, 3), length_um=round(l_, 3), vias=0, tag=tag))
+
+
+def vseg(net, a, b, n):
+    SUPSEG.append(dict(net=net, layer="via:%s-%s" % (a, b), width_um=0.0, length_um=0.0, vias=int(n)))
+
+
+def emit_supply():
+    TRN = {"GB": "GND", "GW": "GND", "V33": "VDD33", "V12": "VDD12"}
+    for tr_, lst_ in RIB.items():
+        for (x1_, y1_, x2_, y2_, tg_) in lst_:
+            rect("TopMetal2", x1_, y1_, x2_, y2_)
+            seg(TRN[tr_], "TopMetal2", x1_, y1_, x2_, y2_, tg_)
+    for b_ in BRIDGE:
+        rect("TopMetal1", *b_["tm1"])
+        seg("GND", "TopMetal1", *b_["tm1"], tag="bridge")
+        for (x_, y_) in b_["st"]:
+            put_via(top, "TopMetal1", "TopMetal2", x_, y_, vt2=(3, 3))
+            vseg("GND", "TopMetal1", "TopMetal2", 9)
+    for (inst_, port_), d_ in LAND.items():
+        lx_, ly_ = d_["L"]
+        x_, y_ = d_["p0"]
+        dr_ = d_["dir"]
+        if d_.get("clamp"):
+            continue
+        hw_ = max(d_["w"], math.ceil(d_["I"] / 1.8 * 2.0) / 2.0) / 2.0
+        d_["wstub"] = 2 * hw_
+        pw_ = d_["w"] / 2.0
+        if dr_[1] == 0:
+            xa_ = x_ - 0.3 * dr_[0]
+            rect("Metal3", min(xa_, x_), y_ - pw_, max(xa_, x_), y_ + pw_)
+            rect("Metal3", min(x_, lx_), y_ - hw_, max(x_, lx_), y_ + hw_)
+            if d_["jog"]:
+                rect("Metal3", lx_ - hw_, min(y_, ly_) - hw_, lx_ + hw_, max(y_, ly_) + hw_)
+            seg(d_["net"], "Metal3", min(x_, lx_), y_ - hw_, max(x_, lx_), y_ + hw_, "stub %s.%s" % (inst_, port_))
+        else:
+            ya_ = y_ - 0.3 * dr_[1]
+            rect("Metal3", x_ - pw_, min(ya_, y_), x_ + pw_, max(ya_, y_))
+            rect("Metal3", x_ - hw_, min(y_, ly_), x_ + hw_, max(y_, ly_))
+            seg(d_["net"], "Metal3", x_ - hw_, min(y_, ly_), x_ + hw_, max(y_, ly_), "stub %s.%s" % (inst_, port_))
+    drawn_ = []
+    for (inst_, port_), d_ in LAND.items():
+        lx_, ly_ = d_["L"]
+        if not d_.get("clamp"):
+            if any(n2_ == d_["net"] and abs(x2_ - lx_) < 8.0 and abs(y2_ - ly_) < 8.0 for (n2_, x2_, y2_) in drawn_):
+                continue
+            drawn_.append((d_["net"], lx_, ly_))
+        if d_.get("clamp"):
+            rot_ = INST[inst_]["rot"]
+            ev_, eg_ = CLAMPG[inst_]
+            ext_ = ev_ if port_ == "vdd" else eg_
+            tx_, ty_ = d_["L"]
+            if rot_ == 2:
+                yb_ = ty_ + ext_ if port_ == "vdd" else ty_ - ext_      # bar centre
+                rect("Metal3", tx_ - 2.0, min(ty_, yb_) - 2.0, tx_ + 2.0, max(ty_, yb_) + 2.0)
+                seg(d_["net"], "Metal3", tx_ - 2.0, min(ty_, yb_) - 2.0, tx_ + 2.0, max(ty_, yb_) + 2.0, "clamp " + inst_)
+            else:
+                xb_ = tx_ - ext_ if port_ == "vdd" else tx_ + ext_
+                rect("Metal3", min(tx_, xb_) - 2.0, ty_ - 2.0, max(tx_, xb_) + 2.0, ty_ + 2.0)
+                seg(d_["net"], "Metal3", min(tx_, xb_) - 2.0, ty_ - 2.0, max(tx_, xb_) + 2.0, ty_ + 2.0, "clamp " + inst_)
+        n_, m_, k_ = d_["n"], d_["m"], d_["k"]
+        put_via(top, "Metal3", "TopMetal2", lx_, ly_, vn=(n_, n_), vt1=(m_, m_), vt2=(k_, k_))
+        vseg(d_["net"], "Metal3", "TopMetal2", 2 * n_ * n_ + m_ * m_ + k_ * k_)
+    # tank leads
+    for t_ in TANK:
+        if t_[0] == "r":
+            rect(t_[1], *t_[2:])
+            seg("tp" if abs(t_[3] + t_[5]) / 2 > YC else "tn", t_[1], *t_[2:], tag="tank lead")
+        else:
+            _, a_, b_, x_, y_, kw_ = t_
+            put_via(top, a_, b_, x_, y_, **kw_)
+            vseg("tp" if y_ > YC else "tn", a_, b_, 9 + 4)
+
+
+def short_check():
+    """M3 stubs / stacks of different supply nets must not touch each other"""
+    R_ = []
+    for (inst_, port_), d_ in LAND.items():
+        lx_, ly_ = d_["L"]
+        x_, y_ = d_["p0"]
+        hw_ = d_.get("wstub", d_["w"]) / 2.0
+        if not d_.get("clamp"):
+            if d_["dir"][1] == 0:
+                R_.append((d_["net"], min(x_, lx_), y_ - hw_, max(x_, lx_), y_ + hw_, "%s.%s" % (inst_, port_)))
+                if d_["jog"]:
+                    R_.append((d_["net"], lx_ - hw_, min(y_, ly_), lx_ + hw_, max(y_, ly_), "jog %s.%s" % (inst_, port_)))
+            else:
+                R_.append((d_["net"], x_ - hw_, min(y_, ly_), x_ + hw_, max(y_, ly_), "%s.%s" % (inst_, port_)))
+        hq_ = 0.1 * d_["n"] + 0.6
+        R_.append((d_["net"], lx_ - hq_, ly_ - hq_, lx_ + hq_, ly_ + hq_, "stack %s.%s" % (inst_, port_)))
+    bad = 0
+    for i, a_ in enumerate(R_):
+        for b_ in R_[i + 1:]:
+            if a_[0] != b_[0] and a_[1] < b_[3] + 0.3 and b_[1] < a_[3] + 0.3 and a_[2] < b_[4] + 0.3 and b_[2] < a_[4] + 0.3:
+                print("SHORT?", a_[0], a_[5], b_[0], b_[5], [round(v, 1) for v in a_[1:5]], [round(v, 1) for v in b_[1:5]])
+                bad += 1
+    SIG = []
+    for n_, its_ in ITEMS.items():
+        for it_ in its_:
+            if it_[0] == "w":
+                SIG.append((it_[1], min(it_[2], it_[4]), min(it_[3], it_[5]), max(it_[2], it_[4]), max(it_[3], it_[5]), n_))
+            else:
+                for l_ in ("Metal3", "Metal4", "Metal5", "TopMetal1"):
+                    if LORD[it_[1]] <= LORD[l_] <= LORD[it_[2]]:
+                        SIG.append((l_, it_[3] - 1.2, it_[4] - 1.2, it_[3] + 1.2, it_[4] + 1.2, n_))
+    for (inst_, port_), d_ in LAND.items():
+        lx_, ly_ = d_["L"]
+        x_, y_ = d_["p0"]
+        hw_ = d_.get("wstub", d_["w"]) / 2.0
+        S_ = []
+        if not d_.get("clamp"):
+            S_.append(("Metal3", ) + ((min(x_, lx_), y_ - hw_, max(x_, lx_), y_ + hw_) if d_["dir"][1] == 0 else (x_ - hw_, min(y_, ly_), x_ + hw_, max(y_, ly_))))
+            if d_["jog"]:
+                S_.append(("Metal3", lx_ - hw_, min(y_, ly_), lx_ + hw_, max(y_, ly_)))
+        hs_ = 0.1 * d_["n"] + 0.6
+        for l_, r_ in (("Metal3", hs_), ("Metal4", hs_), ("Metal5", hs_), ("TopMetal1", 5.0)):
+            S_.append((l_, lx_ - r_, ly_ - r_, lx_ + r_, ly_ + r_))
+        for sr_ in S_:
+            for sg_ in SIG:
+                if sr_[0] == sg_[0] and _hit(sr_[1:], sg_[1:5], 0.2):
+                    print("SIGSHORT", d_["net"], inst_, port_, sr_[0], [round(v, 1) for v in sr_[1:]], sg_[5], [round(v, 1) for v in sg_[1:5]])
+                    bad += 1
+    print("short_check:", bad)
+
+
+def supply_report():
+    """pad-to-block DC resistance (shortest path), JMAX checks"""
+    JM = dict(M3=2.0, TM2=16.0, TM1=15.0, V34=0.4, TV1=1.4, TV2=10.0)       # mA/um, mA/cut (PDK documented values)
+    out, issues, ok = {}, [], True
+    for tr_, lst_ in RIB.items():
+        nodes, edges = {}, []                                        # node id -> (rect idx, coord)
+        par = {}
+
+        def find(a):
+            while par.setdefault(a, a) != a:
+                par[a] = par[par[a]]
+                a = par[a]
+            return a
+
+        def nd(ri, c):
+            key = (ri, round(c, 2))
+            nodes.setdefault(key, len(nodes))
+            return key
+        pts = {i: set() for i in range(len(lst_))}
+        horiz = [(r[2] - r[0]) >= (r[3] - r[1]) for r in lst_]
+        W_ = [min(r[2] - r[0], r[3] - r[1]) for r in lst_]
+
+        def ax(i, x, y):
+            return x if horiz[i] else y
+        for i, r in enumerate(lst_):
+            pts[i] |= {ax(i, r[0], r[1]), ax(i, r[2], r[3])}
+        for i in range(len(lst_)):
+            for j in range(i + 1, len(lst_)):
+                a_, b_ = lst_[i], lst_[j]
+                x1_, x2_ = max(a_[0], b_[0]), min(a_[2], b_[2])
+                y1_, y2_ = max(a_[1], b_[1]), min(a_[3], b_[3])
+                if x1_ <= x2_ and y1_ <= y2_:
+                    cx_, cy_ = 0.5 * (x1_ + x2_), 0.5 * (y1_ + y2_)
+                    pts[i].add(ax(i, cx_, cy_))
+                    pts[j].add(ax(j, cx_, cy_))
+                    par[find(nd(i, ax(i, cx_, cy_)))] = find(nd(j, ax(j, cx_, cy_)))
+        loads = []       # (rect idx, coord, key, I, Rland, label, is_source)
+        for (inst_, port_), d_ in LAND.items():
+            if d_["tree"] != tr_:
+                continue
+            lx_, ly_ = d_["L"]
+            ri_ = next(i for i, r in enumerate(lst_) if r[0] + 3.5 <= lx_ <= r[2] - 3.5 and r[1] + 3.5 <= ly_ <= r[3] - 3.5)
+            c_ = ax(ri_, lx_, ly_)
+            pts[ri_].add(c_)
+            rst_ = RS["M3"] * d_["stub"] / max(d_.get("wstub", d_["w"]), 0.1)
+            rv_ = 2 * RV["V34"] / d_["n"] ** 2 + RV["TV1"] / d_["m"] ** 2 + RV["TV2"] / d_["k"] ** 2
+            isp_ = inst_.startswith("p") and port_ == "sig"
+            loads.append((ri_, c_, d_["I"], rst_ + rv_, "%s.%s" % (inst_, port_), isp_, d_))
+        for i, r in enumerate(lst_):                                   # pad tabs = sources
+            if r[4].startswith("tab") and not r[4].endswith("hi"):
+                if horiz[i]:
+                    c_ = r[0] if r[0] < DW / 2 else r[2]
+                else:
+                    c_ = r[3] if r[3] > DH / 2 else r[1]
+                pts[i].add(c_)
+                loads.append((i, c_, 0.0, 0.0, "pad:" + r[4], True, None))
+        for i in range(len(lst_)):
+            sp_ = sorted(pts[i])
+            for a_, b_ in zip(sp_, sp_[1:]):
+                if b_ - a_ > 1e-6:
+                    ra_ = RS["TM2"] * (b_ - a_) / W_[i]
+                    edges.append((nd(i, a_), nd(i, b_), ra_, W_[i]))
+        for (a_, b_, r_, w_) in edges:
+            pass
+        # union-find merge of crossing nodes + graph
+        idx = {}
+        for k_ in nodes:
+            idx.setdefault(find(k_), len(idx))
+        G = {}
+        for (a_, b_, r_, w_) in edges:
+            u_, v_ = idx[find(a_)], idx[find(b_)]
+            G.setdefault(u_, []).append((v_, r_, (a_, b_)))
+            G.setdefault(v_, []).append((u_, r_, (a_, b_)))
+        for (a_, b_, r_, w_) in [(e[0], e[1], e[2], e[3]) for e in []]:
+            pass
+        # bridges (TM1) join GB ribs on both sides: add as resistors between the nearest nodes of the two stacks
+        if tr_ in ("GB", "GW"):
+            for b_ in BRIDGE:
+                if (b_["tree"] == tr_):
+                    (xa_, ya_), (xb_, yb_) = b_["st"]
+                    na_ = [(abs(ax(i, xa_, ya_) - c_) + 0, i, c_) for i in range(len(lst_)) for c_ in pts[i]
+                           if lst_[i][0] - 0.1 <= xa_ <= lst_[i][2] + 0.1 and lst_[i][1] - 0.1 <= ya_ <= lst_[i][3] + 0.1]
+                    nb_ = [(abs(ax(i, xb_, yb_) - c_) + 0, i, c_) for i in range(len(lst_)) for c_ in pts[i]
+                           if lst_[i][0] - 0.1 <= xb_ <= lst_[i][2] + 0.1 and lst_[i][1] - 0.1 <= yb_ <= lst_[i][3] + 0.1]
+                    if na_ and nb_:
+                        ia_, ib_ = min(na_)[1:], min(nb_)[1:]
+                        ka_, kb_ = nd(ia_[0], ia_[1]), nd(ib_[0], ib_[1])
+                        if ka_ in nodes and kb_ in nodes:
+                            L_ = abs(xb_ - xa_) + abs(yb_ - ya_)
+                            r_ = RS["TM1"] * L_ / 20.0 + 2 * RV["TV2"] / 9.0
+                            u_, v_ = idx.get(find(ka_)), idx.get(find(kb_))
+                            if u_ is not None and v_ is not None:
+                                G.setdefault(u_, []).append((v_, r_, None))
+                                G.setdefault(v_, []).append((u_, r_, None))
+        src = [idx[find(nd(ri_, c_))] for (ri_, c_, I_, Rl_, lab_, isp_, d_) in loads if isp_]
+        dist, prev = {s_: 0.0 for s_ in src}, {}
+        pq = [(0.0, s_) for s_ in src]
+        while pq:
+            dd_, n_ = heapq.heappop(pq)
+            if dd_ > dist.get(n_, 1e18):
+                continue
+            for (m_, r_, e_) in G.get(n_, []):
+                if dd_ + r_ < dist.get(m_, 1e18):
+                    dist[m_] = dd_ + r_
+                    prev[m_] = (n_, r_, e_)
+                    heapq.heappush(pq, (dd_ + r_, m_))
+        worst, wl = 0.0, ""
+        flow = {}
+        for (ri_, c_, I_, Rl_, lab_, isp_, d_) in loads:
+            if isp_ or d_ is None or d_.get("clamp") or d_["I"] <= 0.6 and lab_.startswith("dc"):
+                pass
+            n_ = idx[find(nd(ri_, c_))]
+            if n_ not in dist:
+                issues.append("rail %s: %s not connected to a pad" % (tr_, lab_))
+                ok = False
+                continue
+            R_ = dist[n_] + Rl_
+            if not isp_ and d_ is not None and not d_.get("clamp") and not lab_.startswith(("dc", "esd", "clamp", "pIF", "pLO", "pVT", "pIB")) and R_ > worst:
+                worst, wl = R_, lab_
+            cur_ = n_
+            while cur_ in prev:
+                p_, r_, e_ = prev[cur_]
+                flow[(p_, cur_)] = flow.get((p_, cur_), 0.0) + I_
+                cur_ = p_
+        for (u_, v_), I_ in flow.items():
+            pass
+        # TM2 JMAX: crude (width of the narrowest rib x 16 mA/um) against the largest flow
+        imax = max(flow.values()) if flow else 0.0
+        wmin = min(W_)
+        if imax > JM["TM2"] * wmin:
+            ok = False
+            issues.append("JMAX TM2 rail %s: %.1f mA > %.1f" % (tr_, imax, JM["TM2"] * wmin))
+        out[tr_] = dict(R_ohm=round(worst, 4), worst_block=wl, I_total_mA=round(sum(l[2] for l in loads if not l[5] and l[6] is not None and not l[6].get("clamp")), 2),
+                        I_max_segment_mA=round(imax, 2))
+    for (inst_, port_), d_ in LAND.items():
+        if d_.get("clamp"):
+            continue
+        w_ = d_.get("wstub", d_["w"])
+        if d_["I"] > JM["M3"] * w_ + 1e-6:
+            ok = False
+            issues.append("JMAX M3 stub %s.%s: %.1f mA > %.1f (w=%.1f)" % (inst_, port_, d_["I"], JM["M3"] * w_, w_))
+        if d_["I"] > JM["V34"] * d_["n"] ** 2 or d_["I"] > JM["TV1"] * d_["m"] ** 2 or d_["I"] > JM["TV2"] * d_["k"] ** 2:
+            ok = False
+            issues.append("JMAX via %s.%s" % (inst_, port_))
+    return out, ok, issues
 if STAGE == "place":
     for nm in INST:
         print(nm, [round(v, 1) for v in bbox_of(nm)])
@@ -683,6 +1259,8 @@ if STAGE == "place":
 else:
     PIN = route_all()
     nvias = emit()
+    emit_supply()
+    short_check()
     labels()
     sr = pcell(ly, "sealring", dict(l="%du" % int(DW - 50), w="%du" % int(DH - 50)))
     top.insert(pya.DCellInstArray(sr.cell_index(), pya.DTrans(0, False, 0, 0)))
@@ -692,14 +1270,12 @@ else:
     for n, its in ITEMS.items():
         segs = []
         for it in its:
-            if it[0] == "w" and it[1] != "Metal3":
+            if it[0] == "w":
                 _, lyr, x1, y1, x2, y2, f = it
-                w_ = min(x2 - x1, y2 - y1)
-                segs.append(dict(net=n, layer=lyr, width_um=round(w_, 3), length_um=round(max(x2 - x1, y2 - y1) - w_, 3), vias=0))
-            elif it[0] == "w":
-                _, lyr, x1, y1, x2, y2, f = it
-                w_ = min(x2 - x1, y2 - y1)
-                segs.append(dict(net=n, layer=lyr, width_um=round(w_, 3), length_um=round(max(x2 - x1, y2 - y1), 3), vias=0))
+                dx_, dy_ = abs(x2 - x1), abs(y2 - y1)
+                w_ = min(dx_, dy_)
+                assert w_ > 0, ("zero-width segment", n, it)
+                segs.append(dict(net=n, layer=lyr, width_um=round(w_, 3), length_um=round(max(dx_, dy_), 3), vias=0))
             else:
                 segs.append(dict(net=n, layer="via:%s-%s" % (it[1], it[2]), width_um=it[5], length_um=0.0, vias=1))
         tot = {}
@@ -708,11 +1284,20 @@ else:
                 tot["vias"] = tot.get("vias", 0) + 1
             else:
                 tot[s["layer"]] = round(tot.get(s["layer"], 0.0) + s["length_um"], 2)
+        segs += [s_ for s_ in SUPSEG if s_["net"] == n]
+        tot = {}
+        for s in segs:
+            if s["vias"]:
+                tot["vias"] = tot.get("vias", 0) + s["vias"]
+            else:
+                tot[s["layer"]] = round(tot.get(s["layer"], 0.0) + s["length_um"], 2)
         rep[n] = dict(segments=segs, totals=tot, length_um=round(sum(v for k, v in tot.items() if k != "vias"), 2))
     json.dump(dict(nets=rep, mirror={q: s for q, (s, tw) in MIRROR.items()}, axis_y_um=A), open(os.path.join(ROOT, "data", "routes.json"), "w"), indent=1)
+    RAIL, JOK, JISS = supply_report()
     json.dump(dict(inst={k: dict(cell=v["cell"], rot=v["rot"], mir=v["mir"], ox=v["ox"], oy=v["oy"], bbox=[round(c, 3) for c in bbox_of(k)])
                           for k, v in INST.items()},
-                   die=[DW, DH], pads=[(a, b, c, d, e) for a, b, c, d, e in PADS]),
+                   die=[DW, DH], pads=[(a, b, c, d, e) for a, b, c, d, e in PADS], rail=RAIL, jmax_ok=JOK, jmax_issues=JISS,
+                   tank_leads_um={k: round(v, 2) for k, v in LEADLEN.items()}, decaps=len(DC33) + len(DC12), clamps=len(CLAMPS)),
               open(os.path.join(ROOT, "data", "top_info.json"), "w"), indent=1)
     print("rx_top.gds written, vias", nvias)
 
@@ -736,10 +1321,12 @@ else:
     out = ["* ch5 rx_top reference netlist (flat; generated by gen_top.py from the block netlists lvs/<blk>.cir; bondpads have no LVS device)"]
     pinnets = ["RFIN", "IF_IP", "IF_IN", "IF_QP", "IF_QN", "LO_OUT", "VTUNE", "IBIAS", "VDD12", "VDD33", "GND"]
     out.append(".subckt rx_top " + " ".join(pinnets))
-    insts = [(k, v) for k, v in SUB.items()] + [(p[0], "esd_pad") for p in PADS if p[1] == "esd_pad"] + [("esd_rf", "esd_only")] +         [(d_, "decap") for d_ in DC33 + DC12]
+    insts = [(k, v) for k, v in SUB.items()] + [(p[0], "esd_pad") for p in PADS if p[1] == "esd_pad"] + [("esd_rf", "esd_only")] +         [(d_, "decap") for d_ in DC33 + DC12] + [(c_, "clamp") for c_ in CLAMPS]
     ndev = 0
     for inst, sub in insts:
-        if sub == "esd_only":
+        if sub == "clamp":
+            ports, devs = ["vdd", "gnd"], ["Dcl vdd gnd nmoscl_2 m=1"]
+        elif sub == "esd_only":
             ports, devs = ["sig", "vdd", "gnd"], ["Desd1 vdd sig gnd diodevdd_2kv m=1", "Desd2 vdd sig gnd diodevss_2kv m=1"]
         else:
             ports, devs = read_sub(sub)
@@ -747,6 +1334,8 @@ else:
         for p in ports:
             if (inst, p) in NETOF:
                 pm[p] = NETOF[(inst, p)]
+                if False:
+                    pm[p] = "GND"
             elif p == "gnd":
                 pm[p] = "GND"
             else:
@@ -760,17 +1349,18 @@ else:
             elif ch == "R":
                 nn = 3
             elif ch == "D":
-                nn = 3
+                nn = 2 if "nmoscl_2" in tk else 3
             elif ch == "C":
                 nn = 3 if "rfcmim" in tk else 2
             elif ch == "L":
                 nn = 4 if "inductor3" in tk else 3
-                swap_l = INST[inst]["rot"] in (2, 3) and nn == 3
+                swap_l = INST[inst]["rot"] in ((2, 3) if nn == 3 else ())
             else:
                 raise RuntimeError("device " + ln)
             nodes = [pm.get(t, "%s_%s" % (inst, t)) for t in tk[1:1 + nn]]
             if ch == "L" and swap_l:      # the extractor numbers the inductor terminals by chip orientation: rot 180/270 swaps A and B
-                nodes[0], nodes[1] = nodes[1], nodes[0]
+                i1_, i2_ = (0, 2) if nn == 4 else (0, 1)
+                nodes[i1_], nodes[i2_] = nodes[i2_], nodes[i1_]
             out.append(" ".join([nm[0] + inst + "_" + nm[1:]] + nodes + tk[1 + nn:]))
             ndev += 1
     out.append(".ends")
@@ -779,6 +1369,8 @@ else:
 
     # ------------------------------------------------------------------ path lengths (um, centre line incl. escapes)
     def esc_len(nm, pn):
+        if (nm, pn) in NOESC:
+            return 0.0
         x, y, dr, w = port_xy(nm, pn)
         s = SPEC[(nm, pn)]
         if s[0] == "H":
@@ -797,6 +1389,8 @@ else:
         return g
 
     def pin_node(n, nm, pn):
+        if (nm, pn) in NOESC:
+            return SEED[n]
         s = SPEC[(nm, pn)]
         return (0, s[1], s[2]) if s[0] == "H" else (1, s[2], s[1])
 
@@ -840,8 +1434,14 @@ else:
     LEN["lo_q_n"] = LEN["q_yn"] + LEN["q_on"]
     LEN["tank_isobuf_tp"] = pdist("tp", ("vco", "tp"), ("iso", "tp"))
     LEN["tank_isobuf_tn"] = pdist("tn", ("vco", "tn"), ("iso", "tn"))
-    LEN["tank_lt_tp"] = pdist("tp", ("vco", "tp"), ("LT", "a"))
-    LEN["tank_lt_tn"] = pdist("tn", ("vco", "tn"), ("LT", "b"))
+    for n_ in ("tp", "tn"):      # seed node sits mid-lead: add the half of the lead to each tank branch
+        mid_ = abs(SEED[n_][1] * P - 0.5 * (XV + XLT)) + abs(SEED[n_][2] * P - _vp[n_][2]) * 0.0
+        for k_ in ("tank_isobuf_" + n_,):
+            LEN[k_] += LEADLEN[n_] * 0.5
+    LEN["tank_lt_tp"] = LEADLEN["tp"]
+    LEN["tank_lt_tn"] = LEADLEN["tn"]
+    for q_, n_ in (("IF_IP", "IF_IP"), ("IF_IN", "IF_IN"), ("IF_QP", "IF_QP"), ("IF_QN", "IF_QN")):
+        LEN["if_" + q_] = pdist(n_, NETS[n_]["pins"][0], NETS[n_]["pins"][1])
     LEN = {k: round(v, 1) for k, v in LEN.items()}
     json.dump(LEN, open(os.path.join(ROOT, "data", "top_lengths.json"), "w"), indent=1)
     print(json.dumps(LEN))
@@ -849,6 +1449,8 @@ else:
     pins = []
     for n, d in NETS.items():
         for (nm, pn) in d["pins"]:
+            if nm in CLAMPS:
+                continue
             x, y, dr, w = port_xy(nm, pn)
             pins.append(dict(net=n, inst=nm, port=pn, x=round(x + dr[0] * 0.3, 3), y=round(y + dr[1] * 0.3, 3)))
     json.dump(pins, open(os.path.join(ROOT, "data", "top_pins.json"), "w"), indent=0)

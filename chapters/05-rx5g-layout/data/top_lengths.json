@@ -13,8 +13,12 @@
  "lo_q": 419.7,
  "lo_i_n": 421.0,
  "lo_q_n": 414.6,
- "tank_isobuf_tp": 76.4,
- "tank_isobuf_tn": 72.6,
- "tank_lt_tp": 215.7,
- "tank_lt_tn": 247.8
+ "tank_isobuf_tp": 246.3,
+ "tank_isobuf_tn": 216.1,
+ "tank_lt_tp": 38.0,
+ "tank_lt_tn": 38.0,
+ "if_IF_IP": 713.8,
+ "if_IF_IN": 711.8,
+ "if_IF_QP": 713.8,
+ "if_IF_QN": 711.8
 }
