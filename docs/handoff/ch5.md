@@ -16,8 +16,8 @@ Read first: `docs/PLAN_RX5G.md` §1 and §5.2, then this page.
 | Check | Result |
 |---|---|
 | DRC (run_drc.py maximal, `--no_density`) | **0 violations** (34 s) |
-| LVS (run_lvs.py flat, `--top_lvl_pins`) | **match**, 201 devices including 3 `nmoscl_2` (LVS reports 2 merged) |
-| Die / pads | 2600 × 1760 µm = 4.58 mm², 15 pads, PDK bondpad, sealring, ESD on RF, IF×4, LO-out, V_TUNE |
+| LVS (run_lvs.py flat, `--top_lvl_pins`) | **match**, 177 devices / 76 nets after LVS merging (3 `nmoscl_2` placed, 2 after merge) |
+| Die / pads | 2600 × 1760 µm = 4.58 mm², 17 pads, PDK bondpad, sealring, ESD on RF, IF×4, LO-out, V_TUNE |
 | Inductor coupling (Neumann, placed) | LT ↔ Lg/Ld/Ls: \|k\| ≤ 1.83e-4 (target 0.001 ✅). Lg–Ls 1.85e-3, Lg–Ld 5.3e-4, Ld–Ls 5.4e-4: the Lg–Ls pair inside the LNA is over 0.001. All pairs are simulated as K cards. |
 | Matched lengths | lnaout I/Q 740.4/740.4 µm. IF 713.8/711.8 µm (×2). LO I/Q 411.7–421.0 µm. tank↔LT 38/38 µm. tank→isobuf **246.3/216.1 µm (unequal)**. |
 | Fill | Mixer demo: density deck 9 → 0 violations. Full chip 1–4 % → waiver "fill at tape-out". |
