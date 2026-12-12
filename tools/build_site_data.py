@@ -16,8 +16,8 @@ FEED = PAGES + "feed.xml"   # RSS built from UPDATES below; every UPDATES line b
 FOLLOW_IT_URL = ""
 # YouTube IDs (the 11 characters of https://youtu.be/<ID>). yt = Chinese (or the single multi-audio video),
 # yt_en = separate English version if one is uploaded. Empty = "video in preparation".
-YT_IDS = {"01": "hjQPt_4SmOo"}      # Chinese versions
-YT_IDS_EN = {"01": "50gOQQKjeV0"}   # English versions
+YT_IDS = {"01": "hjQPt_4SmOo", "02": "_wOr1m0NQFU", "03": "MHMJzPh5Q-w", "04": "Oxl2rz9yYqo", "05": "y1tHgv_Meyg"}      # Chinese versions
+YT_IDS_EN = {"01": "50gOQQKjeV0", "02": "wW8U0SypdP0", "03": "O-bws81AORo", "04": "ACcSzJu2jpM", "05": "e93tjfYjabo"}   # English versions
 
 CH = [
  dict(n="01", label="PDK＋Xschem", dir="01-pdk-xschem", guide="GUIDE_PDK_Xschem_IHP",

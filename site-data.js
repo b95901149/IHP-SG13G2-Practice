@@ -140,7 +140,8 @@ window.SITE = {
    "md": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.md",
    "md_en": "chapters/02-layout-drc-lvs/GUIDE_Layout_DRC_IHP.en.md",
    "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/02-layout-drc-lvs",
-   "yt": null,
+   "yt": "_wOr1m0NQFU",
+   "yt_en": "wW8U0SypdP0",
    "yt_up": {
     "zh": {
      "title": "[IHP SG13G2 實作練習] ch2：佈局、DRC 與 LVS（16 種元件全部驗過）",
@@ -186,7 +187,8 @@ window.SITE = {
    "md": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.md",
    "md_en": "chapters/03-lna-design/GUIDE_LNA_Design_IHP.en.md",
    "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/03-lna-design",
-   "yt": null,
+   "yt": "MHMJzPh5Q-w",
+   "yt_en": "O-bws81AORo",
    "yt_up": {
     "zh": {
      "title": "[IHP SG13G2 實作練習] ch3：3.5 GHz LNA 設計（1.2 V 疊接、NF 2.0 dB、15 角落全過）",
@@ -232,7 +234,8 @@ window.SITE = {
    "md": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.md",
    "md_en": "chapters/04-rx5g-system/GUIDE_RX5G_System_IHP.en.md",
    "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/04-rx5g-system",
-   "yt": null,
+   "yt": "Oxl2rz9yYqo",
+   "yt_en": "ACcSzJu2jpM",
    "yt_up": {
     "zh": {
      "title": "[IHP SG13G2 實作練習] ch4：RX-5G 接收前端系統（I/Q、CG 25 dB、IRR 40 dB、15 角落）",
@@ -278,7 +281,8 @@ window.SITE = {
    "md": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.md",
    "md_en": "chapters/05-rx5g-layout/GUIDE_RX5G_Layout_IHP.en.md",
    "folder": "https://github.com/b95901149/IHP-SG13G2-Practice/tree/main/chapters/05-rx5g-layout",
-   "yt": null,
+   "yt": "y1tHgv_Meyg",
+   "yt_en": "e93tjfYjabo",
    "yt_up": {
     "zh": {
      "title": "[IHP SG13G2 實作練習] ch5：RX-5G 全晶片佈局（DRC 0、LVS 相符、佈局後 CG 17 dB）",
